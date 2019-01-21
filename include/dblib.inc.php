@@ -1,0 +1,159 @@
+<?php
+require_once ('inc.php');
+require_once ('functions.php');
+
+global $db_link;
+global $debug;
+
+$debug = 0;
+function initSession($id, $login, $pass) {
+	global $debug;
+	$_SESSION ['id'] = $id;
+	$_SESSION ['login'] = $login;
+	$_SESSION ['passwort'] = $pass;
+	$_SESSION ['logged_in'] = true;
+
+	if ($debug) {
+		print ('$_SESSION = ' . print_r ( $_SESSION, true )) ;
+	}
+}
+function connectToDB() {
+	global $rm_server, $rm_user, $rm_password, $rm_db, $db_link, $debug;
+
+	if (! isset ( $db_link )) {
+		$db_link = mysqli_connect ( $rm_server, $rm_user, $rm_password, $rm_db );
+		if (! $db_link) {
+			die ( $rm_server . " - " . $rm_user . " - " . $rm_db . " - Momentan ist keine Verbindung zur Datenbank m&ouml;glich!" );
+		}
+		mysqli_set_charset ( $db_link, "utf8mb4" );
+		mysqli_select_db ( $db_link, $rm_db ) or die ( "Konnte DB " . $rm_db . " nicht &ouml;ffnen: " . mysqli_error ( $db_link ) );
+		mysqli_query ( $db_link, "SET NAMES 'utf8mb4'" );
+		if ($debug) {
+			print ("<br>connectToDB(): Link = " . print_r ( $db_link, true )) ;
+		}
+	}
+	return (isset ( $db_link ));
+}
+function DBQuery($query) {
+	global $db_link, $debug;
+	connectToDB ();
+	if ($debug) {
+		print ("<br>DBQuery: Link = " . print_r ( $db_link, true )) ;
+	}
+
+	$retval = mysqli_query ( $db_link, $query );
+	if ($debug) {
+		print ("<br>DBQuery({$query}) = " . print_r ( $retval, true )) ;
+	}
+	return $retval;
+}
+function DBFetchArray($dbobject) {
+	return mysqli_fetch_array ( $dbobject );
+}
+function DBFetchAssoc($dbobject) {
+	return mysqli_fetch_assoc ( $dbobject );
+}
+function DBFetchRow($dbobject) {
+	return mysqli_fetch_row ( $dbobject );
+}
+function DBErrNo() {
+	global $db_link;
+	return encodeHTML ( mysqli_errno ( $db_link ) );
+}
+function DBError() {
+	global $db_link;
+	return encodeHTML ( mysqli_error ( $db_link ) );
+}
+function DBAffectedRows() {
+	global $db_link;
+	return mysqli_affected_rows ( $db_link );
+}
+function ueberpruefePasswort($login, $passwort) {
+	global $db_link, $rm_tbl_teilnehmer, $debug;
+	if ($debug) {
+		print ("<h3>ueberpruefePasswort('" . $login . "', '" . $passwort . "')</h3>") ;
+	}
+	$ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='$login' and passwort='$passwort'" );
+	if (! $ergebnis)
+		die ( "Fehler bei der Passwortkontrolle: " . DBError () );
+	if (mysqli_num_rows ( $ergebnis )) {
+		$retval = DBFetchArray ( $ergebnis );
+		// print("<p>" . print_r($retval, true));
+		return $retval;
+	}
+	return false;
+}
+function neuerBenutzer($login, $pass) {
+	global $db_link, $rm_tbl_teilnehmer;
+	$ergebnis = DBQuery ( "INSERT INTO $rm_tbl_teilnehmer ( login, passwort) VALUES( '$login', '$pass')", $db_link );
+	return mysqli_insert_id ( $db_link );
+}
+function holeDS($rm_tbl, $fnm, $fval) {
+	global $db_link;
+	$ergebnis = DBQuery ( "SELECT * FROM {$rm_tbl} WHERE {$fnm}='{$fval}'", $db_link );
+	if (! $ergebnis)
+		die ( "Konnte Datensatz nicht holen: " . DBError () );
+	return encodeHTML ( mysqli_fetch_array ( $ergebnis ) );
+}
+function holeMemberDaten($id, $returnOnFailure = false) {
+	global $db_link, $rm_tbl_teilnehmer;
+	$query = "SELECT * FROM {$rm_tbl_teilnehmer} WHERE id = '{$id}'";
+	$ergebnis = DBQuery ( $query, $db_link );
+	if (! $ergebnis)
+		if ($returnOnFailure)
+			return false;
+		else
+			die ( "Konnte die Member-Daten nicht holen: " . "'" . $query . "'\n" . mysqli_error ( $db_link ) );
+	return DBFetchArray ( $ergebnis );
+	// return encodeHTML(DBFetchArray($ergebnis));
+}
+function getParticipantsFor($whereClause, $returnOnFailure = false) {
+	global $db_link, $rm_tbl_teilnehmer;
+	$query = html_entity_decode ( "SELECT * FROM {$rm_tbl_teilnehmer} WHERE {$whereClause};" );
+	$ergebnis = DBQuery ( $query, $db_link );
+	if (! $ergebnis)
+		if ($returnOnFailure)
+			return false;
+		else
+			die ( "Konnte die Member-Daten nicht holen: '{$query}'\n" . mysqli_error ( $db_link ) );
+	return DBFetchAssoc ( $ergebnis );
+}
+
+/**
+ * update member data with minimal query - update just those data items that have changed.
+ *
+ * @param object $newMemberData
+ * @return boolean
+ */
+function saveMemberData($newMemberData) {
+	global $db_link, $rm_tbl_teilnehmer;
+
+	$id = $newMemberData ['id'];
+	$currentMemberData = holeMemberDaten ( $id, true );
+	$newMember = ($currentMemberData == false);
+
+	$queryFields = "";
+	foreach ( $newMemberData as $key => $newValue ) {
+		// $newValue = htmlentities($newValue);
+		if ($newMember || ($currentMemberData [$key] != $newValue)) {
+			$queryFields .= "$key = '$newValue', ";
+		}
+	}
+	if ($queryFields != "") {
+		$query = "UPDATE $rm_tbl_teilnehmer SET "; // start of UPDATE query
+		$query .= substr ( $queryFields, 0, strlen ( $queryFields ) - 2 ); // remove last ", " from fields
+		$query .= " WHERE id = '$id'"; // add WHERE clause
+
+		// $query = html_entity_decode(htmlentities($query, ENT_COMPAT, "UTF-8")); // this is safe since we do not have the html entities outside of the data
+
+		if (! DBQuery ( $query )) {
+			die ( "Konnte die Mitglieder-Daten nicht speichern: " . mysqli_error ( $db_link ) );
+		} else {
+			return true;
+		}
+	} else { // no fields updated - let's just do as if...
+		return true;
+	}
+}
+
+?>

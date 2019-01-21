@@ -1,0 +1,21 @@
+<Task type="RT" task_scored="0" aat_min_time="10800" start_max_speed="60" start_max_height="0" start_max_height_ref="MSL" finish_min_height="0" finish_min_height_ref="AGL" fai_finish="0" min_points="2" max_points="13" homogeneous_tps="0" is_closed="0">
+  <Point type="Start">
+    <Waypoint name="014GISLI" id="0" comment="" altitude="775.0">
+      <Location longitude="8.1091667" latitude="47.4252833"/>
+    </Waypoint>
+    <ObservationZone type="Line" length="20000.0"/>
+  </Point>
+  <Point type="Turn">
+    <Waypoint name="059COURT" id="0" comment="" altitude="666.0">
+      <Location longitude="7.3425" latitude="47.24055"/>
+    </Waypoint>
+    <ObservationZone type="Cylinder" radius="25000.0"/>
+  </Point>
+  <Point type="Finish">
+    <Waypoint name="001LSZFV" id="0" comment="" altitude="395.0">
+      <Location longitude="8.2336167" latitude="47.4436167"/>
+    </Waypoint>
+    <ObservationZone type="Cylinder" radius="3000.0"/>
+  </Point>
+</Task>
+

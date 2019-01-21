@@ -1,0 +1,8 @@
+Authname "RM Birrfeld Admin"
+AuthUserFile /home/httpd/vhosts/hochstrasser.net/smbirrfeld.ch/security/.htpasswd
+AuthGroupFile /home/httpd/vhosts/hochstrasser.net/smbirrfeld.ch/security/.htgroup
+AuthType Basic
+<Limit GET POST>
+	require valid-user
+#	require group auswertung
+</Limit>

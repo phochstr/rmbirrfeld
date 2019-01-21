@@ -1,0 +1,7 @@
+Authname "RM Birrfeld Admin"
+AuthUserFile /var/www/vhosts/rmbirrfeld.ch/httpdocs/security/.htpasswd
+AuthGroupFile /var/www/vhosts/rmbirrfeld.ch/httpdocs/security/.htgroup
+AuthType Basic
+<Files einsatz_aendern.php>
+   require group admin
+</Files>

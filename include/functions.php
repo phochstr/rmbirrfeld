@@ -1,0 +1,438 @@
+<SCRIPT LANGUAGE="JavaScript">
+function redirect(url, seconds) {
+   x = url;
+   y = seconds;
+   window.setTimeout("window.location.href = x", y);
+}
+</script>
+
+<?php
+// setlocale(LC_CTYPE, 'de_CH.utf8');
+function encodeToUtf8($string)
+{
+    return mb_convert_encoding($string, "UTF-8", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+}
+
+function encodeToIso($string)
+{
+    return mb_convert_encoding($string, "ISO-8859-1", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+}
+
+function encodeHTML($myVar)
+{
+    // print ("<br>encodeHTML('$myVar') = ");
+    if (is_string($myVar)) {
+        $myVar = encodeToUtf8(htmlentities($myVar));
+        // print("'$myVar'");
+    } elseif (is_array($myVar)) {
+        foreach ($myVar as $key => $value) {
+            $myVar[$key] = encodeHTML($value);
+        }
+    }
+    return $myVar;
+}
+
+/**
+ * recursively convert all string values in an array to contain native characters instead of characterset safe HTML entities like &auml;.
+ *
+ * @param array $myArray            
+ * @return array
+ */
+function decodeHTML($myVar)
+{
+    // print ("<br>decodeHTML('$myVar') = ");
+    if (is_string($myVar)) {
+        $myVar = html_entity_decode($myVar);
+        // print("'$myVar'");
+    } elseif (is_array($myVar)) {
+        foreach ($myVar as $key => $value) {
+            $myVar[$key] = decodeHTML($value);
+        }
+    }
+    return $myVar;
+}
+
+/**
+ * return specified files in specified directory (just files)
+ *
+ * @param string $haystack            
+ * @param string $needle            
+ * @return array
+ */
+function filelist($haystack, $needle = '/./')
+{
+    $files = array();
+    try {
+        foreach (new DirectoryIterator($haystack) as $file) {
+            if ($file->isDir())
+                continue;
+            
+            if (preg_match($needle, $file->getFilename())) {
+                $files[] = $file->getFilename();
+            }
+        }
+    } catch (UnexpectedValueException $e) {
+        print("Exception " . $e->getCode() . ":" . $e->getMessage() . "\nin " . $e->getFile() . " on line " . $e->getLine());
+    }
+    reset($files);
+    return $files;
+}
+
+/**
+ * recursively returns directories containing specified files under start directory
+ *
+ * @param string $startdir            
+ * @param string $lookfor            
+ * @return array
+ */
+function folderlist($startdir, $lookfor = '', $folders = array())
+{
+    // print("<div style=\"background-color:yellow;\">folderlist( startdir = " .$startdir . ", lookfor = {$lookfor});</div>");
+    $currentdir = getcwd();
+    if ($startdir) {
+        chdir($startdir);
+    }
+    $d = opendir(".");
+    $hits = 0;
+    $file = readdir($d);
+    while ($file) {
+        
+        if (is_dir($file)) {
+            if ($file == ".." || $file == ".")
+                continue;
+            $folders = folderlist($file, $lookfor, $folders);
+        }
+        // print("<div style=\"background-color:yellow;\">preg_match( lookfor = {$lookfor}, file = {$file});</div>");
+        
+        if (preg_match($lookfor, $file))
+            $hits ++;
+        
+        $file = readdir($d);
+    }
+    if ($hits > 0)
+        $folders[] = getcwd();
+    closedir($d);
+    chdir($currentdir);
+    return $folders;
+}
+
+/**
+ * return list of directories under start directory
+ *
+ * @param string $startdir            
+ * @return array
+ */
+function foldersInFolder($startDir)
+{
+    $folders = foldersInFolderContaining($startDir);
+    if ($folders) {
+        foreach ($folders as $folder) {
+            $folder = $startDir . '/' . $folder;
+        }
+    }
+    return $folders;
+}
+
+/**
+ * return list of directories under start directory containing at least one of the file(s) specified by $needle
+ *
+ * @param string $startdir            
+ * @param string $needle
+ *            - file(s) required
+ * @return array $folders - directories (w/o path)
+ */
+function foldersInFolderContaining($haystack, $needle = NULL)
+{
+    print("<div style=\"background-color:yellow;\">foldersInFolderContaining( startdir = {$haystack}, needle = {$needle});</div>");
+    $folders = array();
+    
+    try {
+        foreach (new DirectoryIterator($haystack) as $dirCandidate) {
+            if ($dirCandidate->isDot())
+                continue;
+            if ($dirCandidate->isDir()) {
+                // got ourselves a directory, now check for desired contents.
+                if (is_null($needle)) {
+                    $folders[] = $dirCandidate->getPathname();
+                } else {
+                    foreach (new DirectoryIterator($dirCandidate->getPathname()) as $file) {
+                        if ($file->isFile()) {
+                            if (preg_match($needle, $file->getFilename())) {
+                                $folders[] = $dirCandidate->getFilename();
+                                continue;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } catch (UnexpectedValueException $e) {
+        print("Exception " . $e->getCode() . ":" . $e->getMessage() . "\nin " . $e->getFile() . " on line " . $e->getLine());
+    }
+    return $folders;
+}
+
+function qsort_multiarray($array, $num = 0, $order = "ASC", $left = 0, $right = -1)
+{
+    if ($right == - 1) {
+        $right = count($array) - 1;
+    }
+    
+    $links = $left;
+    $rechts = $right;
+    
+    $mitte = $array[($left + $right) / 2][$num];
+    if ($rechts > $links) {
+        do {
+            if ($order == "ASC") {
+                while ($array[$links][$num] < $mitte)
+                    $links ++;
+                while ($array[$rechts][$num] > $mitte)
+                    $rechts --;
+            } else {
+                while ($array[$links][$num] > $mitte)
+                    $links ++;
+                while ($array[$rechts][$num] < $mitte)
+                    $rechts --;
+            }
+            if ($links <= $rechts) {
+                $tmp = $array[$links];
+                $array[$links ++] = $array[$rechts];
+                $array[$rechts --] = $tmp;
+            }
+        } while ($links <= $rechts);
+        if ($left < $rechts)
+            $array = qsort_multiarray($array, $num, $order, $left, $rechts);
+        if ($links < $right)
+            $array = qsort_multiarray($array, $num, $order, $links, $right);
+    }
+    return $array;
+}
+
+function auswahlVereine()
+{
+    /*
+     * return array("Bitte w&auml;hle aus...", "AFG Z&uuml;rich", "CSV Muottas", "FG Chestenberg", "FG Team", "GVV Bex les Martinets", "GVV Courtelary", "GVV Fribourg", "GVV Genevois de Montricher", "GVV Gruyères", "GVV Leventina", "GVV Montagnes Neuchâteloises", "GVV Neuchâtel",
+     * "GVV Sud Alpin", "GVV Ticino", "GVV Vaudois de Montricher", "GVV Yverdon", "OCS Schänis", "Oldtimer Segelflug-Vereinigung CH", "SF Birrfeld", "SG Alpin", "SG Bad Ragaz", "SG Basel Fricktal", "SG Bern", "SG Biel", "SG Chestenberg", "SG Cumulus", "SG Dittingen",
+     * "SG Friedberg-Amlikon", "SG Glarnerland", "SG Knonaueramt", "SG Lägern", "SG Lenzburg", "SG Möve", "SG Nidwalden", "SG Oberaargau", "SG Oberwallis", "SG Obwalden", "SG Olten", "SG Pilatus-Luzern", "SG PowerGliders", "SG Randen", "SG Roche", "SG Säntis", "SG Schänis",
+     * "SG Schaffhausen", "SG Skylark", "SG Solothurn", "SG Swissair", "SG Thermik", "SG Thun", "SG Winterthur", "SG Zweisimmen", "SG Zürich", "SG Zürcher Oberland", "SMG Grenchen", "SV Lenticularis", "Verein Schweizer Segelfliegerinnen", "VVC Valais", "France", "Deutschland",
+     * "Oesterreich", "Italia", "other");
+     */
+    return array(
+        "w&auml;hle aus...",
+        "AFG Z&uuml;rich",
+        "Birrfeld",
+        "SV Lenticularis",
+        "Lenzburg",
+        "Aktavia",
+        "Veterano",
+        "Albatros",
+        "Olten",
+        "Alpin",
+        "Bad Ragaz",
+        "Basel Fricktal",
+        "Bern",
+        "Bex les Martinets",
+        "Biel",
+        "Bleienbach",
+        "Chestenberg",
+        "Courtelary",
+        "Cumulus",
+        "Dittingen",
+        "Fribourg",
+        "Friedberg-Amlikon",
+        "GVV Genevois",
+        "Genevois de Montricher",
+        "Glarnerland",
+        "Grenchen",
+        "Gruy &egrave;re",
+        "Knonaueramt",
+        "L&auml;gern",
+        "Leventina",
+        "Montagnes Neuch&acirc;teloises",
+        "M&ouml;ve",
+        "Muottas",
+        "Neuch&acirc;tel GVV",
+        "Nidwalden",
+        "Oberaargau",
+        "Oberwallis",
+        "Obwalden",
+        "OCS Sch&auml;nis",
+        "Oldtimer R&auml;tikon",
+        "Oldtimer Segelflug-Vereinigung OSV",
+        "Pilatus-Luzern",
+        "PowerGliders",
+        "Randen",
+        "Roche",
+        "SAFE S&auml;ntis Aerob. Fox Enthusiasts",
+        "SAGA Swiss Aerobatic Gliding Assoc.",
+        "S&auml;ntis",
+        "Sch&auml;nis",
+        "Schaffhausen",
+        "Skylark",
+        "SG Solothurn",
+        "Solothurn Sport",
+        "Sud Alpin",
+        "Thermik",
+        "Thun",
+        "Ticino",
+        "Valais",
+        "Vaudois de Montricher",
+        "Verein Schweizer Segelfliegerinnen",
+        "Winterthur",
+        "Yverdon",
+        "Z&uuml;rich",
+        "Z&uuml;rcher Oberland",
+        "Zweisimmen",
+        "keine CH-Gruppe",
+        "Belgique",
+        "Czech Republic",
+        "Deutschland",
+        "France",
+        "Italia",
+        "Luxembourg",
+        "&Ouml;sterreich",
+        "other"
+    );
+}
+
+function ausgabeHelferVereinOptionen($gruppe)
+{
+    $select = "<select name=\"gruppe\" size=\"1\">";
+    foreach (auswahlVereine() as $value) {
+        $select .= "<option name=\"gruppe\" value=\"$value\"";
+        if (htmlentities(encodeToIso($gruppe)) == $value) {
+            $select .= " SELECTED";
+        }
+        $select .= ">$value</option>\n";
+    }
+    $select .= "</select>";
+    return $select;
+}
+
+function formattedPhone($phone)
+{
+    $phone = str_replace(" ", "", $phone);
+    $phone = str_replace(",", "", $phone);
+    $phone = str_replace("/", "", $phone);
+    $phone = str_replace("(", "", $phone);
+    $phone = str_replace(")", "", $phone);
+    $phone = str_replace("-", "", $phone);
+    if ($phone != '' && substr($phone, 0, 1) != '+')
+        $phone = "+41" . $phone;
+    $phone = str_replace("+410", "+41", $phone);
+    $phone = substr($phone, 0, 3) . ' ' . substr($phone, 3, 2) . ' ' . substr($phone, 5, 3) . ' ' . substr($phone, 8, 4);
+    return $phone;
+}
+
+function formattedDate($dateString)
+{
+    global $wochentage_long;
+    
+    $dateobj = new DateTime($dateString);
+    $datestr = $wochentage_long[(int) $dateobj->format('w')] . ", " . $dateobj->format('d.m.y');
+    
+    return $datestr;
+}
+
+/**
+ * Date string including special weekdays like good friday, easter monday, ascension, pentecost monday.
+ * All dates are datetimes with time as midnight of the day. Thus, daylight savings does make a difference since it
+ * does change on the last weekend in March.
+ * change
+ *
+ * @param
+ *            int datetime $new_int_date
+ * @return string
+ */
+function getWeekdayDateString($curDate)
+{
+    global $wochentage_long;
+    
+    $this_year = date("Y", $curDate);
+    $this_month = date("n", $curDate);
+    $easter_int = easter_date($this_year);
+    
+    switch (($curDate - $easter_int) / (24 * 3600)) {
+        case 50:
+            $compDay = 9; // Pfingstmontag
+            break;
+        case 39:
+            $compDay = 10; // Auffahrt
+            break;
+        case 1:
+            $compDay = 8; // Ostermontag
+            break;
+        case - 2:
+            $compDay = 7; // Karfreitag
+            break;
+        default: // just leave as is.
+            $compDay = date("w", $curDate);
+            break;
+    }
+    $today = date("j", $curDate) . "." . $this_month . ".";
+    return "{$wochentage_long[$compDay]} {$today}";
+}
+// holen oder initialisieren einer $_REQUEST Variablen
+function getRequestOrInit($var, $initialValue = '')
+{
+    if (isset($_REQUEST[$var])) {
+        $val = $_REQUEST[$var];
+    } else {
+        $val = $initialValue;
+    }
+    return encodeToUtf8(html_entity_decode($val));
+}
+
+function getRequestOrInitHTML($var, $initialValue = '')
+{
+    if (isset($_REQUEST[$var])) {
+        $val = $_REQUEST[$var];
+    } else {
+        $val = $initialValue;
+    }
+    return encodeToUtf8($val);
+}
+
+function isLoggerIdString($loggerIdString)
+{
+    $loggerIds = explode(',', $loggerIdString);
+    foreach ($loggerIds as $loggerId) {
+        if (! isLoggerId($loggerId)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function isLoggerId($loggerId)
+{
+    global $rm_igc_manufacturerCodes;
+    if (strlen($loggerId) == 4)
+        return true;
+    $mfgr = strtoupper(substr($loggerId, 0, 1));
+    $definedMfgrCodes = $rm_igc_manufacturerCodes;
+    return (strpos($definedMfgrCodes, $mfgr) != false);
+}
+
+function isFlarmIdString($flarmIdString)
+{
+    $flarmIds = explode(',', $flarmIdString);
+    foreach ($flarmIds as $flarmId) {
+        if (! isFlarmId($flarmId)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function isFlarmId($loggerId)
+{
+    if (substr_count($loggerId, "?") > 0)
+        return false;
+    if (strlen($loggerId) != 6)
+        return false;
+    return true;
+}
+
+?>
