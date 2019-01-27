@@ -29,7 +29,7 @@
 				<table border="0">
 
 <!-- SGL
--->
+
 					<tr>
 						<th class=td_1><b>OK Pr&auml;sident</b><br>Thomas Schiesser<br>ok@smbirrfeld.ch</th>
 						<th class=td_1><b>Konkurrenzleiter</b><br>Richi Hächler<br>kl@smbirrfeld.ch</th>
@@ -72,9 +72,6 @@
 					
 					<tr>
 						<th class=td_1><b>Bauten</b><br>Mark Käppeli</th>
-<!--
-						<th class=td_1><b>Unterhalt</b><br>??</th>
--->
 						<th class=td_1><b>Sponsoring</b><br>Chris Mayer</th>
 						<th class=td_1><b>Kasse</b><br>Thomas Naegeli</th>
 						<th class=td_1><b>Medien</b><br>Thomas Schiesser</th>
@@ -83,9 +80,6 @@
 					</tr>
 					<tr>
 						<th class=td_1><img	src="../../resources/photos/organisation/Mark_Kaeppeli_middle.jpg" height="160px" border="0" /></th>
-<!--
-						<th class=td_1><img	src="../../resources/photos/organisation/_.jpg" height="160px" width="90px" border="0" /></th>
--->
 						<th class=td_1><img	src="../../resources/photos/organisation/Chris_Mayer_middle.jpg" height="160px" border="0" /></th>
 						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Naegeli_2.jpg" height="160px" border="0" /></th>
 						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Schiesser_middle.jpg" height="160px" border="0" /></th>
@@ -114,7 +108,7 @@
 					</tr>
 					<tr><td></td>
 					</tr>
-					
+-->					
 
 <!-- AFG
 					<tr>
@@ -233,93 +227,81 @@
 					</tr>
 -->				
 <!-- SFB
+-->
 					<tr>
 						<th class=td_1>OK Chef<br>Andi Hofer
 						</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/ah6.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/ah4.jpg" height="70px;"
-								border="0" /></a></th>
+								src="../../resources/photos/organisation/ah4.jpg" title="Andi Hofer"
+								height="70px;" border="0" /></a></th>
 
 						<th class=td_1>Konkurrenzleitung<br>Markus Berner
 						</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/mb2.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/mb1.JPG" title="RR"
+								src="../../resources/photos/organisation/mb1.JPG" title="Markus Berner"
+								height="70px;" border="0"  /></a></th>
+
+						
+						<th class=td_1>Konkurrenzleitung<br>Marcel Signer
+						</th>
+						<th class=td_1><a
+							href="../../resources/photos/organisation/Marcel_Signer_large.jpg"
+							class="highslide" onclick="return hs.expand(this)"> <img
+								src="../../resources/photos/organisation/Marcel_Signer_middle.jpg" title="Marcel Signer"
 								height="70px;" border="0"  /></a></th>
 
 
-						<th class=td_1>Konkurrenzleitung<br>Ren&eacute; Hunziker
+						<th class=td_1>Auswertung<br>Ren&eacute; Hunziker
 						</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/rhunziker.JPG"
 							class="highslide" onclick="return hs.expand(this)"> <img
 								src="../../resources/photos/organisation/rhunziker.JPG"
 								title="Ren&eacute; Hunziker" height="70px;" border="0"
-								 /></a></th>
-
-						<th class=td_1>Auswertung<br>Beat Marfurt	</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/BMarfurt.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/BMarfurt.jpg"
-								title="Beat" height="70px;" border="0"  /></a>		
+								 /></a></th>	
 					</tr>
 
 					<tr>
-						<th class=td_1>Küche<br>Walter Spatny<br />Ruedi Bieri</th>
+						<th class=td_1>Luftraum<br>Kurt Oswald</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/RR.jpg"
+							href="../../resources/photos/organisation/Kurt_Oswald_middle.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/RRklein.jpg" title="RR"
-								height="70px;" border="0"  /></a></th>
+								src="../../resources/photos/organisation/Kurt_Oswald_large.jpg"
+								title="Kurt Oswald" height="70px;" border="0"  /></a>
+						</th>
 
 						<th class=td_1>Meteo<br>Pascal Wenker</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/pasWenker.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/pasWenker-middle.jpg"
+								src="../../resources/photos/organisation/pasWenker.jpg"
 								title="Pascal Wenker" height="70px;" border="0"  /></a>
 						</th>
 
-						<th class=td_1>Meteo<br>Luca Scheuchzer</th>
+						<th class=td_1>Schlepp<br>Bruno Guidi</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/lscheuchzer1.jpg"
+							href="../../resources/photos/organisation/Bruno_Guidi_middle.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/lscheuchzer1.jpg"
-								title="Luca Scheuchzer" height="70px;" border="0"  /></a>
-						
-						<th class=td_1>Luftraum<br>Kurt Oswald</th>
+								src="../../resources/photos/organisation/Bruno_Guidi_large.jpg"
+								title="Bruno Guidi" height="70px;" border="0"  /></a>
+						</th>
+
+						<th class=td_1>Flugbetrieb<br>???</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/k_oswald.jpg"
+							href="../../resources/photos/organisation/a.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/k_oswald_middle.jpg"
-								title="Kurt Oswald" height="70px;" border="0"  /></a>
+								src="../../resources/photos/organisation/b.jpg"
+								title="Bruno Guidi" height="70px;" border="0"  /></a>
 						</th>
 
 					</tr>
 
 
 					<tr>
-						<th class=td_1>Web Portal<br>Chregel Thomann</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/ct1.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/ct1.jpg"
-								title="Chregel" height="70px;" border="0"  /></a>
-						</th>
-
-
-						<th class=td_1>Schlepp<br>Bruno Guidi</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/b_guidi.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/b_guidi_middle.jpg"
-								title="Bruno Guidi" height="70px;" border="0"  /></a>
-						</th>
-
 						<th class=td_1>Sponsoring / PR<br>Markus Dietiker</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/madi2.jpg"
@@ -328,12 +310,26 @@
 								title="Markus Dietiker" height="70px;" border="0"  /></a>
 						</th>
 
-
-						<th class=td_1>Starliste<br>Christian Thomann</th>
+						<th class=td_1>Festwirtschaft<br>Walter Spatny<br />Ruedi Bieri</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/CF-H2_StartList.jpg"
+							href="../../resources/photos/organisation/RR.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/ct2.JPG"
+								src="../../resources/photos/organisation/RRklein.jpg" title="Walter und Ruedi"
+								height="70px;" border="0"  /></a></th>
+
+						<th class=td_1>Festwirtschaft<br>Paul Keller</th>
+						<th class=td_1><a
+							href="../../resources/photos/organisation/pak_middle.jpg"
+							class="highslide" onclick="return hs.expand(this)"> <img
+								src="../../resources/photos/organisation/pak_large.jpg"
+								title="Chregel" height="70px;" border="0"  /></a>
+						</th>
+
+						<th class=td_1>Festwirtschaft<br>Ernst Kneuss</th>
+						<th class=td_1><a
+							href="../../resources/photos/organisation/Ernst_Kneuss_middle.jpg"
+							class="highslide" onclick="return hs.expand(this)"> <img
+								src="../../resources/photos/organisation/Ernst_Kneuss_large.jpg"
 								title="Chregel" height="70px;" border="0"  /></a>
 					
 					</tr>
@@ -358,9 +354,8 @@
 						<th class=td_1>&nbsp;<br>&nbsp;</th>
 						<th class=td_1>&nbsp;</th>
 
-
 					</tr>
--->
+
 
 
 				</table>

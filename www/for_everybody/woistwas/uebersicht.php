@@ -24,29 +24,38 @@
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr>
 					<td class=rm_h1>Zufahrt Birrfeld</td>
+					<td class=rm_h1>Lageplan</td>
+<!--
 					<td class=rm_h1>Zufahrt Fluggelände und Camping</td>
-					<td class=rm_h1>SM City</td>			
+					<td class=rm_h1>SM City</td>
+-->
 			</tr>
 			<tr>
 				<td>&nbsp;
 			</tr>
 			<tr valign="middle" align="center">
-				<td><a href="../../resources/graphics/organisation/Folie1.PNG" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/Folie1.PNG" height="240px;" border="0" /></a></td>
+				<td><a href="../../resources/graphics/organisation/ZufahrtBirrfeld.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/ZufahrtBirrfeld.png" height="240px;" border="0" /></a></td>
+				<td><a href="../../resources/graphics/organisation/Lageplan_2019.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/Lageplan_2019.png" height="240px;" border="0" /></a></td>
+<!--
 				<td><a href="../../resources/graphics/organisation/Folie2.PNG" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/Folie2.PNG" height="240px;" border="0" title="Klicke" /></a></td>
 				<td><a href="../../resources/graphics/organisation/Folie3.PNG" class="highslide" onclick="return hs.expand(this)"> <img	src="../../resources/graphics/organisation/Folie3.PNG" height="240px;" border="0" title="Klicke" /></a></td>
-			<tr>
-				<td>&nbsp;
+-->
+
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br>A3 Ausfahrt Lupfig!</td>
+				<td class=rm_h2 align="center">Lageplan Fluggelände</td>
+<!--
 				<td class=rm_h2 align="center">Zu- und Wegfahrt zum Fluggelände und Camping nur von Süden!</td>
 				<td class=rm_h2 align="center">Zugang zur SM City zu fuss vom Fluggelände und Camping oder vom Besucherparkplatz!</td>
+-->
 			</tr>
 
 		</table>
-	<div class=rm_end></div>
-	</div>
+		<div class=rm_end></div>
+
 <?php
 include '../sponsoren/sponsorenblock.txt';
 ?>
+	</div>
 </body>

@@ -6,7 +6,7 @@ require_once("../../../include/inc.php");
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>SM Birrfeld 2018, Informationen f&uuml;r Teilnehmer, Aufbau</title>
+<title>RM Birrfeld 2019, Informationen f&uuml;r Teilnehmer, Aufbau</title>
 </head>
 <body>
 

@@ -1,7 +1,7 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
@@ -74,7 +74,7 @@
 
 			<div class=rm_h2>
 				Segelflugr&auml;ume TMA Z&uuml;rich und Genf <a
-					href="http://segelflug.ch/?page_id=2012" target="_blank">Siehe
+					href="https://www.segelflug.ch/wp-content/uploads/2018/10/ANHANG_3_zu_SM_Reglement_2016.pdf" target="_blank">Siehe
 					SM-Reglement, Anhang 3</a>
 			</div>
 			<div class=rm_text align="justify">Die Benutzung aktiver
@@ -88,7 +88,7 @@
 
 			<div class=rm_h2>
 				Milit&auml;rische TMA und CTR <a
-					href="http://segelflug.ch/?page_id=2012" target="_blank">Siehe
+					href="https://www.segelflug.ch/wp-content/uploads/2018/10/ANHANG_3_zu_SM_Reglement_2016.pdf" target="_blank">Siehe
 					SM-Reglement, Anhang 3</a>
 			</div>
 			<div class=rm_text align="justify">Die Wettbewerbsleitung wird
@@ -115,7 +115,7 @@
 				AMSL).</div>
 
 			<div class=rm_h2>
-				CTR Les Eplatures <a href="http://segelflug.ch/?page_id=2012"
+				CTR Les Eplatures <a href="https://www.segelflug.ch/wp-content/uploads/2018/10/ANHANG_3_zu_SM_Reglement_2016.pdf"
 					target="_blank">Siehe SM-Reglement, Anhang 3</a>
 			</div>
 			<div class=rm_text align="justify">

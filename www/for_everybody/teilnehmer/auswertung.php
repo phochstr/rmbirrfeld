@@ -1,6 +1,6 @@
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
@@ -96,7 +96,7 @@
 
 			<div class=rm_h2>Motorsegler</div>
 			<div class=rm_text align="justify">
-				Ein Logger mit Motorlaufaufzeichnung ist vorgeschrieben. Siehe SM Regelemnt 5.1.3.4. für Details.
+				Ein Logger mit Motorlaufaufzeichnung ist vorgeschrieben. Siehe SM Reglement 5.1.3.4. für Details.
 			</div>
 
 
@@ -104,19 +104,20 @@
 			<div class=rm_text>
 				<table>
 					<tr>
-						<th class=td_1>Michi Wegmann</th>
+						<th class=td_1>Ren&eacute; Hunziker</th>
 						<th class=td_1>Remo Marley</th>
 					</tr>
 					<tr>
-						<th class=td_1><img src="../../resources/photos/organisation/Michael_Wegmann_middle.jpg"	height="145px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/rhunziker.JPG"	height="145px" border="0" /></th>
 						<th class=td_1><img src="../../resources/photos/organisation/Remo_Marley_middle.jpg"	height="145px" border="0" /></th>
 					</tr>
 				</table>
 			</div>
 		</div>
-	</div>
+
 		<div class=rm_end></div>
 <?php
 include '../sponsoren/sponsorenblock.txt';
 ?>
+	</div>
 </body>

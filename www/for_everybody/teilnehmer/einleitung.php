@@ -4,8 +4,8 @@ $renderedTable = <<<EOT
 <html>
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>SM Birrfeld 2018, Informationen für Teilnehmer, Willkommen</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>RM Birrfeld 2019, Informationen für Teilnehmer, Willkommen</title>
 </head>
 <body>
 
@@ -14,60 +14,58 @@ $renderedTable = <<<EOT
 	<div class=big_col_block>
 		<div class=rm_h2>Willkommen auf dem Birrfeld</div>
 		<div class=rm_text>
-		Das Birrfeld heisst die Piloten und ihre Helfer herzlich willkommen. 
-		Wir wünschen uns einen spannenden Wettbewerb auf hohem sportlichen Niveau mit interessanten und lehrreichen Flügen. 
-		Sicherheit ist unser höchstes Gebot. Alle Beteiligten sind aufgerufen, uns in diesem Bestreben zu unterstützen.
+			Die Segelfluggruppe Birrfeld heisst die Piloten und ihre Helfer herzlich willkommen. 
+			Wir wünschen uns einen spannenden Wettbewerb auf hohem sportlichen Niveau mit interessanten und lehrreichen Flügen.</br> 
+			Sicherheit ist unser höchstes Gebot.</br>
+        	Alle Beteiligten sind aufgerufen, uns in diesem Bestreben zu unterstützen.
 		</div>
 
-		<div class=rm_h2>Ferien auf dem Flugplatz</div>
+		<div class=rm_h2>Campieren an der RM</div>
 		<div class=rm_text>
-		Für die SM/RM Birrfeld 2018 gilt das Motto: Ferien auf dem Flugplatz. Darum wird genügend Platz für Camping vorhanden sein. Ebenso saubere, getrennte Duschen und Toiletten.
-		Wir hoffen, dass viele Teilnehmer und Helfer von diesem Angebot Gebrauch machen, sodass in der SM City auch zu später Stunde das Leben noch pulsiert.
-		Das Restaurant hat täglich von 08:00 bis 23:00 Uhr geöffnet. Ab 20:00 ist die Bar offen. Junge und junggebliebene servieren exotische Kreationen.
-		Am Abend können wir wahlweise Kinofilme oder Spiele der Fussball-WM zeigen.
-		Zudem kann man sich am Töggelikasten heisse Matches liefern oder am Modelflugsimulator sein Können demonstrieren.
-		Oder mann macht es sich in der Launch gemühtlich und geniesst ein kühles Bier.
+			W&auml;hrend des Wettbewerbes besteht die M&ouml;glichkeit auf dem Flugplatz zu campieren.
+			Es ist nicht geplant, elektrische Energie bereitzustellen.
+        	Sanit&auml;re Einrichtungen befinden sich im RM-Dorf.
 		</div>
 
-		<div class=rm_h2>Anregungen der Teilnehmenden</div>
+		<div class=rm_h2>Fahrzeuge im Flugplatzbereich</div>
 		<div class=rm_text>
-		Für Anregungen im Vorfeld der SM sind wir dankbar.
-		Während des SM wenden sich Teilnehmende an die Klassensprecher,
-		welche die Anregungen an die Wettbewerbsleitung weiterleiten.
+			Bitte beachten, dass im unmittelbaren Bereich s&uuml;dlich Hangar 1,2,3 zu keiner Zeit Fahrzeuge abgestellt werden d&uuml;rfen.
+        	Die Teilnehmer werden gebeten, ihre Fahrzeuge auf dem Parkplatz s&uuml;dlich Pistenkopf 08 stehen zu lassen und zu Fuss zum Briefing zu kommen.
 		</div>
 
-		<div class=rm_h2>Reglemente</div>
+		<div class=rm_h2>Zufahrt zum Segelflugbereich</div>
 		<div class=rm_text>
-			Es gelten das aktuelle SM Reglement des SFVS sowie die relevanten Teile des Sporting Code der FAI.
-			Diese werden konsequent angewandt! Spielraum wird zu Gunsten der Teilnehmenden genutzt.
-			Es ist die Aufgabe der Teilnehmenden über genügend Kenntnisse der Reglemente zu verfügen. Bei Fragen stehen wir natürlich zur Verfügung 
-			und werden auf spezielle Punkte und Neuerungen hinweisen. 
+			Bitte beachten, dass die Zufahrt zum Segelflugbereich nur noch auf der westlichen Seite möglich ist. 
 		</div>
 		
 		<div class=rm_h2>Rückholservice</div>
 		<div class=rm_text>
 			Wir bieten einen Rückholservice an. Autoschlüssel beim Infocorner abgeben und bei Bedarf anrufen. 
-			Wer diesen Dienst beanspruchen möchte, bezahlt pauschal und im Voraus. Es fallen keine weiteren Kosten an. 
-			Wurde der Dienst während der RM/SM nie	benötigt, werden CHF 50.00 (RM), bzw. CHF 100.00 zurückerstattet.
-			Junioren erhalten bei nicht Benützung den vollen Betrag zurück.
-			Wir vermitteln nur den Rückholer. Das Fahrzeug ist durch die Teilnehmenden zu stellen und muss in einwandfreiem Zustand sein. 
-			Die Versicherung ist Sache der Teilnehmenden. Der Organisator lehnt jede Haftung für Schäden im Zusammenhang mit dem Service ab.
+			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus (siehe unten). Es fallen keine weiteren Kosten an. 
+			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, werden CHF 100.00 zurückerstattet.
+			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug ist durch die Teilnehmenden zu stellen und muss in einwandfreiem Zustand sein. 
+			Die Versicherung ist Sache der Teilnehmenden. Der Organisator lehnt jede Haftung für Sch&auml;den im Zusammenhang mit dem Service ab.
 		</div>
+		
+		<div class=rm_h2>Pl&auml;ne und Karten</div>
+		<div class="sidebarlink"><b><a	href="../woistwas/uebersicht.php" target="_self">Was Ist Wo&nbsp;</a></b></div>		
 
+<!-- 
 		<div class=col_block>
 			<table><tr>
-			<td><div class=rm_h2>Für&nbsp;das&nbsp;OK</div><div class=rm_text>Thomas Schiesser</div></td>
+			<td><div class=rm_h2>F&uuml;r&nbsp;das&nbsp;OK</div><div class=rm_text>Thomas Schiesser</div></td>
 			<td><img src="../../resources/photos/organisation/Thomas_Schiesser_middle.jpg" height="175"></td>
 			</tr></table>
 		</div>
 
 		<div class=lst_col_block>
 			<table><tr>
-			<td text-align=top><div class=rm_h2>Für&nbsp;die&nbsp;Konkurrenzleitung</div><div class=rm_text>Richard Hächler</div></td>
+			<td text-align=top><div class=rm_h2>F&uuml;r&nbsp;die&nbsp;Konkurrenzleitung</div><div class=rm_text>Richard Hächler</div></td>
 			<td><img src="../../resources/photos/organisation/Richard_Haechler_Form_middle.jpg" height="175"></td>
 			</tr></table>
 			</div>
 		</div>
+-->
 	
 EOT;
 echo $renderedTable;

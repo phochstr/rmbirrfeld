@@ -18,10 +18,12 @@
 				Solche Anl&auml;sse sind undenkbar ohne eine entsprechende Unterstützung.
 			</div>
 		</div>
+		<div class=rm_end></div>
 
 <?php
 include ('../sponsoren/sponsorenblock.txt');
 ?>
+<!--
 		<div class=big_col_block>
 		<br><br>
 		<div class="rm_h1">Unterstüzung für die CH-Junioren</div>
@@ -29,7 +31,7 @@ include ('../sponsoren/sponsorenblock.txt');
 				Wir haben ein "Sparschwein" aufgestellt, um den CH-Junioren nicht die vollen Schleppkosten verrechnen zu müssen.
 				Verschiedene Personen und Institutionen haben bis jetzt geholfen das Schwein zu füttern. 
 			</div>
-<!--
+
 			<div class="rm_text">
 				<b>&nbsp;Ruedi Stüssi, Dielsdorf</b>
 			</div>
@@ -42,14 +44,15 @@ include ('../sponsoren/sponsorenblock.txt');
 			<div class="rm_text">
 				<b>&nbsp;Segelfluggruppe Lenzburg</b>
 			</div>
--->
+
 			<div class="rm_text">
 				Aktuell sollten die Mittel ausreichen, um den Junioren eine Reduktion der Schleppminuten im Bereich von Fr 2.00 zu gewähren.
 				Natürlich nehmen wir weiterhin Spenden entgegen.
 				Herzlichen Dank für die Unterstützung. 
 			</div>
 		</div>
-		<div class=rm_end></div>
+-->
+
 	
 	</div>
 </body>

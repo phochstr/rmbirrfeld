@@ -170,25 +170,20 @@ switch ($rm_ausrichter) {
 	case "SFB" :
 		// SFB - Mailers
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-		$mailto_list  = 'marcelsigner@hotmail.com';
-		$mailto_list .= ', andreas.hofer@psi.ch';
-		
-		$mailto_list_ok  = 'andreas.hofer@psi.ch';
-		$mailto_list_ok .= ', cthomann@sgaarau.ch';
+		$mailto_list_ok  = 'marcelsigner@hotmail.com';
+		$mailto_list_ok .= ', andreas.hofer@psi.ch';
 		$mailto_list_ok .= ', markus.berner@mht.ch';
 		$mailto_list_ok .= ', hunzikerrene@bluewin.ch';
-		$mailto_list_ok .= ', beat.marfurt@adcos.ch';
 		$mailto_list_ok .= ', waspa@bluewin.ch';
 		$mailto_list_ok .= ', rudolf_hanni.bieri@bluewin.ch';
 		$mailto_list_ok .= ', pascalwenker@gmail.com';
-		$mailto_list_ok .= ', luca.scheuchzer@hispeed.ch';
+//		$mailto_list_ok .= ', luca.scheuchzer@hispeed.ch';
 		$mailto_list_ok .= ', koswald@bluewin.ch';
 		$mailto_list_ok .= ', schoetti@gmx.ch';
-		$mailto_list_ok .= ', peter.keller.sgl@gmx.ch';
+		$mailto_list_ok .= ', rmarley@hispeed.ch';
+//		$mailto_list_ok .= ', peter.keller.sgl@gmx.ch';
+		$mailto_list_ok .= ', kneuss.e@bluewin.ch';
 		$mailto_list_ok .= ', sfschlepp@swissonline.ch';
-		
-		
-		
 		
 		$mailto_list_test = 'marcelsigner@hotmail.com';
 
@@ -197,15 +192,18 @@ switch ($rm_ausrichter) {
 // 		$smsto_list_ok .= ', +41793328557@sms.ecall.ch'; // Chregel Thomannn
 		$smsto_list_ok .= ', +41786080911@sms.ecall.ch'; // Marcel Signer
 		$smsto_list_ok .= ', +41797537634@sms.ecall.ch'; // Markus Berner
-		$smsto_list_ok .= ', +41796967242@sms.ecall.ch'; // RenÈ Hunziker
-		$smsto_list_ok .= ', +41798303077@sms.ecall.ch'; // Beat Marfurt
+		$smsto_list_ok .= ', +41796967242@sms.ecall.ch'; // René Hunziker
+//		$smsto_list_ok .= ', +41798303077@sms.ecall.ch'; // Beat Marfurt
 		$smsto_list_ok .= ', +41792000130@sms.ecall.ch'; // Walter Spatny
 		$smsto_list_ok .= ', +41794319424@sms.ecall.ch'; // Ruedi Bieri
 		$smsto_list_ok .= ', +41786185457@sms.ecall.ch'; // Pascal Wenker
-		$smsto_list_ok .= ', +41763835641@sms.ecall.ch'; // Luca Scheuchzer
+//		$smsto_list_ok .= ', +41763835641@sms.ecall.ch'; // Luca Scheuchzer
 		$smsto_list_ok .= ', +41793400781@sms.ecall.ch'; // Kurt Oswald
 		$smsto_list_ok .= ', +41792902936@sms.ecall.ch'; // Bruno Guidi
 		$smsto_list_ok .= ', +41794218073@sms.ecall.ch'; // Markus Dietiker
+		$smsto_list_ok .= ', +41793707131@sms.ecall.ch'; // Remo Marley
+		$smsto_list_ok .= ', +41795015760@sms.ecall.ch'; // Ernst Kneuss
+		
 
 		$smsto_list_test = '+41786080911@sms.ecall.ch';
 		break;
@@ -280,7 +278,7 @@ $rm_tbl_ok = 'ok';
 
 // sender address for mails from rmbirrfeld.ch
 $rm_mail = "noreply@rmbirrfeld.ch";
-$sm_mail = "noreply@smbirrfeld.ch";
+$sm_mail = "noreply@rmbirrfeld.ch";
 
 /*
  * Web site structure constants:

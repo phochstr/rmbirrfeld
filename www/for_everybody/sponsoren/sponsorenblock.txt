@@ -6,25 +6,13 @@
 
 <table>
 <tr>
-<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/sfvs.gif" height="25" title="Segelflug Verband Schweiz">&nbsp;</a></td>
-<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.aeroclub.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/aecs.gif" height="60" title="Aero Club Schweiz">&nbsp;</a></td>
-<td class="td_1_c_e"><a class="non" href="http://www.hbl.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/HBL.jpg" height="26" title="Hypothkarbank Lenzburg">&nbsp;</a></td>
-<td class="td_1_c_e"><a class="non" href="https://www.skyguide.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/skyguide.png" height="28" title="Skyguide">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.birrfeld.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/logo_red.png" height="25" title="Aero Club Sektion Aargau">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/sfvs.gif" height="25" title="Segelflug Verband Schweiz">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.aeroclub.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/aecs.gif" height="60" title="Aero Club Schweiz">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 
-
-<td class="td_1_c_e"><a class="non" href="http://www.avionitec.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Avionitec.jpg" height="60" title="Avionitec">&nbsp;</a></td>
-<td class="td_1_c_e" rowspan=3><a class="non" href="http://www.vtec.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/VTEC.png" height="60" title="Vtec Electronics">&nbsp;</a></td>
 <td class="td_1_c_e" rowspan=3><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau">&nbsp;</a></td>
-<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.alexander-schleicher.de/" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/as.png" height="45" title="Alpine Air Ambulance">&nbsp;</a></td>
-<td class="td_1_c_e" rowspan=3><a class="non" href="http://www.lionsairgroup.ch/de/firmen-der-lions-air-group/aaa-alpine-air-ambulance" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/AAA_logo_blau.png" height="50" title="Alpine Air Ambulance">&nbsp;</a></td>
 </tr>
 <tr><td></td>
-</tr>
-<tr>
-<td class="td_1_c_e"><a class="non" href="http://www.birrfeld.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/logo_red.png" height="25" title="Aero Club Sektion Aargau">&nbsp;</a></td>
-<td class="td_1_c_e"><a class="non" href="http://www.jostwohlen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Jost.png" height="24" title="Jost Wohlen">&nbsp;</a></td>
-<td class="td_1_c_e"><a class="non" href="http://www.thomaslloyd.com" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/thomaslloyd.png" height="25" title="Thomas Lloyd">&nbsp;</a></td>
-<td class="td_1_c_e"><a class="non" href="http://www.powersports.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Logo_2f.png" height="18" title="Friedli Fahrzeuge AG">&nbsp;</a></td>
 </tr>
 </table>
 
@@ -40,6 +28,15 @@
 <a class="non" href="http://www.cellere.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Cellere.jpg" height="70" border="0" title="Cellere Bau AG&#10;Herzogstrasse 41&#10;5001 Aarau"></a>
 <a class="non" href="http://startlist.de/home.htm" target="_blank"><img src="../../resources/graphics/sponsoren/SLlogo1.bmp" height="70" border="0" title="Flugdaten-Verwaltungs-&#10;und -Abrechnungsprogramm 'StartListe'&#10;an der RM-Birrfeld kostenlos im Einsatz!"></a>
 <a class="non" href="http://hans-meyer-ag.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/HansMeyer.jpg" height="70" border="0" title="Hans Meyer AG&#10;L�ttenstrasse 3&#10;5242 Birr"></a>
+<td class="td_1_c_e"><a class="non" href="http://www.hbl.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/HBL.jpg" height="26" title="Hypothkarbank Lenzburg">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="https://www.skyguide.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/skyguide.png" height="28" title="Skyguide">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.avionitec.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Avionitec.jpg" height="60" title="Avionitec">&nbsp;</a></td>
+<td class="td_1_c_e" rowspan=3><a class="non" href="http://www.vtec.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/VTEC.png" height="60" title="Vtec Electronics">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.jostwohlen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Jost.png" height="24" title="Jost Wohlen">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.thomaslloyd.com" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/thomaslloyd.png" height="25" title="Thomas Lloyd">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.powersports.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Logo_2f.png" height="18" title="Friedli Fahrzeuge AG">&nbsp;</a></td>
+<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.alexander-schleicher.de/" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/as.png" height="45" title="Alpine Air Ambulance">&nbsp;</a></td>
+<td class="td_1_c_e" rowspan=3><a class="non" href="http://www.lionsairgroup.ch/de/firmen-der-lions-air-group/aaa-alpine-air-ambulance" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/AAA_logo_blau.png" height="50" title="Alpine Air Ambulance">&nbsp;</a></td>
 -->
 
 

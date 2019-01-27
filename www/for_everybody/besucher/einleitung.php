@@ -4,13 +4,13 @@ require_once ("../../../include/inc.php");
 
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
 -->
 </style>
-<title>SM Birrfeld, Informationen f&uuml;r Besucher, Einleitung</title>
+<title>RM Birrfeld, Informationen f&uuml;r Besucher, Einleitung</title>
 </head>
 <body>
 
@@ -20,7 +20,7 @@ require_once ("../../../include/inc.php");
 
 			<div class=rm_h2>Willkommen!</div>
 			<div class=rm_text>
-				Vom <?php print $rm_datum ?> findet die Schweizer und Aargauer Segelflugmeisterschaft im Birrfeld statt. 
+				Vom <?php print $rm_datum ?> findet die Regionale Segelflugmeisterschaft im Birrfeld statt. 
 				Die Organisatoren heissen Sie als Besucher herzlich willkommen. 
 				Wir laden Sie ein, uns im Birrfeld zu besuchen und den Segelflugsport etwas n&auml;her kennen zu lernen. 
 				Lassen Sie sich von der eleganten Erscheinung der Segelflugzeuge beeindrucken, erleben Sie die spezielle Atmosph&auml;re die nur an Wettbewerben entsteht.</div>
@@ -28,15 +28,15 @@ require_once ("../../../include/inc.php");
 			<div class=rm_h2>Tagesablauf</div>
 			<div class=rm_text>
 				Bei gutem Wetter werden ab ca. 9:00 die Flugzeuge montiert und aufgestellt. 
-				Das Briefing, an dem die Tagesaufgaben und relevante Informationen bekannt gegeben werden, findet jeweils um 10:00 statt. 
-				Anschliessend an das Briefing werden die Teilnehmenden in das Abfluggebiet geschleppt. Wenn alle oben sind, wird die Startlinie geöffnet.
-				Der Platzsprechen wird Sie auf dem Laufenden halten. Zudem sind die Positionen der Teilnehmenden im Live Tracking jederzeit sichtbar.
-				Das Live Tracking ist im Briefingraum auf zwei grossen Leinwänden aufgeschaltet. Zuhausegebliebene können das auch im Internet verfolgen.
-				Ab ca. 16:00 werden die Flugzeuge im Birrfeld zurückerwartet.</div>
+				Das Briefing, an dem die Tagesaufgabe bekannt gegeben wird, findet jeweils um 10:00 statt. 
+				Anschliessend an das Briefing wird der Schleppbetrieb gestartet. Je nach Wetter und Aufgabe können die Abfl&uuml;ge der Piloten beobachtet werden.
+				Ziel&uuml;berfl&uuml;ge &uuml;ber dem Flugplatz sind jeweils ab 16:00 zu erwarten.
+                Zudem sind die Positionen der Teilnehmenden im Live Tracking jederzeit sichtbar.</br>
+				Das Live Tracking ist im Briefingraum aufgeschaltet.</div>
 
 			<div class=rm_h2>Festwirtschaft</div>
 			<div class=rm_text>
-				W&auml;hrend der Meisterschaft betreibt in der SM City eine Festwirtschaft. 
+				W&auml;hrend der Meisterschaft betreibt die Segelfluggruppe Birrfeld eine Festwirtschaft. 
 				T&auml;glich ge&ouml;ffnet ab 8.00 Uhr. Das Angebot geht von Fr&uuml;hst&uuml;ck &uuml;ber K&ouml;stlichkeiten vom Grill bis zum Tagesmen&uuml;. Besuchen Sie uns!</div>
 
 <!-- 
@@ -83,7 +83,7 @@ require_once ("../../../include/inc.php");
 			<div class=rm_text>
 				Bitte betreten Sie zu Ihrer Sicherheit und jene von Piloten nie den Tarmac! Diese geteerte Fl&auml;che ist f&uuml;r die Flugzeuge bestimmt. 
 				Ebenso darf keine der Pisten &uuml;berschritten werden. Benutzen Sie den Weg auf der Westseite des Flugplatzes.
-				Im Zweifeldfalle wenden Sie sich bitte an einen der zahlreichen Funktionäre.
+				Im Zweifelsfalle wenden Sie sich bitte an einen der zahlreichen Funktion&auml;re.
 			</div>
 
 			<br />
@@ -93,7 +93,7 @@ require_once ("../../../include/inc.php");
         		Besucher m&uuml;ssen ihr Fahrzeug auf den gekennzeichneten Parkpl&auml;tzen abstellen. 
         	</div>
 			
-			<div class=rm_h2>Pläne und Karten</div>
+			<div class=rm_h2>Pl&auml;ne und Karten</div>
 			<div class="sidebarlink"><b><a	href="../woistwas/uebersicht.php" target="_self">Was Ist Wo&nbsp;</a></b></div>
 
 		</div>

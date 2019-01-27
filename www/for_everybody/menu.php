@@ -22,8 +22,9 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=organisation/kontakte.php">Das OK</a></div>
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=woistwas/uebersicht.php">Lageplan</a></div>
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=restaurant/einleitung.php">Restaurant</a></div>
+<!--
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=program/program.php">Programm</a></div>
-
+-->
 	<div class="sidebar">Anmelden</div>
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=teilnehmer/anmeld-start.php">Piloten</a></div>
 EOT;

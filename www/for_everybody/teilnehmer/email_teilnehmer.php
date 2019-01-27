@@ -84,7 +84,7 @@ $action 		= getRequestOrInit('action', '');
 $id 			= getRequestOrInit('id', '');
 $welcome 		= getRequestOrInit('welcome', 'Liebe Teilnehmende');
 $subject 		= getRequestOrInit('subject', $rm_name_lang);
-$greeting 		= getRequestOrInit('greeting', 'Liebe Gruesse, das SM Birrfeld Team');
+$greeting 		= getRequestOrInit('greeting', 'Liebe Gruesse, das RM Birrfeld Team');
 $message 		= getRequestOrInit('message', '');
 $mode 			= getRequestOrInit('mode', '');
 $class 			= getRequestOrInit('class', '');
@@ -119,7 +119,7 @@ switch ($action)
     case 'senden':
 		$PHPMailer = new PHPMailer();
 		$PHPMailer->From      	= $sm_mail;
-		$PHPMailer->FromName	= "SM 2018 Birrfeld";
+		$PHPMailer->FromName	= "RM 2019 Birrfeld";
 
 		$PHPMailer->Subject		= $subject;
 		$PHPMailer->Body		= $tmp_message;
@@ -154,7 +154,7 @@ switch ($action)
 		$PHPMailer->CharSet = "utf-8";
 
 		$PHPMailer->From      	= $sm_mail;
-		$PHPMailer->FromName	= "SM 2018 Birrfeld";
+		$PHPMailer->FromName	= "RM 2019 Birrfeld";
 		
 		$PHPMailer->Subject		= $subject;
 		$PHPMailer->Body		= utf8_decode($tmp_message);

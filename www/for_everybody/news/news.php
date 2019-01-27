@@ -67,7 +67,7 @@ if ($isVorbereitung)
 	}
 
 
-	if 		($total < 1)	$msg = "Es ist noch kein Teilnehmer angemeldet";
+	if 		($total < 1)	$msg = "Es sind noch keine Teilnehmer angemeldet";
 	elseif	($total < 2)	$msg = "Es ist {$total} Teilnehmer angemeldet";
 	else					$msg = "Es sind {$total} Teilnehmer angemeldet";
 
@@ -76,12 +76,14 @@ if ($isVorbereitung)
 	$row = DBFetchRow($result);
 	$total_meldungen = $row[0];
 	$left = $total_einsaetze - $total_meldungen;
-	if 		($left < 1)			$miss = "Es sind alle Helfereinsätze besetzt! Danke!";
-	elseif 	($left < 2)			$miss = "Es ist noch 1 Helfereinsatz offen.";
-	else						$miss = "Es sind noch {$left} Helfereinsätze offen.";
-		
+	if ($rm_use_helfer) 
+	{
+		if 		($left < 1)			$miss = "| Es sind alle Helfereinsätze besetzt! Danke!";
+		elseif 	($left < 2)			$miss = "| Es ist noch 1 Helfereinsatz offen.";
+		else						$miss = "| Es sind noch {$left} Helfereinsätze offen.";
+	}	
 	$renderedTable .= <<<EOT
- 		<div class="rm_h1">Noch $rest Tage | $msg | $miss</div>	   		
+ 		<div class="rm_h1">Noch $rest Tage | $msg $miss</div>	   		
 		<div class=big_col_block>
 EOT;
 }

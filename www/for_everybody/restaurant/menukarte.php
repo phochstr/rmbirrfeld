@@ -5,7 +5,7 @@ require_once("../../../include/inc.php");
 <html>
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
 <title>SM Birrfeld 2012, Restaurant, Menukarte</title>
 </head>
 <body>
@@ -16,13 +16,10 @@ require_once("../../../include/inc.php");
 		<div class=rm_h2>Tagesmeu</div>
 		<div class=rm_text>
 			<table>
-				<tr><td class=th_1>Mi. 16. Mai</td><td class=td_1>Grilladen, Spaghetti, Salate</td></tr>
-				<tr><td class=th_1>Do. 17. Mai</td><td class=td_1>Rindsvoressen, Kartoffenstock, Gemüse</td></tr>
-				<tr><td class=th_1>Fr. 18. Mai</td><td class=td_1>Ghackets, Höndli, Salat</td></tr>
-				<tr><td class=th_1>Sa. 19. Mai</td><td class=td_1>Riz Kasimir</td></tr>
-				<tr><td class=th_1>So. 20. Mai</td><td class=td_1>Raclette</td></tr>
-				<tr><td class=th_1>Mo. 21. Mai</td><td class=td_1>Schweinsschnitzel, Pommes, Salat</td></tr>
-				<tr><td class=th_1>Di. 22. Mai</td><td class=td_1>Lasagne, Salat</td></tr>
+				<tr><td class=th_1>Sa. 11. Mai</td><td class=td_1>tbd</td></tr>
+				<tr><td class=th_1>So. 12. Mai</td><td class=td_1>tbd</td></tr>
+				<tr><td class=th_1>Sa. 18. Mai</td><td class=td_1>tbd</td></tr>
+				<tr><td class=th_1>So. 19. Mai</td><td class=td_1>tbd</td></tr>
 			</table>
 		</div>
 		

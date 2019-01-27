@@ -4,8 +4,8 @@ $renderedTable = <<<EOT
 <html>
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>SM Birrfeld 2018, Informationen für Teilnehmer, Administration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>RM Birrfeld 2019, Informationen für Teilnehmer, Administration</title>
 </head>
 <body>
 
@@ -17,98 +17,57 @@ $renderedTable = <<<EOT
 				<table>
 					<tr>
 						<th class=th_1>Anmeldeschluss RM</th>
-						<td class=td_1 colspan=2>Eröffnungsbriefing</td>
-					</tr>
-					<tr>
-						<th class=th_1>Anmeldeschluss SM</th>
-						<td class=td_1 colspan=2>Eröffnungsbriefing</td>
-						
-					</tr>
-					<tr>
-						<th class=th_1>Eröffnungszeremonie</th>
-						<td class=td_1>Freitag, 15. Juni 2018</td>
-						<td class=td_1_r>18:00</td>
+						<td class=td_1 colspan=2>Am Eröffnungsbriefing</td>
 					</tr>
 					<tr>
 						<th class=th_1>Eröffnungsbriefing</th>
-						<td class=td_1>Freitag, 15. Juni 2018</td>
-						<td class=td_1_r>20:00</td>
+						<td class=td_1>Samstag, 11. Mai 2019</td>
+						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
 						<th class=th_1>T&auml;gliches Briefing</th>
-						<td class=td_1>ab 16. Juni 2018</td>
+						<td class=td_1>ab 12. Mai 2019</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
 					<tr>
 						<th class=th_1>Wettbewerbstage RM</th>
-						<td class=td_1>16., 17., 23. und 24. Juni 2018</td>
+						<td class=td_1>11.-12. und 18.-19. Mai 2019</td>
 						<td class=td_1_r></td>
-					</tr>
-					<tr>
-						<th class=th_1>Wettbewerbstage SM</th>
-						<td class=td_1>16. bis 24. Juni 2018</td>
-						<td class=td_1_r></td>
-					</tr>
-					<tr>
-						<th class=th_1>Abschlussabend</th>
-						<td class=td_1>23. Juni 2018</td>
-						<td class=td_1_r>20:00</td>
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>24. Juni 2018</td>
-						<td class=td_1_r>20:00</td>
+						<td class=td_1>19. Mai 2019</td>
+						<td class=td_1_r>ca. 20:00</td>
 					</tr>
 				</table>
 			</div>
 
-			<div class=rm_h2>Gebühren [CHF]</div>
+			<div class=rm_h2>Nenngeld</div>
 			<div class=rm_text>
 				<table>
 						<th class=th_1></th>
-						<td class=td_1_r>Normal</td>
-						<td class=td_1_r>Junioren</td>
+						<td class=td_1_r>&Uuml;berweisung (08.05.2019)</td>
+						<td class=td_1_r>*Barzahlung</td>
 					<tr>
 						<th class=th_1>Nenngeld RM</th>
-						<td class=td_1_r>150.00</td>
-						<td class=td_1_r>80.00</td>
+						<td class=td_1_r>CHF 120.-</td>
+						<td class=td_1_r>CHF 140.-</td>
 					</tr>
 					<tr>
-						<th class=th_1>Rückholdienst RM</th>
-						<td class=td_1_r>100.00</td>
-						<td class=td_1_r>50.00</td>
+						<th class=th_1>Nenngeld Junioren</th>
+						<td class=td_1_r>CHF 100.-</td>
+						<td class=td_1_r>CHF 120.-</td>
 					</tr>
 					<tr>
-					</tr>
-					<tr>
-						<th class=th_1>Nenngeld SM</th>
-						<td class=td_1_r>250.00</td>
-						<td class=td_1_r>125.00</td>
-					</tr>
-					<tr>
-						<th class=th_1>Rückholdienst SM</th>
-						<td class=td_1_r>200.00</td>
-						<td class=td_1_r>100.00</td>
+						<th class=th_1>Rückholservice</th>
+						<td class=td_1_r>CHF 200.00</td>
+						<td class=td_1_r>CHF 220.00</td>
 					</tr>
 					<tr>
 					</tr>
-					<tr>
-						<th class=th_1>Camping RM pauschal</th>
-						<td class=td_1_r>50.00</td>
-						<td class=td_1_r>25.00</td>
-					</tr>
-					<tr>
-						<th class=th_1>Camping SM pauschal</th>
-						<td class=td_1_r>100.00</td>
-						<td class=td_1_r>50.00</td>
-					</tr>
-
 				</table>
 			</div>
-			<div class=rm_h2>Camping</div>
-			<div class=rm_text>
-				Die Kosten für das Campieren werden pro Mannschaft erhoben, unabhängig davon wie viele Personen das sind und wie viele Zelte, Wohnwagen oder Wohnmobile.
-			</div>
+			<div class=rm_text>*Barzahlung vor dem ersten Briefing am Infocorner ab 08:00 Uhr!</div>
 
 			<div class=rm_h2>Überweisen statt Barzahlung</div>
 			<div class=rm_text>
@@ -185,16 +144,26 @@ EOT;
 }
 $renderedTable .= <<<EOT
 		</div>
+		
+
 		<div class=lst_col_block>
 
 			<div class=rm_h2>Dokumentenkontrolle</div>
 			<div class=rm_text>
-				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, &uuml;ber entsprechendes Training verf&uuml;gt und 
-				dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmern. 
+				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, und &uuml;ber vorgeschriebene Training verf&uuml;gt. Auch nehmen wir an,
+				dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmern. Wir werden
+				das nicht kontrollieren.
 				<br/>
-				Das Reglement verlangt, dass die Teilnehmenden eine g&uuml;ltige Sportlizenz besitzen. 
-				Das m&uuml;ssen wir pr&uuml;fen. Bitte weisst diese vor dem Er&ouml;ffnungsbriefings beim Infocorner vor.
+				Das Reglement verlangt, dass ihr für die Teilnahme eine g&uuml;ltige Sportlizenz besitzt. 
+				Folgende Dokumente sind vor dem ersten Briefing beim Infocorner vorzuweisen (ab 08:00):
 			</div>
+			<li class=rm_text>Sportlinzenz</li>
+			
+			<div class=rm_h2>Reglemente</div>
+			<div class=rm_text>Die RM wird nach den gültigen SM/RM Reglemente des SFVS durchgef&uuml;hrt.
+			Bitte beachten, dass die Reglemente auf 2019 leicht angepasst wurden:
+			</div>
+			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>
 				
 			<div class=rm_h2>Aussenlandem&ouml;glichkeiten</div>
 			<div class=rm_text>Die Teilnehmenden sind gebeten, sich mit den Aussenlandem&ouml;glichkeiten im Wettbewerbsgebiet vertraut zu machen.
@@ -205,7 +174,7 @@ $renderedTable .= <<<EOT
 EOT;
 $renderedTable .= <<<EOT
 
-	
+<!--	
 		<div class=rm_h2>Die Jury</div>
 		<div class=rm_text>
 		<table width=100%>
@@ -221,7 +190,9 @@ $renderedTable .= <<<EOT
 			</tr>
 		</table>
 		</div>
+-->
 
+<!--
 		<div class=rm_h2>Die Klassensprecher</div>
 		<div class=rm_text>
 		<table width=100%>
@@ -235,8 +206,10 @@ $renderedTable .= <<<EOT
 			</tr>
 		</table>
 		</div>
+-->
 	</div>
 EOT;
+
 
 echo $renderedTable;
 ?>
