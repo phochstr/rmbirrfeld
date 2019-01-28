@@ -127,9 +127,15 @@ switch ($rm_ausrichter) {
 		// AFG - Mailers
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list = 'peter.hochstrasser@gmx.net, clemente.dalmagro@acm.org';
-
+		
+		// recipients of participant CSV files for tracking
+		$mailto_list_tracking = array(
+				'0' => 'peter.hochstrasser@gmx.net'
+				,'1' => 'peter@hochstrasser.net'
+		);
+		
 		// members of organisation comittee.
-		$mailto_list_ok = 'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
+		$mailto_list_ok =         'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
 		$mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
 		$mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
 		$mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
@@ -169,6 +175,15 @@ switch ($rm_ausrichter) {
 
 	case "SFB" :
 		// SFB - Mailers
+		$mailto_list = '';
+		
+		// recipients of participant CSV files for tracking
+		$mailto_list_tracking = array(
+				'0' => 'peter.hochstrasser@gmx.net'
+				,'1' => 'peter@hochstrasser.net'
+				,'2' => 'marcelsigner@hotmail.com'
+		);
+		
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list_ok  = 'marcelsigner@hotmail.com';
 		$mailto_list_ok .= ', andreas.hofer@psi.ch';
@@ -213,6 +228,12 @@ switch ($rm_ausrichter) {
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list = 'rihaechler@bluewin.ch';
 
+		// recipients of participant CSV files for tracking
+		$mailto_list_tracking = array( 
+				'0' => 'peter.hochstrasser@gmx.net'
+				,'1' => 'peter@hochstrasser.net'
+		);
+		
 		$mailto_list_ok = ' thomas.schiesser@toschi-academy.ch';
 		$mailto_list_ok .= ',rihaechler@bluewin.ch';
 		$mailto_list_ok .= ',olivierliechtiauk@compuserve.com';
@@ -277,8 +298,7 @@ $rm_tbl_smses = 'sms';
 $rm_tbl_ok = 'ok';
 
 // sender address for mails from rmbirrfeld.ch
-$rm_mail = "noreply@rmbirrfeld.ch";
-$sm_mail = "noreply@rmbirrfeld.ch";
+$rm_mail_sender = "noreply@rmbirrfeld.ch";
 
 /*
  * Web site structure constants:
@@ -413,6 +433,8 @@ $rm_tn_photos_url = $rm_resources_url . "/photos/teilnehmer";
 
 $rm_igc = $rm_resources . "/igc/" . $rm_year;
 $rm_igc_url = $rm_resources_url . "/igc/" . $rm_year;
+
+$rm_tracking_dir = $rm_root . '/trk' ; // here we store tracking related files - tasks, participants.
 
 $rm_graphics = $rm_resources . "/graphics";
 $rm_graphics_url = $rm_resources_url . "/graphics";
