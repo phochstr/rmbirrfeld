@@ -29,6 +29,11 @@ else {
 $menu = getRequestOrInit('menu', "menu.php");
 $main = getRequestOrInit('main', "igc_download.php?date={$competitionDate}");
 
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
 ?>
 <html>

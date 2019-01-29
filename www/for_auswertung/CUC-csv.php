@@ -55,6 +55,10 @@ if ($ResultPointer) {
         $Export = substr($Export, 0, strlen($Export) - 1) . "\r\n";
     }
     
+    // ------------------------------------------------------------------------------------------------
+    // Output starts here
+    // ------------------------------------------------------------------------------------------------
+    
     header('Content-Type: text/x-csv; charset:Windows-1252');
     header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
     header('Content-Disposition: attachment; filename=Teilnehmerliste-SeeYou-Competition-' . date('Y-m-d') . '.txt');

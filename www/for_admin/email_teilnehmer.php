@@ -27,7 +27,7 @@ function addresseeString($participant, $nonparticipant)
             $text .= substr($teilnehmer['vorname'], 0, 1) . ".&nbsp;{$teilnehmer['name']}, ";
         }
     }
-    return ($text == '') ? encodeToUtf8("") : encodeToUtf8("{$text}");
+    return ($text == '') ? '' : encodeToUtf8("{$text}");
 }
 
 function displayErrorMessage($emsg)
@@ -59,7 +59,7 @@ EOT;
   				</td>
   			</tr>
 			<tr>
-				<td class=td_1><a href=email_teilnehmer.php?action=kopieren&id={$email['id']} onclick=\"return confirm('Wirklich &uuml;bernhmen?')\">&uuml;bernehmen</a></td>
+				<td class=td_1><a href=email_teilnehmer.php?action=kopieren&id={$email['id']} onclick=\"return confirm('Wirklich &uuml;bernehmen?')\">&uuml;bernehmen</a></td>
 			</tr>
 			<tr>
 				<td class=td_1>{$email['timestamp']}</td>
@@ -182,10 +182,11 @@ if ($ok == 'on' )
 	$tmp_list_ok = $mailto_list_ok;
 }
 
-// -------------------------------------------------------------------------------------------------------------------------
-// -------------------------------------------------------------------------------------------------------------------------
-// the following heredoc contains the complete output of this page. Everything above this comment generates no output.
-// -------------------------------------------------------------------------------------------------------------------------
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
 echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">

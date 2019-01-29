@@ -6,8 +6,6 @@ $menu = getRequestOrInit('menu', 'menu.php');
 $folder = getRequestOrInit('folder', '');
 $main = getRequestOrInit('main', (($folder == "") ? "" : "picture_list.php?folder='{$folder}'"));
 
-header('Content-Type: text/html; charset=UTF-8');
-
 $renderedPage = <<<EOT
 <html>
 <head>
@@ -28,5 +26,10 @@ $renderedPage = <<<EOT
 </html>
 EOT;
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
 echo $renderedPage;
 ?>

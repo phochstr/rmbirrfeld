@@ -131,9 +131,9 @@ function parseWindowOpen(onclick) {
 	if (onclick.indexOf('return false;') != -1) {
 		formObj.popupreturn.checked = true;
 		onclick = onclick.replace('return false;', '');
-	} else
+	} else {
 		formObj.popupreturn.checked = false;
-
+	}
 	var onClickData = parseLink(onclick);
 
 	if (onClickData != null) {

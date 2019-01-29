@@ -23,7 +23,7 @@ EOT;
             
             $cnt = 0;
             $teilnehmer_list = new Teilnehmer();
-			$teilnehmer_list->load_by_check($class);
+			$teilnehmer_list->load_class_by_wk($class);
             foreach ($teilnehmer_list->list as $teilnehmer) 
 			{
 //                if ($teilnehmer['klasse'] != $class)	continue;

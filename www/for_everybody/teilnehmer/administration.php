@@ -140,37 +140,35 @@ EOT;
 				</tr>
 			</table>
 EOT;
-        break;				
+        break;	
+        
+    default:
+    	echo "<div class=error>Ausrichter nicht korrekt gesetzt in inc.php</div>";
+    	break;
+    	
 }
 $renderedTable .= <<<EOT
 		</div>
-		
-
 		<div class=lst_col_block>
-
 			<div class=rm_h2>Dokumentenkontrolle</div>
 			<div class=rm_text>
 				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, und &uuml;ber vorgeschriebene Training verf&uuml;gt. Auch nehmen wir an,
 				dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmern. Wir werden
 				das nicht kontrollieren.
 				<br/>
-				Das Reglement verlangt, dass ihr für die Teilnahme eine g&uuml;ltige Sportlizenz besitzt. 
-				Folgende Dokumente sind vor dem ersten Briefing beim Infocorner vorzuweisen (ab 08:00):
+				Das Reglement verlangt, dass Ihr für die Teilnahme eine g&uuml;ltige Sportlizenz besitzt. Folgende Dokumente sind vor dem ersten Briefing beim Infocorner vorzuweisen (ab 08:00):
 			</div>
-			<li class=rm_text>Sportlinzenz</li>
-			
+			<li class=rm_text>Sportlizenz</li>			
 			<div class=rm_h2>Reglemente</div>
 			<div class=rm_text>Die RM wird nach den gültigen SM/RM Reglemente des SFVS durchgef&uuml;hrt.
 			Bitte beachten, dass die Reglemente auf 2019 leicht angepasst wurden:
 			</div>
-			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>
-				
+			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>			
 			<div class=rm_h2>Aussenlandem&ouml;glichkeiten</div>
 			<div class=rm_text>Die Teilnehmenden sind gebeten, sich mit den Aussenlandem&ouml;glichkeiten im Wettbewerbsgebiet vertraut zu machen.
 				Wir empfehlen die bekannten Dokumentationen des s&uuml;dlichen und n&ouml;rdlichen Schwarzwaldes sowie der Alpen und Voralpen. 
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>
-
 EOT;
 $renderedTable .= <<<EOT
 
@@ -210,6 +208,11 @@ $renderedTable .= <<<EOT
 	</div>
 EOT;
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
 
 echo $renderedTable;
 ?>

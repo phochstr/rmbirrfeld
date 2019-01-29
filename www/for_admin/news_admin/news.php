@@ -4,6 +4,11 @@ require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
 ?>
 <html>

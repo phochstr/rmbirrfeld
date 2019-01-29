@@ -4,55 +4,82 @@ require_once ("../../include/classes.php");
 require_once ("../../include/functions.php");
 require_once ("../../include/class.phpmailer.php");
 
-$teilnehmerListe = new Teilnehmer();
+// prepare mail with all created files
+$email = new PHPMailer ();
+$email->setFrom ( $rm_mail_sender, $rm_name_lang );
+$email->Subject = "Tracking: Teilnehmer-Dateien wurden erzeugt";
+$email->isHTML ( true ); 
 
-foreach ($class_key as $class)
-{
-	if ($class == 0) 		continue;
-
-	$teilnehmerListe->load_by_check($class);
-	
-	if(preg_match('/15/', $class_name[$class])) $filename = "mix-15m.csv"; else $filename = "mix-open.csv";
-	
-	$file 		= $base."/www/".$filename;
-	$handle 	= fopen ($file , "w");
-	$line 		= "ID,CALL,CN,TYPE,NAME";
-	fwrite($handle, $line."\n");
-	foreach ($teilnehmerListe->list as $teilnehmer) 
-	{
-		$ID 	= '06'.strtoupper($teilnehmer['FlarmId']);
-		$CALL 	= strtoupper($teilnehmer['immatrikulation']);
-		$CN		= strtoupper($teilnehmer['wk']);
-		$TYPE 	= $teilnehmer['flugzeug'];
-		$NAME 	= $teilnehmer['vorname']." ".$teilnehmer['name'];
-		
-		if ($ID == '06?')
-		{
-			$ID = substr('06'.$CN.'XXXXXX',0,8);
-		}
-		$line 	= $ID.",".$CALL.",".$CN.",".$TYPE." / ".$NAME;
-		fwrite($handle, $line."\n");
-
-	}
-	fclose($handle);
-	
-	$message 					= "Das File ".$filename." wurde erzeugt und liegt auf smbirrfeld.ch/www.";
-	$subject 	 				= "File ".$filename." wurde erzeugt";
-
-	$email 						= new PHPMailer();
-	$email->From      			= $sm_mail;
-	$email->FromName  			= 'SM Birrfeld 2018';
-	$email->Subject   			= $subject;
-	$email->Body      			= $message;
-	$email->AddAddress			( 'rihaechler@bluewin.ch' );
-	$email->AddAddress			( 'marcel@mrp.ch' );
-
-	$file_to_attach = 			$file;
-
-	$email->AddAttachment( $file_to_attach );
-	$email->Send();
+foreach ($mailto_list_tracking as $recipient) {
+	$email->AddAddress ( $recipient );
 }
-echo "</body></html>";
+
+$message = "<h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";
+
+$teilnehmerListe = new Teilnehmer ();
+
+foreach ( $class_key as $class ) {
+	if ($class == 0)
+		continue;
+
+	$teilnehmerListe->load_class_by_wk ( $class );
+
+	$filename = $class_tracking_name [$class] . '.csv';
+
+	$file = $rm_tracking_dir . '/' . $filename;
+	$handle = fopen ( $file, "w" );
+	$line = "ID,CALL,CN,TYPE,NAME";
+	fwrite ( $handle, $line . "\n" );
+
+	foreach ( $teilnehmerListe->list as $teilnehmer ) {
+		$ID = '06' . strtoupper ( $teilnehmer ['FlarmId'] );
+		if ($ID == '06?') {
+			$ID = substr ( '06' . $CN . 'XXXXXX', 0, 8 );
+		}
+		$CALL = strtoupper ( $teilnehmer ['immatrikulation'] );
+		$CN = strtoupper ( $teilnehmer ['wk'] );
+		$TYPE = $teilnehmer ['flugzeug'];
+		$NAME = $teilnehmer ['vorname'] . " " . $teilnehmer ['name'];
+
+		$line = $ID . "," . $CALL . "," . $CN . "," . $TYPE . " / " . $NAME;
+		fwrite ( $handle, $line . "\n" );
+	}
+	fclose ( $handle );
+
+	$message .= "<p>Das File <a href=\"{$rm_web_url}{$file}\">" . $filename . "</a> für Klasse {$classname($class)} wurde erzeugt<br/>";
+
+	$email->AddAttachment ( $file, $filename );
+}
+
+// now, complete the e-mail message and send the mail.
+$email->Body = $message;
+$email->Send ();
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header ( 'Content-Type: text/html; charset=UTF-8' );
+echo <<<EOT
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<style type="text/css">
+	<!--
+	@import url(../css/rm.css);
+	-->
+	</style>
+	<base target="_self">
+</head>
+
+<body>
+	<h1>subject</h1>
+	{$message}
+</body>
+</html>
+EOT;
+
 ?>
 
 

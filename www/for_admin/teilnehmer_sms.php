@@ -2,7 +2,8 @@
 require_once ("../../include/inc.php");
 require_once ("../../include/functions.php");
 require_once ("../../include/classes.php");
-require_once ("../../include/TeilnehmerSMS.php");
+
+// ZUR ZEIT UNGENUTZT! SMS werden nicht mit dieser Klasse erstellt.
 
 error_reporting(E_ALL);
 
@@ -72,10 +73,10 @@ function smsTable()
             $table .= <<<EOT
 
 			<tr>
-				<td class=td_1 width=140><a href=sms_teilnehmer.php?action=loeschen&id={$sms['id']} onclick=\"return confirm('Wirklich l&ouml;schen?')\">l&ouml;schen</a></td>
+				<td class=td_1 width=140><a href=teilnehmer_sms.php?action=loeschen&id={$sms['id']} onclick=\"return confirm('Wirklich l&ouml;schen?')\">l&ouml;schen</a></td>
   				<td class=td_1 rowspan=4><textarea name=\"{$areaname}\" cols=80 rows=4>{$sms['message']}</textarea></td>
   			</tr>
-			<tr><td class=td_1><a href=sms_teilnehmer.php?action=kopieren&id={$sms['id']} onclick=\"return confirm('Wirklich &uuml;bernhmen?')\">&uuml;bernehmen</a></td></tr>
+			<tr><td class=td_1><a href=teilnehmer_sms.php?action=kopieren&id={$sms['id']} onclick=\"return confirm('Wirklich &uuml;bernhmen?')\">&uuml;bernehmen</a></td></tr>
 			<tr><td class=td_1>{$sms['timestamp']}</td></tr>
 			<tr><td class=td_1>{$sms['subject']}</td></tr>
 EOT;
@@ -199,15 +200,13 @@ switch ($action) {
 $emsg = displayErrorMessage($error_message);
 $smsTable = smsTable();
 $checkBoxBarTableLine = checkBoxBar($sendTo, $class_name);
-// var_dump($checkBoxBarTableLine);
-// var_dump($class_name);
-// var_dump($sendTo);
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
 
-// -------------------------------------------------------------------------------------------------------------------------
-// -------------------------------------------------------------------------------------------------------------------------
-// the following heredoc contains the complete output of this page. Everything above this comment generates no output.
-// -------------------------------------------------------------------------------------------------------------------------
+header('Content-Type: text/html; charset=UTF-8');
+
 echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>

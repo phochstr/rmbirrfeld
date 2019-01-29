@@ -105,7 +105,7 @@ foreach ($class_key as $class) {
 								</tr>
 EOT;
         
-        $teilnehmerList->load_by_check($class);
+        $teilnehmerList->load_class_by_wk($class);
         $cnt = 0;
 		foreach ($teilnehmerList->list as $teilnehmer) 
 		{
@@ -342,11 +342,11 @@ EOT;
 								</tr>
 							</table>
 EOT;
-
-// $renderedTable = encodeToUtf8($renderedTable);
-
-// No output above this line!
-header("Content-Type: text/html; charset=UTF-8");
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+    
+header('Content-Type: text/html; charset=UTF-8');
 
 echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -356,8 +356,7 @@ echo <<<EOT
 		<style type="text/css">
 		<!--
 		@import url(../css/rm.css);
-		-->
-		
+		-->		
 		</style>
 		<script type="text/javascript" src="../../include/helpers.js"></script>
 	</head>

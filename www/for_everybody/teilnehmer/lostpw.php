@@ -30,7 +30,6 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == "sendMail")) {
     }
 }
 
-header('Content-Type: text/html; charset=UTF-8');
 
 $renderedHTML = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -48,7 +47,6 @@ $renderedHTML = <<<EOT
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">
 			<td>
-	
 			<table border="0" cellspacing="0" cellpadding="0">
 				<tr>
 					<td>
@@ -103,6 +101,11 @@ $renderedHTML = <<<EOT
 </html>
 EOT;
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
 echo $renderedHTML;
 ?>
 

@@ -115,7 +115,7 @@ $pdf->SetDrawColor(0, 0, 0);
 //$pdf->AddPage();
 
 $teilnehmerliste = new Teilnehmer();
-$teilnehmerliste->load_by_class();
+$teilnehmerliste->load_all_by_class();
 
 $last_class = '';
 

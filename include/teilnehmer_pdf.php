@@ -92,7 +92,7 @@ $pdf->SetTextColor(0, 0, 0);
 $pdf->SetDrawColor(0, 0, 0);
 
 $teilnehmerliste = new Teilnehmer();
-$teilnehmerliste->load_by_class();
+$teilnehmerliste->load_all_by_class();
 
 $last_class = '';
 

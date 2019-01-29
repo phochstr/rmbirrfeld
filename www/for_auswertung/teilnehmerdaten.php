@@ -45,7 +45,7 @@ foreach ($class_key as $class) {
 								</tr>
 EOT;
         
-        $teilnehmerListe->load_by_check($class);
+        $teilnehmerListe->load_class_by_wk($class);
         foreach ($teilnehmerListe->list as $teilnehmer) {
             $pilot 					= $teilnehmer['vorname'] . " " . $teilnehmer['name'];
             $adresse 				= $teilnehmer['adresse'].", " .$teilnehmer['plz']." ".$teilnehmer['wohnort'];

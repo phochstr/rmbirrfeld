@@ -14,8 +14,14 @@ foreach ($menuEntries as $menuEntry) {
 				</td>
 EOT;
 }
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
-?>
+
+echo <<<EOT
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -31,10 +37,16 @@ header('Content-Type: text/html; charset=UTF-8');
 	<table>
 		<tr>
 			<td class="nav" width="100">IGC Download</td>
-<?php echo $renderedTable; ?>
+EOT;
+
+echo $renderedTable;
+
+echo <<<EOT
 			</tr>
 	</table>
 </body>
 
 
 </html>
+EOT;
+?>

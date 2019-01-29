@@ -4,6 +4,11 @@ require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 require_once ("../../../include/rm.class.upload.php");
 
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
 echo "<html>";
 echo "<style type=\"text/css\">";

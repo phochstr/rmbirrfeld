@@ -43,7 +43,7 @@ foreach ($class_key as $class)
 {
 	if ($class == 0) continue;
 
-	$teilnehmerList->load_by_check($class);
+	$teilnehmerList->load_class_by_wk($class);
 	foreach ($teilnehmerList->list as $teilnehmer) 
 	{
 		if ($teilnehmer['rmactiv'] != 'ja') 	continue;

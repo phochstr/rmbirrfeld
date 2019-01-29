@@ -40,7 +40,7 @@ function createHtaccess($relpath, $websiteroot, $contents)
     if ((is_file($filename) && is_writable($filename)) or (! is_file($filename))) {
         $file = fopen($filename, 'w+');
         if (! $file) {
-            message("Datei nicht zu �ffnen: </b> " . getFilenameAndPermsString($filename) . "<b>)", false);
+            message("Datei nicht zu &ouml;ffnen: </b> " . getFilenameAndPermsString($filename) . "<b>)", false);
             return false;
         }
     }
@@ -66,6 +66,10 @@ function createHtaccess($relpath, $websiteroot, $contents)
 $pos = strrpos($_SERVER['SCRIPT_FILENAME'], '/');
 $mypath = substr($_SERVER['SCRIPT_FILENAME'], 0, $pos + 1); // include trailing "/"
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
 echo <<<EOT
 <html>
@@ -78,7 +82,7 @@ echo <<<EOT
 	</style>
 </head>
 <body>
-<h1>Security Verzeichnis Pfad: {$mypath}</h1>
+	<h1>Security Verzeichnis Pfad: {$mypath}</h1>
 
 EOT;
 
@@ -87,9 +91,12 @@ $authfilecontents = <<<EOT
 Options -Indexes
 EOT;
 
-createHtaccess('../security', $rm_root, $authfilecontents);
-createHtaccess('../include', $rm_root, $authfilecontents);
-createHtaccess('..', $rm_root, $authfilecontents);
+createHtaccess('../security', $rm_root, $authfilecontents); // security directory
+createHtaccess('../include', $rm_root, $authfilecontents);	// libraries, configurations, includes
+createHtaccess('../ok', $rm_root, $authfilecontents);		// login redirect for admin/auswertung
+createHtaccess('../trk', $rm_root, $authfilecontents);		// tracking files
+createHtaccess('..', $rm_root, $authfilecontents);			// root directory
+createHtaccess('.', $rm_root, $authfilecontents);			// everything else - www
 
 $authfilecontents = <<<EOT
 Authname "RM Birrfeld Admin"
@@ -105,7 +112,7 @@ AuthType Basic
 #	require group webadmin
 </Files>
 EOT;
-createHtaccess('for_admin', $rm_root, $authfilecontents);
+createHtaccess('for_admin', $rm_root, $authfilecontents);	// general admin things and webmaster
 
 $authfilecontents = <<<EOT
 Authname "RM Birrfeld Admin"
@@ -117,8 +124,8 @@ AuthType Basic
 #	require group medien
 </Limit>
 EOT;
-createHtaccess('for_admin/foto_upload', $rm_root, $authfilecontents);
-createHtaccess('for_admin/news_admin', $rm_root, $authfilecontents);
+createHtaccess('for_admin/foto_upload', $rm_root, $authfilecontents);	// participant photo management
+createHtaccess('for_admin/news_admin', $rm_root, $authfilecontents);	// news management
 
 $authfilecontents = <<<EOT
 Authname "RM Birrfeld Admin"
@@ -130,8 +137,7 @@ AuthType Basic
 #	require group auswertung
 </Limit>
 EOT;
-createHtaccess('for_admin/resultate_erfassen', $rm_root, $authfilecontents);
-createHtaccess('for_auswertung', $rm_root, $authfilecontents);
+createHtaccess('for_auswertung', $rm_root, $authfilecontents);			// evaluation management
 
 echo <<<EOT
 </body>
