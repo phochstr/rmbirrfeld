@@ -295,7 +295,7 @@
 							href="../../resources/photos/organisation/a.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
 								src="../../resources/photos/organisation/b.jpg"
-								title="Bruno Guidi" height="70px;" border="0"  /></a>
+								title="???" height="70px;" border="0"  /></a>
 						</th>
 
 					</tr>
