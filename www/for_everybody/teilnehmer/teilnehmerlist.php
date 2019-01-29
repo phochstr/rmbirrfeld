@@ -9,68 +9,74 @@ $renderedTable = <<<EOT
 				<tr>
 EOT;
 
-foreach ($class_key as $class) {
-    if ($class != 0) {
-        $klasse = $class_name[$class];
-        if ($klasse != $msgSelect) {
-            $bgcolor = $class_bgcolor[$class];
-            $renderedTable .= <<<EOT
-				<td valign=top align=center>
-					<table border=0 bgcolor=$bgcolor>
-						<tr><th colspan=7>$class_name[$class]</th></tr>
-						<tr><th class=td_1_c>SM/RM</th><th class=td_1>WKZ</th><th class=td_1>Name</th><th class=td_1>Immatr.</th><th class=td_1>Flugzeug</th><th class=td_1>Junior</th><th class=td_1>Index</th></tr>
-EOT;
-            
-            $cnt = 0;
-            $teilnehmer_list = new Teilnehmer();
-			$teilnehmer_list->load_class_by_wk($class);
-            foreach ($teilnehmer_list->list as $teilnehmer) 
-			{
-//                if ($teilnehmer['klasse'] != $class)	continue;
-                if ($teilnehmer['rmactiv'] != 'ja') 	continue;
-				
+foreach ( $class_key as $class ) {
+	if ($class != 0) {
+		$klasse = $class_name [$class];
+		if ($klasse != $msgSelect) {
+			$bgcolor = $class_bgcolor [$class];
+			$renderedTable .= <<<EOT
+							<td valign=top align=center>
+								<table border=0 bgcolor=$bgcolor>
+									<tr><th colspan=7>$class_name[$class]</th></tr>
+									<tr><th class=td_1_c>SM/RM</th><th class=td_1>WKZ</th><th class=td_1>Name</th><th class=td_1>Immatr.</th><th class=td_1>Flugzeug</th><th class=td_1>Junior</th><th class=td_1>Index</th></tr>
+			EOT;
+
+			$cnt = 0;
+			$teilnehmer_list = new Teilnehmer ();
+			$teilnehmer_list->load_class_by_wk ( $class );
+			foreach ( $teilnehmer_list->list as $teilnehmer ) {
 				$cnt ++;
 				$total ++;
 				// Wettbewerbskennzeichen in Uppercase
-				$wk = strtoupper($teilnehmer['wk']);
-				$immatrikulation = urlencode($teilnehmer['immatrikulation']);
-				
-				$teamname = $teilnehmer['teamname'];
-				$index = $teilnehmer['indexwert'];
-				$pilot1 = $teilnehmer['name'] . " " . $teilnehmer['vorname'];
-				$flugzeug = $teilnehmer['flugzeug'];
+				$wk = strtoupper ( $teilnehmer ['wk'] );
+				$immatrikulation = urlencode ( $teilnehmer ['immatrikulation'] );
+
+				$teamname = $teilnehmer ['teamname'];
+				$index = $teilnehmer ['indexwert'];
+				$pilot1 = $teilnehmer ['name'] . " " . $teilnehmer ['vorname'];
+				$flugzeug = $teilnehmer ['flugzeug'];
 				$name = ($class == $rm_TeamClassIndex) ? $teamname : $pilot1;
 				
-				$comment = '';
-				if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) 	$RMSM = 'nein';
-				else																$RMSM = '';
-				if ($teilnehmer['junior'] == 'ja')	 								$comment = 'ja';
+				$comment = ($teilnehmer ['junior'] == 'ja') ? 'ja' : '';				
 
-				if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) $tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
-				else															$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
+				if ($rm_RMSM) {
+					if (preg_match ( '/nur rm/', strtolower ( $teilnehmer ['angaben'] ) )) {
+						$tmp_image = '<img src=' . $rm_icon_url . '/ag.png width="18">';
+					} else {
+						$tmp_image = '<img src=' . $rm_icon_url . '/ch.png width="18">';
+					}
+					$renderedTable .= <<<EOT
+									<tr>
+										<td class=td_1_c>{$tmp_image}</td>
+EOT;
+					
+				}
+				else {
+					$renderedTable .= <<<EOT
+									<tr>
+										<td class=td_1_c>{$tmp_image}</td>
+EOT;
+				}
 				
 				
 				$renderedTable .= <<<EOT
-					<tr>
-						<td class=td_1_c>{$tmp_image}</td>
-						<td class=td_1_c>&nbsp;{$wk}&nbsp;</td>
-						<td class=td_1>&nbsp;{$name}&nbsp;</td>
-						<td class=td_1_c>&nbsp;{$immatrikulation}&nbsp;</td>
-						<td class=td_1>&nbsp;{$flugzeug}&nbsp;</td>
-						<td class=td_1_c>&nbsp;{$comment}&nbsp;</td>
-						<td class=td_1_r>&nbsp;{$index}&nbsp;</td>
-					</tr>
+										<td class=td_1_c>&nbsp;{$wk}&nbsp;</td>
+										<td class=td_1>&nbsp;{$name}&nbsp;</td>
+										<td class=td_1_c>&nbsp;{$immatrikulation}&nbsp;</td>
+										<td class=td_1>&nbsp;{$flugzeug}&nbsp;</td>
+										<td class=td_1_c>&nbsp;{$comment}&nbsp;</td>
+										<td class=td_1_r>&nbsp;{$index}&nbsp;</td>
+									</tr>
 EOT;
- 
-            }
-            $tnTotal = ($cnt > 0) ? "$cnt Teilnehmer" : "noch niemand";
-            $renderedTable .= <<<EOT
-						<tr><th colspan=7>{$tnTotal}</th></tr>
-					</table>
-				</td>
+			}
+			$tnTotal = ($cnt > 0) ? "$cnt Teilnehmer" : "noch niemand";
+			$renderedTable .= <<<EOT
+									<tr><th colspan=7>{$tnTotal}</th></tr>
+								</table>
+							</td>
 EOT;
-        }
-    }
+		}
+	}
 }
 $renderedTable .= <<<EOT
 			</tr>
@@ -78,9 +84,9 @@ $renderedTable .= <<<EOT
 		<div class=rm_h2>Total {$total} Teilnehmer</div>
 EOT;
 
-$renderedTable = encodeToUtf8($renderedTable);
+$renderedTable = encodeToUtf8 ( $renderedTable );
 
-header('Content-Type: text/html; charset=UTF-8');
+header ( 'Content-Type: text/html; charset=UTF-8' );
 
 echo <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -113,7 +119,6 @@ echo <<<EOT
 	</body>
 </html>
 EOT;
-
 
 ?>
 

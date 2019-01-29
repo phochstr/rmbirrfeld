@@ -55,19 +55,22 @@ $msgSelect = "Bitte w&auml;hle aus...";
 $class_name = array (
 	  "0" => $msgSelect
 	, "1" => "Offene"
-	, "2" => "mixed Offene"
+//	, "2" => "mixed Offene"
 	, "3" => "20m-Doppelsitzer"
 	, "4" => "18m"
 	, "5" => "15m"
-	, "6" => "mixed 15m"
+//	, "6" => "mixed 15m"
 	, "7" => "Standard"
-	, "8" => "Team"
-	, "9" => "Club"
-	,"10" => "JSM"
+//	, "8" => "Team"
+//	, "9" => "Club"
+//	,"10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
 $rm_TeamClass = false;
 $rm_TeamClassIndex = 8;
+
+// Doppelwettbewerb (RM/SM) oder nur ein Wettbewerb (RM oder SM)?
+$rm_RMSM = false;
 
 $class_indexed = array (
 	"0" => "0"
@@ -89,10 +92,10 @@ $class_bgcolor = array (
 	,"2" => "hotpink"
 	,"3" => "yellow"
 	,"4" => "cyan"
-	,"5" => "blue"
-	,"6" => "blue"
+	,"5" => "lightblue"
+	,"6" => "lightblue"
 	,"7" => "orange"
-	,"8" => "lightblue"
+	,"8" => "blue"
 	,"9" => "red"
 	,"10" => "greenyellow"
 );
