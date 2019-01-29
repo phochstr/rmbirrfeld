@@ -130,6 +130,10 @@ EOT;
     
 $renderedTable = encodeToUtf8($renderedTable);
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
 echo <<<EOT
 <html>
