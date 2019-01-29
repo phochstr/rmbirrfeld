@@ -204,7 +204,8 @@ switch ($rm_ausrichter) {
 		$mailto_list_ok .= ', sfschlepp@swissonline.ch';
 		
 		$mailto_list_test = 'marcelsigner@hotmail.com';
-
+		$mailto_list_test .= ', peter@hochstrasser.net';		
+				
 		// SFB - SMS Empfaenger Bitte inaktive Gruppenlisten nicht loeschen, sondern nur auskommentieren mit /* ... */
 		$smsto_list_ok = '+41793238504@sms.ecall.ch'; // Andi Hofer
 // 		$smsto_list_ok .= ', +41793328557@sms.ecall.ch'; // Chregel Thomannn

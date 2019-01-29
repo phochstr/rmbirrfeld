@@ -130,13 +130,13 @@ $mode =     getRequestOrInit('mode', '');
 
 $checkboxName_main = 'sms';
 $smsto = "";
-$addressees = "";
+$recipients = "";
 
 $sendTo[0] = getRequestOrInit($checkboxName_main . '0', 'off');
 
 if ($sendTo[0] == 'on') {
     $smsto = $smsto_list_ok;
-    $addressees = "<tr><td><b>OK: </b></td><td>$smsto</td></tr>";
+    $recipients = "<tr><td><b>OK: </b></td><td>$smsto</td></tr>";
 }
 foreach ($class_name as $k => $v) {
     // skip select message at index 0
@@ -150,11 +150,11 @@ foreach ($class_name as $k => $v) {
                 $smsto .= ", ";
             }
             $smsto .= $smsNrs;
-            $addressees .= $smsNames; 
+            $recipients .= $smsNames; 
         }
     }
 }
-$addressees .= "<tr><td>$smsto</td></tr>";
+$recipients .= "<tr><td>$smsto</td></tr>";
 $error_message = '';
 $smses = new smses();
 
@@ -235,7 +235,7 @@ echo <<<EOT
 		<div class=rm_h3>SMS geht an folgende Teilnehmer:</div>
 		<br>
 		<table>
-			{$addressees}
+			{$recipients}
 		</table>
 
 		<table>
