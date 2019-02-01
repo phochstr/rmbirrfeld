@@ -23,6 +23,11 @@ for ($i = 0; $i < mysqli_num_rows($ResultPointer); $i ++) {
 }
 $Export = utf8_decode($Export);
 
+
+// ------------------------------------------------------------------------------------------------
+// Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/x-csv; charset=Windows-1252');
 header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
 header('Content-Disposition: attachment; filename=RM-Birrfeld-' . gmdate('d-M-Y') . '.csv');

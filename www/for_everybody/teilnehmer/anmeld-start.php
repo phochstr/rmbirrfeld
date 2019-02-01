@@ -12,7 +12,7 @@ global $nachricht;
 
 /**
  * Personennamen in Dateinamen (ohne Typ/Endung) umwandeln.
- * Alles gut und recht, wenn wir bloss keine Umlaute und Accents h�tten...
+ * Alles gut und recht, wenn wir bloss keine Umlaute und Accents haetten...
  * Der Pilotenname ist bereits in der Datenbank, und wir nehmen an, dass er bereits korrekt in UTF-8 umgesetzt worden ist.
  * Der resultierende Dateiname soll den ASCII Konventionen entsprechen - keine Umlaute, keine Accents etc,.
  * Erst setzen wir unser Locale(de_CH), dann konvertieren wir zu transliteriertem ASCII.
@@ -29,15 +29,14 @@ function makePhotoFilename($pilotname, $id)
     $fotoname = '';
     for ($i = 0; $i < count($parts) - 1; $i ++) {
         $fotoname .= substr($parts[$i], 0, 1) . "_";
-    }
-    $fotoname .= "{$parts[count($parts) - 1]}_{$id}";
-    return $fotoname;
+    }    
+    return $fotoname . "{$parts[count($parts) - 1]}_{$id}";
 }
 
 /**
  * Return input element for pilot name - fixed (disabled) text box (single pilot) or selector (Team)
  *
- * @param unknown_type $userDaten
+ * @param object $userDaten
  * @return string
  */
 function getPilotnameInput($userDaten)
@@ -64,8 +63,8 @@ function getPilotnameInput($userDaten)
                 $html .= ">$value</option>\n";
             }
         }
-        $html .= "				</select>\n";
-        return $html;
+        return $html . "				</select>\n";
+        
     } else { // for "normal" classes, just return label - the pilot's name.
         return "			<input type='text' readonly name='pilotname' value='{$pilotname}'>\n";
     }
@@ -75,8 +74,7 @@ function getPilotnameInput($userDaten)
 // it also generates calls to change the photo.
 function photoLabel($pilotNr, $filename, $setfile, $userDaten)
 {
-//    echo "photoLabel({$pilotNr}, {$filename}, {$setfile},";
-//    echo ")<br>";
+
     $filename = strtolower($filename);
 
     if ($pilotNr == 1) {
@@ -129,9 +127,6 @@ function generatedPhotoDivision($folder, $userDaten)
             $files = array_merge($files, filelist($folder, "/" . $userDaten[$index] . "_small.jpg/i"));
         }
     }
-//     echo "<br>";
-//     var_dump($files);
-//     echo "$index<br>";
 
     $nof = count($files);
 
@@ -170,7 +165,7 @@ EOT;
 EOT;
     }
 
-    $generatedHTML .= <<<EOT
+    return $generatedHTML . <<<EOT
                 </tr>
 				<tr>
 					<form enctype="multipart/form-data" action="anmeld-start.php" method="POST">
@@ -186,16 +181,11 @@ EOT;
 				</tr>
 EOT;
 
-    return $generatedHTML;
 }
 
 // -------------------------------------------------------------------------------------
 // begin of code body.
 // -------------------------------------------------------------------------------------
-
-// echo "<br>";
-// var_dump($_REQUEST);
-// echo "<br>";
 
 $id = 0;
 
@@ -333,7 +323,7 @@ EOT;
 
     if (isset($_FILES['userfile'])) { // ok, the user has pressed the upload button.
 
-        // new naming scheme: photo = <firstname(1)>_<lastname(8)>_<id>.jpg
+        // new naming scheme: photo = <firstname(1)>_<lastname>_<id>.jpg
                                       // id included for uniqueness, so we can have two or more Hans Meier.
 
         $originalFilename = $_FILES['userfile'];
@@ -393,6 +383,12 @@ EOT;
 	{$errorMsgBlock}
 EOT;
 }
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
 
 echo $renderedHTML;
 

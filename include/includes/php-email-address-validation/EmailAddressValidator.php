@@ -141,11 +141,9 @@ class EmailAddressValidator
                 if (! preg_match('/^(([A-Za-z0-9][A-Za-z0-9-]{0,61}[A-Za-z0-9])|' . '([A-Za-z0-9]+))$/', $arrDomainPortion[$i])) {
                     return false;
                 }
-                if ($i == $max - 1) { // TLD cannot be only numbers
-                    if (strlen(preg_replace('/[0-9]/', '', $arrDomainPortion[$i])) <= 0) {
+                if (($i == $max - 1) && (strlen(preg_replace('/[0-9]/', '', $arrDomainPortion[$i])) > 0)) {
                         return false;
-                    }
-                }
+                }          
             }
         }
         return true;
@@ -166,11 +164,7 @@ class EmailAddressValidator
     {
         // Minimum and maximum are both inclusive
         $intTextLength = strlen($strText);
-        if (($intTextLength < $intMinimum) || ($intTextLength > $intMaximum)) {
-            return false;
-        } else {
-            return true;
-        }
+        return (!(($intTextLength < $intMinimum) || ($intTextLength > $intMaximum)));
     }
 }
 

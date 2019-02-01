@@ -18,21 +18,22 @@ $renderedHTML = <<<EOT
 
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="../for_admin/news_admin/news_frame.php">News</a></div>
-	<div class="sidebarlink"><a href="../for_admin/email_teilnehmer.php">Mail &gt; Piloten</a></div>
-	<div class="sidebarlink"><a href="../for_admin/sms_teilnehmer.php">SMS &gt; Teilnehmer</a></div>
+	<div class="sidebarlink"><a href="../for_admin/teilnehmer_email.php">Mail &gt; Piloten</a></div>
+	<div class="sidebarlink"><a href="../for_admin/teilnehmer_sms.php">SMS &gt; Teilnehmer</a></div>
 
 	<div class="sidebar">Verwaltung</div>
 	<div class="sidebarlink"><a	href="../for_admin/foto_upload/frame.php?menu=menu.php&main=picture_list.php">Foto Upload</a></div>
 	<div class="sidebarlink"><a href="../for_admin/teilnehmer_pdf.php" target=_blank	title="PDF-Form">Teilnehmerliste</a></div>
-	<div class="sidebarlink"><a href="../for_admin/fullDB-csv.php" target=_blank>Teilnehmer-CSV</a></div>
-	<div class="sidebarlink"><a href="../for_admin/teilnehmer_check.php">Doku.-kontrolle</a></div>
-	<div class="sidebarlink"><a href="../for_admin/create_class_list_for_tracking.php">Tracking CSV</a></div>
-	<div class="sidebarlink"><a href="../for_auswertung/nichtteilnehmerdaten.php">Ehemalige</a></div>
+	<div class="sidebarlink"><a href="../for_admin/teilnehmer_csv.php" target=_blank>Teilnehmer-CSV</a></div>
+	<div class="sidebarlink"><a href="../for_admin/teilnehmer_check.php">Doku-Kontrolle</a></div>
+	<div class="sidebarlink"><a href="../for_admin/nichtteilnehmerdaten.php">Ehemalige</a></div>
 
 	<div class="sidebar">Auswertung</div>
 	<div class="sidebarlink"><a href="../for_auswertung/frame.php">IGC Download</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/teilnehmerdaten.php">Teilnehmerdaten</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
+	<div class="sidebarlink"><a href="../for_auswertung/create_class_list_for_tracking.php">Tracking CSV</a></div>
+	
 
 EOT;
 if ($rm_use_startliste) 

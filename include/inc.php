@@ -55,19 +55,22 @@ $msgSelect = "Bitte w&auml;hle aus...";
 $class_name = array (
 	  "0" => $msgSelect
 	, "1" => "Offene"
-	, "2" => "mixed Offene"
+//	, "2" => "mixed Offene"
 	, "3" => "20m-Doppelsitzer"
 	, "4" => "18m"
 	, "5" => "15m"
-	, "6" => "mixed 15m"
+//	, "6" => "mixed 15m"
 	, "7" => "Standard"
-	, "8" => "Team"
-	, "9" => "Club"
-	,"10" => "JSM"
+//	, "8" => "Team"
+//	, "9" => "Club"
+//	,"10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
 $rm_TeamClass = false;
 $rm_TeamClassIndex = 8;
+
+// Doppelwettbewerb (RM/SM) oder nur ein Wettbewerb (RM oder SM)?
+$rm_RMSM = false;
 
 $class_indexed = array (
 	"0" => "0"
@@ -89,10 +92,10 @@ $class_bgcolor = array (
 	,"2" => "hotpink"
 	,"3" => "yellow"
 	,"4" => "cyan"
-	,"5" => "blue"
-	,"6" => "blue"
+	,"5" => "lightblue"
+	,"6" => "lightblue"
 	,"7" => "orange"
-	,"8" => "lightblue"
+	,"8" => "blue"
 	,"9" => "red"
 	,"10" => "greenyellow"
 );
@@ -127,9 +130,15 @@ switch ($rm_ausrichter) {
 		// AFG - Mailers
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list = 'peter.hochstrasser@gmx.net, clemente.dalmagro@acm.org';
-
+		
+		// recipients of participant CSV files for tracking
+		$mailto_list_tracking = array(
+				'0' => 'peter.hochstrasser@gmx.net'
+				,'1' => 'peter@hochstrasser.net'
+		);
+		
 		// members of organisation comittee.
-		$mailto_list_ok = 'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
+		$mailto_list_ok =         'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
 		$mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
 		$mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
 		$mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
@@ -169,6 +178,15 @@ switch ($rm_ausrichter) {
 
 	case "SFB" :
 		// SFB - Mailers
+		$mailto_list = '';
+		
+		// recipients of participant CSV files for tracking
+		$mailto_list_tracking = array(
+				'0' => 'peter.hochstrasser@gmx.net'
+				,'1' => 'peter@hochstrasser.net'
+				,'2' => 'marcelsigner@hotmail.com'
+		);
+		
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list_ok  = 'marcelsigner@hotmail.com';
 		$mailto_list_ok .= ', andreas.hofer@psi.ch';
@@ -186,7 +204,8 @@ switch ($rm_ausrichter) {
 		$mailto_list_ok .= ', sfschlepp@swissonline.ch';
 		
 		$mailto_list_test = 'marcelsigner@hotmail.com';
-
+		$mailto_list_test .= ', peter@hochstrasser.net';		
+				
 		// SFB - SMS Empfaenger Bitte inaktive Gruppenlisten nicht loeschen, sondern nur auskommentieren mit /* ... */
 		$smsto_list_ok = '+41793238504@sms.ecall.ch'; // Andi Hofer
 // 		$smsto_list_ok .= ', +41793328557@sms.ecall.ch'; // Chregel Thomannn
@@ -213,6 +232,12 @@ switch ($rm_ausrichter) {
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list = 'rihaechler@bluewin.ch';
 
+		// recipients of participant CSV files for tracking
+		$mailto_list_tracking = array( 
+				'0' => 'peter.hochstrasser@gmx.net'
+				,'1' => 'peter@hochstrasser.net'
+		);
+		
 		$mailto_list_ok = ' thomas.schiesser@toschi-academy.ch';
 		$mailto_list_ok .= ',rihaechler@bluewin.ch';
 		$mailto_list_ok .= ',olivierliechtiauk@compuserve.com';
@@ -277,8 +302,7 @@ $rm_tbl_smses = 'sms';
 $rm_tbl_ok = 'ok';
 
 // sender address for mails from rmbirrfeld.ch
-$rm_mail = "noreply@rmbirrfeld.ch";
-$sm_mail = "noreply@rmbirrfeld.ch";
+$rm_mail_sender = "noreply@rmbirrfeld.ch";
 
 /*
  * Web site structure constants:
@@ -413,6 +437,8 @@ $rm_tn_photos_url = $rm_resources_url . "/photos/teilnehmer";
 
 $rm_igc = $rm_resources . "/igc/" . $rm_year;
 $rm_igc_url = $rm_resources_url . "/igc/" . $rm_year;
+
+$rm_tracking_dir = $rm_root . '/trk' ; // here we store tracking related files - tasks, participants.
 
 $rm_graphics = $rm_resources . "/graphics";
 $rm_graphics_url = $rm_resources_url . "/graphics";

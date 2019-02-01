@@ -12,25 +12,25 @@ $flarmid = getRequestOrInit('flarmid');
 $teilnehmerListe = new Teilnehmer();
 
 if ($login != '') {
-    if ($index != '') {
-        $teilnehmerListe->set_index_by_login($login, $index);
-    }
-    if ($fsb != '') {
-        $teilnehmerListe->set_fsb_by_login($login, $fsb);
-    }
-    if ($id != '') {
-        $teilnehmerListe->set_id_by_login($login, $id);
-    }
-    if ($flarmid != '') {
-        $teilnehmerListe->set_flarmid_by_login($login, $flarmid);
-    }
+	if ($index != '') {
+		$teilnehmerListe->set_index_by_login($login, $index);
+	}
+	if ($fsb != '') {
+		$teilnehmerListe->set_fsb_by_login($login, $fsb);
+	}
+	if ($id != '') {
+		$teilnehmerListe->set_id_by_login($login, $id);
+	}
+	if ($flarmid != '') {
+		$teilnehmerListe->set_flarmid_by_login($login, $flarmid);
+	}
 }
 
 $renderedTable = '';
 $cnt = 0;
 foreach ($class_key as $class) {
-    if ($class != 0) {
-        $renderedTable .= <<<EOT
+	if ($class != 0) {
+		$renderedTable .= <<<EOT
 							<table bgcolor={$class_bgcolor[$class]} border=0>
 								<tr><th colspan=11>$class_name[$class]</th></tr>
 								<tr>
@@ -44,22 +44,22 @@ foreach ($class_key as $class) {
 									<th class=th_1>Index</td>
 								</tr>
 EOT;
-        
-        $teilnehmerListe->load_by_check($class);
-        foreach ($teilnehmerListe->list as $teilnehmer) {
-            $pilot 					= $teilnehmer['vorname'] . " " . $teilnehmer['name'];
-            $adresse 				= $teilnehmer['adresse'].", " .$teilnehmer['plz']." ".$teilnehmer['wohnort'];
-            $loggerId 				= strtoupper($teilnehmer['logger1id']);
-            $email		 			= $teilnehmer['email'];
-            $flarmId 				= strtoupper($teilnehmer['FlarmId']);
-            $fsb 					= $teilnehmer['fsb'];
-            $flugz 					= $teilnehmer['flugzeug'];
-            $immatrikulation 		= $teilnehmer['immatrikulation'];
-            $loggerDisplayClass 	= (isLoggerIdString($loggerId)) 	? "td_1_c" : "td_e_c";
-            $flarmDisplayClass 		= (isFlarmIdString($flarmId)) 		? "td_1_c" : "td_e_c";
-            $fsbDisplayClass 		= ($fsb != '0') 					? "td_1_c" : "td_e_c";
-            
-            $renderedTable .= <<<EOT
+		
+		$teilnehmerListe->load_class_by_wk($class);
+		foreach ($teilnehmerListe->list as $teilnehmer) {
+			$pilot 					= $teilnehmer['vorname'] . " " . $teilnehmer['name'];
+			$adresse 				= $teilnehmer['adresse'].", " .$teilnehmer['plz']." ".$teilnehmer['wohnort'];
+			$loggerId 				= strtoupper($teilnehmer['logger1id']);
+			$email		 			= $teilnehmer['email'];
+			$flarmId 				= strtoupper($teilnehmer['FlarmId']);
+			$fsb 					= $teilnehmer['fsb'];
+			$flugz 					= $teilnehmer['flugzeug'];
+			$immatrikulation 		= $teilnehmer['immatrikulation'];
+			$loggerDisplayClass 	= (isLoggerIdString($loggerId)) 	? "td_1_c" : "td_e_c";
+			$flarmDisplayClass 		= (isFlarmIdString($flarmId)) 		? "td_1_c" : "td_e_c";
+			$fsbDisplayClass 		= ($fsb != '0') 					? "td_1_c" : "td_e_c";
+			
+			$renderedTable .= <<<EOT
 								<tr>
 									<form method="POST" name="speichern" action="teilnehmerdaten.php">
 										<td class={$fsbDisplayClass}><input type="text" name="fsb" size="3" value="{$teilnehmer['fsb']}"/></td>
@@ -75,24 +75,14 @@ EOT;
 									</form>
 								</tr>
 EOT;
-        }
-        
-        $renderedTable .= <<<EOT
+		}
+		
+		$renderedTable .= <<<EOT
 							</table>
 							<br>
 EOT;
-
-/*
-        $cnt ++;
-        if ($cnt % 3 == 0) {
-            $renderedTable .= <<<EOT
-							</td>
-						<td valign=top>
-EOT;
-
-        }
-*/
-    }
+		
+	}
 }
 
 $renderedTable = encodeToUtf8($renderedTable);
@@ -108,14 +98,8 @@ echo <<<EOT
 		<style type="text/css">
 		<!--
 		@import url(../css/rm.css);
-
-		-->
-		input {
-			font-size: 10px;
-			line-height: 10px;
-			padding: 0px;
-			margin: 0px;
-		}
+        -->
+	   		input { font-size: 10px;line-height: 10px;padding: 0px;margin: 0px;}
 		</style>
 		<title>Auswertung - RM Birrfeld</title>
 	</head>

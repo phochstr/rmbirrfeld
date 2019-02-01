@@ -5,7 +5,7 @@ require_once ("dblib.inc.php");
 class TeilnehmerSMS {
     
     function __construct($classes = NULL) {
-        $this-->load($classes);
+        $this->load($classes);
     }
     
 /*
@@ -17,15 +17,19 @@ class TeilnehmerSMS {
         ,REPLACE(mobp, ' ','') as mobp
         ,REPLACE(mobg, ' ', '') as mobg
     FROM `teilnehmer` 
-    	WHERE `rmactiv` = 1 and `klasse` in (1,2,3,4,5)
+    	WHERE `rmactiv` = 1 and `klasse` in (<aktive klassen>)
         ORDER BY klasse, name, vorname
 */
     function load( $classes = NULL) {
-        global $rm_tbl_teilnehmer;
+        global $rm_tbl_teilnehmer, $class_name;
         
         if ($classes == NULL) {
-            $classes = '1,2,3,4,5';
-        }
+        	$classes = '';
+        	foreach($class_name as $key => $value) {
+        		$classes .= $key . ',';
+        	}
+        	$classes = substr($classes, 0, - 1); // remove last comma
+         }
         $table = array();
         $result = DBQuery("SELECT name, vorname, klasse,REPLACE(mobp, ' ','') as mobp, REPLACE(mobg, ' ', '') as mobg"
             . " FROM {$rm_tbl_teilnehmer} "

@@ -291,19 +291,19 @@ class Teilnehmer
     {
         $rm = new rm();
         if ($class == '') {
-            $this->list = $rm->load_table($this->tn_table, "WHERE name != ''", "ORDER BY name, vorname, gruppe");
+            $this->list = $rm->load_table($this->tn_table, "WHERE name != ''", "ORDER BY gruppe, name, vorname");
         } else {
             $this->list = $rm->load_table($this->tn_table, "WHERE rmactiv = 'ja' AND name != '' AND klasse = '$class'", "ORDER BY name, vorname");
         }
     }
 
-    function load_by_class()
+    function load_all_by_class()
     {
         $rm = new rm();
         $this->list = $rm->load_table($this->tn_table, "WHERE name != '' AND rmactiv = 'ja'", "ORDER BY klasse, wk");
     }
 
-    function load_by_check($class)
+    function load_class_by_wk($class)
     {
         $rm = new rm();
         $this->list = $rm->load_table($this->tn_table, "WHERE name != '' AND rmactiv = 'ja' AND klasse = '$class'", "ORDER BY wk");

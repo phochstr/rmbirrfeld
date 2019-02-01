@@ -68,7 +68,7 @@ if ($isVorbereitung)
 
 
 	if 		($total < 1)	$msg = "Es sind noch keine Teilnehmer angemeldet";
-	elseif	($total < 2)	$msg = "Es ist {$total} Teilnehmer angemeldet";
+	elseif	($total < 2)	$msg = "Es ist ein Teilnehmer angemeldet";
 	else					$msg = "Es sind {$total} Teilnehmer angemeldet";
 
 	$errMsg = '';
@@ -81,7 +81,9 @@ if ($isVorbereitung)
 		if 		($left < 1)			$miss = "| Es sind alle Helfereinsätze besetzt! Danke!";
 		elseif 	($left < 2)			$miss = "| Es ist noch 1 Helfereinsatz offen.";
 		else						$miss = "| Es sind noch {$left} Helfereinsätze offen.";
-	}	
+	} else {
+		$miss = '';
+	}
 	$renderedTable .= <<<EOT
  		<div class="rm_h1">Noch $rest Tage | $msg $miss</div>	   		
 		<div class=big_col_block>
@@ -127,6 +129,10 @@ EOT;
 }
     
 $renderedTable = encodeToUtf8($renderedTable);
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
 
 header('Content-Type: text/html; charset=UTF-8');
 echo <<<EOT

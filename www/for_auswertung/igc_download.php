@@ -9,7 +9,7 @@ error_reporting(E_ALL);
 /**
  * from a date 'yyyy-mm-dd' generate an IGC Date String 'YMD'.
  *
- * @param unknown_type $date            
+ * @param string $day           
  */
 function getIgcDateString($day)
 {
@@ -95,7 +95,7 @@ reset($files);
 
 $list = array();
 $teilnehmerListe = new Teilnehmer();
-$teilnehmerListe->load_by_class();
+$teilnehmerListe->load_all_by_class();
 $newestFile = "01-01 00:00";
 
 // generate list of known loggers and their files

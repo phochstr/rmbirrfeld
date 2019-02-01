@@ -23,6 +23,10 @@ function displayFotoFor($pilotNr, $pilotData)
     return false;
 }
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
 header('Content-Type: text/html; charset=UTF-8');
 // echo "<body onLoad=\"redirect('teilnehmer_detail.php?immatrikulation=" . $next_immatrikulation . "', 15000)\">";
 $generatedHTML = <<<EOT

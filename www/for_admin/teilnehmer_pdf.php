@@ -57,7 +57,7 @@ class PDF extends FPDF
      * @param int $h            
      * @param int $border            
      * @param int $ln            
-     * @param char $align            
+     * @param string $align            
      * @param bool $fill            
      * @param string $link            
      */
@@ -115,7 +115,7 @@ $pdf->SetDrawColor(0, 0, 0);
 //$pdf->AddPage();
 
 $teilnehmerliste = new Teilnehmer();
-$teilnehmerliste->load_by_class();
+$teilnehmerliste->load_all_by_class();
 
 $last_class = '';
 

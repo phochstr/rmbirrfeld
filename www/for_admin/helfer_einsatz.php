@@ -703,8 +703,12 @@ EOT;
 $renderedTable = encodeToUtf8($renderedTable);
 $renderedTable = encodeToIso($renderedTable);
 
-// --------------------------------------------------------------------------------
-// no output before this line!
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
 
 echo <<<EOT
 <body>
