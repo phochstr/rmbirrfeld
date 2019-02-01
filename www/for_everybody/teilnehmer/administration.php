@@ -5,7 +5,7 @@ $renderedTable = <<<EOT
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>RM Birrfeld 2019, Informationen für Teilnehmer, Administration</title>
+<title>RM Birrfeld 2019, Informationen f&uuml;r Teilnehmer, Administration</title>
 </head>
 <body>
 
@@ -17,10 +17,10 @@ $renderedTable = <<<EOT
 				<table>
 					<tr>
 						<th class=th_1>Anmeldeschluss RM</th>
-						<td class=td_1 colspan=2>Am Eröffnungsbriefing</td>
+						<td class=td_1 colspan=2>Am Er&ouml;ffnungsbriefing</td>
 					</tr>
 					<tr>
-						<th class=th_1>Eröffnungsbriefing</th>
+						<th class=th_1>Er&ouml;ffnungsbriefing</th>
 						<td class=td_1>Samstag, 11. Mai 2019</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
@@ -59,7 +59,7 @@ $renderedTable = <<<EOT
 						<td class=td_1_r>CHF 120.-</td>
 					</tr>
 					<tr>
-						<th class=th_1>Rückholservice</th>
+						<th class=th_1>R&uuml;ckholservice</th>
 						<td class=td_1_r>CHF 200.00</td>
 						<td class=td_1_r>CHF 220.00</td>
 					</tr>
@@ -69,11 +69,11 @@ $renderedTable = <<<EOT
 			</div>
 			<div class=rm_text>*Barzahlung vor dem ersten Briefing am Infocorner ab 08:00 Uhr!</div>
 
-			<div class=rm_h2>Überweisen statt Barzahlung</div>
+			<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
 			<div class=rm_text>
-				Bitte die Beträge für das Nenngeld, Camping und den Rückholdienst im Vorfeld überweisen.
-				Die Kosten für Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.
-				Teilnehmer aus dem Ausland sollen die Beträge in Bar mitbringen, da sonst unnötige Kosten für die Überweisung anfallen.
+				Bitte die Betr&auml;ge f&uuml;r das Nenngeld, Camping und den R&uuml;ckholdienst im Vorfeld &Uuml;berweisen.
+				Die Kosten f&uuml;r Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.
+				Teilnehmer aus dem Ausland sollen die Betr&auml;ge in Bar mitbringen, da sonst unn&ouml;tige Kosten f&uuml;r die &Uuml;berweisung anfallen.
 			</div>
 			
 EOT;
@@ -81,9 +81,9 @@ switch ($rm_ausrichter) {
 
     case "SFB":
         $renderedTable .= <<<EOT
-			<div class=rm_h2>Überweisung</div>
+			<div class=rm_h2>&Uuml;berweisung</div>
 			<div class=rm_text>
-				Einzahlung für: <br /> <b>Segelfluggruppe Birrfeld<br /> Flugplatz
+				Einzahlung f&uuml;r: <br /> <b>Segelfluggruppe Birrfeld<br /> Flugplatz
 					Birrfeld<br /> 5242 Lupfig
 				</b>
 			</div>
@@ -97,9 +97,9 @@ EOT;
 	   break;
     case "AFG":
         $renderedTable .= <<<EOT
-			<div class=rm_h2>Überweisung</div>
+			<div class=rm_h2>&Uuml;berweisung</div>
 			<div class=rm_text>
-				Einzahlung für: <br /> <b>Akademische Fluggruppe<br /> <br /> 8000 Zürich
+				Einzahlung f&uuml;r: <br /> <b>Akademische Fluggruppe<br /> <br /> 8000 Z&uuml;rich
 				</b>
 			</div>
 			<div class=rm_text>
@@ -112,10 +112,10 @@ EOT;
 	   break;			    
     case "Lenzburg":
         $renderedTable .= <<<EOT
-			<div class=rm_h2>Überweisung</div>
+			<div class=rm_h2>&Uuml;berweisung</div>
 			<table>
 				<tr>
-					<th class=th_1>Einzahlung für</th>
+					<th class=th_1>Einzahlung f&uuml;r</th>
 					<td class=td_1>Schweizermeisterschaft 2018<br>Segelfluggruppe Lenzburg<br>5600 Lenzburg</td>
 				</tr>
 				<tr>
@@ -156,11 +156,11 @@ $renderedTable .= <<<EOT
 				dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmern. Wir werden
 				das nicht kontrollieren.
 				<br/>
-				Das Reglement verlangt, dass Ihr für die Teilnahme eine g&uuml;ltige Sportlizenz besitzt. Folgende Dokumente sind vor dem ersten Briefing beim Infocorner vorzuweisen (ab 08:00):
+				Das Reglement verlangt, dass Ihr f&uuml;r die Teilnahme eine g&uuml;ltige Sportlizenz besitzt. Folgende Dokumente sind vor dem ersten Briefing beim Infocorner vorzuweisen (ab 08:00):
 			</div>
 			<li class=rm_text>Sportlizenz</li>			
 			<div class=rm_h2>Reglemente</div>
-			<div class=rm_text>Die RM wird nach den gültigen SM/RM Reglemente des SFVS durchgef&uuml;hrt.
+			<div class=rm_text>Die RM wird nach den g&uuml;ltigen SM/RM Reglemente des SFVS durchgef&uuml;hrt.
 			Bitte beachten, dass die Reglemente auf 2019 leicht angepasst wurden:
 			</div>
 			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>			
@@ -177,7 +177,7 @@ $renderedTable .= <<<EOT
 		<div class=rm_text>
 		<table width=100%>
 			<tr>
-				<th class=td_1_c><b>Präsident<br>Thomas Frey</th>
+				<th class=td_1_c><b>Pr&auml;sident<br>Thomas Frey</th>
 				<th class=td_1_c><b>Mitglied<br>Urs Isler</th>
 				<th class=td_1_c><b>Mitglied<br>Dirk Reich</th>
 			</tr>
