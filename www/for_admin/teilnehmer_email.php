@@ -34,12 +34,8 @@ function addresseeString($participant, $nonparticipant) {
  * @param string $recipientsString
  * @return boolean
  */
-function addRecipientsString($mail, $recipientsString) {
-	$recipients = explode ( ', ', $recipientsString );
-	foreach ( $recipients as $recipient ) {
-		$mail->AddAddress ( $recipient );
-	}
-	return true;
+function getAllRecipients($mail) {
+	return implode( ', ', $mail->getAllRecipientAddresses());
 }
 
 function displayErrorMessage($emsg) {
@@ -56,7 +52,6 @@ EOT;
 		foreach ( $emails->list as $email ) {
 			$areaname = "emailtext" . $email ['id'];
 			$text = encodeToUtf8 ( $email ['welcome'] . "\n\n{$email['message']}\n\n{$email['greeting']}\n" );
-// test
 			$table .= <<<EOT
 						<tr>
 							<td class=td_1 width=30%>
@@ -124,18 +119,24 @@ switch ($action) {
 		break;
 
 	case 'senden' :
-		$email = new PHPMailer ();
+		$newEmail = new PHPMailer ();
 
-		$email->setFrom ( $rm_mail_sender, $rm_name_lang );
+		$newEmail->setFrom ( $rm_mail_sender, $rm_name_lang );
 
-		$email->Subject = $subject;
-		$email->Body = $tmp_message;
+		$newEmail->Subject = $subject;
+		$newEmail->Body = $tmp_message;
 
 		// add OK if selected
 		$tmp_list_ok = '';
 		if ($ok == 'on') {
-			addRecipientsString ( $email, $mailto_list_ok );
+			// display OK on output screen
 			$tmp_list_ok = $mailto_list_ok;
+			
+			// add OK list to output
+			$recipients = explode ( ', ', $mailto_list_ok );
+			foreach ( $recipients as $recipient ) {
+				$newEmail->AddAddress ( $recipient );
+			}
 		}
 
 		// add participants and non-participants in one loop through Teilnehmer
@@ -144,13 +145,13 @@ switch ($action) {
 			if ($teilnehmer ['email'] == '')
 				continue;
 			if ($participant == 'on' && $teilnehmer ['rmactiv'] == 'ja')
-				$email->AddBCC ( $teilnehmer ['email'] );
+				$newEmail->AddBCC ( $teilnehmer ['email'] );
 			if ($nonparticipant == 'on' && $teilnehmer ['rmactiv'] == 'nein')
-				$email->AddBCC ( $teilnehmer ['email'] );
+				$newEmail->AddBCC ( $teilnehmer ['email'] );
 		}
 		// send if possible
-		if (! $email->Send ()) {
-			$error_message = "E-Mails konnten nicht verschickt werden! " . $email->ErrorInfo;
+		if (! $newEmail->Send ()) {
+			$error_message = "E-Mails konnten nicht verschickt werden! " . $newEmail->ErrorInfo;
 		}
 
 		// save mail in database.
@@ -158,18 +159,21 @@ switch ($action) {
 		break;
 
 	case 'testen' :
-		$email = new PHPMailer ();
+		$newEmail = new PHPMailer ();
 
-		$email->setFrom ( $rm_mail_sender, $rm_name_lang );
+		$newEmail->setFrom ( $rm_mail_sender, $rm_name_lang );
 
-		$email->Subject = $subject;
-		$email->Body = $tmp_message;
+		$newEmail->Subject = $subject;
+		$newEmail->Body = $tmp_message;
 
 		// add the test recipient list
-		addRecipientsString($email, $mailto_list_test);
+		$recipients = explode ( ', ', $mailto_list_test );
+		foreach ( $recipients as $recipient ) {
+			$newEmail->AddAddress ( $recipient );
+		}
 
-		if (! $email->Send ()) {
-			$error_message = "E-Mails konnten nicht verschickt werden! " . $email->ErrorInfo . " $mailto_list_test";
+		if (! $newEmail->Send ()) {
+			$error_message = "E-Mails konnten nicht verschickt werden! " . $newEmail->ErrorInfo .  implode( ', ', $newEmail->getAllRecipientAddresses());
 		}
 
 		// save mail in database.
