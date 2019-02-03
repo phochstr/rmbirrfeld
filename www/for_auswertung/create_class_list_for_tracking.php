@@ -5,13 +5,13 @@ require_once ("../../include/functions.php");
 require_once ("../../include/class.phpmailer.php");
 
 // prepare mail with all created files
-$email = new PHPMailer ();
-$email->setFrom ( $rm_mail_sender, $rm_name_lang );
-$email->Subject = "Tracking: Teilnehmer-Dateien wurden erzeugt";
-$email->isHTML ( true ); 
+$newEmail = new PHPMailer ();
+$newEmail->setFrom ( $rm_mail_sender, $rm_name_lang );
+$newEmail->Subject = "Tracking: Teilnehmer-Dateien wurden erzeugt";
+$newEmail->isHTML ( true ); 
 
 foreach ($mailto_list_tracking as $recipient) {
-	$email->AddAddress ( $recipient );
+	$newEmail->AddAddress ( $recipient );
 }
 
 $message = "<h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";
@@ -48,12 +48,12 @@ foreach ( $class_key as $class ) {
 
 	$message .= "<p>Das File <a href=\"{$rm_web_url}{$file}\">" . $filename . "</a> für Klasse {$classname($class)} wurde erzeugt<br/>";
 
-	$email->AddAttachment ( $file, $filename );
+	$newEmail->AddAttachment ( $file, $filename );
 }
 
 // now, complete the e-mail message and send the mail.
-$email->Body = $message;
-$email->Send ();
+$newEmail->Body = $message;
+$newEmail->Send ();
 
 // ------------------------------------------------------------------------------------------------
 // HTML Output starts here

@@ -18,7 +18,7 @@ $renderedHTML = <<<EOT
 
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="../for_admin/news_admin/news_frame.php">News</a></div>
-	<div class="sidebarlink"><a href="../for_admin/email_teilnehmer.php">Mail &gt; Piloten</a></div>
+	<div class="sidebarlink"><a href="../for_admin/teilnehmer_email.php">Mail &gt; Piloten</a></div>
 	<div class="sidebarlink"><a href="../for_admin/teilnehmer_sms.php">SMS &gt; Teilnehmer</a></div>
 
 	<div class="sidebar">Verwaltung</div>

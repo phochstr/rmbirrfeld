@@ -71,12 +71,12 @@ require_once("../../../include/inc.php");
 		
 		<div class=rm_h2>Getränke</div>
 		<div class=rm_text>
-			Die üblichen gesüssten und ungesüssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flachen. Kein offenausschank.<br>
+			Die üblichen gesüssten und ungesüssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
 			Zapfbier in 0.3- und 0.5-Litergläsern.<br>
 			Kaffee frisch gemalen.
 		</div>
 		<div class=rm_text>
-			Verschiedene Weiss- und Rotweine. Kein offenausschank.
+			Verschiedene Weiss- und Rotweine. Kein Offenausschank.
 		</div>
 
 		<div class=rm_h2>Die Tagesmenus</div>

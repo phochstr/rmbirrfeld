@@ -3,7 +3,7 @@ require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
-header('Content-Type: text/html; charset=UTF-8');
+header ( 'Content-Type: text/html; charset=UTF-8' );
 
 $renderedHTML = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -25,31 +25,27 @@ $renderedHTML = <<<EOT
 			<td class="navlink" width="150"><a href=teilnehmerlist.php>alle&nbsp;Klassen</a></td>
 EOT;
 
-foreach ($class_key as $class) 
-{
-    if ($class != 0) 
-	{
-        $renderedHTML .= <<<EOT
-			<td class="navlink" width="150"><a href="teilnehmerlist_class.php?class=$class">{$class_name[$class]}</a></td>
-EOT;
-    }
+foreach ( $class_key as $class ) {
+	if ($class != 0) {
+		$renderedHTML .= <<<EOT
+					<td class="navlink" width="150"><a href="teilnehmerlist_class.php?class=$class">{$class_name[$class]}</a></td>
+		EOT;
+	}
 }
 $renderedHTML .= <<<EOT
-	<table><tr>
+	<table>
+		<tr>
 EOT;
-$teilnehmerList = new Teilnehmer();
+$teilnehmerList = new Teilnehmer ();
 
-foreach ($class_key as $class)
-{
-	if ($class == 0) continue;
+foreach ( $class_key as $class ) {
+	if ($class == 0)
+		continue;
 
-	$teilnehmerList->load_class_by_wk($class);
-	foreach ($teilnehmerList->list as $teilnehmer) 
-	{
-		if ($teilnehmer['rmactiv'] != 'ja') 	continue;
-
-		$wk = strtoupper($teilnehmer['wk']);
-		$immatrikulation = urlencode($teilnehmer['immatrikulation']);
+	$teilnehmerList->load_class_by_wk ( $class );
+	foreach ( $teilnehmerList->list as $teilnehmer ) {
+		$wk = strtoupper ( $teilnehmer ['wk'] );
+		$immatrikulation = urlencode ( $teilnehmer ['immatrikulation'] );
 
 		$renderedHTML .= <<<EOT
 			<td class="navlink" width="15"><a href="teilnehmer_detail.php?immatrikulation=$immatrikulation">&nbsp;{$wk}&nbsp;</a></td>		
@@ -57,8 +53,18 @@ EOT;
 	}
 }
 $renderedHTML .= <<<EOT
-</tr></table></body></html>
+		</tr>
+	</table>
+</body>
+</html>
 EOT;
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+
+header('Content-Type: text/html; charset=UTF-8');
 
 echo $renderedHTML;
 ?>
