@@ -14,7 +14,7 @@ $showIndex = '';
 
 $nextClassUrl = '';
 if ($class > 0 && $class < count($class_name)) {
-    $nextClassUrl = '?class=' . $class + 1;
+    $nextClassUrl = '?class=' . (string)((int)$class + 1);
 }
 
 if ($class_indexed[$class] == "1") {
