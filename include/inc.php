@@ -88,16 +88,16 @@ $class_indexed = array (
 
 $class_bgcolor = array (
 	"0" => "0"
-	,"1" => "hotpink"
-	,"2" => "hotpink"
-	,"3" => "yellow"
-	,"4" => "cyan"
+	,"1" => "LightSalmon"
+	,"2" => "LightSalmon"
+	,"3" => "Plum"
+	,"4" => "PaleTurquoise"
 	,"5" => "lightblue"
 	,"6" => "lightblue"
-	,"7" => "orange"
+	,"7" => "PaleGreen"
 	,"8" => "blue"
 	,"9" => "red"
-	,"10" => "greenyellow"
+	,"10" => "yellow"
 );
 
  $class_tracking_name = array(

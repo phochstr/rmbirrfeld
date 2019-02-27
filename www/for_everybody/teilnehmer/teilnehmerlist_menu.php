@@ -3,8 +3,6 @@ require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
-header ( 'Content-Type: text/html; charset=UTF-8' );
-
 $renderedHTML = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
@@ -29,7 +27,7 @@ foreach ( $class_key as $class ) {
 	if ($class != 0) {
 		$renderedHTML .= <<<EOT
 					<td class="navlink" width="150"><a href="teilnehmerlist_class.php?class=$class">{$class_name[$class]}</a></td>
-		EOT;
+EOT;
 	}
 }
 $renderedHTML .= <<<EOT
