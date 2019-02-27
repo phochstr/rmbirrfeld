@@ -6,11 +6,10 @@
 
 <table>
 <tr>
-<td class="td_1_c_e"><a class="non" href="http://www.birrfeld.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/logo_red.png" height="25" title="Aero Club Sektion Aargau">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/sfvs.gif" height="25" title="Segelflug Verband Schweiz">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="http://www.birrfeld.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/logo_red.png" height="60" title="Aero Club Sektion Aargau">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
 <td class="td_1_c_e" rowspan=3><a class="non" href="https://www.aeroclub.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/aecs.gif" height="60" title="Aero Club Schweiz">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-
-<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/sfvs.gif" height="55" title="Segelflug Verband Schweiz">&nbsp;</a>&nbsp;</td>
 </tr>
 <tr><td></td>
 </tr>
