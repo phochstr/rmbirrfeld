@@ -59,7 +59,7 @@ require_once("../../../include/inc.php");
 			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kaffi und Gipfeli.
 		</div>
 
-		<div class=rm_h2>Süssigkeiten</div>
+		<div class=rm_h2>S&uuml;ssigkeiten</div>
 		<div class=rm_text>
 			Nuss- und Mandelgipfel, Hausgemachte Kuchen, Torten und Wähen, Eiscreme und vieles mehr.
 		</div>
@@ -69,7 +69,7 @@ require_once("../../../include/inc.php");
 			Würste, Steaks, Poulet-Schenkeli, -fl&uuml;geli und -spiessli, Pommes, sowie Schinken-, Salami und K&auml;sesandwiches und Salat vom Buffet.
 		</div>
 		
-		<div class=rm_h2>Getränke</div>
+		<div class=rm_h2>Getr&auml;nke</div>
 		<div class=rm_text>
 			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
 			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br>
