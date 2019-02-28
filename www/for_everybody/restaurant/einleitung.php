@@ -46,39 +46,39 @@ require_once("../../../include/inc.php");
 		</div>
 		
 		
-		<div class=rm_h2>Öffnungszeiten</div>
+		<div class=rm_h2>&Ouml;ffnungszeiten</div>
 		<div class=rm_text>
-			Die Festwirtschaft ist an den Wettbewerbsdaten von 08:00 bis 23:00 Uhr geöffnet.
+			Die Festwirtschaft ist an den Wettbewerbsdaten von 08:00 bis 23:00 Uhr ge&oml;ffnet.
 		</div>
 
 
 	
 		
-		<div class=rm_h2>Frühstück</div>
+		<div class=rm_h2>Fr&uuml;hst&uuml;ck</div>
 		<div class=rm_text>
-			Ab 08:00 Uhr offerieren wir ein Frühstück oder auch nur Kaffi und Gipfeli.
+			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kaffi und Gipfeli.
 		</div>
 
-		<div class=rm_h2>Süssigkeiten</div>
+		<div class=rm_h2>S&uuml;ssigkeiten</div>
 		<div class=rm_text>
 			Nuss- und Mandelgipfel, Hausgemachte Kuchen, Torten und Wähen, Eiscreme und vieles mehr.
 		</div>
 
 		<div class=rm_h2>Jederzeit</div>
 		<div class=rm_text>
-			Würste, Steaks, Poulet-Schenkeli, -flügeli und -spiessli, Pommes, sowie Schinken-, Salami und Käsesandwiches und Salat vom Buffet.
+			Würste, Steaks, Poulet-Schenkeli, -fl&uuml;geli und -spiessli, Pommes, sowie Schinken-, Salami und K&auml;sesandwiches und Salat vom Buffet.
 		</div>
 		
-		<div class=rm_h2>Getränke</div>
+		<div class=rm_h2>Getr&auml;nke</div>
 		<div class=rm_text>
-			Die üblichen gesüssten und ungesüssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
-			Zapfbier in 0.3- und 0.5-Litergläsern.<br>
+			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
+			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br>
 			Kaffee frisch gemalen.
 		</div>
 		<div class=rm_text>
 			Verschiedene Weiss- und Rotweine. Kein Offenausschank.
 		</div>
-
+<!--	
 		<div class=rm_h2>Die Tagesmenus</div>
 		<table>
 			<tr><td class=th_1>Datum</td><td class=th_1>Mittag</td><td class=th_1>Abend</td></tr>
@@ -87,10 +87,10 @@ require_once("../../../include/inc.php");
 			<tr><td class=th_1>Sa. 18. Mai</td><td class=td_1 colspan=2>tbd</td></tr>
 			<tr><td class=th_1>So. 19. Mai</td><td class=td_1 colspan=2>tbd</td></tr>
 		</table>
-<!--		
+	
 		<div class=rm_h2>Die Bar</div>
 		<div class=rm_text>
-			Ab etwa 20:00 Uhr ist die Bar geöffnet. StudentInnen servieren eigene exotische Kreationen mit und ohne Alkohol.
+			Ab etwa 20:00 Uhr ist die Bar ge&ouml;ffnet. StudentInnen servieren eigene exotische Kreationen mit und ohne Alkohol.
 		</div>
 -->
 	<div class=rm_end></div>
