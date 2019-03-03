@@ -316,21 +316,21 @@ $rm_mail_sender = "noreply@rmbirrfeld.ch";
  * 		 to open the admin pages and log in.
  * 		 Access requires a uid:password line stored in security/.htpasswd 
  */
-$rm_https = ! (empty ( $_SERVER ['HTTPS'] ) || $_SERVER ['HTTPS'] == 'off');
-$rm_port = $_SERVER ['SERVER_PORT'];
+
+// we use automatic redirect to HTTPS for all non-encrypted requests.
+// Therefore, we always add port 443 for all requests.
+
+$rm_protocol = 'https://';
 
 $base = $_SERVER ['DOCUMENT_ROOT'];
-$rm_server_name = $_SERVER ['SERVER_NAME'];
-$rm_web_url = $_SERVER ['SERVER_NAME'] . (($rm_port == '80') ? "" : (":" . $rm_port));
+$rm_web_url = $_SERVER ['SERVER_NAME'] . ":" . $_SERVER ['SERVER_PORT'];
 
 $rm_web_offset = '';
 
 switch ($rm_web_url) { // test domain
 	case 'rmbirrfeld.ch:443' :
-	case 'rmbirrfeld.ch' :
 		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
 	case 'www.rmbirrfeld.ch:443' :
-	case 'www.rmbirrfeld.ch' :
 		{ // "the real thing"
 			$rm_server = 'localhost';
 			$rm_db = 'rmbirrfeld_prod';
@@ -346,10 +346,8 @@ switch ($rm_web_url) { // test domain
 		}
 
 	case 'smbirrfeld.ch:443' :
-	case 'smbirrfeld.ch' :
 		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
 	case 'www.smbirrfeld.ch:443' :
-	case 'www.smbirrfeld.ch' :
 		{ // "the real thing"
 			$rm_server = 'localhost';
 			$rm_db = 'smbirrfeld_prod';
@@ -365,7 +363,6 @@ switch ($rm_web_url) { // test domain
 		}
 
 	case 'rm.hochstrasser.net:443' :
-	case 'rm.hochstrasser.net' :
 		{
 			$rm_server = 'localhost';
 			$rm_db = 'rmbirrfeld_test';
@@ -381,7 +378,6 @@ switch ($rm_web_url) { // test domain
 		}
 
 	case 'sm.hochstrasser.net:443' :
-	case 'sm.hochstrasser.net' :
 		{
 			$rm_server = 'localhost';
 			$rm_db = 'smbirrfeld_test';
@@ -422,7 +418,6 @@ switch ($rm_web_url) { // test domain
 $rm_name_kurz = "RM " . $rm_year;
 $rm_name_lang = "RM Birrfeld " . $rm_year;
 
-$rm_protocol = ($rm_https) ? 'https://' : 'http://';
 $rm_root = $base . $rm_web_offset;
 $base = substr ( $rm_root, 0, strrpos ( $rm_root, "/" ) ); // base is just 1 directory above root.
 $rm_root_url = $rm_protocol . $rm_web_url . $rm_web_offset;
