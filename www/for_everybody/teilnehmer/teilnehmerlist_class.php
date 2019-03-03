@@ -14,7 +14,11 @@ $classIndexed = ($class_indexed[$class] == "1");
 
 $nextClassUrl = '';
 if ($class > 0 && $class < count($class_name)) {
+<<<<<<< HEAD
     $nextClassUrl = '?class=' . (string)( (int) $class + 1);
+=======
+    $nextClassUrl = '?class=' . (string)((int)$class + 1);
+>>>>>>> refs/remotes/origin/develop
 }
 
 $showIndex = $classIndexed ? '': ' (Index)';
