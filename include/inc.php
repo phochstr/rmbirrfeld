@@ -39,7 +39,7 @@ $rm_logo_file_small = 'RM_' . $rm_year . '_Logo_Blank_small.png';
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // zur Zeit unterstützt Soaringspot SSL noch nicht.
-$rm_soaringspot_url = "http://www.soaringspot.com/de/regionale-meisterschaften-2019-birrfeld-" . $rm_year;
+$rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-2019-birrfeld-" . $rm_year;
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
