@@ -26,9 +26,9 @@ require_once("../../../include/inc.php");
 				<th class=td_1><b>Restauration</b><br>Ruedi Bieri</th>
 				<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
 <!--
-				<th class=td_1><b>Küche</b><br>Kathrin Keller </th>
-				<th class=td_1><b>Küche</b><br>Marlen Spatny</th>
-				<th class=td_1><b>Küche</b><br>Katharina Schafroth </th>
+				<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller </th>
+				<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
+				<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
 -->
 			</tr>
 			<tr>
@@ -66,7 +66,7 @@ require_once("../../../include/inc.php");
 
 		<div class=rm_h2>Jederzeit</div>
 		<div class=rm_text>
-			Würste, Steaks, Poulet-Schenkeli, -fl&uuml;geli und -spiessli, Pommes, sowie Schinken-, Salami und K&auml;sesandwiches und Salat vom Buffet.
+			W&uuml;rste, Steaks, Poulet-Schenkeli, -fl&uuml;geli und -spiessli, Pommes, sowie Schinken-, Salami und K&auml;sesandwiches und Salat vom Buffet.
 		</div>
 		
 		<div class=rm_h2>Getr&auml;nke</div>
