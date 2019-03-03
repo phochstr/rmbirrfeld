@@ -50,19 +50,14 @@ EOT;
 				if ($rm_RMSM) {
 					if (preg_match ( '/nur rm/', strtolower ( $teilnehmer ['angaben'] ) )) {
 						$tmp_image = '<img src=' . $rm_icon_url . '/ag.png width="18">';
+						$renderedTable .= <<<EOT
+														<tr>
+															<td class=td_1_c>{$tmp_image}</td>
+EOT;
 					} else {
 						$tmp_image = '<img src=' . $rm_icon_url . '/ch.png width="18">';
 					}
-					$renderedTable .= <<<EOT
-														<tr>
-															<td class=td_1_c>{$tmp_image}</td>
-EOT;
-				} else {
-					$renderedTable .= <<<EOT
-														<tr>
-															<td class=td_1_c>{$tmp_image}</td>
-EOT;
-				}
+				} 
 
 				$renderedTable .= <<<EOT
 														<td class=td_1_c>&nbsp;{$wk}&nbsp;</td>
