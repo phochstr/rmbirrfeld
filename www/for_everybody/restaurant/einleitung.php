@@ -71,13 +71,8 @@ require_once("../../../include/inc.php");
 		
 		<div class=rm_h2>Getr&auml;nke</div>
 		<div class=rm_text>
-<<<<<<< HEAD
 			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
 			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br>
-=======
-			Die üblichen gesüssten und ungesüssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
-			Zapfbier in 0.3- und 0.5-Litergläsern.<br>
->>>>>>> refs/remotes/origin/develop
 			Kaffee frisch gemalen.
 		</div>
 		<div class=rm_text>

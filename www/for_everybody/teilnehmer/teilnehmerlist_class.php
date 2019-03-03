@@ -10,18 +10,18 @@ require_once ("../../../include/functions.php");
 
 // need to rewrite such that Index yes/no comes from DB instead of from hardcoded logic.
 $class = getRequestOrInit('class', '');
-$classIndexed = ($class_indexed[$class] == "1");
+$showIndex = '';
 
 $nextClassUrl = '';
 if ($class > 0 && $class < count($class_name)) {
-<<<<<<< HEAD
-    $nextClassUrl = '?class=' . (string)( (int) $class + 1);
-=======
     $nextClassUrl = '?class=' . (string)((int)$class + 1);
->>>>>>> refs/remotes/origin/develop
 }
 
-$showIndex = $classIndexed ? '': ' (Index)';
+if ($class_indexed[$class] == "1") {
+    $showIndex = ' (Index)';
+}
+
+
 
 $tnlist = new Teilnehmer($class);
 
@@ -39,33 +39,39 @@ foreach ($tnlist->list as $tn) {
             $pilots .= ($tn['pilot3'] == '') ? '' : ("<br>" . $tn['pilot3']);
             $pilots .= ($tn['pilot4'] == '') ? '' : ("<br>" . $tn['pilot4']);
             $pilots .= ($tn['pilot5'] == '') ? '' : ("<br>" . $tn['pilot5']);
+            $indexwert = ' ( ' . $tn['indexwert'] . ')';
+        } else {
+            if ($class == 'gem. 15m') {
+                $indexwert = ' (' . $tn['indexwert'] . ')';
+            } else {
+                if ($class == 'JSM') {
+                    $indexwert = ' (' . $tn['indexwert'] . ')';
+                } else {
+                    $indexwert = '';
+                }
+            }
         }
-        if ($classIndexed) {
-			$indexwert = ' (' . $tn ['indexwert'] . ')';
-		} else {
-			$indexwert = '';
-		}
         
         $renderedTable .= <<<EOT
-				<a href=teilnehmer_detail.php?immatrikulation={$websafe_immatrikulation}>{$name} / {$immatrikulation} / {$tn['flugzeug']} / {$tn['wk']} $indexwert
-					<span>
-						<table class=tn_tbl>
+			<a href=teilnehmer_detail.php?immatrikulation={$websafe_immatrikulation}>{$name} / {$immatrikulation} / {$tn['flugzeug']} / {$tn['wk']} $indexwert
+				<span>
+					<table class=tn_tbl>
 EOT;
         
         if ($class == $rm_TeamClassIndex) {
             $renderedTable .= <<<EOT
-								<tr><td class=th_1>Team</td><td class=td_1>{$teamname}</td></tr>
-								<tr><td class=th_1>Piloten</td><td class=td_1>{$pilots}</td></tr>
+						<tr><td class=th_1>Team</td><td class=td_1>{$teamname}</td></tr>
+						<tr><td class=th_1>Piloten</td><td class=td_1>{$pilots}</td></tr>
 EOT;
         } else {
             $renderedTable .= <<<EOT
-								<tr><td class=th_1>Pilot</td><td class=td_1>{$name}</td></tr>
+						<tr><td class=th_1>Pilot</td><td class=td_1>{$name}</td></tr>
 EOT;
         }
         $renderedTable .= <<<EOT
-							<tr><td class=th_1>Wohnort</td><td class=td_1>{$tn['wohnort']} </td></tr>
-							<tr><td class=th_1>Gruppe</td><td class=td_1>{$tn['gruppe']} </td></tr>
-							<tr><td class=th_1>Flugzeug</td><td class=td_1>{$tn['immatrikulation']} / {$tn['flugzeug']} / {$tn['wk']}</td></tr>
+						<tr><td class=th_1>Wohnort</td><td class=td_1>{$tn['wohnort']} </td></tr>
+						<tr><td class=th_1>Gruppe</td><td class=td_1>{$tn['gruppe']} </td></tr>
+						<tr><td class=th_1>Flugzeug</td><td class=td_1>{$tn['immatrikulation']} / {$tn['flugzeug']} / {$tn['wk']}</td></tr>
 EOT;
         
         for ($i = 1; $i <= 5; $i ++) {
@@ -73,18 +79,19 @@ EOT;
             if ($tn["foto{$idx}"] != "") {
                 $foto = $tn["foto{$idx}"];
                 $renderedTable .= <<<EOT
-									<tr><td class=td_1 colspan=2 align=center><img border=0 src={$rm_tn_photos_url}/{$foto}_midi.jpg></td></tr>
+						<tr><td class=td_1 colspan=2 align=center><img border=0 src={$rm_tn_photos_url}/{$foto}_midi.jpg></td></tr>
 EOT;
             }
         }
         $renderedTable .= <<<EOT
-						</table>
-					</span>
-				</a>
+					</table>
+				</span>
+			</a>
 EOT;
     }
 }
 
+// $renderedTable = encodeToUtf8($renderedTable);
 
 // --------------------------------------------------------------------------------
 // no output above this line....
@@ -164,6 +171,12 @@ tn_tbl {
 				{$renderedTable}
 			</div>
 		</div>
+
+EOT;
+
+//include ('../sponsoren/sponsorenblock.txt');
+
+echo <<<EOT
 	</div>
 </body>
 </html>
