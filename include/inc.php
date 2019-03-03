@@ -39,7 +39,7 @@ $rm_logo_file_small = 'RM_' . $rm_year . '_Logo_Blank_small.png';
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // zur Zeit unterstützt Soaringspot SSL noch nicht.
-$rm_soaringspot_url = "http://www.soaringspot.com/de/regionale-meisterschaften-2019-birrfeld-" . $rm_year;
+$rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-2019-birrfeld-" . $rm_year;
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
@@ -319,6 +319,11 @@ $rm_mail_sender = "noreply@rmbirrfeld.ch";
 $rm_https = ! (empty ( $_SERVER ['HTTPS'] ) || $_SERVER ['HTTPS'] == 'off');
 $rm_port = $_SERVER ['SERVER_PORT'];
 
+// force encrypted connections
+if ($rm_port == '80') {
+	$rm_port = 443;
+}
+
 $base = $_SERVER ['DOCUMENT_ROOT'];
 $rm_server_name = $_SERVER ['SERVER_NAME'];
 $rm_web_url = $_SERVER ['SERVER_NAME'] . (($rm_port == '80') ? "" : (":" . $rm_port));
@@ -327,10 +332,8 @@ $rm_web_offset = '';
 
 switch ($rm_web_url) { // test domain
 	case 'rmbirrfeld.ch:443' :
-	case 'rmbirrfeld.ch' :
 		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
 	case 'www.rmbirrfeld.ch:443' :
-	case 'www.rmbirrfeld.ch' :
 		{ // "the real thing"
 			$rm_server = 'localhost';
 			$rm_db = 'rmbirrfeld_prod';
@@ -346,10 +349,8 @@ switch ($rm_web_url) { // test domain
 		}
 
 	case 'smbirrfeld.ch:443' :
-	case 'smbirrfeld.ch' :
 		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
 	case 'www.smbirrfeld.ch:443' :
-	case 'www.smbirrfeld.ch' :
 		{ // "the real thing"
 			$rm_server = 'localhost';
 			$rm_db = 'smbirrfeld_prod';
@@ -365,7 +366,6 @@ switch ($rm_web_url) { // test domain
 		}
 
 	case 'rm.hochstrasser.net:443' :
-	case 'rm.hochstrasser.net' :
 		{
 			$rm_server = 'localhost';
 			$rm_db = 'rmbirrfeld_test';
@@ -381,7 +381,6 @@ switch ($rm_web_url) { // test domain
 		}
 
 	case 'sm.hochstrasser.net:443' :
-	case 'sm.hochstrasser.net' :
 		{
 			$rm_server = 'localhost';
 			$rm_db = 'smbirrfeld_test';
