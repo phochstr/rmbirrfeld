@@ -44,8 +44,9 @@ $renderedTable = <<<EOT
 EOT;
 echo $renderedTable;
 include '../sponsoren/sponsorenblock.txt';
-?>
-
+echo <<<EOT
 </div>
 </body>
 </html>
+EOT;
+?>
