@@ -113,6 +113,7 @@ AuthType Basic
 </Files>
 EOT;
 createHtaccess('for_admin', $rm_root, $authfilecontents);
+createHtaccess('../ok', $rm_root, $authfilecontents);
 
 $authfilecontents = <<<EOT
 Authname "RM Birrfeld Admin"
