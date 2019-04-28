@@ -232,7 +232,7 @@
 						<th class=td_1>OK Chef<br>Andi Hofer
 						</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/ah6.jpg"
+							href="../../resources/photos/organisation/ah9.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
 								src="../../resources/photos/organisation/ah4.jpg" title="Andi Hofer"
 								height="70px;" border="0" /></a></th>
@@ -290,11 +290,11 @@
 								title="Bruno Guidi" height="70px;" border="0"  /></a>
 						</th>
 
-						<th class=td_1>Flugbetrieb<br>???</th>
+						<th class=td_1>Flugbetrieb<br>Philipp Haueter</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/a.jpg"
+							href="../../resources/photos/organisation/p_haueter_77.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/b.jpg"
+								src="../../resources/photos/organisation/p_haueter.png"
 								title="???" height="70px;" border="0"  /></a>
 						</th>
 

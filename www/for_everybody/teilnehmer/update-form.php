@@ -265,7 +265,7 @@ EOT;
     $form->addTextbox("Handy G:", "mobg", $userDaten['mobg'], array(
         "tooltip" => "Format: +41 12 345 67 89"
     ));
-    $form->addEmail("e-Mail:", "email", $userDaten['email'], array(
+    $form->addTextbox("e-Mail:", "email", $userDaten['email'], array(
         "required" => 1
     ));
     $form->addTextbox("FSB#:", "fsb", $userDaten['fsb'], array(
