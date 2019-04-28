@@ -40,15 +40,9 @@ $renderedTable = <<<EOT
 		</table>
 		<br/><img border="0" src="../../resources/graphics/organisation/hza_map.png" width="500"><br/>
  		</div>
-
-	
+	<div class=rm_end></div>
 EOT;
 echo $renderedTable;
-?>
-
-	<div class=rm_end></div>
-
-<?php
 include '../sponsoren/sponsorenblock.txt';
 ?>
 
