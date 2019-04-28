@@ -23,7 +23,7 @@ $renderedTable = <<<EOT
 		Die alten nationalen Regelungen aus 1971 sind nicht mit EU-Recht vereinbar.
 		<br/><br/>
 		Der EU-Gesetzgeber hat jedoch erkannt, dass Notsituationen entstehen k&ouml;nnen, in denen Luftfahrzeuge infolge eines unvorhergesehenen Ereignisses oder h&ouml;herer Gewalt 
-		zur unplanm&auml;ßigen Landung auf einem zollrechtlich nicht zugelassenen Flugplatz gezwungen sind. Die Zollbeh&ouml;rden sind jedoch &uuml;ber die Landung unverz&uuml;glich zu unterrichten. </b>
+		zur unplanm&auml;ssigen Landung auf einem zollrechtlich nicht zugelassenen Flugplatz gezwungen sind. Die Zollbeh&ouml;rden sind jedoch &uuml;ber die Landung unverz&uuml;glich zu unterrichten. </b>
 		<br/><br/>
 		F&uuml;r uns sind die Hauptzoll&auml;mter Karlsruhe, L&ouml;rrach, Singen und Ulm relevant. Von diesen Stellen haben wir jeweils eine oder mehrer Telefonnummern erhalten.
 		Im Falle einer Aussenladung, kann man entsprechend dem Landeort eine der folgenden Nummern anrufen und die Landung melden:
