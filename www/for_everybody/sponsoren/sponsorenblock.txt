@@ -6,15 +6,36 @@
 
 <table>
 <tr>
-<td class="td_1_c_e"><a class="non" href="http://www.birrfeld.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/logo_red.png" height="25" title="Aero Club Sektion Aargau">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/sfvs.gif" height="25" title="Segelflug Verband Schweiz">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.aeroclub.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/aecs.gif" height="60" title="Aero Club Schweiz">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="http://www.birrfeld.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/logo_red.png" height="60" title="Aero Club Sektion Aargau">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/sfvs.gif" height="50" title="Segelflug Verband Schweiz">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.milvus.aero/" target="_blank"><img src="../../resources/graphics/sponsoren/MILVUS_Logo_Horizontal_Claim_Blue_RGB.png" height="35" border="0" title="MILVUS - Segelflugbekleidung"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 
-<td class="td_1_c_e" rowspan=3><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau">&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="https://www.aeroclub.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/aecs.gif" height="60" title="Aero Club Schweiz">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="https://skysight.io" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/SkySight.jpg" height="75" title="SkySight Soaring Weather">&nbsp;</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 </tr>
-<tr><td></td>
+<tr>
+<td class="td_1_c_e"><a class="non" href="http://www.cellere.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Cellere.jpg" height="65" border="0" title="Cellere Bau AG&#10;Herzogstrasse 41&#10;5001 Aarau"></a></td>
+<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen-magazin.de/" target="_blank"><img src="../../resources/graphics/sponsoren/Segelfliegen-magazin-neu.png" height="55" border="0" title="Segelfliegen - Magazin"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="http://www.hbl.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/HBL.jpg" height="40" title="Hypothkarbank Lenzburg">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="http://igcrankings.fai.org/" target="_blank"><img src="../../resources/graphics/sponsoren/FAI_Gliding145.png" height="60" border="0" title="Pilot World Ranking"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau"></a></td>
+</tr>
+<tr>
+<td class="td_1_c_e"><a class="non" href="https://wernli-fensterbau.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Theo-Wernli.jpg" height="60" border="0" title="Theo Wernli AG | Ihr Spezialist für Fenster &amp; Schreinerei"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="https://www.nab.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/NAB-Logo-klein.PNG" height="65" title="NEUE AARGAUER BANK AG"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="http://www.suedbahngarage.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Wuest_Logo_klein.png" height="70" border="0" title="S&uuml;dbahngarage W&uuml;st AG - Windisch">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="https://www.schilling-ag-birr.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Schilling.jpg" height="70" border="0" title="Schilling AG Birr | Gipser Maler Trockenbau Fassaden Sanierung"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="https://www.alexander-schleicher.de/" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/as.png" height="50" title="Alexander Schleicher Segelflugbau">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
+</tr>
+<tr>
+<td class="td_1_c_e"><a class="non" href="https://www.camo-nt.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/CAMO NT Logo neu.jpg" height="40" border="0" title="CAMO NT GMBH&#10;Schmerlatstrasse 12&#10;8213 Neunkirch"></a></td>
+<td class="td_1_c_e"><a class="non" href="https://www.ltb-peterneukom.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/LTB Schriftzug neu.jpg" height="40" border="0" title="LTB Peter Neukom GmbH&#10;Schmerlatstrasse 12&#10;8213 Neunkirch"></a></td>
+<td class="td_1_c_e"><a class="non" href="https://www.schempp-hirth.com/" target="_blank"><img src="../../resources/graphics/sponsoren/schempp-hirth_logo.png" height="40" border="0" title="Schempp-Hirth"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+<td class="td_1_c_e"><a class="non" href="http://shop.vtec.ch/webshop/Products.aspx" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/VTEC.png" height="60" title="Vtec Electronics">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
+<td class="td_1_c_e"><a class="non" href="https://hans-meyer-ag.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/HansMeyer.jpg" height="70" border="0" title="Hans Meyer AG&#10;Alte Lenzburgerstr.&#10;6;5242 Birr"></a></td>
 </tr>
 </table>
+
 
 
 
@@ -27,7 +48,7 @@
 <a class="non" href="http://www.naviter.com/de/" target="_blank"><img src="../../resources/graphics/sponsoren/naviter_200.png" height="70" border="0" title="Naviter d.o.o.&#10;Planina 3&#10;4000 Kranj&#10;Slowenien&#10;an der RM-Birrfeld im Einsatz!"></a>
 <a class="non" href="http://www.cellere.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Cellere.jpg" height="70" border="0" title="Cellere Bau AG&#10;Herzogstrasse 41&#10;5001 Aarau"></a>
 <a class="non" href="http://startlist.de/home.htm" target="_blank"><img src="../../resources/graphics/sponsoren/SLlogo1.bmp" height="70" border="0" title="Flugdaten-Verwaltungs-&#10;und -Abrechnungsprogramm 'StartListe'&#10;an der RM-Birrfeld kostenlos im Einsatz!"></a>
-<a class="non" href="http://hans-meyer-ag.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/HansMeyer.jpg" height="70" border="0" title="Hans Meyer AG&#10;Lï¿½ttenstrasse 3&#10;5242 Birr"></a>
+<a class="non" href="http://hans-meyer-ag.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/HansMeyer.jpg" height="70" border="0" title="Hans Meyer AG&#10;Alte Lenzburgerstrasse 6&#10;5242 Birr"></a>
 <td class="td_1_c_e"><a class="non" href="http://www.hbl.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/HBL.jpg" height="26" title="Hypothkarbank Lenzburg">&nbsp;</a></td>
 <td class="td_1_c_e"><a class="non" href="https://www.skyguide.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/skyguide.png" height="28" title="Skyguide">&nbsp;</a></td>
 <td class="td_1_c_e"><a class="non" href="http://www.avionitec.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Avionitec.jpg" height="60" title="Avionitec">&nbsp;</a></td>
@@ -41,7 +62,7 @@
 
 
 <!--
-<div class="rm_h1">GÃ¶nner</div><br />
+<div class="rm_h1">Gönner</div><br />
 <a class="non" href="https://www.ottofischer.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/OF-klein.png" height="70" title="Otto Fischer AG&#10;Elektrogrosshandel"></a>
 <a class="non" href="http://www.suedbahngarage.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Wuest_Logo_klein.png" height="70" border="0" title="S&uuml;dbahngarage W&uuml;st AG - Windisch"></a>
 <a class="non" href="http://www.segelfliegen-magazin.de/" target="_blank"><img src="../../resources/graphics/sponsoren/Segelfliegen-magazin-klein.PNG" height="70" border="0" title="Segelfliegen - Magazin"></a>
