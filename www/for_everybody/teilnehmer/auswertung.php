@@ -18,8 +18,8 @@
 			<div class=rm_text align="justify">
 				Das Auslesen des Loggers wird nicht vom Auswertungsteam, sondern von den Piloten ausgef&uuml;hrt.
 				Die IGC-Dateien k&ouml;nnen anschliessend auf der Webseite www.smbirrfeld.ch unter IGC Upload hochgeladen werden.
-				Wer keinen eigenen PC dabei hat, kann die dafür vorgesehenen PC's im Briefingraum benutzen.
-				Wer die Möglichkeit hat, kann die IGC auch per E-Mail an die Auswerung verschicken. Insbesondere bei Landungen fern des Birrfeldes.
+				Wer keinen eigenen PC dabei hat, kann die daf&uuml;r vorgesehenen PC's im Briefingraum benutzen.
+				Wer die M&ouml;glichkeit hat, kann die IGC auch per E-Mail an die Auswerung verschicken. Insbesondere bei Landungen fern des Birrfeldes.
 				<br> <b><font color="#FF0000">Achtung: IGC-Datei nach dem Auslesen auf keinen Fall umbenennen!</font></b>
 			</div>
 
@@ -96,7 +96,7 @@
 
 			<div class=rm_h2>Motorsegler</div>
 			<div class=rm_text align="justify">
-				Ein Logger mit Motorlaufaufzeichnung ist vorgeschrieben. Siehe SM Reglement 5.1.3.4. für Details.
+				Ein Logger mit Motorlaufaufzeichnung ist vorgeschrieben. Siehe SM Reglement 5.1.3.4. f&uuml;r Details.
 			</div>
 
 

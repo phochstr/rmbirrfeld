@@ -552,7 +552,7 @@ class PHPMailer
         if (! self::ValidateAddress($address)) {
             $this->SetError($this->Lang('invalid_address') . ': ' . $address);
             if ($this->exceptions) {
-                throw new phpmailerException($this->Lang('invalid_address') . ': ' . $address);
+                throw new PHPmailerException($this->Lang('invalid_address') . ': ' . $address);
             }
             // echo $this->Lang('invalid_address').': '.$address;
             return false;
@@ -592,7 +592,7 @@ class PHPMailer
         if (! self::ValidateAddress($address)) {
             $this->SetError($this->Lang('invalid_address') . ': ' . $address);
             if ($this->exceptions) {
-                throw new phpmailerException($this->Lang('invalid_address') . ': ' . $address);
+                throw new PHPmailerException($this->Lang('invalid_address') . ': ' . $address);
             }
             // echo $this->Lang('invalid_address').': '.$address;
             return false;
@@ -653,7 +653,7 @@ class PHPMailer
     {
         try {
             if ((count($this->to) + count($this->cc) + count($this->bcc)) < 1) {
-                throw new phpmailerException($this->Lang('provide_address'), self::STOP_CRITICAL);
+                throw new PHPmailerException($this->Lang('provide_address'), self::STOP_CRITICAL);
             }
             
             // Set whether the message is multipart/alternative
@@ -667,7 +667,7 @@ class PHPMailer
             $body = $this->CreateBody();
             
             if (empty($this->Body)) {
-                throw new phpmailerException($this->Lang('empty_message'), self::STOP_CRITICAL);
+                throw new PHPmailerException($this->Lang('empty_message'), self::STOP_CRITICAL);
             }
             
             // digitally sign with DKIM if enabled
@@ -685,7 +685,7 @@ class PHPMailer
                 default:
                     return $this->MailSend($header, $body);
             }
-        } catch (phpmailerException $e) {
+        } catch (PHPmailerException $e) {
             $this->SetError($e->getMessage());
             if ($this->exceptions) {
                 throw $e;
@@ -715,7 +715,7 @@ class PHPMailer
         if ($this->SingleTo === true) {
             foreach ($this->SingleToArray as $key => $val) {
                 if (! @$mail = popen($sendmail, 'w')) {
-                    throw new phpmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
+                    throw new PHPmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
                 }
                 fputs($mail, "To: " . $val . "\n");
                 fputs($mail, $header);
@@ -725,12 +725,12 @@ class PHPMailer
                 $isSent = ($result == 0) ? 1 : 0;
                 $this->doCallback($isSent, $val, $this->cc, $this->bcc, $this->Subject, $body);
                 if ($result != 0) {
-                    throw new phpmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
+                    throw new PHPmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
                 }
             }
         } else {
             if (! @$mail = popen($sendmail, 'w')) {
-                throw new phpmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
+                throw new PHPmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
             }
             fputs($mail, $header);
             fputs($mail, $body);
@@ -739,7 +739,7 @@ class PHPMailer
             $isSent = ($result == 0) ? 1 : 0;
             $this->doCallback($isSent, $this->to, $this->cc, $this->bcc, $this->Subject, $body);
             if ($result != 0) {
-                throw new phpmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
+                throw new PHPmailerException($this->Lang('execute') . $this->Sendmail, self::STOP_CRITICAL);
             }
         }
         return true;
@@ -799,7 +799,7 @@ class PHPMailer
             ini_set('sendmail_from', $old_from);
         }
         if (! $rt) {
-            throw new phpmailerException($this->Lang('instantiate'), self::STOP_CRITICAL);
+            throw new PHPmailerException($this->Lang('instantiate'), self::STOP_CRITICAL);
         }
         return true;
     }
@@ -822,11 +822,11 @@ class PHPMailer
         $bad_rcpt = array();
         
         if (! $this->SmtpConnect()) {
-            throw new phpmailerException($this->Lang('smtp_connect_failed'), self::STOP_CRITICAL);
+            throw new PHPmailerException($this->Lang('smtp_connect_failed'), self::STOP_CRITICAL);
         }
         $smtp_from = ($this->Sender == '') ? $this->From : $this->Sender;
         if (! $this->smtp->Mail($smtp_from)) {
-            throw new phpmailerException($this->Lang('from_failed') . $smtp_from, self::STOP_CRITICAL);
+            throw new PHPmailerException($this->Lang('from_failed') . $smtp_from, self::STOP_CRITICAL);
         }
         
         // Attempt to send attach all recipients
@@ -869,10 +869,10 @@ class PHPMailer
         
         if (count($bad_rcpt) > 0) { // Create error message for any bad addresses
             $badaddresses = implode(', ', $bad_rcpt);
-            throw new phpmailerException($this->Lang('recipients_failed') . $badaddresses);
+            throw new PHPmailerException($this->Lang('recipients_failed') . $badaddresses);
         }
         if (! $this->smtp->Data($header . $body)) {
-            throw new phpmailerException($this->Lang('data_not_accepted'), self::STOP_CRITICAL);
+            throw new PHPmailerException($this->Lang('data_not_accepted'), self::STOP_CRITICAL);
         }
         if ($this->SMTPKeepAlive == true) {
             $this->smtp->Reset();
@@ -921,7 +921,7 @@ class PHPMailer
                     
                     if ($tls) {
                         if (! $this->smtp->StartTLS()) {
-                            throw new phpmailerException($this->Lang('tls'));
+                            throw new PHPmailerException($this->Lang('tls'));
                         }
                         
                         // We must resend HELO after tls negotiation
@@ -931,16 +931,16 @@ class PHPMailer
                     $connection = true;
                     if ($this->SMTPAuth) {
                         if (! $this->smtp->Authenticate($this->Username, $this->Password)) {
-                            throw new phpmailerException($this->Lang('authenticate'));
+                            throw new PHPmailerException($this->Lang('authenticate'));
                         }
                     }
                 }
                 $index ++;
                 if (! $connection) {
-                    throw new phpmailerException($this->Lang('connect_host'));
+                    throw new PHPmailerException($this->Lang('connect_host'));
                 }
             }
-        } catch (phpmailerException $e) {
+        } catch (PHPmailerException $e) {
             $this->smtp->Reset();
             throw $e;
         }
@@ -1394,9 +1394,9 @@ class PHPMailer
                 } else {
                     @unlink($file);
                     @unlink($signed);
-                    throw new phpmailerException($this->Lang("signing") . openssl_error_string());
+                    throw new PHPmailerException($this->Lang("signing") . openssl_error_string());
                 }
-            } catch (phpmailerException $e) {
+            } catch (PHPmailerException $e) {
                 $body = '';
                 if ($this->exceptions) {
                     throw $e;
@@ -1511,7 +1511,7 @@ class PHPMailer
     {
         try {
             if (! @is_file($path)) {
-                throw new phpmailerException($this->Lang('file_access') . $path, self::STOP_CONTINUE);
+                throw new PHPmailerException($this->Lang('file_access') . $path, self::STOP_CONTINUE);
             }
             $filename = basename($path);
             if ($name == '') {
@@ -1528,7 +1528,7 @@ class PHPMailer
                 6 => 'attachment',
                 7 => 0
             );
-        } catch (phpmailerException $e) {
+        } catch (PHPmailerException $e) {
             $this->SetError($e->getMessage());
             if ($this->exceptions) {
                 throw $e;
@@ -1637,7 +1637,7 @@ class PHPMailer
     {
         try {
             if (! is_readable($path)) {
-                throw new phpmailerException($this->Lang('file_open') . $path, self::STOP_CONTINUE);
+                throw new PHPmailerException($this->Lang('file_open') . $path, self::STOP_CONTINUE);
             }
             if (function_exists('get_magic_quotes')) {
 
@@ -1656,7 +1656,7 @@ class PHPMailer
                 set_magic_quotes_runtime($magic_quotes);
             }
             return $file_buffer;
-        } catch (Exception $e) {
+        } catch (PHPmailerException $e) {
             $this->SetError($e->getMessage());
             return '';
         }
@@ -2438,9 +2438,9 @@ class PHPMailer
             if (isset($this->$name)) {
                 $this->$name = $value;
             } else {
-                throw new phpmailerException($this->Lang('variable_set') . $name, self::STOP_CRITICAL);
+                throw new PHPmailerException($this->Lang('variable_set') . $name, self::STOP_CRITICAL);
             }
-        } catch (Exception $e) {
+        } catch (PHPmailerException $e) {
             $this->SetError($e->getMessage());
             if ($e->getCode() == self::STOP_CRITICAL) {
                 return false;
@@ -2621,7 +2621,7 @@ class PHPMailer
     }
 }
 
-class phpmailerException extends Exception
+class PHPmailerException extends Exception
 {
 
     public function errorMessage()

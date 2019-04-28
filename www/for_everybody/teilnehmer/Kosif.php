@@ -114,7 +114,7 @@ function DateAdd(objDate, strInterval, intIncrement) {
 					<tr>
 						<td class="sidebarlink"><a class="link"
 							href="javascript:openKosif(1)">morgen&nbsp;&nbsp;&nbsp;(ab 13 Uhr
-								verfügbar)</A></td>
+								verf&uuml;gbar)</A></td>
 					</tr>
 					<tr>
 						<td class="sidebarlink"><a

@@ -48,7 +48,7 @@ require_once("../../../include/inc.php");
 		
 		<div class=rm_h2>&Ouml;ffnungszeiten</div>
 		<div class=rm_text>
-			Die Festwirtschaft ist an den Wettbewerbsdaten von 08:00 bis 23:00 Uhr ge&oml;ffnet.
+			Die Festwirtschaft ist an den Wettbewerbsdaten von 08:00 bis 23:00 Uhr ge&uoml;ffnet.
 		</div>
 
 

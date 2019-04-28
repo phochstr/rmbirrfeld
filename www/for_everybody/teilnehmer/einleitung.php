@@ -5,7 +5,7 @@ $renderedTable = <<<EOT
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>RM Birrfeld 2019, Informationen für Teilnehmer, Willkommen</title>
+<title>RM Birrfeld 2019, Informationen f&uuml;r Teilnehmer, Willkommen</title>
 </head>
 <body>
 
@@ -15,9 +15,9 @@ $renderedTable = <<<EOT
 		<div class=rm_h2>Willkommen auf dem Birrfeld</div>
 		<div class=rm_text>
 			Die Segelfluggruppe Birrfeld heisst die Piloten und ihre Helfer herzlich willkommen. 
-			Wir wünschen uns einen spannenden Wettbewerb auf hohem sportlichen Niveau mit interessanten und lehrreichen Flügen.</br> 
-			Sicherheit ist unser höchstes Gebot.</br>
-        	Alle Beteiligten sind aufgerufen, uns in diesem Bestreben zu unterstützen.
+			Wir w&uuml;nschen uns einen spannenden Wettbewerb auf hohem sportlichen Niveau mit interessanten und lehrreichen Fl&uuml;gen.</br> 
+			Sicherheit ist unser h&ouml;chstes Gebot.</br>
+        	Alle Beteiligten sind aufgerufen, uns in diesem Bestreben zu unterst&uuml;tzen.
 		</div>
 		<div class=rm_h2>Campieren an der RM</div>
 		<div class=rm_text>
@@ -32,15 +32,15 @@ $renderedTable = <<<EOT
 		</div>
 		<div class=rm_h2>Zufahrt zum Segelflugbereich</div>
 		<div class=rm_text>
-			Bitte beachten, dass die Zufahrt zum Segelflugbereich nur noch auf der westlichen Seite möglich ist. 
+			Bitte beachten, dass die Zufahrt zum Segelflugbereich nur noch auf der westlichen Seite m&ouml;glich ist. 
 		</div>		
-		<div class=rm_h2>Rückholservice</div>
+		<div class=rm_h2>R&uuml;ckholservice</div>
 		<div class=rm_text>
-			Wir bieten einen Rückholservice an. Autoschlüssel beim Infocorner abgeben und bei Bedarf anrufen. 
+			Wir bieten einen R&uuml;ckholservice an. Autoschl&uuml;ssel beim Infocorner abgeben und bei Bedarf anrufen. 
 			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus (siehe unten). Es fallen keine weiteren Kosten an. 
-			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, werden CHF 100.00 zurückerstattet.
+			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, werden CHF 100.00 zur&uuml;ckerstattet.
 			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug ist durch die Teilnehmenden zu stellen und muss in einwandfreiem Zustand sein. 
-			Die Versicherung ist Sache der Teilnehmenden. Der Organisator lehnt jede Haftung für Sch&auml;den im Zusammenhang mit dem Service ab.
+			Die Versicherung ist Sache der Teilnehmenden. Der Organisator lehnt jede Haftung f&uuml;r Sch&auml;den im Zusammenhang mit dem Service ab.
 		</div>	
 		<div class=rm_h2>Pl&auml;ne und Karten</div>
 		<div class="sidebarlink"><b><a	href="../woistwas/uebersicht.php" target="_self">Was Ist Wo&nbsp;</a></b></div>		
@@ -48,15 +48,15 @@ $renderedTable = <<<EOT
 <!-- 
 		<div class=col_block>
 			<table><tr>
-			<td><div class=rm_h2>F&uuml;r&nbsp;das&nbsp;OK</div><div class=rm_text>Thomas Schiesser</div></td>
-			<td><img src="../../resources/photos/organisation/Thomas_Schiesser_middle.jpg" height="175"></td>
+			<td><div class=rm_h2>F&uuml;r&nbsp;das&nbsp;OK</div><div class=rm_text>Andi Hofer</div></td>
+			<td><img src="../../resources/photos/organisation/ah9.jpg" height="175"></td>
 			</tr></table>
 		</div>
 
 		<div class=lst_col_block>
 			<table><tr>
-			<td text-align=top><div class=rm_h2>F&uuml;r&nbsp;die&nbsp;Konkurrenzleitung</div><div class=rm_text>Richard Hächler</div></td>
-			<td><img src="../../resources/photos/organisation/Richard_Haechler_Form_middle.jpg" height="175"></td>
+			<td text-align=top><div class=rm_h2>F&uuml;r&nbsp;die&nbsp;Konkurrenzleitung</div><div class=rm_text>Markus Berner</div></td>
+			<td><img src="../../resources/photos/organisation/mb2.jpg" height="175"></td>
 			</tr></table>
 			</div>
 		</div>

@@ -123,7 +123,7 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $pdf->SetFont('', '', 9);
     $pdf->CellNormal(66, $lh, $teilnehmer['adresse'] . ', ' . $teilnehmer['plz'] . ' ' . $teilnehmer['wohnort'], 1, 0, 'L', 1);
     $pdf->CellNormal(20, $lh, $teilnehmer['sportlizenz'], 1, 0, 'C', 1);
-    $pdf->CellNormalOrBold(($teilnehmer['rueckholen'] != 'ja'), 'nicht rückholen', 'rückholen', 24, $lh, 1, 1, 'C', 1);
+    $pdf->CellNormalOrBold(($teilnehmer['rueckholen'] != 'ja'), 'nicht r&uuml;ckholen', 'r&uuml;ckholen', 24, $lh, 1, 1, 'C', 1);
     
     // Zeile 2
     $pdf->CellNormal(45, $lh, 'p ' . $teilnehmer['telp'], 1, 0, 'C', 1);

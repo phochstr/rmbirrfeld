@@ -44,7 +44,7 @@
 					</tr>
 				</table>
 			</div>
-			<div class=rm_h2>Funkfrequenzen SFR TMA Zürich</div>
+			<div class=rm_h2>Funkfrequenzen SFR TMA Z&uuml;rich</div>
 			<div class=rm_text>
 				<table width="100%">
 					<tr>
@@ -56,7 +56,7 @@
 						<td class=td_1_c>120.875</td>
 					</tr>
 					<tr>
-						<td class=td_1>Hörbereitschaft</td>
+						<td class=td_1>H&ouml;rbereitschaft</td>
 						<td class=td_1_c>122.300</td>
 					</tr>
 				</table>
@@ -98,7 +98,7 @@
 						<td class=td_1_c>128.950</td>
 					</tr>
 					<tr>
-						<td class=td_1>Hörbereitschaft</td>
+						<td class=td_1>H&ouml;rbereitschaft</td>
 						<td class=td_1_c>134.500</td>
 					</tr>
 				</table>

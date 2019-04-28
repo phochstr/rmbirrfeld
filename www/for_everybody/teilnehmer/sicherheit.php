@@ -35,8 +35,8 @@
 			
 			<div class=rm_h2>Sauerstoff</div>
 			<div class=rm_text>
-				Ab dem Birrfeld sind auch Flüge in die Voralpen oder Alpen möglich. Bitte stellt sicher, dass ihr in so einem Fall 
-				eine Sauerstoffanlage zur Verfügung habt. Nur in Einzelfällen oder bei Störungen können wir aushelfen.
+				Ab dem Birrfeld sind auch Fl&uuml;ge in die Voralpen oder Alpen m&ouml;glich. Bitte stellt sicher, dass ihr in so einem Fall 
+				eine Sauerstoffanlage zur Verf&uuml;gung habt. Nur in Einzelf&auml;llen oder bei St&ouml;rungen k&ouml;nnen wir aushelfen.
 			</div>
 			
 			<div class=rm_h2>Spuren hinterlassen</div>
@@ -67,8 +67,8 @@
 			<div class=rm_h2>FLARM ist Pflicht</div>
 			<div class=rm_text>
 				Alle Flugzeuge m&uuml;ssen mit FLARM ausger&uuml;stet sein.
-				Wir möchten aber betonen, dass ein FLARM nur ein Hilfmittel ist und nicht von der Verpflichtung entbindet,
-				den Luftraum mit der der Situation entsprechenden Priorit&auml;t zu überwachen.
+				Wir m&ouml;chten aber betonen, dass ein FLARM nur ein Hilfmittel ist und nicht von der Verpflichtung entbindet,
+				den Luftraum mit der der Situation entsprechenden Priorit&auml;t zu &uuml;berwachen.
 			</div>
 
 			<div class=rm_h2>Verantwortung f&uuml;r die sichere Durchf&uuml;hrung der Fl&uuml;ge</div>
@@ -88,7 +88,7 @@
 			<div class=rm_h2>Pr&uuml;fanlage f&uuml;r Gasturbinen</div>
 			<div class=rm_text>
 				1.5 km SW der Flugplatzmitte befindet sich eine Pr&uuml;fanlage f&uuml;r Gasturbinen.
-				Der Betrieb wird mit einem orangen Drehlicht signalisiert. Es können grosse Turbulenzen auftreten.
+				Der Betrieb wird mit einem orangen Drehlicht signalisiert. Es k&ouml;nnen grosse Turbulenzen auftreten.
 			</div>
 
 			<div class=rm_h2>Motorflugbetrieb</div>

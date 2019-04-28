@@ -95,7 +95,7 @@ foreach ($class_key as $class) {
 									<th class=th_1_c>Bezahlt</th>
 									<th class=th_1_c>Sportlizenz</th>
 									<th class=th_1_c>Nenngeld</th>
-									<th class=th_1_c colspan=2>Rückholen</th>
+									<th class=th_1_c colspan=2>R&uuml;ckholen</th>
 									<th class=th_1_c colspan=2>Camping</th>
 									<th class=th_1_c>Junior</th>
 									
@@ -115,31 +115,23 @@ EOT;
 			if ($teilnehmer['camping'] == 'ja')			$tot_camping++;
 			if ($teilnehmer['rueckholen'] == 'ja')		$tot_rueckholen++;
 			
-			if (preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))
-			{
-				if ($teilnehmer['junior'] == 'ja')
-				{
+			if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) {
+				if ($teilnehmer['junior'] == 'ja') {
 					$nenngeld = 80;
 					if ($teilnehmer['camping'] == 'ja')			$camping = 25;
 					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 50;
-				}
-				else
-				{
+				} else {
 					$nenngeld = 150;
 					if ($teilnehmer['camping'] == 'ja')			$camping = 50;
 					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 100;
 				}
-			}
-			else
-			{
-				if ($teilnehmer['junior']== 'ja')
-				{
+			} else {
+				if ($teilnehmer['junior']== 'ja') {
 					$nenngeld = 125;
 					if ($teilnehmer['camping'] == 'ja')			$camping = 50;
 					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 100;
 				}
-				else
-				{
+				else {
 					$nenngeld = 250;
 					if ($teilnehmer['camping'] == 'ja')			$camping = 100;
 					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 200;
@@ -155,11 +147,11 @@ EOT;
 			$summe_betrag 		+= $betrag;
 			$betrag_str = strtochf($betrag);
 			$tmp_name = $teilnehmer['name'].' '.$teilnehmer['vorname'];
-//			if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) $tmp_name .= ' / nur RM';
-//			if ($teilnehmer['junior'] == 'ja')	 							$tmp_name .= ' / Junior';
 
-			if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) $tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
-			else															$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
+			if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) 
+				$tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
+			else
+				$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
 			
             $commontext = "&login={$teilnehmer['login']}\" onclick=\"return confirm('Hat {$teilnehmer['vorname']} {$teilnehmer['name']} wirklich ";
             $renderedTable .= <<<EOT
@@ -239,10 +231,10 @@ EOT;
             // ------------------------------------------------------------------------------------------------------------
             
             /*
-             * Der folgende Abschnitt stellt die Kontrolle f�r den Bezug von T-Shirts, Kaffetassen oder andere Gegenst�nde dar.
-             * In der Datenbank kann f�r T-Shirts im Feld "gift" jeweils die Gr�sse S, M, L und XL oder �hnlich bei der Anmeldung eingetragen werden.
-             * In diesem Fall werden somit 2 Spalten n�tig: Gr�sse und Kontrollfeld.
-             * Weiter unten ist f�r eine Kafffeetasse nur eine Kolonne n�tig. Dieser Abschnitt ist also einstweilen auskommentiert.
+             * Der folgende Abschnitt stellt die Kontrolle fuer den Bezug von T-Shirts, Kaffetassen oder andere Gegenstaende dar.
+             * In der Datenbank kann fuer T-Shirts im Feld "gift" jeweils die Groesse S, M, L und XL oder aehnlich bei der Anmeldung eingetragen werden.
+             * In diesem Fall werden somit 2 Spalten noetig: Groesse und Kontrollfeld.
+             * Weiter unten ist fuer eine Kafffeetasse nur eine Kolonne noetig. Dieser Abschnitt ist also einstweilen auskommentiert.
              * Bitte bei einem Wechseln also auch nur den einen oder anderen Abschnitt auskommentieren.
              * BITTE NICHTS LOESCHEN!
              */
@@ -263,8 +255,8 @@ EOT;
             // ------------------------------------------------------------------------------------------------------------
             
             /*
-             * Der folgende Abschnitt stellt die Kontrolle f�r den Bezug von Kaffetassen oder anderen Gegenst�nde dar.
-             * In diesem Fall hier f�r Gegenst�nde ohne Gr�ssenauswahl wird also nur eine Spalte ben�tigt: die Kontrollspalte.
+             * Der folgende Abschnitt stellt die Kontrolle fuer den Bezug von Kaffetassen oder anderen Gegenstaende dar.
+             * In diesem Fall hier fuer Gegenstaende ohne Groessenauswahl wird also nur eine Spalte benoetigt: die Kontrollspalte.
              * Bitte bei einem Wechseln also auch nur den einen oder anderen Abschnitt auskommentieren.
              * BITTE NICHTS LOESCHEN!
              */

@@ -140,7 +140,7 @@ if (isset($_POST["aktion"])) {
 			else 
                 if (($_POST['klasse'] != $msgSelect) && ($_POST['rmactiv'] == 'ja')) 
 				{
-                    header("Location: " . $_SERVER['PHP_SELF'] . "?errormsg_0=" . urlencode("Bitte eine Klasse auswählen!"));
+                    header("Location: " . $_SERVER['PHP_SELF'] . "?errormsg_0=" . urlencode("Bitte eine Klasse ausw&auml;hlen!"));
                 } 
 				else 
 				{
@@ -168,7 +168,7 @@ elseif (! isset($_REQUEST["aktion"])) {
 	</head>
 	<body>
 		<div class="rm_h1">Eingabe / Anpassen Deiner Daten f&uuml;r die SM bzw. RM</div>
-		<div class="rm_text">Bitte mach unter "Angaben zu Dir" einen Hinweis, wenn du nur die RM fliegen möchtest!</div>
+		<div class="rm_text">Bitte mach unter "Angaben zu Dir" einen Hinweis, wenn du nur die RM fliegen m&ouml;chtest!</div>
 		<br/>
 		<div id="pfbc_content">
 EOT;
@@ -206,7 +206,7 @@ EOT;
                 // hier liegt das Team-Formular
                 // Verschiedenes
             1, // T-Shirts
-            2, // Campieren, Rückholer
+            2, // Campieren, Rueckholer
             1  // Infos
         )
     ) 
@@ -310,11 +310,11 @@ EOT;
     $form->openFieldset("Flarm");
     $form->addSelect("Flarm eingebaut?", "flarm", $userDaten['flarm'], $auswahl_ja_nein, array(
         "required" => 1,
-        "tooltip" => "Flarm wird für die Suche vermisster Flugzeuge benötig!"
+        "tooltip" => "Flarm wird f&uuml;r die Suche vermisster Flugzeuge ben&ouml;tigt!"
     ));
     $form->addTextbox("Flarm Id:", "FlarmId", $userDaten['FlarmId'], array(
         "required" => 1,
-        "tooltip" => "Flarm Id wird für die Suche vermisster Flugzeuge benötig!"
+        "tooltip" => "Flarm Id wird f&uuml;r die Suche vermisster Flugzeuge ben&ouml;tigt!"
     ));
     $form->closeFieldset();
     
@@ -345,7 +345,6 @@ EOT;
         $team_form->closeFieldset();
         
         // this element links the team into the form.
-        // print $team_form->elementsToString();
         $form->addHTML("<div id=\"team_section\" style=\"display: none;\">" . $team_form->elementsToString() . "</div>");
     }
     

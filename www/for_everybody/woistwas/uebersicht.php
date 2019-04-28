@@ -46,8 +46,8 @@
 				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br>A3 Ausfahrt Lupfig!</td>
 				<td class=rm_h2 align="center">Lageplan Fluggelände</td>
 <!--
-				<td class=rm_h2 align="center">Zu- und Wegfahrt zum Fluggelände und Camping nur von Süden!</td>
-				<td class=rm_h2 align="center">Zugang zur SM City zu fuss vom Fluggelände und Camping oder vom Besucherparkplatz!</td>
+				<td class=rm_h2 align="center">Zu- und Wegfahrt zum Fluggel&auml;nde und Camping nur von S&uuml;den!</td>
+				<td class=rm_h2 align="center">Zugang zur SM City zu Fuss vom Fluggel&auml;nde und Camping oder vom Besucherparkplatz!</td>
 -->
 			</tr>
 

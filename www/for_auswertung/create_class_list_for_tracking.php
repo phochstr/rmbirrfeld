@@ -46,7 +46,7 @@ foreach ( $class_key as $class ) {
 	}
 	fclose ( $handle );
 
-	$message .= "<p>Das File <a href=\"{$rm_web_url}{$file}\">" . $filename . "</a> für Klasse {$classname($class)} wurde erzeugt<br/>";
+	$message .= "<p>Das File <a href=\"{$rm_web_url}{$file}\">" . $filename . "</a> f&uuml;r Klasse {$classname($class)} wurde erzeugt<br/>";
 
 	$newEmail->AddAttachment ( $file, $filename );
 }

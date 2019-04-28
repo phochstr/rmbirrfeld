@@ -32,7 +32,7 @@
 
 					<tr>
 						<th class=td_1><b>OK Pr&auml;sident</b><br>Thomas Schiesser<br>ok@smbirrfeld.ch</th>
-						<th class=td_1><b>Konkurrenzleiter</b><br>Richi Hächler<br>kl@smbirrfeld.ch</th>
+						<th class=td_1><b>Konkurrenzleiter</b><br>Richi H&auml;chler<br>kl@smbirrfeld.ch</th>
 						<th class=td_1><b>Auswertung</b><br>Michi Wegmann</th>
 						<th class=td_1><b>Auswertung</b><br>Remo Marley</th>
 						<th class=td_1><b>Luftraum</b><br>Kurt Oswald<br></th>
@@ -54,9 +54,9 @@
 						<th class=td_1><b>Meteo</b><br>Olivier Liechti</th>
 						<th class=td_1><b>Schlepp</b><br>Bruno Guidi</th>
 						<th class=td_1><b>Flugbetrieb</b><br>Urs Pestalozzi</th>
-						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat Müller </th>
+						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat M&uuml;ller </th>
 						<th class=td_1><b>Meteo-Pilot (Mo-Fr)</b><br>Kurt Oswald </th>
-						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat Lüthi</th>
+						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat L&uuml;thi</th>
 					</tr>
 					<tr>
 						<th class=td_1><img src="../../resources/photos/organisation/Olivier_Liechti_middle.jpg" height="160px" border="0" /></th>
@@ -71,12 +71,12 @@
 					</tr>
 					
 					<tr>
-						<th class=td_1><b>Bauten</b><br>Mark Käppeli</th>
+						<th class=td_1><b>Bauten</b><br>Mark K&auml;ppeli</th>
 						<th class=td_1><b>Sponsoring</b><br>Chris Mayer</th>
 						<th class=td_1><b>Kasse</b><br>Thomas Naegeli</th>
 						<th class=td_1><b>Medien</b><br>Thomas Schiesser</th>
 						<th class=td_1><b>Speaker</b><br>Hugo Meyer</th>
-						<th class=td_1><b>Startliste</b><br>Jörg Muff</th>
+						<th class=td_1><b>Startliste</b><br>J&ouml;rg Muff</th>
 					</tr>
 					<tr>
 						<th class=td_1><img	src="../../resources/photos/organisation/Mark_Kaeppeli_middle.jpg" height="160px" border="0" /></th>
@@ -94,9 +94,9 @@
 						<th class=td_1><b>Restauration</b><br>Paul Keller</th>
 						<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
 						<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
-						<th class=td_1><b>Küche</b><br>Kathrin Keller</th>
-						<th class=td_1><b>Küche</b><br>Marlen Spatny</th>
-						<th class=td_1><b>Küche</b><br>Katharina Schafroth </th>
+						<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller</th>
+						<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
+						<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
 					</tr>
 					<tr>
 						<th class=td_1><img src="../../resources/photos/organisation/pak.jpg" height="160px" border="0" /></th>
@@ -119,7 +119,7 @@
 								src="../../resources/photos/organisation/c_dalmagro_middle.jpg" title= "Clemi"
 								height="70px;" border="0" /></a></th>
 
-						<th class=td_1>Konkurrenzleiter<br>Beat Müller<br>Dani Müller 1</th>
+						<th class=td_1>Konkurrenzleiter<br>Beat M&uuml;ller<br>Dani M&uuml;ller 1</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/d_mueller.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
@@ -143,7 +143,7 @@
 					</tr>
 
 					<tr>
-						<th class=td_1>Küche<br>Pascal Schneider<br />Dani Schoeneck<br />Max Humbel</th>
+						<th class=td_1>K&uuml;che<br>Pascal Schneider<br />Dani Schoeneck<br />Max Humbel</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/p_schneider_2.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
