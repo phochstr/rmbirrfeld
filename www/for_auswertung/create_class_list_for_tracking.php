@@ -2,19 +2,9 @@
 require_once ("../../include/inc.php");
 require_once ("../../include/classes.php");
 require_once ("../../include/functions.php");
-require_once ("../../include/class.phpmailer.php");
 
-// prepare mail with all created files
-$newEmail = new PHPMailer ();
-$newEmail->setFrom ( $rm_mail_sender, $rm_name_lang );
-$newEmail->Subject = "Tracking: Teilnehmer-Dateien wurden erzeugt";
-$newEmail->isHTML ( true ); 
 
-foreach ($mailto_list_tracking as $recipient) {
-	$newEmail->AddAddress ( $recipient );
-}
-
-$message = "<h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";
+$message = "<p/><h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";
 
 $teilnehmerListe = new Teilnehmer ();
 
@@ -41,19 +31,14 @@ foreach ( $class_key as $class ) {
 		$TYPE = $teilnehmer ['flugzeug'];
 		$NAME = $teilnehmer ['vorname'] . " " . $teilnehmer ['name'];
 
-		$line = $ID . "," . $CALL . "," . $CN . "," . $TYPE . " / " . $NAME;
+		$line = $ID . "," . $CALL . "," . $CN . "," . $TYPE . "," . $NAME;
 		fwrite ( $handle, $line . "\n" );
 	}
 	fclose ( $handle );
 
-	$message .= "<p>Das File <a href=\"{$rm_web_url}{$file}\">" . $filename . "</a> f&uuml;r Klasse {$classname($class)} wurde erzeugt<br/>";
+	$message .= "<p>Das File <a href=\"{$rm_tracking_dir_url}/{$filename}\"  target=\"_blank\">" . $filename . "</a> f&uuml;r Klasse {$class_name[$class]} wurde erzeugt<br/>";
 
-	$newEmail->AddAttachment ( $file, $filename );
 }
-
-// now, complete the e-mail message and send the mail.
-$newEmail->Body = $message;
-$newEmail->Send ();
 
 // ------------------------------------------------------------------------------------------------
 // HTML Output starts here
@@ -74,7 +59,6 @@ echo <<<EOT
 </head>
 
 <body>
-	<h1>subject</h1>
 	{$message}
 </body>
 </html>

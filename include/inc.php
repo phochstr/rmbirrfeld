@@ -434,6 +434,7 @@ $rm_igc = $rm_resources . "/igc/" . $rm_year;
 $rm_igc_url = $rm_resources_url . "/igc/" . $rm_year;
 
 $rm_tracking_dir = $rm_root . '/trk' ; // here we store tracking related files - tasks, participants.
+$rm_tracking_dir_url = $rm_root_url . '/trk' ;
 
 $rm_graphics = $rm_resources . "/graphics";
 $rm_graphics_url = $rm_resources_url . "/graphics";
