@@ -32,8 +32,8 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="../for_auswertung/frame.php">IGC Download</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/teilnehmerdaten.php">Teilnehmerdaten</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
-	<div class="sidebarlink"><a href="../for_auswertung/create_class_list_for_tracking.php">Tracking CSV</a></div>
-	
+	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
+	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
 
 EOT;
 if ($rm_use_startliste) 
