@@ -163,7 +163,7 @@ elseif (! isset($_REQUEST["aktion"])) {
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 		<title>Teilnehmerdaten anpassen - RM Birrfeld</title>
-		<meta name="viewport" content="width=device-width; initial-scale=1.0; maximum-scale=1.0; user-scalable=0;"/> 
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/> 
 		<link href="../../css/rm.css" rel="stylesheet" type="text/css"/>
 	</head>
 	<body>
@@ -369,6 +369,8 @@ EOT;
 }
 
 // Funktion, die den Teamklasse-Block ein- und ausblendet.
+if ($rm_TeamClass) {
+	
 echo <<<EOT
 <script type="text/javascript">
     function toggleTeam(klasse) {
@@ -383,6 +385,7 @@ echo <<<EOT
 
 		</div>
 EOT;
+};
 ?>
 		<div class=rm_end></div>
 
