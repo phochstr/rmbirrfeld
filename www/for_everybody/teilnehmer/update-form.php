@@ -168,7 +168,6 @@ elseif (! isset($_REQUEST["aktion"])) {
 	</head>
 	<body>
 		<div class="rm_h1">Eingabe / Anpassen Deiner Daten f&uuml;r die SM bzw. RM</div>
-		<div class="rm_text">Bitte mach unter "Angaben zu Dir" einen Hinweis, wenn du nur die RM fliegen m&ouml;chtest!</div>
 		<br/>
 		<div id="pfbc_content">
 EOT;
