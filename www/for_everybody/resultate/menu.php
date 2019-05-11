@@ -19,7 +19,6 @@ $renderedHTML = <<<EOT
 		<tr>
 			<td class=\"nav\" width=\"100\">Resultate/Aufgaben</td>
 EOT;
-
 if ($rm_RMSM) {
 	$mode = getRequestOrInit('type', 'sm');
 
