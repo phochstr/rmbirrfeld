@@ -27,7 +27,7 @@ $start_year = date("Y", $start_date);
 $start_month = date("n", $start_date);
 $start_day = date("d", $start_date);
 
-$rest = date("z", mktime(0, 0, 0, $start_month, $start_day, $start_year)) - date("z") + 1;
+$rest = date("z", mktime(0, 0, 0, $start_month, $start_day, $start_year)) - date("z");
 if ($rest < 0) $rest += 365;
 
 
