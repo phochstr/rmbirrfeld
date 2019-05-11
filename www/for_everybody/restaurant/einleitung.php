@@ -61,7 +61,7 @@ require_once("../../../include/inc.php");
 
 		<div class=rm_h2>S&uuml;ssigkeiten</div>
 		<div class=rm_text>
-			Nuss- und Mandelgipfel, Hausgemachte Kuchen, Torten und Wähen, Eiscreme und vieles mehr.
+			Nuss- und Mandelgipfel, Hausgemachte Kuchen, Torten und W&auml;hen, Eiscreme und vieles mehr.
 		</div>
 
 		<div class=rm_h2>Jederzeit</div>

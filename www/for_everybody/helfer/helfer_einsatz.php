@@ -144,12 +144,12 @@ function updateEngagementsInDb(&$errMsg)
 									AND wohnort = '{$initialComponents[3]}' AND gruppe = '{$initialComponents[4]}'";
                 
                 if (! DBQuery($delete)) {
-                    $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht löschen:" . DBErrNo() . ": " . DBError() . "<br>";
+                    $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht l&ouml;schen:" . DBErrNo() . ": " . DBError() . "<br>";
                     $retval = FALSE;
                 }
             }
         } else {
-            $errMsg .= "Einsätze können nicht mehr selbst gelöscht werden - wenden Sie sich an den OK-Chef!<br>";
+            $errMsg .= "Eins&auml;tze k&ouml;nnen nicht mehr selbst gel&ouml;scht werden - wenden Sie sich an den OK-Chef!<br>";
         }
     }
     
@@ -174,7 +174,7 @@ function updateEngagementsInDb(&$errMsg)
                         $retval = FALSE;
                     }
                 } else {
-                    $errMsg .= "Konnte zu löschenden Einsatz nicht identifizieren: {$engagement}<br>";
+                    $errMsg .= "Konnte zu l&ouml;schenden Einsatz nicht identifizieren: {$engagement}<br>";
                     $retval = FALSE;
                 }
             }
@@ -507,7 +507,7 @@ switch ($action) {
             $complete = false;
         }
         if ($gruppe == "") {
-            $errMsg .= "Bitte Gruppe auswählen.<br>";
+            $errMsg .= "Bitte Gruppe ausw&auml;hlen.<br>";
             $complete = false;
         }
         

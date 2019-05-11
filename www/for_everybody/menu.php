@@ -48,7 +48,7 @@ $renderedHTML .= <<<EOT
 	<div class="sidebar">Wettbewerb</div>
 	<div class="sidebarlink"><a href="teilnehmer/frame.php?menu=teilnehmerlist_menu.php&main=teilnehmerlist.php">Teilnehmer</a></div>
 	
-    <div class="sidebarlink"><a href="resultate/frame.php">Aufgaben & Resultate</a></div>
+    <div class="sidebarlink"><a href="resultate/frame.php">Aufgaben Resultate</a></div>
     <div class="sidebarlink"><a href="tracking/frame.php">Live Tracking</a></div>
 	<div class="sidebarlink"><a href="igc/igc_upload.php" target="_blank">IGC Upload</a></div>
 	

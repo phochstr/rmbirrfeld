@@ -29,7 +29,7 @@ require_once ("../../../include/inc.php");
 			<div class=rm_text>
 				Bei gutem Wetter werden ab ca. 9:00 die Flugzeuge montiert und aufgestellt. 
 				Das Briefing, an dem die Tagesaufgabe bekannt gegeben wird, findet jeweils um 10:00 statt. 
-				Anschliessend an das Briefing wird der Schleppbetrieb gestartet. Je nach Wetter und Aufgabe können die Abfl&uuml;ge der Piloten beobachtet werden.
+				Anschliessend an das Briefing wird der Schleppbetrieb gestartet. Je nach Wetter und Aufgabe k&ouml;nnen die Abfl&uuml;ge der Piloten beobachtet werden.
 				Ziel&uuml;berfl&uuml;ge &uuml;ber dem Flugplatz sind jeweils ab 16:00 zu erwarten.
                 Zudem sind die Positionen der Teilnehmenden im Live Tracking jederzeit sichtbar.</br>
 				Das Live Tracking ist im Briefingraum aufgeschaltet.</div>
