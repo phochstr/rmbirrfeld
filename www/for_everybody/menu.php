@@ -26,8 +26,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=teilnehmer/anmeld-start.php">Piloten</a></div>
 EOT;
 
-if ($rm_use_helfer)
-{
+if ($rm_use_helfer) {
 	$renderedHTML .= <<<EOT
     <div class="sidebarlink"><a href="frame.php?menu=helfer/menu.html&main=helfer/einsatzplan_sm.php">Helfer</a></div>
 EOT;
