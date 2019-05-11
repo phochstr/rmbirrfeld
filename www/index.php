@@ -13,7 +13,7 @@
 </head>
 <frameset cols="125,*" framespacing="2" border="0" frameborder="no"
 	bordercolor="#ffffff">
-	<frame name="menu" noresize src="for_everybody/menu_sm.php" marginwidth="2" marginheight="2" scrolling="auto" />
+	<frame name="menu" noresize src="for_everybody/menu.php" marginwidth="2" marginheight="2" scrolling="auto" />
 	<frame name="start" src="for_everybody/start/frame.php" marginwidth="2" marginheight="2" scrolling="auto" />
 	<noframes></noframes>
 </frameset>

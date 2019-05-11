@@ -19,7 +19,6 @@ $renderedHTML = <<<EOT
 		<tr>
 			<td class=\"nav\" width=\"100\">Resultate/Aufgaben</td>
 EOT;
-
 if ($rm_RMSM) {
 	$mode = getRequestOrInit('type', 'sm');
 
@@ -28,14 +27,8 @@ if ($rm_RMSM) {
 			<td class=navlink width=\"100\"><a href=\"frame.php?type=rm\" target=\"_parent\">RM</a></td>
 EOT;
 	
-} else {
-	$mode = getRequestOrInit('type', 'rm');
-
-	$renderedHTML .= <<<EOT
-			<td class=navlink width=\"100\"><a href=\"frame.php?type=rm\" target=\"_parent\">RM</a></td>
-EOT;
+} 
 	
-}
 $renderedHTML .= <<<EOT
 		</tr>
 	</table>
