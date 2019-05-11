@@ -17,7 +17,7 @@ $renderedHTML = <<<EOT
 <body class=menu_body>
 	<table border="0">
 		<tr>
-			<td class=\"nav\" width=\"100\">Resultate/Aufgaben</td>
+			<td class=\"nav\" width=\"200\">Aufgaben & Resultate</td>
 EOT;
 if ($rm_RMSM) {
 	$mode = getRequestOrInit('type', 'sm');
