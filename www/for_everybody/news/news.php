@@ -22,7 +22,12 @@ $this_year = date("Y", $int_date);
 $this_month = date("n", $int_date);
 $today2 = date("j", $int_date).". ".$monate[$this_month-1]." ".$this_year;
 
-$rest = date("z", mktime(0, 0, 0, 6, 16, 2018)) - date("z") + 1;
+$start_date = strtotime($rm_dates[0]);
+$start_year = date("Y", $start_date);
+$start_month = date("n", $start_date);
+$start_day = date("d", $start_date);
+
+$rest = date("z", mktime(0, 0, 0, $start_month, $start_day, $start_year)) - date("z") + 1;
 if ($rest < 0) $rest += 365;
 
 
