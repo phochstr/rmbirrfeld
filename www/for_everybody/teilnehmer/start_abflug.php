@@ -77,7 +77,7 @@
 						<td class=td_1_c>119.175</td>
 					</tr>
 					<tr>
-						<td class=td_1>Hörbereitschaft</td>
+						<td class=td_1>H&ouml;rbereitschaft</td>
 						<td class=td_1_c>125.025</td>
 					</tr>
 				</table>
@@ -131,7 +131,7 @@
 			<div class=rm_h2>Klinkr&auml;ume</div>
 			<div class=rm_text>
 				In der Regel wird an den Chestenberg geschleppt. In Ausnahmef&auml;llen wird an die Gisliflue geschleppt.
-				Klinkh&ouml;he gemäss Aufgabenblatt.
+				Klinkh&ouml;he gem&auml;ss Aufgabenblatt.
 			</div>
 
 			<div class=rm_h2>Alternative Klinkr&auml;ume</div>

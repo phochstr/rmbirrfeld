@@ -96,7 +96,7 @@ if ( $einsatz_gebiet['activ'] == 1)
 $renderedTable .= <<<EOT
 
 					<tr>
-						<th class=th_1>Eröffnungsfeier</th>
+						<th class=th_1>Er&ouml;ffnungsfeier</th>
 						<th class=th_1 valign=top colspan=2>{$schichtzeiten_eroeffnung[1]}</th>
 					</tr>
 

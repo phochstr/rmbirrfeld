@@ -83,9 +83,9 @@ if ($isVorbereitung)
 	$left = $total_einsaetze - $total_meldungen;
 	if ($rm_use_helfer) 
 	{
-		if 		($left < 1)			$miss = "| Es sind alle Helfereinsätze besetzt! Danke!";
+		if 		($left < 1)			$miss = "| Es sind alle Helfereins&auml;tze besetzt! Danke!";
 		elseif 	($left < 2)			$miss = "| Es ist noch 1 Helfereinsatz offen.";
-		else						$miss = "| Es sind noch {$left} Helfereinsätze offen.";
+		else						$miss = "| Es sind noch {$left} Helfereins&auml;tze offen.";
 	} else {
 		$miss = '';
 	}
