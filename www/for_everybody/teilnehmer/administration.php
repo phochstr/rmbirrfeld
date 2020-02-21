@@ -21,22 +21,22 @@ $renderedTable = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Er&ouml;ffnungsbriefing</th>
-						<td class=td_1>Samstag, 11. Mai 2019</td>
+						<td class=td_1>Freitag, 29. Mai ${$rm_year}</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
 						<th class=th_1>T&auml;gliches Briefing</th>
-						<td class=td_1>ab 12. Mai 2019</td>
+						<td class=td_1>ab 30. Mai ${$rm_year}</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
 					<tr>
 						<th class=th_1>Wettbewerbstage RM</th>
-						<td class=td_1>11.-12. und 18.-19. Mai 2019</td>
+						<td class=td_1>${$rm_datum}</td>
 						<td class=td_1_r></td>
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>19. Mai 2019</td>
+						<td class=td_1>1. Juni ${$rm_year}</td>
 						<td class=td_1_r>ca. 20:00</td>
 					</tr>
 				</table>
@@ -46,13 +46,14 @@ $renderedTable = <<<EOT
 			<div class=rm_text>
 				<table>
 						<th class=th_1></th>
-						<td class=td_1_r>&Uuml;berweisung (08.05.2019)</td>
+						<td class=td_1_r>&Uuml;berweisung (bis 26. Mai 2020)</td>
 						<td class=td_1_r>*Barzahlung</td>
 					<tr>
 						<th class=th_1>Nenngeld RM</th>
 						<td class=td_1_r>CHF 120.-</td>
 						<td class=td_1_r>CHF 140.-</td>
 					</tr>
+<!--
 					<tr>
 						<th class=th_1>Nenngeld Junioren</th>
 						<td class=td_1_r>CHF 100.-</td>
@@ -63,6 +64,7 @@ $renderedTable = <<<EOT
 						<td class=td_1_r>CHF 200.00</td>
 						<td class=td_1_r>CHF 220.00</td>
 					</tr>
+-->
 					<tr>
 					</tr>
 				</table>
@@ -103,7 +105,7 @@ EOT;
 				</b>
 			</div>
 			<div class=rm_text>
-				PC-Konto: <b>80-25071-6, Vermerk RM{$rm_year}</b>
+				PC-Konto: <b>80-25071-6, Vermerk RM{$rm_year} sowie Name &amp; WKZ</b>
 			</div>
 			<div class=rm_text>
 				IBAN: <b>CH33 0900 0000 8002 5071 6</b>

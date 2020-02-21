@@ -110,51 +110,51 @@
 					</tr>
 -->					
 
-<!-- AFG
+<!-- AFG -->
 					<tr>
-						<th class=td_1>OK Pr&auml;sident<br>Clemente Dal Magro</th>
+						<th class=td_1>OK Pr&auml;sident<br>Pascal Schneider</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/c_dalmagro.jpg"
+							href="../../resources/photos/organisation/p_schneider_2.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/c_dalmagro_middle.jpg" title= "Clemi"
+								src="../../resources/photos/organisation/p_schneider_2_middle.jpg" title= "Pascal"
 								height="70px;" border="0" /></a></th>
 
-						<th class=td_1>Konkurrenzleiter<br>Beat M&uuml;ller<br>Dani M&uuml;ller 1</th>
+						<th class=td_1>Konkurrenzleiter<br>Raphael Zimmermann<br>Michael Geissh&uuml;sler</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/d_mueller.jpg"
+							href="../../resources/photos/organisation/rz.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/BeatMueller_middle.jpg"
+								src="../../resources/photos/organisation/rz.jpg"
 								title="Du?" height="70px;" border="0" /></a>
 						</th>
 
-						<th class=td_1>Meteo<br>Olivier Liechti</th>
+						<th class=td_1>Meteo<br>Olivier Faist</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/o_liechti.jpg"
+							href="../../resources/photos/organisation/o_faist.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/o_liechti_middle.jpg" title="Oli Liechti"
+								src="../../resources/photos/organisation/o_liechti_middle.jpg" title="Oli Faist"
 								height="70px;" border="0" /></a></th>
 
-						<th class=td_1>Auswertung<br>Tobias Gr&auml;mer</th>
+						<th class=td_1>Auswertung<br>Christian Dornes</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/t_graemer_141.jpg"
+							href="../../resources/photos/organisation/c_dornes.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/t_graemer_141_middle.jpg"
+								src="../../resources/photos/organisation/c_dornes.jpg"
 								title="Beat" height="70px;" border="0" /></a>					
 					</tr>
 
 					<tr>
-						<th class=td_1>K&uuml;che<br>Pascal Schneider<br />Dani Schoeneck<br />Max Humbel</th>
+						<th class=td_1>K&uuml;che<br>Pascal Schneider</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/p_schneider_2.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/p_schneider_2_middle.jpg" title="Pascal, Dani & Max"
+								src="../../resources/photos/organisation/p_schneider_2_middle.jpg" title="Pascal"
 								height="70px;" border="0" /></a></th>
 
-						<th class=td_1>Luftraumchef<br>Raphael Zimmermann</th>
+						<th class=td_1>Luftraumchef<br>Roger Walt</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/nopic.jpg"
+							href="../../resources/photos/organisation/r_walt.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/rz.jpg"
+								src="../../resources/photos/organisation/r_walt_middle.jpg"
 								title="Raphi Zimmermann" height="70px;" border="0" /></a>
 						</th>
 						
@@ -225,9 +225,9 @@
 
 
 					</tr>
--->				
+			
 <!-- SFB
--->
+
 					<tr>
 						<th class=td_1>OK Chef<br>Andi Hofer
 						</th>
@@ -356,7 +356,7 @@
 
 					</tr>
 
-
+-->
 
 				</table>
 			</div>				

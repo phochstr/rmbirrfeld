@@ -9,18 +9,18 @@
 
 // Austragungsjahr
 // TODO: möglichst grosse Teile der Konfiguration in die DB verlegen
-$rm_year = "2019";
+$rm_year = '2020';
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String
-$rm_datum = "11./12. und 18./19.Mai " . $rm_year;
+$rm_datum = '29.Mai - 1. Juni ' . $rm_year;
 
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
 $rm_dates = array (
-		$rm_year . "-05-11",
-		$rm_year . "-05-12",
-		$rm_year . "-05-18",
-		$rm_year . "-05-19"
+		$rm_year . '-05-29',
+		$rm_year . '-05-30',
+		$rm_year . '-05-31',
+		$rm_year . '-06-01'
 );
 
 //
@@ -34,18 +34,18 @@ $rm_use_startliste = FALSE;
 // Verwendung der Helfer-Verwaltung - wenn nein, so werden alle entsprechenden Links und Seiten eingebaut, sonst fehlen sie.
 $rm_use_helfer = false;
 
-$rm_logo_file = 'RM_' . $rm_year . '_Logo_Blank.jpg';
-$rm_logo_file_small = 'RM_' . $rm_year . '_Logo_Blank_small.png';
+$rm_logo_file = 'RM_' . $rm_year . '_Logo.svg';
+$rm_logo_file_small = 'RM_' . $rm_year . '_Logo.svg';
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // zur Zeit unterstützt Soaringspot SSL noch nicht.
-$rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-2019-birrfeld-" . $rm_year;
+$rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
 
-// $rm_ausrichter = "AFG";
-$rm_ausrichter = "SFB";
+$rm_ausrichter = "AFG";
+// $rm_ausrichter = "SFB";
 // $rm_ausrichter = "Lenzburg";
 
 $msgSelect = "Bitte w&auml;hle aus...";
@@ -54,13 +54,13 @@ $msgSelect = "Bitte w&auml;hle aus...";
 // nicht verwendete Klassen bitte nur auskommentieren! 
 $class_name = array (
 	  "0" => $msgSelect
-//	, "1" => "Offene"
+	, "1" => "Offene"
 	, "2" => "mixed Offene"
-//	, "3" => "20m-Doppelsitzer"
-//	, "4" => "18m"
-//	, "5" => "15m"
+	, "3" => "20m-Doppelsitzer"
+	, "4" => "18m"
+	, "5" => "15m"
 	, "6" => "mixed 15m"
-//	, "7" => "Standard"
+	, "7" => "Standard"
 //	, "8" => "Team"
 //	, "9" => "Club"
 //	,"10" => "JSM"
@@ -72,6 +72,7 @@ $rm_TeamClassIndex = 8;
 // Doppelwettbewerb (RM/SM) oder nur ein Wettbewerb (RM oder SM)?
 $rm_RMSM = false;
 
+// ist eine Klasse indiziert oder nicht?
 $class_indexed = array (
 	"0" => "0"
 	,"1" => "1"
@@ -129,50 +130,39 @@ switch ($rm_ausrichter) {
 	case "AFG" :
 		// AFG - Mailers
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-		$mailto_list = 'peter.hochstrasser@gmx.net, clemente.dalmagro@acm.org';
+		$mailto_list = 'peter.hochstrasser@gmx.net, ziraphae@gmail.com,';
 		
 		// recipients of participant CSV files for tracking
 		$mailto_list_tracking = array(
 				'0' => 'peter.hochstrasser@gmx.net'
-				,'1' => 'peter@hochstrasser.net'
+				,'1' => 'ziraphae@gmail.com'
+		        ,'2' => 'michael.geisshuesler@gmail.com'
 		);
 		
 		// members of organisation comittee.
 		$mailto_list_ok =         'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
-		$mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
-		$mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
-		$mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
-		$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
 		$mailto_list_ok .= ', ' . 'pascal.schneider@hotmail.com'; // Pascal Schneider
-		$mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
-		$mailto_list_ok .= ', ' . 'max.humbel@hispeed.ch'; // Max Humbel
-		$mailto_list_ok .= ', ' . 'sfschlepp@swissonline.ch'; // Guido Pellicioli / Schleppchef
-		$mailto_list_ok .= ', ' . 'u_pzi@bluewin.ch'; // Urs Pestalozzi
+		$mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
+		$mailto_list_ok .= ', ' . 'michael.geisshuesler@gmail.com'; // Michael Geisshüsler
+		$mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
+		$mailto_list_ok .= ', ' . 'christian.dornes@gmail.com'; // Christian Dornes
+		$mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
+		$mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Alex Zwahlen
+		//$mailto_list_ok .= ', ' . ''; //
+		//$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
+		//$mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
+		//$mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
+		//$mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
+		//$mailto_list_ok .= ', ' . 'max.humbel@hispeed.ch'; // Max Humbel
+		//$mailto_list_ok .= ', ' . 'sfschlepp@swissonline.ch'; // Guido Pellicioli / Schleppchef
+		//$mailto_list_ok .= ', ' . 'u_pzi@bluewin.ch'; // Urs Pestalozzi
 
 		/*
 		 * Template, for extending the list above
 		 * $mailto_list_ok .= ', ' . ''; //
 		 */
 		// recipient list of test news etc.
-		$mailto_list_test = 'peter.hochstrasser@gmx.net, clemente.dalmagro@acm.org';
-
-		// AFG - SMS Empfaenger Bitte inaktive Gruppenlisten nicht loeschen, sondern nur auskommentieren mit /* ... */ oder //
-		$smsto_list_ok = '+41794133023@sms.ecall.ch'; // Peter Hochstrasser
-		$smsto_list_ok .= ', +41796613515@sms.ecall.ch'; // Clemente dal Magro
-		$smsto_list_ok .= ', +41797899486@sms.ecall.ch'; // Olivier Liechti
-		$smsto_list_ok .= ', +41796207882@sms.ecall.ch'; // Raphael Zimmermann
-		$smsto_list_ok .= ', +41797289210@sms.ecall.ch'; // Tobias Grämer
-		$smsto_list_ok .= ', +41798258263@sms.ecall.ch'; // Pascal Schneider
-		$smsto_list_ok .= ', +41794264675@sms.ecall.ch'; // Daniel Schoeneck
-		$smsto_list_ok .= ', +41794318145@sms.ecall.ch'; // Max Humbel
-		$smsto_list_ok .= ', +41792902936@sms.ecall.ch'; // Bruno Guidi / Schleppchef
-		$smsto_list_ok .= ', +41795419881@sms.ecall.ch'; // Urs Pestalozzi
-
-		/*
-		 * template for extending list above
-		 * $smsto_list_ok .= ', +41@sms.ecall.ch'; //
-		 */
-		$smsto_list_test = '+41794133023@sms.ecall.ch';
+		$mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
 
 		break;
 
@@ -261,31 +251,6 @@ switch ($rm_ausrichter) {
 
 		$mailto_list_test = 'rihaechler@bluewin.ch';
 
-		/* SGL - SMS Empfaenger Bitte inaktive Gruppenlisten nicht loeschen, sondern nur auskommentieren mit /* ... */
-		$smsto_list_ok = ' +41794816729@sms.ecall.ch'; // Thomas Schiesser
-		$smsto_list_ok .= ',+41797867731@sms.ecall.ch'; // Richi Hächler
-		$smsto_list_ok .= ',+41797899486@sms.ecall.ch'; // Olivier Lichti
-		$smsto_list_ok .= ',+41792333052@sms.ecall.ch'; // Michi Wegmann
-		$smsto_list_ok .= ',+41793707131@sms.ecall.ch'; // Remo Marley
-		$smsto_list_ok .= ',+41793400781@sms.ecall.ch'; // Kurt Oswald
-		$smsto_list_ok .= ',+41788005089@sms.ecall.ch'; // Markus Romer
-		$smsto_list_ok .= ',+41792902936@sms.ecall.ch'; // Bruno Guidi
-		$smsto_list_ok .= ',+41787317422@sms.ecall.ch'; // Jörg Muff
-		$smsto_list_ok .= ',+41792448420@sms.ecall.ch'; // Chris Mayer
-		$smsto_list_ok .= ',+41794681984@sms.ecall.ch'; // Thomas Naegeli
-		$smsto_list_ok .= ',+41796790438@sms.ecall.ch'; // Mark Käppeli
-		$smsto_list_ok .= ',+41794018219@sms.ecall.ch'; // Marcel Panholzer
-		$smsto_list_ok .= ',+41794369271@sms.ecall.ch'; // Paul Keller
-		$smsto_list_ok .= ',+41792000130@sms.ecall.ch'; // Walter Spatny
-		$smsto_list_ok .= ',+41795015760@sms.ecall.ch'; // Ernst Kneuss
-		$smsto_list_ok .= ',+41792358673@sms.ecall.ch'; // Katrin Keller
-		$smsto_list_ok .= ',+41797414308@sms.ecall.ch'; // Katharina Schafroth
-		$smsto_list_ok .= ',+41787317422@sms.ecall.ch'; // Jörg Muff
-// 		$smsto_list_ok .= ',+41793268485@sms.ecall.ch'; // Patrick Meyer
-// 		$smsto_list_ok .= ',+41793262605@sms.ecall.ch'; // Ruedi Gautschi
-// 		$smsto_list_ok .= ',+41794356518@sms.ecall.ch'; // Roland Rebmann
-
-		$smsto_list_test = '+41797867731@sms.ecall.ch'; // Richi Hächler
 
 		break;
 }
