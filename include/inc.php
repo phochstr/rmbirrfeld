@@ -9,7 +9,7 @@
 
 // Austragungsjahr
 // TODO: möglichst grosse Teile der Konfiguration in die DB verlegen
-$rm_year = '2020';
+$rm_year = date('Y');
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String

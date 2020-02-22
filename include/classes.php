@@ -38,7 +38,7 @@ class smses
         global $rm_tbl_smses;
         $timestamp = date("Y-m-d H:i:s");
         $statement = "INSERT INTO " . $rm_tbl_smses . " (subject, message,  timestamp) VALUES ('{$subject}', '{$message}', '{$timestamp}')";
-        $result = DBQuery($statement);
+        DBQuery($statement);
     }
 }
 
@@ -61,143 +61,8 @@ class rm
     }
 }
 
-class performance
-{
-
-    function al_dates()
-    {
-        global $rm_tbl_prelres;
-        $table = array();
-        $result = DBQuery("SELECT DISTINCT datum FROM $rm_tbl_prelres ORDER BY datum");
-        if ($result) {
-            $row = DBFetchAssoc($result);
-            while ($row) {
-                array_push($table, $row);
-                $row = DBFetchAssoc($result);
-            }
-        }
-        reset($table);
-        return $table;
-    }
-
-    function al($datum)
-    {
-        global $rm_tbl_teilnehmer;
-        global $rm_tbl_prelres;
-        $table = array();
-        $result = DBQuery("SELECT r.wk, t.name, t.vorname, r.abflug, r.ziel, r.strecke, r.al, t.indexwert, r.lat, r.lng, r.ort, t.klasse, t.foto
-						FROM $rm_tbl_teilnehmer t, $rm_tbl_prelres r WHERE r.wk=t.wk AND r.datum='{$datum}' AND r.lat > 0 AND r.lng > 0 AND t.rmactiv = 'ja'");
-        if ($result) {
-            $row = DBFetchAssoc($result);
-            while ($row) {
-                array_push($table, $row);
-                $row = DBFetchAssoc($result);
-            }
-        }
-        return $table;
-    }
-
-    function flying($datum)
-    {
-        global $rm_tbl_teilnehmer;
-        global $rm_tbl_prelres;
-        $table = array();
-        $result = DBQuery("SELECT r.wk, t.name, t.vorname, r.abflug, r.ziel, r.strecke, r.al, t.indexwert, r.lat, r.lng, r.ort, t.klasse, t.foto
-						FROM $rm_tbl_teilnehmer t, $rm_tbl_prelres r
-						WHERE r.wk=t.wk AND r.datum='{$datum}' AND r.ziel is null AND r.lat = 0 AND r.lng = 0 AND t.rmactiv = 'ja'");
-        if ($result) {
-            $row = DBFetchAssoc($result);
-            while ($row) {
-                array_push($table, $row);
-                $row = DBFetchAssoc($result);
-            }
-        }
-        return $table;
-    }
-
-    function homers($datum)
-    {
-        global $rm_tbl_teilnehmer;
-        global $rm_tbl_prelres;
-        $table = array();
-        $result = DBQuery("SELECT r.wk, t.name, t.vorname, r.abflug, r.ziel, r.strecke, r.al, t.indexwert, r.lat, r.lng, r.ort, t.klasse, t.foto
-						FROM $rm_tbl_teilnehmer t, $rm_tbl_prelres r WHERE r.wk=t.wk AND r.datum='{$datum}' AND r.ziel != '' AND t.rmactiv = 'ja'");
-        if ($result) {
-            $row = DBFetchAssoc($result);
-            while ($row) {
-                array_push($table, $row);
-                $row = DBFetchAssoc($result);
-            }
-        }
-        return $table;
-    }
-
-    function results($datum, $class)
-    {
-        global $rm_tbl_teilnehmer;
-        global $rm_tbl_prelres;
-        $indexed = ($class_indexed[$class] == "1");
-        $table = array();
-        $result = DBQuery("SELECT r.wk, t.name, t.vorname, r.abflug, r.ziel, r.strecke, r.al, t.indexwert, r.lat, r.lng, r.datum, r.ort, t.klasse
-						FROM $rm_tbl_teilnehmer t, $rm_tbl_prelres r
-						WHERE r.wk=t.wk AND r.datum='{$datum}' AND t.klasse = '{$class}' AND t.rmactiv = 'ja' ORDER BY 6 DESC, 4");
-        if ($result) {
-            $row = DBFetchAssoc($result);
-            while ($row) {
-                $temp = array();
-                $temp = $row;
-                $speed = 0;
-                $temp['speed'] = 0;
-                $temp['usedtime'] = 0;
-                
-                if ($temp['al'] == 'on') {
-                    $temp['al'] = $temp['ort'];
-                    $ordervalue = $temp['strecke'];
-                    if ($indexed)
-                        $ordervalue /= $temp['indexwert'];
-                } elseif ($temp['abflug'] != '' && $temp['abflug'] != '00:00:00') {
-                    $int_abflug = strtotime($temp['abflug']);
-                    if ($temp['ziel'] != '' && $temp['ziel'] != '00:00:00') {
-                        $temp['al'] = 'Birrfeld';
-                        $int_ziel = strtotime($temp['ziel']);
-                        $temp['usedtime'] = $int_ziel - $int_abflug;
-                        $speed = number_format(3600 * $temp['strecke'] / $temp['usedtime'], 1);
-                        $ordervalue = $speed * 1000;
-                        if ($indexed)
-                            $ordervalue /= $temp['indexwert'];
-                    } else {
-                        $temp['al'] = 'fliegt noch!';
-                        $int_ziel = strtotime(date("H:i:s"));
-                        $temp['usedtime'] = $int_ziel - $int_abflug;
-                        $speed = number_format(3600 * $temp['strecke'] / $temp['usedtime'], 1);
-                        $ordervalue = $speed * 1000;
-                        if ($temp['usedtime'] > 30)
-                            $speed = "< " . number_format(3600 * $temp['strecke'] / $temp['usedtime'], 1);
-                        if ($indexed)
-                            $ordervalue /= $temp['indexwert'];
-                    }
-                }
-                if ($temp['usedtime'] > 0)
-                    if ($temp['ziel'] != '' && $temp['ziel'] != '00:00:00')
-                        $temp['timestring'] = floor($temp['usedtime'] / 3600) . "h " . substr(1000 + floor(($temp['usedtime'] / 60) % 60), 2, 2) . "m";
-                    else
-                        $temp['timestring'] = "> " . floor($temp['usedtime'] / 3600) . "h " . substr(1000 + floor(($temp['usedtime'] / 60) % 60), 2, 2) . "m";
-                
-                $temp['speed'] = $speed;
-                $temp['order'] = $ordervalue;
-                $temp['indexed'] = $indexed;
-                array_pus($table, $temp);
-                $row = DBFetchAssoc($result);
-            }
-        }
-        $table = qsort_multiarray($table, 'order', 'DESC');
-        return $table;
-    }
-}
-
 class Helfer
 {
-
     function queryResult($query)
     {
         $table = array();
@@ -278,7 +143,7 @@ class Teilnehmer
     public $list;
 
     private $tn_table;
-    
+
     // constructor
     function __construct($class = '')
     {
@@ -372,7 +237,7 @@ class Teilnehmer
             print "<p> error updating database: " . DBErrNo() . ": " . DBError();
         }
     }
-    
+
     // $number = Pilotennummer (Teamklasse)
     function set_foto_by_login($login, $fotoname, $number = '')
     {
@@ -453,7 +318,7 @@ class Teilnehmer
     {
         $this->update_db($login, 'camping', 'nein');
     }
-	
+
     function set_junior_ok_by_login($login)
     {
         $this->update_db($login, 'junior', 'ja');
@@ -535,23 +400,25 @@ class NewsDates
         global $rm_dates;
         global $rm_new_year;
         $rm = new rm();
-        
-        $whereClause = "";
-        if (!is_null($datum)) {
+
+        $whereClause = '';
+        if (! is_null($datum)) {
             if ($datum < $rm_dates[0]) {
                 $whereClause = "WHERE datum >= '{$rm_new_year}' AND datum < '{$rm_dates[0]}'";
             } else {
                 $whereClause = "WHERE datum = '${datum}'";
-        }
+            }
         }
         $this->list = $rm->load_table($rm_tbl_newsDates, $whereClause, "");
     }
 
-    function last() {
+    function last()
+    {
         return array_shift($this->list);
     }
 
-    function numreleased() {
+    function numreleased()
+    {
         $cnt = 0;
         foreach ($this->list as $news) {
             if ($news['released'] == 'on')
@@ -560,20 +427,22 @@ class NewsDates
         return $cnt;
     }
 
-    function isreleased($datum) {
+    function isreleased($datum)
+    {
         global $rm_tbl_newsDates;
-        $table = array();
         $result = DBQuery("SELECT * FROM $rm_tbl_newsDates WHERE datum='{$datum}' AND released = 'on'");
-        
+
         return mysqli_num_rows($result) == 1;
     }
 
-    function lock($datum) {
+    function lock($datum)
+    {
         global $rm_tbl_newsDates;
         DBQuery("UPDATE $rm_tbl_newsDates SET released='off' WHERE datum='{$datum}'");
     }
 
-    function release($datum) {
+    function release($datum)
+    {
         global $rm_tbl_newsDates;
         DBQuery("UPDATE $rm_tbl_newsDates SET released='on' WHERE datum='{$datum}'");
     }
@@ -584,17 +453,19 @@ class NewsItems
 
     var $list;
 
-    function __construct($datum = NULL) {
+    function __construct($datum = NULL)
+    {
         $this->load($datum);
     }
 
-    function load($datum = NULL) {
+    function load($datum = NULL)
+    {
         global $rm_tbl_newsItem;
         global $rm_dates;
         global $rm_new_year;
         $rm = new rm();
         $whereClause = "";
-        if (!is_null($datum)) {
+        if (! is_null($datum)) {
             if ($datum < $rm_dates[0]) {
                 $whereClause = "WHERE datum >= '{$rm_new_year}' AND datum < '{$rm_dates[0]}'";
             } else {
@@ -604,38 +475,41 @@ class NewsItems
         $this->list = $rm->load_table($rm_tbl_newsItem, $whereClause, "ORDER BY datum DESC, zeit DESC");
     }
 
-    function item_by_id($id) {
+    function item_by_id($id)
+    {
         foreach ($this->list as $item) {
             if ($item['id'] == $id)
                 return $item;
         }
     }
 
-    function item_by_date_time($datum, $zeit) {
+    function item_by_date_time($datum, $zeit)
+    {
         foreach ($this->list as $item) {
             if ($item['datum'] == $datum && $item['zeit'] == $zeit)
                 return $item;
         }
     }
 
-    function create_item($datum, $zeit) {
+    function create_item($datum, $zeit)
+    {
         global $rm_tbl_newsItem;
         global $rm_new_year;
-        global $rm_dates;
         // Spezialfall News Vorbereitung: Falls das gelieferte Datum Neujahr ist, so wird der NewsItem am heutigen Datum angelegt.
         if ($datum == "{$rm_new_year}") {
             $datum == date("Y-M-d");
         }
         $statement = "INSERT INTO $rm_tbl_newsItem (datum, zeit, released) VALUES ('{$datum}', '{$zeit}', 'off')";
-        $result = DBQuery($statement);
+        return DBQuery($statement);
     }
 
     // copies item between NewsDates
-    function copy_item($id, $datum) {
+    function copy_item($id, $datum)
+    {
         global $rm_tbl_newsItem;
         global $rm_new_year;
         $item = $this->item_by_id($id);
-        
+
         // Spezialfall News Vorbereitung: Falls das gelieferte Datum Neujahr ist, so wird der NewsItem am heutigen Datum angelegt.
         if ($datum == "{$rm_new_year}") {
             $datum == date("Y-M-d");
@@ -643,12 +517,13 @@ class NewsItems
         $statement = "INSERT INTO {$rm_tbl_newsItem} (datum, zeit, titel, text, released) VALUES ('{$datum}', '{$item['zeit']}', '{$item['titel']}', '{$item['text']}', 'off')";
         $result = DBQuery($statement) or $error = mysqli_error();
         if ($error)
-            return "Dieser Eintrag existiert schon. Bitte vor dem Kopieren l&ouml;schen !";
+            return "Dieser Eintrag existiert schon. Bitte vor dem Kopieren l&ouml;schen!";
         return $result;
     }
 
     // copies item within NewsDate
-    function duplicate_item($id, $zeit) {
+    function duplicate_item($id, $zeit)
+    {
         global $rm_tbl_newsItem;
         $line = $this->item_by_id($id);
         $statement = "INSERT INTO {$rm_tbl_newsItem} (datum, zeit, titel, text, released) VALUES ('{$line['datum']}', '{$zeit}', '{$line['titel']}', '{$line['text']}', 'off')";
@@ -658,12 +533,14 @@ class NewsItems
         return $result;
     }
 
-    function delete_item($id) {
+    function delete_item($id)
+    {
         global $rm_tbl_newsItem;
         DBQuery("DELETE FROM $rm_tbl_newsItem WHERE id=$id");
     }
 
-    function update_item($id, $datum, $zeit, $titel, $text) {
+    function update_item($id, $datum, $zeit, $titel, $text)
+    {
         global $rm_tbl_newsItem;
         global $rm_year;
         // Spezialfall News Vorbereitung: Falls das gelieferte Datum Neujahr ist, so wird der NewsItem am heutigen Datum angelegt.
@@ -674,7 +551,7 @@ class NewsItems
                 $datum = $value[0];
             }
         }
-  //      echo $datum;
+        // echo $datum;
         DBQuery("UPDATE $rm_tbl_newsItem SET datum='{$datum}', zeit='{$zeit}', titel='{$titel}', text='{$text}' WHERE id='{$id}'");
     }
 
@@ -690,10 +567,11 @@ class NewsItems
         DBQuery("UPDATE $rm_tbl_newsItem SET released='on' WHERE id='{$id}'");
     }
 
-    function getLastNewsEntryDate() {
+    function getLastNewsEntryDate()
+    {
         // in order to prevent showing prematurely released future news, this function ALWAYS returns a date less than the current date.
         global $rm_tbl_newsItem;
-//        $result = DBQuery("SELECT MAX(datum) FROM {$rm_tbl_newsItem} WHERE released = 'on' AND datum <= DATE(NOW())");
+        // $result = DBQuery("SELECT MAX(datum) FROM {$rm_tbl_newsItem} WHERE released = 'on' AND datum <= DATE(NOW())");
         $result = DBQuery("SELECT MAX(datum) FROM {$rm_tbl_newsItem} WHERE released = 'on' ");
         if ($result) {
             $value = DBFetchRow($result);
@@ -709,10 +587,13 @@ class IGCFileNameHandler
     private $igcFilename = '';
 
     private $igcfn = '';
+
     // structure containing all parts of the file name
     private $completeYear;
+
     // the guessed real year of the file name. We assume that flights are not older than 10 years.
     private $year;
+
     // file name parts
     private $month;
 
