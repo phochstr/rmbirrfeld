@@ -3,9 +3,6 @@ header('Content-Type: text/html; charset=UTF-8');
 require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
-?>
-
-<?php
 
 $renderedTable = '';
 $newsDates = new NewsDates();
@@ -27,7 +24,6 @@ EOT;
 
 echo <<<EOT
 <html>
-<!--
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 		<style type="text/css">
@@ -37,7 +33,6 @@ echo <<<EOT
 		</style>
 		<base target=news_main>
 	</head>
--->
 	<body class=menu_body>
 {$renderedTable}
 	</body>

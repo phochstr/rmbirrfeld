@@ -2,46 +2,6 @@
 require_once ("inc.php");
 require_once ("dblib.inc.php");
 
-class smses
-{
-
-    var $list;
-
-    function __construct()
-    {
-        $this->load();
-    }
-
-    function load()
-    {
-        global $rm_tbl_smses;
-        $rm = new rm();
-        $this->list = $rm->load_table($rm_tbl_smses, "", "ORDER BY timestamp DESC");
-    }
-
-    function item_by_id($id)
-    {
-        foreach ($this->list as $line) {
-            if ($line['id'] == $id)
-                return $line;
-        }
-    }
-
-    function delete($id)
-    {
-        global $rm_tbl_smses;
-        DBQuery("DELETE FROM " . $rm_tbl_smses . " WHERE id={$id}");
-    }
-
-    function insert($subject, $message)
-    {
-        global $rm_tbl_smses;
-        $timestamp = date("Y-m-d H:i:s");
-        $statement = "INSERT INTO " . $rm_tbl_smses . " (subject, message,  timestamp) VALUES ('{$subject}', '{$message}', '{$timestamp}')";
-        DBQuery($statement);
-    }
-}
-
 class rm
 {
 
@@ -88,10 +48,10 @@ class Helfer
 
     function load_number_of_engagements_per_slot()
     {
-        global $rm_tbl_einsaetze;
         $select = "SELECT gebiet,datum,schicht, COUNT(*) AS anzahl FROM einsaetze WHERE deleted <=> NULL GROUP BY datum, gebiet, schicht";
         $tempTbl = $this->queryResult($select);
         // now create a value associative array instead of column name associative as delivered by MySQL.
+        $retval = array();
         foreach ($tempTbl as $assignment) {
             $retval["{$assignment['gebiet']}"]["{$assignment['datum']}"]["{$assignment['schicht']}"] = $assignment['anzahl'];
         }
@@ -111,7 +71,6 @@ class Helfer
     function load_list()
     {
         global $rm_tbl_einsaetze;
-        $einsatze = array();
         $einsatze_activ = array();
         $einsatze_inactiv = array();
         $select = "SELECT gruppe, name, vorname, wohnort, jahrgang, mail, phone, 'aktiv' as activ, COUNT(schicht) AS einsaetze, created, updated, deleted FROM $rm_tbl_einsaetze WHERE deleted is NULL GROUP BY gruppe, name, vorname, mail, phone ORDER BY gruppe, name, vorname";
@@ -124,7 +83,6 @@ class Helfer
 
     function load_gruppe()
     {
-        $einsatze = array();
         $einsatze_activ = array();
         $einsatze_inactiv = array();
         global $rm_tbl_einsaetze;
