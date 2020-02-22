@@ -34,6 +34,9 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="../for_auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
+	<div class="sidebarlink"><a href="https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9" target="_blank" title="firefox geht nicht">whatsapp beitreten</a></div>
+
+https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9
 
 EOT;
 if ($rm_use_startliste) 

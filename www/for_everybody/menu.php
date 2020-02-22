@@ -52,7 +52,6 @@ $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a href="igc/igc_upload.php" target="_blank">IGC Upload</a></div>
 	
 	<div class="sidebar">Social Media</div>
-	<div class="sidebarlink"><a href="https://chat.whatsapp.com/DCewSJHPtjBBZsrcQEjT9k" target="_blank" title="firefox geht nicht">whatsapp beitreten</a></div>
 	
 EOT;
 
