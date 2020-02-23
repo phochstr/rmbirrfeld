@@ -21,33 +21,27 @@ $renderedTable = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Er&ouml;ffnungsbriefing</th>
-EOT;
-
-$renderedTable .= <<<EOT
-						<td class=td_1>Freitag, 29. Mai ${$rm_year}</td>
-EOT;
-
-$renderedTable .= <<<EOT
+						<td class=td_1>Freitag, 29. Mai {$rm_year}</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
 						<th class=th_1>T&auml;gliches Briefing</th>
-						<td class=td_1>ab 30. Mai ${$rm_year}</td>
+						<td class=td_1>ab 30. Mai {$rm_year}</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
 					<tr>
 						<th class=th_1>Wettbewerbstage RM</th>
-						<td class=td_1>${$rm_datum}</td>
+						<td class=td_1>{$rm_datum}</td>
 						<td class=td_1_r></td>
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>1. Juni ${$rm_year}</td>
+						<td class=td_1>1. Juni {$rm_year}</td>
 						<td class=td_1_r>ca. 20:00</td>
 					</tr>
 				</table>
 			</div>
-
+			
 			<div class=rm_h2>Preise</div>
 			<div class=rm_text>
 				<table>
@@ -56,43 +50,36 @@ $renderedTable .= <<<EOT
 						<td class=td_1_r>Junior</td>
 					<tr>
 						<th class=th_1>Nenngeld RM</th>
-						<td class=td_1_r>CHF ${$rm_nenngeld_senior}.-</td>
-						<td class=td_1_r>CHF ${$rm_nenngeld_junior}.-</td>
+						<td class=td_1_r>CHF {$rm_nenngeld_senior}.-</td>
+						<td class=td_1_r>CHF {$rm_nenngeld_junior}.-</td>
 					</tr>
 					<tr>
 						<th class=th_1>Camping</th>
-						<td class=td_1_r>CHF ${$rm_camping_senior}.-</td>
-						<td class=td_1_r>CHF ${$rm_camping_junior}.-</td>
+						<td class=td_1_r>CHF {$rm_camping_senior}.-</td>
+						<td class=td_1_r>CHF {$rm_camping_junior}.-</td>
 					</tr>
 <!--
 					<tr>
 						<th class=th_1>R&uuml;ckholservice</th>
-						<td class=td_1_r>CHF ${$rm_rueckholen_senior}.-</td>
-						<td class=td_1_r>CHF ${$rm_rueckholen_junior}.-</td>
+						<td class=td_1_r>CHF {$rm_rueckholen_senior}.-</td>
+						<td class=td_1_r>CHF {$rm_rueckholen_junior}.-</td>
 					</tr>
 -->
 					<tr>
 					</tr>
 				</table>
 			</div>
-			<div class=rm_text>
-                Barzahlung: 
-                <ol>
-                    <li>Zuschlag von CHF ${$rm_barzuschlag}.-</li>
-                    <li>Bezahlung vor dem ersten Briefing am Infocorner ab 08:00 Uhr!</li>
-                </ol>
-            </div>
-
 			<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
 			<div class=rm_text>
-				Bitte die Betr&auml;ge f&uuml;r das Nenngeld, Camping und den R&uuml;ckholdienst im Vorfeld &Uuml;berweisen.
-				Die Kosten f&uuml;r Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.
+				Bitte die Betr&auml;ge f&uuml;r das Nenngeld, Camping und den R&uuml;ckholdienst im Vorfeld &Uuml;berweisen.<br />
+                F&uuml;r Barzahlung erheben wir einen Kostenbeitrag von CHF {$rm_barzuschlag}.-
+				Die Kosten f&uuml;r Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.<br />
 				Teilnehmer aus dem Ausland sollen die Betr&auml;ge in Bar mitbringen, da sonst unn&ouml;tige Kosten f&uuml;r die &Uuml;berweisung anfallen.
 			</div>
 			
 EOT;
 switch ($rm_ausrichter) {
-
+    
     case "AFG":
         $renderedTable .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
@@ -107,7 +94,7 @@ switch ($rm_ausrichter) {
 				IBAN: <b>CH33 0900 0000 8002 5071 6</b>
 			</div>
 EOT;
-	   break;			    
+        break;
     case "Lenzburg":
         $renderedTable .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
@@ -138,7 +125,7 @@ EOT;
 				</tr>
 			</table>
 EOT;
-        break;	
+        break;
     case "SFB":
         $renderedTable .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
@@ -157,9 +144,9 @@ EOT;
         break;
         
     default:
-    	echo "<div class=error>Ausrichter nicht korrekt gesetzt in inc.php - nicht gefunden in administration.php</div>";
-    	break;
-    	
+        echo "<div class=error>Ausrichter nicht korrekt gesetzt in inc.php - nicht gefunden in administration.php</div>";
+        break;
+        
 }
 $renderedTable .= <<<EOT
 		</div>
@@ -172,21 +159,21 @@ $renderedTable .= <<<EOT
 				<br/>
 				Das Reglement verlangt, dass Ihr f&uuml;r die Teilnahme eine g&uuml;ltige Sportlizenz besitzt. Folgende Dokumente sind vor dem ersten Briefing beim Infocorner vorzuweisen (ab 08:00):
 			</div>
-			<li class=rm_text>Sportlizenz</li>			
+			<li class=rm_text>Sportlizenz</li>
 			<div class=rm_h2>Reglemente</div>
 			<div class=rm_text>Die RM wird nach den g&uuml;ltigen SM/RM Reglemente des SFVS durchgef&uuml;hrt.
 			Bitte beachten, dass die Reglemente auf 2019 leicht angepasst wurden:
 			</div>
-			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>			
+			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>
 			<div class=rm_h2>Aussenlandem&ouml;glichkeiten</div>
 			<div class=rm_text>Die Teilnehmenden sind gebeten, sich mit den Aussenlandem&ouml;glichkeiten im Wettbewerbsgebiet vertraut zu machen.
-				Wir empfehlen die bekannten Dokumentationen des s&uuml;dlichen und n&ouml;rdlichen Schwarzwaldes sowie der Alpen und Voralpen. 
+				Wir empfehlen die bekannten Dokumentationen des s&uuml;dlichen und n&ouml;rdlichen Schwarzwaldes sowie der Alpen und Voralpen.
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>
 EOT;
 $renderedTable .= <<<EOT
 
-<!--	
+<!--
 		<div class=rm_h2>Die Jury</div>
 		<div class=rm_text>
 		<table width=100%>
