@@ -19,7 +19,9 @@ $renderedHTML = <<<EOT
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="../for_admin/news_admin/news_frame.php">News</a></div>
 	<div class="sidebarlink"><a href="../for_admin/teilnehmer_email.php">Mail &gt; Piloten</a></div>
-	<div class="sidebarlink"><a href="../for_admin/teilnehmer_sms.php">SMS &gt; Teilnehmer</a></div>
+	
+	<div class="sidebar">Social Media</div>
+	<div class="sidebarlink"><a href="https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9" target="_blank" title="firefox geht nicht">whatsapp beitreten</a></div>
 
 	<div class="sidebar">Verwaltung</div>
 	<div class="sidebarlink"><a	href="../for_admin/foto_upload/frame.php?menu=menu.php&main=picture_list.php">Foto Upload</a></div>
@@ -34,9 +36,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="../for_auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
-	<div class="sidebarlink"><a href="https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9" target="_blank" title="firefox geht nicht">whatsapp beitreten</a></div>
 
-https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9
 
 EOT;
 if ($rm_use_startliste) 

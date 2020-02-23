@@ -50,9 +50,7 @@ $renderedHTML .= <<<EOT
     <div class="sidebarlink"><a href="resultate/frame.php">Aufgaben Resultate</a></div>
     <div class="sidebarlink"><a href="tracking/frame.php">Live Tracking</a></div>
 	<div class="sidebarlink"><a href="igc/igc_upload.php" target="_blank">IGC Upload</a></div>
-	
-	<div class="sidebar">Social Media</div>
-	
+		
 EOT;
 
 header('Content-Type: text/html; charset=UTF-8');
