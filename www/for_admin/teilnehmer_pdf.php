@@ -165,7 +165,7 @@ foreach ($teilnehmerliste->list as $teilnehmer)
         if (!$junior &&  $nur_rm) $rueckholen = $rm_rueckholen_senior;
         if (!$junior && !$nur_rm) $rueckholen = $sm_rueckholen_senior;
     }
-    $total = $camping + $rueckholen + $nenngeld + $bar ? $barzuschlag : 0;
+    $total = $camping + $rueckholen + $nenngeld + (($bar) ? $barzuschlag : 0);
     
     // Zeile 1
     $pdf->CellNormal(60, $lh, $teilnehmer['name'] . ' ' . $teilnehmer['vorname'], 1, 0, 'L', 1);
@@ -206,10 +206,7 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $pdf->CellNormalOrRed(!$bar, 'bezahlt >', 'Zahlung offen >', 35, $lh, 1, 0, 'C', 1);
     $pdf->CellNormalOrRed(!$bar, 'Total', 'Barzuschlag', 20, $lh, 1, 0, 'L', 1);
     $pdf->CellNormalOrRed(!$bar, $total, $barzuschlag, 10, $lh, 1, 1, 'R', 1);
-    
-    $pdf->CellNormal(20, $lh, 'Total', 1, 0, 'L', 1);
-    $pdf->CellNormal(10, $lh, $total, 1, 1, 'R', 1);
-    
+        
     // Zeile 5
     $pdf->CellNormal(70, $lh, strtoupper($teilnehmer['wk'])." / ".$teilnehmer['immatrikulation']." / ".$teilnehmer['flugzeug']." / ".$teilnehmer['indexwert'] , 1, 0, 'L', 1);
     $pdf->CellNormalOrRed($teilnehmer['fsb'] != 0, 'FSB '.$teilnehmer['fsb'], 'FSB ________', 35, $lh, 1, 0, 'L', 1);
