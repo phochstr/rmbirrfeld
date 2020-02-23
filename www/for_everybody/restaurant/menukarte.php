@@ -5,7 +5,7 @@ require_once("../../../include/inc.php");
 <html>
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>SM Birrfeld 2012, Restaurant, Menukarte</title>
 </head>
 <body>
@@ -40,7 +40,7 @@ require_once("../../../include/inc.php");
 		</div>
 
 	
-		<div class=rm_h2>Getränke</div>
+		<div class=rm_h2>Getr&auml;nke</div>
 		<div class=rm_text>
 			<table>
 				<tr><td class=th_1>grosses Bier</td><td class=td_1_r>5.00</td></tr>
@@ -54,7 +54,7 @@ require_once("../../../include/inc.php");
 	</div>
 	<div class=lst_col_block>
 
-		<div class=rm_h2>Gebäck</div>
+		<div class=rm_h2>Geb&auml;ck</div>
 		<div class=rm_text>
 			<table>
 				<tr><td class=th_1>Gipfeli</td><td class=td_1_r>1.20</td></tr>
@@ -67,7 +67,7 @@ require_once("../../../include/inc.php");
 		<div class=rm_h2>Salat</div>
 		<div class=rm_text>
 			<table>
-				<tr><td class=th_1>kleine Grüner</td><td class=td_1_r>5.00</td></tr>
+				<tr><td class=th_1>kleine Gr&uuml;ner</td><td class=td_1_r>5.00</td></tr>
 				<tr><td class=th_1>Buffet kleiner Teller</td><td class=td_1_r>7.50</td></tr>
 				<tr><td class=th_1>Buffet grosser Teller</td><td class=td_1_r>12.50</td></tr>
 			</table>
@@ -82,7 +82,7 @@ require_once("../../../include/inc.php");
 		</div>
 		
 		
-		<div class=rm_h2>Frühstück</div>
+		<div class=rm_h2>Fr&uuml;hst&uuml;ck</div>
 		<div class=rm_text>
 			<table>
 				<tr><td class=th_1>Buffet</td><td class=td_1_r>10.00</td></tr>
@@ -90,12 +90,12 @@ require_once("../../../include/inc.php");
 			</table>
 		</div>
 
-		<div class=rm_h2>Grilladen & Pommes</div>
+		<div class=rm_h2>Grilladen &amp; Pommes</div>
 		<div class=rm_text>
 			<table>
 				<tr><td class=th_1>Bratwusrt</td><td class=td_1_r>7.50</td></tr>
 				<tr><td class=th_1>Servelats</td><td class=td_1_r>5.00</td></tr>
-				<tr><td class=th_1>Flüegersteak</td><td class=td_1_r>10.00</td></tr>
+				<tr><td class=th_1>Fl&uuml;&uuml;gersteak</td><td class=td_1_r>10.00</td></tr>
 				<tr><td class=th_1>Portion Pommes</td><td class=td_1_r>5.00</td></tr>
 			</table>
 		</div>
@@ -103,8 +103,8 @@ require_once("../../../include/inc.php");
 	</div>
 	<div class=rm_end></div>
 
-	<?
-	echo $sponsortable;
-	?>
+<?php
+include '../sponsoren/sponsorenblock.txt';
+?>
 </div>
 </body>

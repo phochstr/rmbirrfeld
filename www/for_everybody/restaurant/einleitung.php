@@ -21,22 +21,22 @@ require_once("../../../include/inc.php");
 		<div class=rm_text>
 		<table>
 			<tr>
+<!--
 				<th class=td_1><b>Restauration</b><br>Paul Keller</th>
 				<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
 				<th class=td_1><b>Restauration</b><br>Ruedi Bieri</th>
 				<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
-<!--
 				<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller </th>
 				<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
 				<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
 -->
 			</tr>
 			<tr>
+<!--
 				<th class=td_1><img src="../../resources/photos/organisation/pak.jpg" height="150px;" border="0" /></th>
 				<th class=td_1><img src="../../resources/photos/organisation/Walter_Spatny.jpg" height="150px;" border="0" /></th>
 				<th class=td_1><img src="../../resources/photos/organisation/Ruedi_Bieri.jpg" height="150px;" border="0" /></th>
 				<th class=td_1><img src="../../resources/photos/organisation/Ernst_Kneuss.jpg" height="150px;" border="0" /></th>
-<!--
 				<th class=td_1><img src="../../resources/photos/organisation/Kathrin_Keller.jpg" height="150px;" border="0" /></th>
 				<th class=td_1><img src="../../resources/photos/organisation/Marlen_Spatny.jpg" height="150px;" border="0" /></th>
 				<th class=td_1><img src="../../resources/photos/organisation/Katharina_Schafroth.jpg" height="150px;" border="0" /></th>
@@ -48,12 +48,12 @@ require_once("../../../include/inc.php");
 		
 		<div class=rm_h2>&Ouml;ffnungszeiten</div>
 		<div class=rm_text>
-			Die Festwirtschaft ist an den Wettbewerbsdaten von 08:00 bis 23:00 Uhr ge&uoml;ffnet.
+			Die Festwirtschaft ist an den Wettbewerbsdaten von 08:00 bis 23:00 Uhr ge&ouml;ffnet.
 		</div>
 
 
 	
-		
+<!-- 		
 		<div class=rm_h2>Fr&uuml;hst&uuml;ck</div>
 		<div class=rm_text>
 			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kaffi und Gipfeli.
@@ -78,7 +78,7 @@ require_once("../../../include/inc.php");
 		<div class=rm_text>
 			Verschiedene Weiss- und Rotweine. Kein Offenausschank.
 		</div>
-<!--	
+		
 		<div class=rm_h2>Die Tagesmenus</div>
 		<table>
 			<tr><td class=th_1>Datum</td><td class=th_1>Mittag</td><td class=th_1>Abend</td></tr>

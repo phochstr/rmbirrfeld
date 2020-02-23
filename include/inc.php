@@ -23,6 +23,23 @@ $rm_dates = array (
 		$rm_year . '-06-01'
 );
 
+// RM Preise
+$rm_nenngeld_senior = 120;
+$rm_nenngeld_junior = 120;
+$rm_rueckholen_senior = 200;
+$rm_rueckholen_junior = 200;
+$rm_camping_senior = 50;
+$rm_camping_junior = 50;
+$rm_barzuschlag = 20;
+
+// SM Preise
+$sm_nenngeld_senior = 250;
+$sm_nenngeld_junior = 130;
+$sm_rueckholen_senior = 200;
+$sm_rueckholen_junior = 200;
+$sm_camping_senior = 200;
+$sm_camping_junior = 200;
+$sm_barzuschlag = 20;
 //
 // Konfiguration der Modul-Nutzung
 //

@@ -1,5 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
+
 $renderedTable = <<<EOT
 <html>
 <head>
@@ -17,7 +18,7 @@ $renderedTable = <<<EOT
 				<table>
 					<tr>
 						<th class=th_1>Anmeldeschluss RM</th>
-						<td class=td_1 colspan=2>Am Er&ouml;ffnungsbriefing</td>
+						<td class=td_1 colspan=2><b>Am Er&ouml;ffnungsbriefing</b></td>
 					</tr>
 					<tr>
 						<th class=th_1>Er&ouml;ffnungsbriefing</th>
@@ -81,31 +82,15 @@ $renderedTable = <<<EOT
 EOT;
 switch ($rm_ausrichter) {
 
-    case "SFB":
-        $renderedTable .= <<<EOT
-			<div class=rm_h2>&Uuml;berweisung</div>
-			<div class=rm_text>
-				Einzahlung f&uuml;r: <br /> <b>Segelfluggruppe Birrfeld<br /> Flugplatz
-					Birrfeld<br /> 5242 Lupfig
-				</b>
-			</div>
-			<div class=rm_text>
-				PC-Konto: <b>80-56214-3, Vermerk RM{$rm_year}</b>
-			</div>
-			<div class=rm_text>
-				IBAN: <b>CH46 0900 0000 8005 6214 3</b>
-			</div>
-EOT;
-	   break;
     case "AFG":
         $renderedTable .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<div class=rm_text>
-				Einzahlung f&uuml;r: <br /> <b>Akademische Fluggruppe<br /> <br /> 8000 Z&uuml;rich
+				Einzahlung f&uuml;r: <br /> <b>Akademische Fluggruppe<br />8000 Z&uuml;rich
 				</b>
 			</div>
 			<div class=rm_text>
-				PC-Konto: <b>80-25071-6, Vermerk RM{$rm_year} sowie Name &amp; WKZ</b>
+				PC-Konto: <b>80-25071-6, Vermerk RM {$rm_year} sowie Name &amp; WKZ</b>
 			</div>
 			<div class=rm_text>
 				IBAN: <b>CH33 0900 0000 8002 5071 6</b>
@@ -118,7 +103,7 @@ EOT;
 			<table>
 				<tr>
 					<th class=th_1>Einzahlung f&uuml;r</th>
-					<td class=td_1>Schweizermeisterschaft 2018<br>Segelfluggruppe Lenzburg<br>5600 Lenzburg</td>
+					<td class=td_1>Schweizermeisterschaft {$rm_year}<br>Segelfluggruppe Lenzburg<br>5600 Lenzburg</td>
 				</tr>
 				<tr>
 					<th class=th_1>Bank</th>
@@ -143,9 +128,25 @@ EOT;
 			</table>
 EOT;
         break;	
+    case "SFB":
+        $renderedTable .= <<<EOT
+			<div class=rm_h2>&Uuml;berweisung</div>
+			<div class=rm_text>
+				Einzahlung f&uuml;r: <br /> <b>Segelfluggruppe Birrfeld<br /> Flugplatz
+					Birrfeld<br /> 5242 Lupfig
+				</b>
+			</div>
+			<div class=rm_text>
+				PC-Konto: <b>80-56214-3, Vermerk RM {$rm_year}</b>
+			</div>
+			<div class=rm_text>
+				IBAN: <b>CH46 0900 0000 8005 6214 3</b>
+			</div>
+EOT;
+        break;
         
     default:
-    	echo "<div class=error>Ausrichter nicht korrekt gesetzt in inc.php</div>";
+    	echo "<div class=error>Ausrichter nicht korrekt gesetzt in inc.php - nicht gefunden in administration.php</div>";
     	break;
     	
 }
@@ -154,7 +155,7 @@ $renderedTable .= <<<EOT
 		<div class=lst_col_block>
 			<div class=rm_h2>Dokumentenkontrolle</div>
 			<div class=rm_text>
-				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, und &uuml;ber vorgeschriebene Training verf&uuml;gt. Auch nehmen wir an,
+				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, und &uuml;ber das vorgeschriebene Training verf&uuml;gt. Auch nehmen wir an,
 				dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmern. Wir werden
 				das nicht kontrollieren.
 				<br/>

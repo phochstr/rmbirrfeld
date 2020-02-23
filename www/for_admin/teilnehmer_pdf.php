@@ -14,21 +14,15 @@ class PDF extends FPDF
         $this->Image($rm_logo_png, 21, 7, 25);
         $this->SetFillColor(255, 255, 255);
         $this->SetTextColor(0, 0, 0);
-        $this->SetFont('Helvetica', 'B', 10);
         $this->CellNormal(30, 8, '', 0, 0, 'L', 0);
         $this->SetFont('Helvetica', 'B', 22);
         $this->CellNormal(130, 8, $rm_name_lang, 0, 1, 'L', 0);
-        $this->SetFont('Helvetica', 'B', 10);
-        $this->CellNormal(30, 8, '', 0, 0, 'L', 0);
         $this->SetFont('Helvetica', 'B', 18);
         $this->CellNormal(130, 8, 'Teilnehmerliste ' . $class_name[$klasse], 0, 1, 'L', 0);
 
-        $account = getenv("REMOTE_USER");
         $now_text = date("j.n.Y H:i", time());
-        $this->SetFont('Helvetica', '', 10);
-        $this->CellNormal(30, 8, '', 0, 0, 'L', 0);
         $this->SetFont('Helvetica', '', 8);
-        $this->CellNormal(40, 8, $now_text . ' / ' . $account.' / Seite ' . $this->PageNo() . '/{nb}', 0, 1, 'L', 0);
+        $this->CellNormal(40, 16, $now_text . ' / Seite ' . $this->PageNo() . '/{nb}', 0, 1, 'L', 0);
 
         $this->Ln(2);
     }
@@ -112,8 +106,6 @@ $pdf->SetFont('Helvetica', '', 9);
 $pdf->SetTextColor(0, 0, 0);
 $pdf->SetDrawColor(0, 0, 0);
 
-//$pdf->AddPage();
-
 $teilnehmerliste = new Teilnehmer();
 $teilnehmerliste->load_all_by_class();
 
@@ -127,6 +119,10 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $teilnehmer['telg'] = formattedPhone($teilnehmer['telg']);
     $teilnehmer['mobg'] = formattedPhone($teilnehmer['mobg']);
     $klasse = $teilnehmer['klasse'];
+    $junior = $teilnehmer['junior'] == 'ja';
+    $nur_rm = !$rm_RMSM ? true : preg_match('/nur rm/', strtolower($teilnehmer['angaben']));
+    $bar = !($teilnehmer['bezahlt'] != '' && $teilnehmer['bezahlt'] != '0000-00-00');
+    $barzuschlag = $nur_rm ? $rm_barzuschlag : $sm_barzuschlag;
 
     if ($last_class != $klasse) 
 	{
@@ -137,42 +133,47 @@ foreach ($teilnehmerliste->list as $teilnehmer)
 	$count++;
     
     // alternierend dunkle und helle Einträge
-    if ($count % 2 == 0)	        $pdf->SetFillColor(220, 220, 220);
-    else					        $pdf->SetFillColor(240, 240, 240);
-    
+	if ($count % 2 == 0) {
+	    $pdf->SetFillColor(220, 220, 220);
+	} else {
+	    $pdf->SetFillColor(240, 240, 240);
+	}
  
 	$pdf->SetFont('', '', 9);
 	$nenngeld = 0;
-	if ($teilnehmer['junior'] == 'ja' 	&&  preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$nenngeld = 80;
-	if ($teilnehmer['junior'] == 'ja' 	&& !preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$nenngeld = 125;
-	if ($teilnehmer['junior'] == 'nein' && preg_match('/nur rm/',  strtolower($teilnehmer['angaben'])))	$nenngeld = 150;
-	if ($teilnehmer['junior'] == 'nein' && !preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$nenngeld = 250;
+	if ( $junior &&  $nur_rm) $nenngeld = $rm_nenngeld_junior;
+	if ( $junior && !$nur_rm) $nenngeld = $sm_nenngeld_junior;
+	if (!$junior &&  $nur_rm) $nenngeld = $rm_nenngeld_senior;
+	if (!$junior && !$nur_rm) $nenngeld = $sm_nenngeld_senior;
 	
 	$camping = 0;
 	if ($teilnehmer['camping'] == 'ja')
 	{
-		if ($teilnehmer['junior'] == 'ja' 	&&  preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$camping = 25;
-		if ($teilnehmer['junior'] == 'ja' 	&& !preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$camping = 50;
-		if ($teilnehmer['junior'] == 'nein' && preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$camping = 50;
-		if ($teilnehmer['junior'] == 'nein' && !preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$camping = 100;
+		if ( $junior &&  $nur_rm) $camping = $rm_camping_junior;
+		if ( $junior && !$nur_rm) $camping = $sm_camping_junior;
+		if (!$junior &&  $nur_rm) $camping = $rm_camping_senior;
+		if (!$junior && !$nur_rm) $camping = $sm_camping_senior;
 	}
 
 	$rueckholen = 0;
 	if ($teilnehmer['rueckholen'] == 'ja')
 	{
-		if ($teilnehmer['junior'] == 'ja' 	&&  preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$rueckholen = 50;
-		if ($teilnehmer['junior'] == 'ja' 	&& !preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$rueckholen = 100;
-		if ($teilnehmer['junior'] == 'nein' && preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$rueckholen = 100;
-		if ($teilnehmer['junior'] == 'nein' && !preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))	$rueckholen = 200;
+		if ( $junior &&  $nur_rm) $rueckholen = $rm_rueckholen_junior;
+		if ( $junior && !$nur_rm) $rueckholen = $sm_rueckholen_junior;
+		if (!$junior &&  $nur_rm) $rueckholen = $rm_rueckholen_senior;
+		if (!$junior && !$nur_rm) $rueckholen = $sm_rueckholen_senior;
 	}
 	$total = $camping + $rueckholen + $nenngeld;
    
     // Zeile 1
-    $pdf->CellNormal(60, $lh, $teilnehmer['name'] . ' ' . $teilnehmer['vorname'], 1, 0, 'L', 1);
-	if (preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))		$pdf->CellNormal(10, $lh, 'RM', 1, 0, 'C', 1);
-	else													$pdf->CellNormal(10, $lh, 'SM', 1, 0, 'C', 1);
-	$pdf->CellNormal(20, $lh, 'FAI '.$teilnehmer['sportlizenz'], 1, 0, 'C', 1);
-	$pdf->CellNormal(20, $lh, 'IGC Rank '.$teilnehmer['igc_rank_id'], 1, 0, 'C', 1);
+    $pdf->CellNormal(40, $lh, $teilnehmer['name'] . ' ' . $teilnehmer['vorname'], 1, 0, 'L', 1);
+    if ($nur_rm) {
+        $pdf->CellNormal(10, $lh, 'RM', 1, 0, 'C', 1);
+    } else {
+        $pdf->CellNormal(10, $lh, 'SM', 1, 0, 'C', 1);
+    }
+	$pdf->CellNormal(30, $lh, 'FAI '.$teilnehmer['sportlizenz'], 1, 0, 'C', 1);
+	$pdf->CellNormal(30, $lh, 'IGC '.$teilnehmer['igc_rank_id'], 1, 0, 'C', 1);
 	$pdf->CellNormalOrRed(($teilnehmer['ausweise'] == 'ja'), '< geprüft', '< noch prüfen', 30, $lh, 1, 0, 'C', 1);
 	$pdf->CellNormal(20, $lh, 'Nenngeld', 1, 0, 'L', 1);
 	$pdf->CellNormal(20, $lh, $nenngeld, 1, 1, 'R', 1);
@@ -181,31 +182,38 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     // Zeile 2
     $pdf->CellNormal(70, $lh, $teilnehmer['adresse'] . ', ' . $teilnehmer['plz'] . ' ' . $teilnehmer['wohnort'], 1, 0, 'L', 1);
     $pdf->CellNormal(30, $lh, $teilnehmer['logger1'], 1, 0, 'C', 1);
-    $pdf->CellNormalOrRed(($teilnehmer['logger1id'] != '' 	&& $teilnehmer['logger1id'] != '?'), 	strtoupper($teilnehmer['logger1id']), '????', 30, $lh, 1, 0, 'C', 1);
+    $pdf->CellNormalOrRed(($teilnehmer['logger1id'] != '' 	&& $teilnehmer['logger1id'] != '?'), 	strtoupper($teilnehmer['logger1id']), '______', 30, $lh, 1, 0, 'C', 1);
 	$pdf->CellNormal(20, $lh, 'Camping', 1, 0, 'L', 1);
 	$pdf->CellNormal(20, $lh, $camping, 1, 1, 'R', 1);
 
     // Zeile 3
-    $pdf->CellNormal(35, $lh, $teilnehmer['mobp'], 1, 0, 'L', 1);
-    $pdf->CellNormal(35, $lh, $teilnehmer['telp'], 1, 0, 'L', 1);
+    $pdf->CellNormal(25, $lh, $teilnehmer['mobp'], 1, 0, 'L', 1);
+    $pdf->CellNormal(25, $lh, $teilnehmer['telp'], 1, 0, 'L', 1);
     $pdf->CellNormal(30, $lh, 'Flarm', 1, 0, 'C', 1);
-    $pdf->CellNormalOrRed(($teilnehmer['FlarmId'] != '' 	&& $teilnehmer['FlarmId'] != '?'), 	strtoupper($teilnehmer['FlarmId']), '??????', 30, $lh, 1, 0, 'C', 1);
+    $pdf->CellNormalOrRed(($teilnehmer['FlarmId'] != '' && $teilnehmer['FlarmId'] != '?'), 	strtoupper($teilnehmer['FlarmId']), '______', 30, $lh, 1, 0, 'C', 1);
 	$pdf->CellNormal(20, $lh, 'Rückholen', 1, 0, 'L', 1);
 	$pdf->CellNormal(20, $lh, $rueckholen, 1, 1, 'R', 1);
 
     // Zeile 4
-    $pdf->CellNormal(70, $lh, $teilnehmer['email'], 1, 0, 'L', 1);
-	if ($teilnehmer['junior'] == 'ja')
-		$pdf->CellNormal(30, $lh, 'Junior', 1, 0, 'C', 1);
-	else
-		$pdf->CellNormal(30, $lh, '', 1, 0, 'L', 1);
-    $pdf->CellNormalOrRed(($teilnehmer['bezahlt'] != '' && $teilnehmer['bezahlt'] != '0000-00-00'), 'bezahlt >', 'Zahlung offen >', 30, $lh, 1, 0, 'C', 1);
+    $pdf->CellNormal(50, $lh, $teilnehmer['email'], 1, 0, 'L', 1);
+    if ($junior) {
+		$pdf->CellNormal(25, $lh, 'Junior', 1, 0, 'C', 1);
+    } else {
+		$pdf->CellNormal(25, $lh, '', 1, 0, 'L', 1);
+    }
+    $pdf->CellNormalOrRed(!$bar, 'bezahlt >', 'Zahlung offen >', 25, $lh, 1, 0, 'C', 1);
 	$pdf->CellNormal(20, $lh, 'Total', 1, 0, 'L', 1);
 	$pdf->CellNormal(20, $lh, $total, 1, 1, 'R', 1);
-
+	
+    // Zeile 5
     $pdf->CellNormal(70, $lh, strtoupper($teilnehmer['wk'])." / ".$teilnehmer['immatrikulation']." / ".$teilnehmer['flugzeug']." / ".$teilnehmer['indexwert'] , 1, 0, 'L', 1);
     $pdf->CellNormalOrRed($teilnehmer['fsb'] != 0, 'FSB '.$teilnehmer['fsb'], 'FSB '.$teilnehmer['fsb'], 30, $lh, 1, 0, 'L', 1);
 	$pdf->CellNormal(30, $lh, 'Visum', 1, 1, 'L', 1);
+	if ($bar) {
+    	$pdf->CellNormal(20, $lh, 'Barzuschlag', 1, 0, 'L', 1);
+   	    $pdf->CellNormal(20, $lh, $barzuschlag, 1, 1, 'R', 1);
+	}
+	
 	
 	if ($count >= 10)
 	{
