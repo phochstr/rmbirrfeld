@@ -211,8 +211,8 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $pdf->CellNormal(70, $lh, strtoupper($teilnehmer['wk'])." / ".$teilnehmer['immatrikulation']." / ".$teilnehmer['flugzeug']." / ".$teilnehmer['indexwert'] , 1, 0, 'L', 1);
     $pdf->CellNormalOrRed($teilnehmer['fsb'] != 0, 'FSB '.$teilnehmer['fsb'], 'FSB ________', 35, $lh, 1, 0, 'L', 1);
     $pdf->CellNormal(35, $lh, 'Visum', 1, 0, 'L', 1);
-    $pdf->CellNormalOrRed($false, '', 'Total', 20, $lh, 1, 0, 'L', 1);
-    $pdf->CellNormalOrRed($false, '', $total, 10, $lh, 1, 1, 'R', 1);
+    $pdf->CellNormalOrRed(!$bar, '', 'Total', 20, $lh, 1, 0, 'L', 1);
+    $pdf->CellNormalOrRed(!$bar, '', $total, 10, $lh, 1, 1, 'R', 1);
 
     if ($count >= 10)
     {
