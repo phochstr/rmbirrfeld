@@ -34,9 +34,8 @@ $rm_use_startliste = FALSE;
 // Verwendung der Helfer-Verwaltung - wenn nein, so werden alle entsprechenden Links und Seiten eingebaut, sonst fehlen sie.
 $rm_use_helfer = false;
 
-$rm_logo_file = 'RM_' . $rm_year . '_Logo.svg';
-$rm_logo_file_small = 'RM_' . $rm_year . '_Logo.svg';
-$rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png';
+$rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jpg
+$rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // zur Zeit unterstützt Soaringspot SSL noch nicht.
@@ -405,10 +404,8 @@ $rm_tracking_dir_url = $rm_root_url . '/trk' ;
 $rm_graphics = $rm_resources . "/graphics";
 $rm_graphics_url = $rm_resources_url . "/graphics";
 $rm_icon_url = $rm_graphics_url . "/icons";
-$rm_logo = $rm_graphics . "/organisation/" . $rm_logo_file;
-$rm_logo_url = $rm_graphics_url . "/organisation/" . $rm_logo_file;
 $rm_logo_png = $rm_graphics . "/organisation/" . $rm_logo_file_png;
-$rm_logo_small_url = $rm_graphics_url . "/organisation/" . $rm_logo_file_small;
+$rm_logo_url = $rm_graphics_url . "/organisation/" . $rm_logo_file;
 
 $wochentage_long = array (
 		"Sonntag",

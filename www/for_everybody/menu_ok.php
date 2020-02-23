@@ -14,7 +14,7 @@ $renderedHTML = <<<EOT
 </head>
 
 <body class=menu_body>
-     <div align="center"><a class="non" href="../../index.php" target="_top"><img border="0" src="{$rm_logo_small_url}" width="120"></a></div>
+     <div align="center"><a class="non" href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="../for_admin/news_admin/news_frame.php">News</a></div>
