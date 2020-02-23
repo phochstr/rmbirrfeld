@@ -1,6 +1,5 @@
 <?php
 require_once ("../../../include/inc.php");
-
 $renderedTable = <<<EOT
 <html>
 <head>
@@ -22,7 +21,13 @@ $renderedTable = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Er&ouml;ffnungsbriefing</th>
+EOT;
+
+$renderedTable .= <<<EOT
 						<td class=td_1>Freitag, 29. Mai ${$rm_year}</td>
+EOT;
+
+$renderedTable .= <<<EOT
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
@@ -62,8 +67,8 @@ $renderedTable = <<<EOT
 <!--
 					<tr>
 						<th class=th_1>R&uuml;ckholservice</th>
-						<td class=td_1_r>CHF ${$rm_rueckholen_senior}.00</td>
-						<td class=td_1_r>CHF ${$rm_rueckholen_junior}.00</td>
+						<td class=td_1_r>CHF ${$rm_rueckholen_senior}.-</td>
+						<td class=td_1_r>CHF ${$rm_rueckholen_junior}.-</td>
 					</tr>
 -->
 					<tr>
@@ -73,7 +78,7 @@ $renderedTable = <<<EOT
 			<div class=rm_text>
                 Barzahlung: 
                 <ol>
-                    <li>Zuschlag von CHF ${$rm_barzuschlag}.--</li>
+                    <li>Zuschlag von CHF ${$rm_barzuschlag}.-</li>
                     <li>Bezahlung vor dem ersten Briefing am Infocorner ab 08:00 Uhr!</li>
                 </ol>
             </div>
