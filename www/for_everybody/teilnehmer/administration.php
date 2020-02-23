@@ -43,34 +43,40 @@ $renderedTable = <<<EOT
 				</table>
 			</div>
 
-			<div class=rm_h2>Nenngeld</div>
+			<div class=rm_h2>Preise</div>
 			<div class=rm_text>
 				<table>
-						<th class=th_1></th>
-						<td class=td_1_r>&Uuml;berweisung (bis 26. Mai 2020)</td>
-						<td class=td_1_r>*Barzahlung</td>
+						<th class=th_1>Nenngeld</th>
+						<td class=td_1_r>Senior</td>
+						<td class=td_1_r>Junior</td>
 					<tr>
 						<th class=th_1>Nenngeld RM</th>
-						<td class=td_1_r>CHF 120.-</td>
-						<td class=td_1_r>CHF 140.-</td>
+						<td class=td_1_r>CHF ${$rm_nenngeld_senior}.-</td>
+						<td class=td_1_r>CHF ${$rm_nenngeld_junior}.-</td>
+					</tr>
+					<tr>
+						<th class=th_1>Camping</th>
+						<td class=td_1_r>CHF ${$rm_camping_senior}.-</td>
+						<td class=td_1_r>CHF ${$rm_camping_junior}.-</td>
 					</tr>
 <!--
 					<tr>
-						<th class=th_1>Nenngeld Junioren</th>
-						<td class=td_1_r>CHF 100.-</td>
-						<td class=td_1_r>CHF 120.-</td>
-					</tr>
-					<tr>
 						<th class=th_1>R&uuml;ckholservice</th>
-						<td class=td_1_r>CHF 200.00</td>
-						<td class=td_1_r>CHF 220.00</td>
+						<td class=td_1_r>CHF ${$rm_rueckholen_senior}.00</td>
+						<td class=td_1_r>CHF ${$rm_rueckholen_junior}.00</td>
 					</tr>
 -->
 					<tr>
 					</tr>
 				</table>
 			</div>
-			<div class=rm_text>*Barzahlung vor dem ersten Briefing am Infocorner ab 08:00 Uhr!</div>
+			<div class=rm_text>
+                Barzahlung: 
+                <ol>
+                    <li>Zuschlag von CHF ${$rm_barzuschlag}.--</li>
+                    <li>Bezahlung vor dem ersten Briefing am Infocorner ab 08:00 Uhr!</li>
+                </ol>
+            </div>
 
 			<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
 			<div class=rm_text>
