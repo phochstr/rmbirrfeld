@@ -99,7 +99,7 @@
 				Ein Logger mit Motorlaufaufzeichnung ist vorgeschrieben. Siehe SM Reglement 5.1.3.4. f&uuml;r Details.
 			</div>
 
-
+<!--  
 			<div class=rm_h2>Auswerteteam</div>
 			<div class=rm_text>
 				<table>
@@ -113,9 +113,11 @@
 					</tr>
 				</table>
 			</div>
+-->
 		</div>
 
 		<div class=rm_end></div>
+
 <?php
 include '../sponsoren/sponsorenblock.txt';
 ?>
