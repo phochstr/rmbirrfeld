@@ -8,10 +8,10 @@ class PDF extends FPDF
 
     function Header()
     {
-        global $rm_name_lang, $rm_logo_small, $klasse, $class_name;
+        global $rm_name_lang, $rm_logo_png, $klasse, $class_name;
         
         $this->Rect(20, 6, 170, 22);
-        $this->Image($rm_logo_small, 21, 7, 15);
+        $this->Image($rm_logo_png, 21, 7, 15);
         $this->SetFont('Helvetica', 'B', 22);
         $this->SetFillColor(255, 255, 255);
         $this->SetTextColor(0, 0, 0);
@@ -123,6 +123,7 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $pdf->SetFont('', '', 9);
     $pdf->CellNormal(66, $lh, $teilnehmer['adresse'] . ', ' . $teilnehmer['plz'] . ' ' . $teilnehmer['wohnort'], 1, 0, 'L', 1);
     $pdf->CellNormal(20, $lh, $teilnehmer['sportlizenz'], 1, 0, 'C', 1);
+    $pdf->CellNormal(20, $lh, $teilnehmer['igc_rank_id'], 1, 0, 'C', 1);
     $pdf->CellNormalOrBold(($teilnehmer['rueckholen'] != 'ja'), 'nicht rückholen', 'rückholen', 24, $lh, 1, 1, 'C', 1);
     
     // Zeile 2

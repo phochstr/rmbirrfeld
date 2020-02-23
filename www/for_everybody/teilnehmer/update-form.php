@@ -78,6 +78,7 @@ function updateMemberData()
     $userDaten['notfallkontakt1'] = $_POST['notfallkontakt1'];
     $userDaten['gruppe'] = htmlentities($_POST['gruppe']);
     $userDaten['sportlizenz'] = $_POST['sportlizenz'];
+    $userDaten['igc_rank_id'] = $_POST['igc_rank_id'];
     $userDaten['flugzeug'] = $_POST['flugzeug'];
     $userDaten['flarm'] = $_POST['flarm'];
     $userDaten['immatrikulation'] = strtoupper($_POST['immatrikulation']);
@@ -195,7 +196,7 @@ EOT;
             2, // H-P, -G
             2, // e-Mail, FSB
             1, // Notfallkontakt
-            2, // Gruppe, Sportlizenz
+            3, // Gruppe, Sportlizenz, IGC Rank ID
                 // Flugzeug
             2, // Flz-Typ, Index
             2, // Immatrikulation, WBK
@@ -281,6 +282,9 @@ EOT;
     ));
     $form->addTextbox("Sportlizenz:", "sportlizenz", $userDaten['sportlizenz'], array(
         "tooltip" => "CH-Piloten: 5-stellige Zahl, siehe R&uuml;ckseite AeCS Member Card"
+    ));
+    $form->addTextbox("IGC Rank ID:", "igc_rank_id", $userDaten['igc_rank_id'], array(
+        "tooltip" => 'von <a href="https://igcr.fai.org/">IGC Ranking Site</a>'
     ));
     $form->closeFieldset();
     

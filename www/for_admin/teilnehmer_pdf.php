@@ -8,10 +8,10 @@ class PDF extends FPDF
 
     function Header()
     {
-        global $rm_name_lang, $rm_logo_small, $klasse, $class_name;
+        global $rm_name_lang, $rm_logo_png, $klasse, $class_name;
         
         $this->Rect(20, 6, 170, 28);
-        $this->Image($rm_logo_small, 21, 7, 25);
+        $this->Image($rm_logo_png, 21, 7, 25);
         $this->SetFillColor(255, 255, 255);
         $this->SetTextColor(0, 0, 0);
         $this->SetFont('Helvetica', 'B', 10);
@@ -171,8 +171,9 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $pdf->CellNormal(60, $lh, $teilnehmer['name'] . ' ' . $teilnehmer['vorname'], 1, 0, 'L', 1);
 	if (preg_match('/nur rm/', strtolower($teilnehmer['angaben'])))		$pdf->CellNormal(10, $lh, 'RM', 1, 0, 'C', 1);
 	else													$pdf->CellNormal(10, $lh, 'SM', 1, 0, 'C', 1);
-    $pdf->CellNormal(30, $lh, 'FAI '.$teilnehmer['sportlizenz'], 1, 0, 'C', 1);
-    $pdf->CellNormalOrRed(($teilnehmer['ausweise'] == 'ja'), '< geprüft', '< noch prüfen', 30, $lh, 1, 0, 'C', 1);
+	$pdf->CellNormal(20, $lh, 'FAI '.$teilnehmer['sportlizenz'], 1, 0, 'C', 1);
+	$pdf->CellNormal(20, $lh, 'IGC Rank '.$teilnehmer['igc_rank_id'], 1, 0, 'C', 1);
+	$pdf->CellNormalOrRed(($teilnehmer['ausweise'] == 'ja'), '< geprüft', '< noch prüfen', 30, $lh, 1, 0, 'C', 1);
 	$pdf->CellNormal(20, $lh, 'Nenngeld', 1, 0, 'L', 1);
 	$pdf->CellNormal(20, $lh, $nenngeld, 1, 1, 'R', 1);
 

@@ -15,7 +15,6 @@ if ($datum < $rm_dates[0])
 $isVorbereitung = ($datum == $rm_new_year);
 
 
-$today = date("Y-m-d");
 $int_date = strtotime(date("Y-m-d"));
 $compDay = date("w", $int_date);
 $this_year = date("Y", $int_date);
@@ -60,7 +59,6 @@ EOT;
 	
 if ($isVorbereitung)
 {
-	// Chregel's Total etwas erweitert: Wenn niemand angemeldet ist, so wird auch das korrekt dargestellt.
 	$teilnehmer_list = new Teilnehmer();
 	$total = 0;
 	foreach ($teilnehmer_list->list as $teilnehmer) 
