@@ -79,7 +79,7 @@ $renderedTable .= <<<EOT
 			</div>
 			<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
 			<div class=rm_text>
-				Bitte die Betr&auml;ge f&uuml;r {$preiskategorien} im Vorfeld &Uuml;berweisen.<br />
+				Bitte die Betr&auml;ge f&uuml;r {$preiskategorien} im Vorfeld &uuml;berweisen.<br />
                 F&uuml;r Barzahlung erheben wir eine Umtriebsentsch&auml;digung von CHF {$rm_barzuschlag}.-<br />
 				Die Kosten f&uuml;r Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.<br />
 				Teilnehmer aus dem Ausland sollen die Betr&auml;ge in Bar mitbringen, da sonst unn&ouml;tige Kosten f&uuml;r die &Uuml;berweisung anfallen.

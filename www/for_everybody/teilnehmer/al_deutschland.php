@@ -16,7 +16,7 @@ $renderedTable = <<<EOT
 		<div class=rm_text>
 		Die Zollbeh&ouml;rden sind &uuml;ber Landungen in Deutschland unverz&uuml;glich zu unterrichten. </b>
 		<br/><br/>
-		F&uuml;r uns sind die Hauptzoll&auml;mter Karlsruhe, L&ouml;rrach, Singen und Ulm zuständig. 
+		F&uuml;r uns sind die Hauptzoll&auml;mter Karlsruhe, L&ouml;rrach, Singen und Ulm zuständig. <br />
         Im Falle einer Aussenladung ruft bitte entsprechend dem Landeort eine der folgenden Nummern an und meldet Eure Landung:
 		<br/><br/>
 
