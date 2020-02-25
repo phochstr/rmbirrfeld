@@ -105,6 +105,7 @@ $renderedTable = <<<EOT
 
 		</div>
 
+
 		<div class=rm_end></div>
 EOT;
 
