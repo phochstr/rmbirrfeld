@@ -1,3 +1,7 @@
+<?php
+require_once ("../../../include/inc.php");
+
+$renderedTable = <<<EOT
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -19,7 +23,7 @@
 				Das Auslesen des Loggers wird nicht vom Auswertungsteam, sondern von den Piloten ausgef&uuml;hrt.
 				Die IGC-Dateien k&ouml;nnen anschliessend auf der Webseite www.smbirrfeld.ch unter IGC Upload hochgeladen werden.
 				Wer keinen eigenen PC dabei hat, kann die daf&uuml;r vorgesehenen PC's im Briefingraum benutzen.
-				Wer die M&ouml;glichkeit hat, kann die IGC auch per E-Mail an die Auswerung verschicken. Insbesondere bei Landungen fern des Birrfeldes.
+				Wer die M&ouml;glichkeit hat, kann die IGC auch per E-Mail an die Auswertung verschicken, insbesondere bei Landungen fern des Birrfeldes.
 				<br> <b><font color="#FF0000">Achtung: IGC-Datei nach dem Auslesen auf keinen Fall umbenennen!</font></b>
 			</div>
 
@@ -99,27 +103,23 @@
 				Ein Logger mit Motorlaufaufzeichnung ist vorgeschrieben. Siehe SM Reglement 5.1.3.4. f&uuml;r Details.
 			</div>
 
-<!--  
-			<div class=rm_h2>Auswerteteam</div>
-			<div class=rm_text>
-				<table>
-					<tr>
-						<th class=td_1>Ren&eacute; Hunziker</th>
-						<th class=td_1>Remo Marley</th>
-					</tr>
-					<tr>
-						<th class=td_1><img src="../../resources/photos/organisation/rhunziker.JPG"	height="145px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Remo_Marley_middle.jpg"	height="145px" border="0" /></th>
-					</tr>
-				</table>
-			</div>
--->
 		</div>
 
 		<div class=rm_end></div>
+EOT;
 
-<?php
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
 include '../sponsoren/sponsorenblock.txt';
-?>
+echo <<<EOT
 	</div>
+	
 </body>
+EOT;
+?>

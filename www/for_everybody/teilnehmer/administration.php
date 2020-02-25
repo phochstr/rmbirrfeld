@@ -45,7 +45,7 @@ $renderedTable = <<<EOT
 			<div class=rm_h2>Preise</div>
 			<div class=rm_text>
 				<table>
-						<th class=th_1>Nenngeld</th>
+						<th class=th_1>&nbsp;</th>
 						<td class=td_1_r>Senior</td>
 						<td class=td_1_r>Junior</td>
 					<tr>
@@ -58,25 +58,32 @@ $renderedTable = <<<EOT
 						<td class=td_1_r>CHF {$rm_camping_senior}.-</td>
 						<td class=td_1_r>CHF {$rm_camping_junior}.-</td>
 					</tr>
-<!--
+EOT;
+
+$preiskategorien = 'Nenngeld, Camping';
+
+if ($rm_angebot_rueckholer) {
+    
+    $renderedTable .= <<<EOT
 					<tr>
 						<th class=th_1>R&uuml;ckholservice</th>
 						<td class=td_1_r>CHF {$rm_rueckholen_senior}.-</td>
 						<td class=td_1_r>CHF {$rm_rueckholen_junior}.-</td>
 					</tr>
--->
-					<tr>
-					</tr>
-				</table>
+EOT;
+    $preiskategorien .= ', R&uuml;holservice';
+}
+
+$renderedTable .= <<<EOT
+                </table>
 			</div>
 			<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
 			<div class=rm_text>
-				Bitte die Betr&auml;ge f&uuml;r das Nenngeld, Camping und den R&uuml;ckholdienst im Vorfeld &Uuml;berweisen.<br />
-                F&uuml;r Barzahlung erheben wir einen Kostenbeitrag von CHF {$rm_barzuschlag}.-
+				Bitte die Betr&auml;ge f&uuml;r {$preiskategorien} im Vorfeld &Uuml;berweisen.<br />
+                F&uuml;r Barzahlung erheben wir eine Umtriebsentsch&auml;digung von CHF {$rm_barzuschlag}.-<br />
 				Die Kosten f&uuml;r Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.<br />
 				Teilnehmer aus dem Ausland sollen die Betr&auml;ge in Bar mitbringen, da sonst unn&ouml;tige Kosten f&uuml;r die &Uuml;berweisung anfallen.
-			</div>
-			
+			</div>			
 EOT;
 switch ($rm_ausrichter) {
     
@@ -170,8 +177,6 @@ $renderedTable .= <<<EOT
 				Wir empfehlen die bekannten Dokumentationen des s&uuml;dlichen und n&ouml;rdlichen Schwarzwaldes sowie der Alpen und Voralpen.
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>
-EOT;
-$renderedTable .= <<<EOT
 
 <!--
 		<div class=rm_h2>Die Jury</div>
@@ -207,6 +212,7 @@ $renderedTable .= <<<EOT
 		</div>
 -->
 	</div>
+    <div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
@@ -216,10 +222,11 @@ EOT;
 header('Content-Type: text/html; charset=UTF-8');
 
 echo $renderedTable;
-?>
 
-	<div class=rm_end></div>
-
-<?php
 include '../sponsoren/sponsorenblock.txt';
+echo <<<EOT
+	</div>
+	
+</body>
+EOT;
 ?>

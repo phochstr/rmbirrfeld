@@ -1,7 +1,7 @@
 <?php
 require_once("../../../include/inc.php");
-?>
 
+$renderedTable = <<<EOT
 <html>
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
@@ -23,7 +23,7 @@ require_once("../../../include/inc.php");
 
 	<div class=rm_h2>Montieren / Aufstellen / Komprimieren</div>
 		<div class=rm_text>
-			In der Regel wird montiert. Ausnahmen davon werden per SMS und im Internet publiziert.
+			In der Regel wird montiert. Ausnahmen davon werden per WhatsApp und im Internet publiziert.
 			Aufgestellt wird, sobald die Pistenrichtung klar ist (Haflinger mit Fahne am Pistenkopf).
 			Dreissig Minuten vor dem Start wird komprimiert.
 		</div>
@@ -39,7 +39,7 @@ require_once("../../../include/inc.php");
 	<div class=rm_h2>Durchsagen der Konkurrenzleitung</div>
 		<div class=rm_text>
 			Durchsagen der Konkurrenzleitung erfolgen auf der Omega-Frequenz. 
-			In bestimmten F&auml;llen werden wir Mitteilungen auch per SMS versenden (z.B. Startverschiebungen).
+			In bestimmten F&auml;llen werden wir Mitteilungen auch per WhatsApp versenden (z.B. Startverschiebungen).
 		</div>
 
 	<div class=rm_h2>Privatfahrzeuge auf der Piste</div>
@@ -57,16 +57,22 @@ require_once("../../../include/inc.php");
 		</div>
 
 
-</div>
-<div class=rm_end></div>
+	</div>
+	<div class=rm_end></div>
+EOT;
 
-<?php
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
 include '../sponsoren/sponsorenblock.txt';
+echo <<<EOT
+	</div>
+	
+</body>
+EOT;
 ?>
-
-</body>
-
-</div>
-</div>
-
-</body>

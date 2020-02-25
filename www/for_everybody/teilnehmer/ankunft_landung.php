@@ -1,3 +1,6 @@
+<?php
+
+$renderedTable = <<<EOT
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -10,7 +13,6 @@
 <title>RM2011 Birrfeld, Informationen f&uuml;r Teilnehmer, Flugbetrieb</title>
 </head>
 <body>
-
 	<div class=main_block>
 		<div class=rm_h1>Ankunft und Landung</div>
 		<div class=big_col_block>
@@ -24,7 +26,8 @@
 				Die Teilnehmenden melden sich 10 und 5 km vor Erreichen und beim Einflug in den Kontrollpunkte bzw. den Zielkreis: <br>
 				Z.B: <b>Birrfeld 7L, 10 km bis Zielkreis</b> <br /> 
 				Birrfeld quittiert: <b>Piste 08/26 Wind 270 Grad 5 kmh</b>. <br /> 
-				Es darf nicht in den Motorflugbereich eingeflogen werden! <br>Das &uuml;berfliegen des aktiven Abkaskamins wird nicht empfohlen.
+				Es darf nicht in den Motorflugbereich eingeflogen werden! <br />
+				Das &uuml;berfliegen des aktiven Abgaskamins wird nicht empfohlen.
 			</div>
 			<br> <img border="0" src="../../resources/graphics/organisation/Folie5.PNG" width="980">
 
@@ -48,7 +51,7 @@
 
 			<div class=rm_h2>Anfl&uuml;ge ohne Zeitwertung und &uuml;briger Verkehr</div>
 			<div class=rm_text align="justify">
-				R&uuml;ckkehrer ohne Zeitwertung (R&uuml;ckschlepp und Fotovache) und der &uuml;brige Platzverkehr machen keine &uuml;berfl&uuml;ge und keine Direktlandungen, 
+				R&uuml;ckkehrer ohne Zeitwertung (R&uuml;ckschlepp und Fotovache) und der &uuml;brige Platzverkehr machen keine &Uuml;berfl&uuml;ge und keine Direktlandungen, 
 				sondern fliegen eine normale Volte. Sie nehmen R&uuml;cksicht auf die anfliegenden Maschinen mit Zeitwertung. 
 				Nicht unter 300m AGL (700m MSL) in den Abkreisraum einfliegen.</div>
 
@@ -62,9 +65,20 @@
 
 		</div>
 		<div class=rm_end></div>
-<?php
-include '../sponsoren/sponsorenblock.txt';
-?>
-	</div>
+EOT;
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
+include '../sponsoren/sponsorenblock.txt';
+echo <<<EOT
+	</div>
+	
 </body>
+EOT;
+?>

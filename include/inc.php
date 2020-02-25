@@ -23,6 +23,9 @@ $rm_dates = array (
 		$rm_year . '-06-01'
 );
 
+// wird der Rückholservice angeboten?
+$rm_angebot_rueckholer = FALSE;
+
 // RM Preise
 $rm_nenngeld_senior = 120;
 $rm_nenngeld_junior = 120;
@@ -49,7 +52,7 @@ $sm_barzuschlag = 20;
 $rm_use_startliste = FALSE;
 
 // Verwendung der Helfer-Verwaltung - wenn nein, so werden alle entsprechenden Links und Seiten eingebaut, sonst fehlen sie.
-$rm_use_helfer = false;
+$rm_use_helfer = FALSE;
 
 $rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jpg
 $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
@@ -83,11 +86,11 @@ $class_name = array (
 //	,"10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
-$rm_TeamClass = false;
+$rm_TeamClass = FALSE;
 $rm_TeamClassIndex = 8;
 
 // Doppelwettbewerb (RM/SM) oder nur ein Wettbewerb (RM oder SM)?
-$rm_RMSM = false;
+$rm_RMSM = FALSE;
 
 // ist eine Klasse indiziert oder nicht?
 $class_indexed = array (
@@ -180,6 +183,7 @@ switch ($rm_ausrichter) {
 		 */
 		// recipient list of test news etc.
 		$mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
+		$rm_ausrichter_lang ='Akademische Fluggruppe Zürich';
 
 		break;
 
@@ -232,6 +236,7 @@ switch ($rm_ausrichter) {
 		
 
 		$smsto_list_test = '+41786080911@sms.ecall.ch';
+		$rm_ausrichter_lang ='Segelfluggruppe Birrfeld';
 		break;
 
 	case "Lenzburg" :
@@ -267,7 +272,7 @@ switch ($rm_ausrichter) {
 		$mailto_list_ok .= ',kaschafroth@bluewin.ch';
 
 		$mailto_list_test = 'rihaechler@bluewin.ch';
-
+		$rm_ausrichter_lang ='Segelfluggruppe Lenzburg';
 
 		break;
 }

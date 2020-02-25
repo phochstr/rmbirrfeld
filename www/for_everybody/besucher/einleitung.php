@@ -1,7 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-?>
-
+$renderedTable = <<<EOT
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -20,10 +19,10 @@ require_once ("../../../include/inc.php");
 
 			<div class=rm_h2>Willkommen!</div>
 			<div class=rm_text>
-				Vom <?php print $rm_datum ?> findet die Regionale Segelflugmeisterschaft im Birrfeld statt. 
-				Die Organisatoren heissen Sie als Besucher herzlich willkommen. 
+				Vom {$rm_datum} findet die Regionale Segelflugmeisterschaft im Birrfeld statt. 
+				Die Organisatoren heissen Sie als Besucher herzlich willkommen. <br />
 				Wir laden Sie ein, uns im Birrfeld zu besuchen und den Segelflugsport etwas n&auml;her kennen zu lernen. 
-				Lassen Sie sich von der eleganten Erscheinung der Segelflugzeuge beeindrucken, erleben Sie die spezielle Atmosph&auml;re die nur an Wettbewerben entsteht.</div>
+				Lassen Sie sich von der eleganten Erscheinung der Segelflugzeuge beeindrucken, erleben Sie die spezielle Atmosph&auml;re die nur an Wettbewerben entsteht!</div>
 
 			<div class=rm_h2>Tagesablauf</div>
 			<div class=rm_text>
@@ -31,12 +30,12 @@ require_once ("../../../include/inc.php");
 				Das Briefing, an dem die Tagesaufgabe bekannt gegeben wird, findet jeweils um 10:00 statt. 
 				Anschliessend an das Briefing wird der Schleppbetrieb gestartet. Je nach Wetter und Aufgabe k&ouml;nnen die Abfl&uuml;ge der Piloten beobachtet werden.
 				Ziel&uuml;berfl&uuml;ge &uuml;ber dem Flugplatz sind jeweils ab 16:00 zu erwarten.
-                Zudem sind die Positionen der Teilnehmenden im Live Tracking jederzeit sichtbar.</br>
+                Zudem sind die Positionen der Teilnehmenden im <a href="../tracking/frame.php">Live Tracking</a> jederzeit sichtbar.<br />
 				Das Live Tracking ist im Briefingraum aufgeschaltet.</div>
 
 			<div class=rm_h2>Festwirtschaft</div>
 			<div class=rm_text>
-				W&auml;hrend der Meisterschaft betreibt die Segelfluggruppe Birrfeld eine Festwirtschaft. 
+				W&auml;hrend der Meisterschaft betreibt die {$rm_ausrichter_lang} eine Festwirtschaft. 
 				T&auml;glich ge&ouml;ffnet ab 8.00 Uhr. Das Angebot geht von Fr&uuml;hst&uuml;ck &uuml;ber K&ouml;stlichkeiten vom Grill bis zum Tagesmen&uuml;. Besuchen Sie uns!</div>
 
 <!-- 
@@ -98,9 +97,21 @@ require_once ("../../../include/inc.php");
 
 		</div>
 		<div class=rm_end></div>
+EOT;
 
-<?php
-include ('../sponsoren/sponsorenblock.txt');
-?>
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
+include '../sponsoren/sponsorenblock.txt';
+echo <<<EOT
 	</div>
+	
 </body>
+EOT;
+?>
+
