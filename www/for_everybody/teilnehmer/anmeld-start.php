@@ -308,9 +308,9 @@ EOT;
     				<td class="td_1_l">Hier kannst Du Deine Daten erfassen oder anpassen.</td>
     			</tr>
     			<tr>
-    				<td class="td_1_r"><strong>OK Meldungen</strong></td>
+    				<td class="td_1_r"><strong>KL Meldungen</strong></td>
     				<td class="td_1_l"><a href="{$rm_whatsapp_url}" target="_blank" title="firefox geht nicht">WhatsApp beitreten</a></td>
-    				<td class="td_1_l">&nbsp;</td>
+    				<td class="td_1_l">Die Konkurrenzleitung versendet Meldungen per WhatsApp oder e-Mail</td>
     			</tr>
     			<tr>
     				<td class="td_1_r"><strong>Ausloggen</strong></td>
