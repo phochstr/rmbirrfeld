@@ -21,7 +21,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="../for_admin/teilnehmer_email.php">Mail &gt; Piloten</a></div>
 	
 	<div class="sidebar">Social Media</div>
-	<div class="sidebarlink"><a href="https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9" target="_blank" title="firefox geht nicht">whatsapp beitreten</a></div>
+	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank" title="firefox geht nicht">WhatsApp beitreten</a></div>
 
 	<div class="sidebar">Verwaltung</div>
 	<div class="sidebarlink"><a	href="../for_admin/foto_upload/frame.php?menu=menu.php&main=picture_list.php">Foto Upload</a></div>

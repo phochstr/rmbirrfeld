@@ -61,6 +61,9 @@ $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 // zur Zeit unterstützt Soaringspot SSL noch nicht.
 $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
 
+// Die WhatsApp Gruppe für Piloten
+$rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
+
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
 
