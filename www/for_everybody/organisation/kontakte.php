@@ -116,14 +116,14 @@
 						<th class=td_1><a
 							href="../../resources/photos/organisation/p_schneider_2.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/p_schneider_2_middle.jpg" title= "Pascal"
+								src="../../resources/photos/organisation/p_schneider_2.jpg" title= "Pascal"
 								height="70px;" border="0" /></a></th>
 
 						<th class=td_1>Konkurrenzleiter<br>Raphael Zimmermann<br>Michael Geissh&uuml;sler</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/rz.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/rz.jpg"
+								src="../../resources/photos/organisation/michi_geisshuesler_88.jpg"
 								title="Du?" height="70px;" border="0" /></a>
 						</th>
 
@@ -131,7 +131,7 @@
 						<th class=td_1><a
 							href="../../resources/photos/organisation/o_faist.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/o_liechti_middle.jpg" title="Oli Faist"
+								src="../../resources/photos/organisation/o_faist.jpg" title="Oli Faist"
 								height="70px;" border="0" /></a></th>
 
 						<th class=td_1>Auswertung<br>Christian Dornes</th>
@@ -147,31 +147,31 @@
 						<th class=td_1><a
 							href="../../resources/photos/organisation/p_schneider_2.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/p_schneider_2_middle.jpg" title="Pascal"
+								src="../../resources/photos/organisation/p_schneider_2.jpg" title="Pascal"
 								height="70px;" border="0" /></a></th>
 
 						<th class=td_1>Luftraumchef<br>Roger Walt</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/r_walt.jpg"
+							href="../../resources/photos/organisation/r_walt_small.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/r_walt_middle.jpg"
-								title="Raphi Zimmermann" height="70px;" border="0" /></a>
+								src="../../resources/photos/organisation/r_walt.jpg"
+								title="Roger" height="70px;" border="0" /></a>
 						</th>
 						
 						<th class=td_1>Schlepp<br>Bruno Guidi</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/b_guidi.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/b_guidi_middle.jpg"
+								src="../../resources/photos/organisation/b_guidi_small.jpg"
 								title="Bruno Guidi" height="70px;" border="0" /></a>
 						</th>
 						
-						<th class=td_1>Startchef<br>Urs Pestalozzi</th>
+						<th class=td_1>Startchef<br>Du?</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/nopic.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
 								src="../../resources/photos/organisation/nopic.jpg"
-								title="Luz" height="70px;" border="0" /></a>
+								title="Du?" height="70px;" border="0" /></a>
 
 
 					</tr>
@@ -180,9 +180,9 @@
 					<tr>
 						<th class=td_1>Web Portal<br>Peter Hochstrasser</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/p_hochstrasser.jpg"
+							href="../../resources/photos/organisation/p_hochstrasser_small.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/p_hochstrasser_middle.jpg"
+								src="../../resources/photos/organisation/p_hochstrasser.jpg"
 								title="Peter" height="70px;" border="0"  /></a>
 						</th>
 
@@ -196,9 +196,9 @@
 
 						<th class=td_1>Sponsoring / PR<br>Sponsoringchef</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/nopic.jpg"
+							href="../../resources/photos/organisation/d_humair_278_small.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/uncle-sam-we-want-you_middle.png"
+								src="../../resources/photos/organisation/d_humair_278.png"
 								title="Du?" height="70px;" border="0"  /></a>
 						</th>
 
