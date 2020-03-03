@@ -386,6 +386,7 @@ switch ($rm_web_url) { // test domain
 	case 'rm.local' :
 	case '127.0.0.1' :
 	case 'localhost' :
+	case 'localhost:80':
 		{
 			// on XAMPP on my Machine at home
 			$rm_server = 'localhost';

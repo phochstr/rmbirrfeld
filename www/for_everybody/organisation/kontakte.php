@@ -121,9 +121,9 @@
 
 						<th class=td_1>Konkurrenzleiter<br>Raphael Zimmermann<br>Michael Geissh&uuml;sler</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/rz.jpg"
+							href="../../resources/photos/organisation/michi_geisshuesler_88.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/michi_geisshuesler_88.jpg"
+								src="../../resources/photos/organisation/rz.jpg"
 								title="Du?" height="70px;" border="0" /></a>
 						</th>
 
@@ -180,9 +180,9 @@
 					<tr>
 						<th class=td_1>Web Portal<br>Peter Hochstrasser</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/p_hochstrasser_small.jpg"
+							href="../../resources/photos/organisation/Peter_Hochstrasser.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/p_hochstrasser.jpg"
+								src="../../resources/photos/organisation/Peter_Hochstrasser_small.jpg"
 								title="Peter" height="70px;" border="0"  /></a>
 						</th>
 
@@ -194,12 +194,12 @@
 								title="Du?" height="70px;" border="0"  /></a>
 						</th>
 
-						<th class=td_1>Sponsoring / PR<br>Sponsoringchef</th>
+						<th class=td_1>Sponsoring / PR<br>David Humair</th>
 						<th class=td_1><a
-							href="../../resources/photos/organisation/d_humair_278_small.jpg"
+							href="../../resources/photos/organisation/d_humair_278.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/d_humair_278.png"
-								title="Du?" height="70px;" border="0"  /></a>
+								src="../../resources/photos/organisation/d_humair_278_small.png"
+								title="David" height="70px;" border="0"  /></a>
 						</th>
 
 					</tr>
