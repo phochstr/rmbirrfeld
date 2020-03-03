@@ -1,12 +1,10 @@
 <?php
-require_once("../../../include/inc.php");
-?>
-
+require_once ("../../../include/inc.php");
+$renderedTable = <<<EOT
 <html>
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>SM Birrfeld 2012, Restaurant, Menukarte</title>
+<title>RM Birrfeld {$rm_year}, Restaurant, Menukarte</title>
 </head>
 <body>
 
@@ -102,9 +100,20 @@ require_once("../../../include/inc.php");
 
 	</div>
 	<div class=rm_end></div>
+EOT;
 
-<?php
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
 include '../sponsoren/sponsorenblock.txt';
-?>
-</div>
+echo <<<EOT
+	</div>
+	
 </body>
+EOT;
+?>

@@ -1,6 +1,8 @@
+<?php
+require_once ("../../../include/inc.php");
+$renderedTable = <<<EOT
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
@@ -27,90 +29,11 @@
 		<div class=big_col_block>
 			<div class="rm_text">
 				<table border="0">
+EOT;
 
-<!-- SGL
-
-					<tr>
-						<th class=td_1><b>OK Pr&auml;sident</b><br>Thomas Schiesser<br>ok@smbirrfeld.ch</th>
-						<th class=td_1><b>Konkurrenzleiter</b><br>Richi H&auml;chler<br>kl@smbirrfeld.ch</th>
-						<th class=td_1><b>Auswertung</b><br>Michi Wegmann</th>
-						<th class=td_1><b>Auswertung</b><br>Remo Marley</th>
-						<th class=td_1><b>Luftraum</b><br>Kurt Oswald<br></th>
-						<th class=td_1><b>Luftraum</b><br>Markus Romer<br></th>
-					</tr>
-					<tr>
-						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Schiesser_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img	src="../../resources/photos/organisation/Richard_Haechler_Form_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Michael_Wegmann_middle.jpg"	height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Remo_Marley_middle.jpg"	height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Kurt_Oswald_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Markus_Romer_middle.jpg" height="160px" border="0" /></th>
-					</tr>
-					
-					<tr><td></td>
-					</tr>
-					
-					<tr>
-						<th class=td_1><b>Meteo</b><br>Olivier Liechti</th>
-						<th class=td_1><b>Schlepp</b><br>Bruno Guidi</th>
-						<th class=td_1><b>Flugbetrieb</b><br>Urs Pestalozzi</th>
-						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat M&uuml;ller </th>
-						<th class=td_1><b>Meteo-Pilot (Mo-Fr)</b><br>Kurt Oswald </th>
-						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat L&uuml;thi</th>
-					</tr>
-					<tr>
-						<th class=td_1><img src="../../resources/photos/organisation/Olivier_Liechti_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img	src="../../resources/photos/organisation/Bruno_Guidi_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Urs_Pestalozzi_middle.jpg"	height="160px" width="90px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Beat_Mueller_middle.jpg"	height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Kurt_Oswald_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Beat_Luethi_middle.jpg"	height="160px" border="0" /></th>
-					</tr>
-					
-					<tr><td></td>
-					</tr>
-					
-					<tr>
-						<th class=td_1><b>Bauten</b><br>Mark K&auml;ppeli</th>
-						<th class=td_1><b>Sponsoring</b><br>Chris Mayer</th>
-						<th class=td_1><b>Kasse</b><br>Thomas Naegeli</th>
-						<th class=td_1><b>Medien</b><br>Thomas Schiesser</th>
-						<th class=td_1><b>Speaker</b><br>Hugo Meyer</th>
-						<th class=td_1><b>Startliste</b><br>J&ouml;rg Muff</th>
-					</tr>
-					<tr>
-						<th class=td_1><img	src="../../resources/photos/organisation/Mark_Kaeppeli_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img	src="../../resources/photos/organisation/Chris_Mayer_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Naegeli_2.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Schiesser_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img	src="../../resources/photos/organisation/Hugo_Meyer_middle.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img	src="../../resources/photos/organisation/Joerg_Muff_middle.jpg" height="160px" border="0" /></th>
-					</tr>
-
-					<tr><td></td>
-					</tr>
-					
-					<tr>
-						<th class=td_1><b>Restauration</b><br>Paul Keller</th>
-						<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
-						<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
-						<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller</th>
-						<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
-						<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
-					</tr>
-					<tr>
-						<th class=td_1><img src="../../resources/photos/organisation/pak.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Walter_Spatny.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Ernst_Kneuss.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Kathrin_Keller.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Marlen_Spatny_.jpg" height="160px" border="0" /></th>
-						<th class=td_1><img src="../../resources/photos/organisation/Katharina_Schafroth.jpg" height="160px" border="0" /></th>
-					</tr>
-					<tr><td></td>
-					</tr>
--->					
-
-<!-- AFG -->
+switch ($rm_ausrichter) {
+    case "AFG" :
+        $renderedTable .= <<<EOT
 					<tr>
 						<th class=td_1>OK Pr&auml;sident<br>Pascal Schneider</th>
 						<th class=td_1><a
@@ -131,15 +54,15 @@
 						<th class=td_1><a
 							href="../../resources/photos/organisation/o_faist.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/o_faist.jpg" title="Oli Faist"
-								height="70px;" border="0" /></a></th>
+								src="../../resources/photos/organisation/o_faist.jpg" 
+								title="Oli Faist" height="70px;" border="0" /></a></th>
 
 						<th class=td_1>Auswertung<br>Christian Dornes</th>
 						<th class=td_1><a
 							href="../../resources/photos/organisation/c_dornes.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
 								src="../../resources/photos/organisation/c_dornes.jpg"
-								title="Beat" height="70px;" border="0" /></a>					
+								title="Christian" height="70px;" border="0" /></a>					
 					</tr>
 
 					<tr>
@@ -225,9 +148,10 @@
 
 
 					</tr>
-			
-<!-- SFB
-
+EOT;
+        break;
+    case "SFB" :
+        $renderedTable .= <<<EOT
 					<tr>
 						<th class=td_1>OK Chef<br>Andi Hofer
 						</th>
@@ -297,10 +221,7 @@
 								src="../../resources/photos/organisation/p_haueter.png"
 								title="???" height="70px;" border="0"  /></a>
 						</th>
-
 					</tr>
-
-
 					<tr>
 						<th class=td_1>Sponsoring / PR<br>Markus Dietiker</th>
 						<th class=td_1><a
@@ -331,42 +252,127 @@
 							class="highslide" onclick="return hs.expand(this)"> <img
 								src="../../resources/photos/organisation/Ernst_Kneuss_large.jpg"
 								title="Chregel" height="70px;" border="0"  /></a>
-					
 					</tr>
-
- 
-					<tr>
-
-
+ 					<tr>
 						<th class=td_1>Aussenlandungen<br>+41 79 205 6474</th>
 						<th class=td_1><img
 							src="../../resources/photos/organisation/al.jpg" height="70px;"
 							border="0" /></th>
-
 						<th class=td_1>Flugplatz Birrfeld<br>+41 56 464 4040</th>
 						<th class=td_1><img
 							src="../../resources/photos/organisation/schild1.jpg"
 							height="70px;" border="0" /></th>
-
 						<th class=td_1>&nbsp;<br>&nbsp;</th>
 						<th class=td_1>&nbsp;</th>
-
 						<th class=td_1>&nbsp;<br>&nbsp;</th>
 						<th class=td_1>&nbsp;</th>
-
+					</tr>
+EOT;
+        break;
+    case "SGL" :
+        $renderedTable .= <<<EOT
+        			<tr>
+						<th class=td_1><b>OK Pr&auml;sident</b><br>Thomas Schiesser<br>ok@smbirrfeld.ch</th>
+						<th class=td_1><b>Konkurrenzleiter</b><br>Richi H&auml;chler<br>kl@smbirrfeld.ch</th>
+						<th class=td_1><b>Auswertung</b><br>Michi Wegmann</th>
+						<th class=td_1><b>Auswertung</b><br>Remo Marley</th>
+						<th class=td_1><b>Luftraum</b><br>Kurt Oswald<br></th>
+						<th class=td_1><b>Luftraum</b><br>Markus Romer<br></th>
+					</tr>
+					<tr>
+						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Schiesser_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img	src="../../resources/photos/organisation/Richard_Haechler_Form_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Michael_Wegmann_middle.jpg"	height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Remo_Marley_middle.jpg"	height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Kurt_Oswald_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Markus_Romer_middle.jpg" height="160px" border="0" /></th>
+					</tr>
+					
+					<tr><td></td>
+					</tr>
+					
+					<tr>
+						<th class=td_1><b>Meteo</b><br>Olivier Liechti</th>
+						<th class=td_1><b>Schlepp</b><br>Bruno Guidi</th>
+						<th class=td_1><b>Flugbetrieb</b><br>Urs Pestalozzi</th>
+						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat M&uuml;ller </th>
+						<th class=td_1><b>Meteo-Pilot (Mo-Fr)</b><br>Kurt Oswald </th>
+						<th class=td_1><b>Meteo-Pilot (Sa/So)</b><br>Beat L&uuml;thi</th>
+					</tr>
+					<tr>
+						<th class=td_1><img src="../../resources/photos/organisation/Olivier_Liechti_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img	src="../../resources/photos/organisation/Bruno_Guidi_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Urs_Pestalozzi_middle.jpg"	height="160px" width="90px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Beat_Mueller_middle.jpg"	height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Kurt_Oswald_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Beat_Luethi_middle.jpg"	height="160px" border="0" /></th>
+					</tr>
+					
+					<tr><td></td>
+					</tr>
+					
+					<tr>
+						<th class=td_1><b>Bauten</b><br>Mark K&auml;ppeli</th>
+						<th class=td_1><b>Sponsoring</b><br>Chris Mayer</th>
+						<th class=td_1><b>Kasse</b><br>Thomas Naegeli</th>
+						<th class=td_1><b>Medien</b><br>Thomas Schiesser</th>
+						<th class=td_1><b>Speaker</b><br>Hugo Meyer</th>
+						<th class=td_1><b>Startliste</b><br>J&ouml;rg Muff</th>
+					</tr>
+					<tr>
+						<th class=td_1><img	src="../../resources/photos/organisation/Mark_Kaeppeli_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img	src="../../resources/photos/organisation/Chris_Mayer_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Naegeli_2.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img	src="../../resources/photos/organisation/Thomas_Schiesser_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img	src="../../resources/photos/organisation/Hugo_Meyer_middle.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img	src="../../resources/photos/organisation/Joerg_Muff_middle.jpg" height="160px" border="0" /></th>
 					</tr>
 
--->
-
+					<tr><td></td>
+					</tr>
+					
+					<tr>
+						<th class=td_1><b>Restauration</b><br>Paul Keller</th>
+						<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
+						<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
+						<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller</th>
+						<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
+						<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
+					</tr>
+					<tr>
+						<th class=td_1><img src="../../resources/photos/organisation/pak.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Walter_Spatny.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Ernst_Kneuss.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Kathrin_Keller.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Marlen_Spatny_.jpg" height="160px" border="0" /></th>
+						<th class=td_1><img src="../../resources/photos/organisation/Katharina_Schafroth.jpg" height="160px" border="0" /></th>
+					</tr>
+					<tr><td></td>
+					</tr>
+EOT;
+        break;   
+}
+        
+        $renderedTable .= <<<EOT
 				</table>
 			</div>				
 		<div class=rm_end></div>
+EOT;
 
-<?php
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
 include '../sponsoren/sponsorenblock.txt';
+echo <<<EOT
+	</div>
+	
+</body>
+EOT;
 ?>
 
-		</div>
-	</div>
-</body>
-</html>
+        
