@@ -510,8 +510,8 @@ EOT;
 }
 
 function rm_displayFrame(string $frameset) {
-    $frameset = encodeToUtf8($frameset);
     global $rm_root;
+    $frameset = encodeToUtf8($frameset);
     
     $renderedPage = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
