@@ -466,7 +466,7 @@ $monate = array (
 // ------------------------------------------------------------------------------------------------
 
 function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
-    global $rm_root;
+    global $rm_web_offset;
     $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
@@ -474,7 +474,7 @@ function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 	<style type="text/css">
 	<!--
-	@import url({$rm_root}/css/rm.css);
+	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
 	<base target="_self">
@@ -514,7 +514,7 @@ EOT;
 }
 
 function rm_displayFrame(string $frameset) {
-    global $rm_root;
+    global $rm_web_offset;
     $frameset = encodeToUtf8($frameset);
     
     $renderedPage = <<<EOT
@@ -524,7 +524,7 @@ function rm_displayFrame(string $frameset) {
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<style type="text/css">
 	<!--
-	@import url({$rm_root}/css/rm.css);
+	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
 	</head>
