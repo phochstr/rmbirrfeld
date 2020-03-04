@@ -502,15 +502,16 @@ EOT;
 }
 
 function rm_displayPageAndSponsors(string $renderedHTML, string $bodyStart = NULL) {
+    global $rm_web_offset;
     $renderedHTML .= <<<EOT
     <div class=rm_end>
 EOT;
-    $renderedHTML .= file_get_contents("{$rm_root}/sponsoren/sponsorenblock.txt");    
+    $renderedHTML .= file_get_contents("{$rm_web_offset}/sponsoren/sponsorenblock.txt");    
     return rm_displayPage($renderedHTML, $bodyStart);
 }
 
 function rm_displayFrame(string $frameset) {
-    global $rm_root;
+    global $rm_web_offset;
     $frameset = encodeToUtf8($frameset);
     
     $renderedPage = <<<EOT
@@ -520,7 +521,7 @@ function rm_displayFrame(string $frameset) {
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<style type="text/css">
 	<!--
-	@import url({$rm_root}/css/rm.css);
+	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
 	</head>
