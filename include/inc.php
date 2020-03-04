@@ -472,7 +472,7 @@ function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 	<style type="text/css">
 	<!--
-	@import url(../css/rm.css);
+	@import url({$rm_root}/css/rm.css);
 	-->
 	</style>
 	<base target="_self">
@@ -505,7 +505,7 @@ function rm_displayPageAndSponsors(string $renderedHTML, string $bodyStart = NUL
     $renderedHTML .= <<<EOT
     <div class=rm_end>
 EOT;
-    $renderedHTML .= file_get_contents('../sponsoren/sponsorenblock.txt');    
+    $renderedHTML .= file_get_contents('{$rm_root}/sponsoren/sponsorenblock.txt');    
     return rm_displayPage($renderedHTML, $bodyStart);
 }
 
@@ -519,7 +519,7 @@ function rm_displayFrame(string $frameset) {
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<style type="text/css">
 	<!--
-	@import url(../../css/rm.css);
+	@import url({$rm_root}/css/rm.css);
 	-->
 	</style>
 	</head>
