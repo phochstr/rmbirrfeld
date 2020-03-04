@@ -465,6 +465,7 @@ $monate = array (
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
 function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
+    global $rm_root;
     $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
