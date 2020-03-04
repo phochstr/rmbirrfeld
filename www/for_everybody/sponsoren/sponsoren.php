@@ -1,6 +1,8 @@
+<?php
+require_once ("../../../include/inc.php");
+$renderedTable = <<<EOT
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
@@ -14,21 +16,21 @@
 		<div class="rm_h1">Unsere Sponsoren</div>
 		<div class=big_col_block>
 			<div class="rm_text">
-				Wir m&ouml;chten uns bei allen Unternehmen, Institutionen und Privatpersonen bedanken, welche uns unterst&uuml;tzen.
+				Wir m&ouml;chten uns bei allen Unternehmen, Institutionen und Privatpersonen bedanken, welche uns unterst&uuml;tzen.<br />
 				Solche Anl&auml;sse sind undenkbar ohne eine entsprechende Unterst&uuml;tzung.
 			</div>
 		</div>
 		<div class=rm_end></div>
 
-<?php
-include ('../sponsoren/sponsorenblock.txt');
-?>
-<!--
+EOT;
+
+if ($classkey["JSM"]) {
+    $renderedTable .= <<<EOT
 		<div class=big_col_block>
 		<br><br>
 		<div class="rm_h1">Unterst&uuml;zung f&uuml;r die CH-Junioren</div>
 			<div class="rm_text">
-				Wir haben ein "Sparschwein" aufgestellt, um den CH-Junioren nicht die vollen Schleppkosten verrechnen zu m&uuml;ssen.
+				Wir haben ein "Sparschwein" aufgestellt, um den CH-Junioren nicht die vollen Schleppkosten verrechnen zu m&uuml;ssen.<br />
 				Verschiedene Personen und Institutionen haben bis jetzt geholfen das Schwein zu f&uuml;ttern. 
 			</div>
 
@@ -51,9 +53,22 @@ include ('../sponsoren/sponsorenblock.txt');
 				Herzlichen Dank f&uuml;r die Unterst&uuml;tzung. 
 			</div>
 		</div>
--->
+EOT;
+}
 
-	
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
+include '../sponsoren/sponsorenblock.txt';
+echo <<<EOT
 	</div>
+	
 </body>
 </html>
+EOT;
+?>

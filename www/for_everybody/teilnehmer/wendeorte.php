@@ -1,7 +1,9 @@
+<?php
+require_once ("../../../include/inc.php");
+$renderedTable = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
@@ -23,8 +25,21 @@
 			</div>
 		</div>
 		<div class=rm_end></div>
-<?php
+EOT;
+
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
 include '../sponsoren/sponsorenblock.txt';
-?>
+echo <<<EOT
 	</div>
+	
 </body>
+</html>
+EOT;
+?>

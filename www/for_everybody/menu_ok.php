@@ -59,6 +59,7 @@ $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a href="../for_admin/adminaccess.php" target=_blank>Admin</a>
 	</div>
 </body>
+</html>
 EOT;
 
 header('Content-Type: text/html; charset=UTF-8');

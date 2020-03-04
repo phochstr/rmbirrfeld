@@ -228,5 +228,6 @@ echo <<<EOT
 	</div>
 	
 </body>
+</html>
 EOT;
 ?>

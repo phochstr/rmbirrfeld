@@ -1,14 +1,16 @@
+<?php
+require_once ("../../../include/inc.php");
+$renderedTable = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
 -->
 </style>
 
-<title>RM2011 Birrfeld, Informationen f&uuml;r Teilnehmer, Flugbetrieb</title>
+<title>RM Birrfeld {$rm_year}, Informationen f&uuml;r Teilnehmer, Flugbetrieb</title>
 </head>
 <body>
 
@@ -115,8 +117,8 @@
 
 			<div class=rm_h2>Landungen w&auml;hrend der Startphase</div>
 			<div class=rm_text>
-				Es ist die Schlepp-Frequenz (123.550) zu rasten. Fr&uuml;hzeitig &uuml;ber Funk melden.
-				Ohne andere Anweisungen ist auf dem n&ouml;rdlichen Teil des Segelflugbereichs eine lange Landung durchzuf&uuml;hren. 
+				Rastet die Schlepp-Frequenz (123.550). Fr&uuml;hzeitig &uuml;ber Funk melden.
+				Ohne andere Anweisungen: Landet ist auf dem n&ouml;rdlichen Teil des Segelflugbereichs lang. 
 				Der R&uuml;cktransport zum Startplatz muss mit dem Flugdienstleiter koordiniert werden.
 			</div>
 			
@@ -148,12 +150,21 @@
 
 		</div>
 		<div class=rm_end></div>
-<div>
-<?php
-include '../sponsoren/sponsorenblock.txt';
-?>
-</div>
-	</div>
+EOT;
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
+include '../sponsoren/sponsorenblock.txt';
+echo <<<EOT
+	</div>
+	
 </body>
 </html>
+EOT;
+?>

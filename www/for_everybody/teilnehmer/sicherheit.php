@@ -1,14 +1,16 @@
+<?php
+require_once ("../../../include/inc.php");
+$renderedTable = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <style type="text/css">
 <!--
 @import url(../../css/rm.css);
 -->
 </style>
 
-<title>RM2011 Birrfeld, Informationen f&uuml;r Teilnehmer, Flugbetrieb</title>
+<title>RM Birrfeld {$rm_year}, Informationen f&uuml;r Teilnehmer, Flugbetrieb</title>
 </head>
 <body>
 
@@ -102,10 +104,21 @@
 			</div>
 		</div>
 		<div class=rm_end></div>
+EOT;
 
-		<?php
+// ------------------------------------------------------------------------------------------------
+// HTML Output starts here
+// ------------------------------------------------------------------------------------------------
+
+header('Content-Type: text/html; charset=UTF-8');
+
+echo $renderedTable;
+
 include '../sponsoren/sponsorenblock.txt';
-?>
+echo <<<EOT
 	</div>
-
+	
 </body>
+</html>
+EOT;
+?>
