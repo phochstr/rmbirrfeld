@@ -223,30 +223,7 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == "login")) {
 
 checkSetFoto($login);
 
-// generate header of page
-$renderedHTML = <<<EOT
-<html>
-<head>
-	<title>{$rm_name_lang} Anmeldungen</title>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<style type="text/css">
-<!--
-		@import url(../../css/rm.css);
--->
-	</style>
-	<script type="text/javascript" src="../../../include/helpers.js"></script>
-	<script type="text/javascript" src="../../../include/highslide/highslide.js"></script>
-	<link rel="stylesheet" type="text/css" href="../../../include/highslide/highslide.css" />
-	<script type="text/javascript">
-		hs.graphicsDir = '../../../include/highslide/graphics/';
-		hs.wrapperClassName = 'borderless';
-	</script>
-</head>
-<body>
-	<div class=main_block>
-        <div class=rm_h1>Registrierung / Anmeldung / Anpassen</div>
-        <div class=big_col_block>
-EOT;
+$renderedHTML = '';
 
 // <div class=rm_h3>Mit der Anmeldung best&auml;tige ich, dass ich die
 // Seiten Einleitung, Sicherheit, Start, Landung und Luftraum gelesen habe!
@@ -255,6 +232,8 @@ EOT;
 // ----- noch nicht eingeloggt
 if (! isset($_SESSION['logged_in'])) {
     $renderedHTML .= <<<EOT
+        <div class=rm_h1>Registrierung / Anmeldung / Anpassen</div>
+        <div class=big_col_block>
     	<div class=rm_text>
     		<table class="rm_no_borders">
     			<colgroup>
@@ -393,6 +372,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors($renderedHTML, NULL, TRUE);
 
 ?>

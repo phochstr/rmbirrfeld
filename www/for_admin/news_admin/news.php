@@ -71,7 +71,7 @@ foreach ($newsDates->list as $newsDate) {
     if ($newsDate['released'] == 'on') {
         $renderedHTML .= <<<EOT
         <br />
-        <div class=\"rm_h1\">{$newsHeader} (publiziert) verwalten</div>
+        <div class="rm_h1">{$newsHeader} (publiziert) verwalten</div>
         <div class=rm_h2>
             <a href=news.php?action=lock&datum={$datum}>nicht publizieren</<a>
         </div>
@@ -79,7 +79,7 @@ EOT;
     } else {
         $renderedHTML .= <<<EOT
         <br />
-        <div class=\"rm_h1\">{$newsHeader} (nicht publiziert) verwalten</div>
+        <div class="rm_h1">{$newsHeader} (nicht publiziert) verwalten</div>
         <div class=rm_h2>
             <a href=news.php?action=release&datum={$datum}>publizieren</<a>
         </div>
@@ -103,14 +103,14 @@ foreach ($newsItems->list as $newsItem) {
 EOT;
     if ($newsItem['released'] == 'on'){
         $renderedHTML .= <<<EOT
-                <td class=th_1 width=120><a href=news.php?action=lock_item&id={$newsItem['id']}&datum={$datum}>nicht publizieren</a></td>";
-                <td class=th_1 width=100>{$newsItem['datum']}</td><td class=th_1 width=100>{$newsItem['zeit']}</td><td class=th_1>{$newsItem['titel']}</td>";
+                <td class=th_1 width=120><a href=news.php?action=lock_item&id={$newsItem['id']}&datum={$datum}>nicht publizieren</a></td>
+                <td class=th_1 width=100>{$newsItem['datum']}</td><td class=th_1 width=100>{$newsItem['zeit']}</td><td class=th_1>{$newsItem['titel']}</td>
 EOT;
     } else {
         $renderedHTML .= <<<EOT
-                <td class=th_1 width=120><a href=news.php?action=release_item&id={$newsItem['id']}&datum={$datum}>publizieren</a></td>";
-                <td class=td_e width=100>{$newsItem['datum']}</td><td class=td_e width=100>{$newsItem['zeit']}</td><td class=td_e>{$newsItem['titel']}</td>";
-                <td class=th_1 width=120><a href=news.php?action=delete&id={$newsItem['id']}&datum={$datum} onclick=\"return confirm('Wirklich l&ouml;schen?')\">l&ouml;schen</a></td>";
+                <td class=th_1 width=120><a href=news.php?action=release_item&id={$newsItem['id']}&datum={$datum}>publizieren</a></td>
+                <td class=td_e width=100>{$newsItem['datum']}</td><td class=td_e width=100>{$newsItem['zeit']}</td><td class=td_e>{$newsItem['titel']}</td>
+                <td class=th_1 width=120><a href=news.php?action=delete&id={$newsItem['id']}&datum={$datum} onclick="return confirm('Wirklich l&ouml;schen?')">l&ouml;schen</a></td>
 EOT;
     }
     $css_class = ($newsItem['released'] == 'on') ? 'td_1' : 'td_e';

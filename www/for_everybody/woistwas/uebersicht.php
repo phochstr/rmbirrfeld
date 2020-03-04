@@ -1,28 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
 $renderedHTML = <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-
-<script type="text/javascript"
-	src="../../../include/highslide/highslide.js"></script>
-<link rel="stylesheet" type="text/css"
-	href="../../../include/highslide/highslide.css" />
-<script type="text/javascript">
-	hs.graphicsDir = '../../../include/highslide/graphics/';
-	hs.wrapperClassName = 'borderless';
-</script>
-
-
-</head>
-<body>
-	<div class=main_block>
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr>
 					<td class=rm_h1>Zufahrt Birrfeld</td>
@@ -54,13 +32,12 @@ $renderedHTML = <<<EOT
 			</tr>
 
 		</table>
-		<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors($renderedHTML, NULL, TRUE);
 
 ?>

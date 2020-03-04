@@ -1,30 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
 $renderedHTML = <<<EOT
-<html>
-<head>
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-
-
-<script type="text/javascript"
-	src="../../../include/highslide/highslide.js"></script>
-<link rel="stylesheet" type="text/css"
-	href="../../../include/highslide/highslide.css" />
-<script type="text/javascript">
-	hs.graphicsDir = '../../../include/highslide/graphics/';
-	hs.wrapperClassName = 'borderless';
-</script>
-
-
-<title>Kontakte</title>
-</head>
-
-<body>
-	<div class=main_block>
 		<div class="rm_h1">Kontakte</div>
 		<div class=big_col_block>
 			<div class="rm_text">
@@ -362,7 +338,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors($renderedHTML, NULL, TRUE);
 
 ?>
         

@@ -1,25 +1,6 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-<title>RM2011 Birrfeld, Informationen f&uuml;r Teilnehmer, Luftraum</title>
-<script type="text/javascript"
-	src="../../../include/highslide/highslide.js"></script>
-<link rel="stylesheet" type="text/css"
-	href="../../../include/highslide/highslide.css" />
-<script type="text/javascript">
-	hs.graphicsDir = '../../../include/highslide/graphics/';
-	hs.wrapperClassName = 'borderless';
-</script>
-</head>
-<body>
-
-	<div class=main_block>
+<?php
+require_once ("../../../include/inc.php");
+$renderedHTML = <<<EOT
 		<div class=rm_h1>Luftraum</div>
 		<div class=col_block>
 
@@ -166,12 +147,12 @@
 				src="../../resources/graphics/luftraum/TMA_ZRH4.jpg" width="1015"
 				title="Klicke zum vergr&ouml;ssern" /></a>
 		</div>
-		<div class=rm_end></div>
+EOT;
 
-<?php
-include '../sponsoren/sponsorenblock.txt';
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML, NULL, true);
+
 ?>
-
-	</div>
-
-</body>

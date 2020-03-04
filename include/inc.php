@@ -465,7 +465,7 @@ $monate = array (
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
 
-function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
+function rm_displayPage(string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_web_offset;
     $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -477,6 +477,21 @@ function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
 	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
+EOT;
+    if ($with_hs) {
+        $pageStart .= <<<EOT
+<script type="text/javascript"
+	src="/include/highslide/highslide.js"></script>
+<link rel="stylesheet" type="text/css"
+	href="/include/highslide/highslide.css" />
+<script type="text/javascript">
+	hs.graphicsDir = '/include/highslide/graphics/';
+	hs.wrapperClassName = 'borderless';
+</script>
+EOT;
+    }
+    
+    $pageStart .= <<<EOT
 	<base target="_self">
 </head>
 EOT;
@@ -504,7 +519,7 @@ EOT;
     return;
 }
 
-function rm_displayPageAndSponsors(string $renderedHTML, string $bodyStart = NULL) {
+function rm_displayPageAndSponsors(string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_root;
     $renderedHTML .= <<<EOT
     <div class=rm_end>
