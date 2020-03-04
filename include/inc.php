@@ -464,6 +464,11 @@ $monate = array (
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
+function encodeToUtf8($string)
+{
+    return mb_convert_encoding($string, "UTF-8", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+}
+
 function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
     global $rm_root;
     $pageStart = <<<EOT

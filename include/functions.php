@@ -8,10 +8,6 @@ function redirect(url, seconds) {
 
 <?php
 // setlocale(LC_CTYPE, 'de_CH.utf8');
-function encodeToUtf8($string)
-{
-    return mb_convert_encoding($string, "UTF-8", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-}
 
 function encodeToIso($string)
 {
