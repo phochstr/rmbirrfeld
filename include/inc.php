@@ -505,12 +505,13 @@ function rm_displayPageAndSponsors(string $renderedHTML, string $bodyStart = NUL
     $renderedHTML .= <<<EOT
     <div class=rm_end>
 EOT;
-    $renderedHTML .= file_get_contents('{$rm_root}/sponsoren/sponsorenblock.txt');    
+    $renderedHTML .= file_get_contents("{$rm_root}/sponsoren/sponsorenblock.txt");    
     return rm_displayPage($renderedHTML, $bodyStart);
 }
 
 function rm_displayFrame(string $frameset) {
     $frameset = encodeToUtf8($frameset);
+    global $rm_root;
     
     $renderedPage = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
