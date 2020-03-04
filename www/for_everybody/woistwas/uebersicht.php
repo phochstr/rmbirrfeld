@@ -1,6 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
+$renderedHTML = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
@@ -58,18 +58,9 @@ $renderedTable = <<<EOT
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

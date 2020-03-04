@@ -33,7 +33,7 @@ $ResultPointer = DBQuery($query);
 $ExportHeader = 'first_name,last_name,flight_recorders,aircraft_model,aircraft_registration,contestant_number,class,handicap,club,pure_glider';
 $ExportHeader .= "\r\n";
 
-$Export = '';
+$renderedHTML = '';
 
 $lastClass = '';
 
@@ -44,15 +44,15 @@ if ($ResultPointer) {
         $Daten[6] = $class_name[$Daten[6]]; // convert class number to class name.
         if ($Daten[6] != $lastClass) { // insert a class title to simplify the handling
             if ($lastClass != '') { // if not first entry, add trailing line
-                $Export .= "\r\n";
+                $renderedHTML .= "\r\n";
             }
             $lastClass = $Daten[6];
-            $Export .= "\r\n" . $ExportHeader;
+            $renderedHTML .= "\r\n" . $ExportHeader;
         }
         foreach ($Daten as $data) {
-            $Export .= "\"" . str_replace("\"", "\"\"", $data) . "\",";
+            $renderedHTML .= "\"" . str_replace("\"", "\"\"", $data) . "\",";
         }
-        $Export = substr($Export, 0, strlen($Export) - 1) . "\r\n";
+        $renderedHTML = substr($renderedHTML, 0, strlen($renderedHTML) - 1) . "\r\n";
     }
     
     // ------------------------------------------------------------------------------------------------
@@ -63,7 +63,7 @@ if ($ResultPointer) {
     header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
     header('Content-Disposition: attachment; filename=Teilnehmerliste-SeeYou-Competition-' . date('Y-m-d') . '.txt');
     header('Pragma: no-cache');
-    echo html_entity_decode($Export,ENT_XHTML) . "\r\n";
+    echo html_entity_decode($renderedHTML,ENT_XHTML) . "\r\n";
 }
 ?>
 

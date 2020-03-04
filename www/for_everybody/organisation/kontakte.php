@@ -1,6 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
+$renderedHTML = <<<EOT
 <html>
 <head>
 <style type="text/css">
@@ -33,7 +33,7 @@ EOT;
 
 switch ($rm_ausrichter) {
     case "AFG" :
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 					<tr>
 						<th class=td_1>OK Pr&auml;sident<br>Pascal Schneider</th>
 						<th class=td_1><a
@@ -151,7 +151,7 @@ switch ($rm_ausrichter) {
 EOT;
         break;
     case "SFB" :
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 					<tr>
 						<th class=td_1>OK Chef<br>Andi Hofer
 						</th>
@@ -270,7 +270,7 @@ EOT;
 EOT;
         break;
     case "SGL" :
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
         			<tr>
 						<th class=td_1><b>OK Pr&auml;sident</b><br>Thomas Schiesser<br>ok@smbirrfeld.ch</th>
 						<th class=td_1><b>Konkurrenzleiter</b><br>Richi H&auml;chler<br>kl@smbirrfeld.ch</th>
@@ -353,27 +353,16 @@ EOT;
         break;   
 }
         
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 				</table>
 			</div>				
-		<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>
-
         

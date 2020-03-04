@@ -22,28 +22,15 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == "sendMail")) {
 		// var_dump($geheim);
 		// var_dump($_POST);
 		$mailto = $email;
-		$message = "Hallo " . $geheim['vorname'] . "!\n\n" . "Dein Login ist: \"" . $geheim['login'] . "\" \n" . "Dein Passwort: \"" . $geheim['passwort'] . "\" (ohne Anf&uuml;hrungsstriche)\n\n" . "Bewahre Dein Passwort an einem sicheren Ort auf!\n\n" . "Freundliche Gr&uuml;sse \nwww.rmbirrfeld.ch\n" . "Administrator\n\n" . "--------------------------------------------------------\n" . "HINWEIS:\nDiese Email wurde automatisch erstellt.\n" . "Sollten Sie nicht nach dem Passwort gefragt haben,\n" . "hat jemand anders versucht, an Ihr Passwort zu gelangen.\n" . "Keine Angst! Ihre Daten wurden nur an Sie versandt.\n" . "--------------------------------------------------------";
-		mail($mailto, $subject, html_entity_decode($message), 'From: info@rmbirrfeld.ch');
+		$renderedHTML = "Hallo " . $geheim['vorname'] . "!\n\n" . "Dein Login ist: \"" . $geheim['login'] . "\" \n" . "Dein Passwort: \"" . $geheim['passwort'] . "\" (ohne Anf&uuml;hrungsstriche)\n\n" . "Bewahre Dein Passwort an einem sicheren Ort auf!\n\n" . "Freundliche Gr&uuml;sse \nwww.rmbirrfeld.ch\n" . "Administrator\n\n" . "--------------------------------------------------------\n" . "HINWEIS:\nDiese Email wurde automatisch erstellt.\n" . "Sollten Sie nicht nach dem Passwort gefragt haben,\n" . "hat jemand anders versucht, an Ihr Passwort zu gelangen.\n" . "Keine Angst! Ihre Daten wurden nur an Sie versandt.\n" . "--------------------------------------------------------";
+		mail($mailto, $subject, html_entity_decode($renderedHTML), 'From: info@rmbirrfeld.ch');
 		$nachricht .= "<span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span>";
 		// $nachricht = "<span style=color:red>" . print_r($geheim, true) . "</span>";
 		$form['email'] = '';
 	}
 }
 
-
 $renderedHTML = <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>Passwort vergessen</title>
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-</head>
-<body>
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">
 			<td>
@@ -97,15 +84,12 @@ $renderedHTML = <<<EOT
 			</td>
 		</tr>
 	</table>
-</body>
-</html>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
-echo $renderedHTML;
-?>
+rm_displayPageAndSponsors($renderedHTML);
 
+?>

@@ -1,23 +1,10 @@
 <?php
 require_once ("../../../include/inc.php");
 
-$renderedTable = <<<EOT
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-</head>
-
-<body>
+$renderedHTML = <<<EOT
 	<div class=main_block>
 		<div class=rm_h1>Auswertung</div>
 		<div class=col_block>
-
-
 			<div class=rm_h2>Abgabe der IGC-Dateien</div>
 			<div class=rm_text align="justify">
 				Das Auslesen des Loggers wird nicht vom Auswertungsteam, sondern von den Piloten ausgef&uuml;hrt.
@@ -104,24 +91,12 @@ $renderedTable = <<<EOT
 			</div>
 
 		</div>
-
-
-		<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

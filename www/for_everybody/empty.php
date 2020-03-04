@@ -1,6 +1,6 @@
 <?php
-require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
+require_once ("../../include/inc.php");
+$renderedHTML = <<<EOT
 <html>
 <head>
 <style type="text/css">
@@ -8,25 +8,16 @@ $renderedTable = <<<EOT
 @import url(../css/rm.css);
 -->
 </style>
-<title>leeres Menu RM{$rm_year}</title>
+<title>leeres Menu RM Birrfeld {$rm_year}</title>
 </head>
 
 <body>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPage($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

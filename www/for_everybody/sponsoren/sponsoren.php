@@ -1,6 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
+$renderedHTML = <<<EOT
 <html>
 <head>
 <style type="text/css">
@@ -25,7 +25,7 @@ $renderedTable = <<<EOT
 EOT;
 
 if ($classkey["JSM"]) {
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 		<div class=big_col_block>
 		<br><br>
 		<div class="rm_h1">Unterst&uuml;zung f&uuml;r die CH-Junioren</div>
@@ -57,18 +57,9 @@ EOT;
 }
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

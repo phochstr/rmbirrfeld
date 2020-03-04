@@ -461,4 +461,75 @@ $monate = array (
 		"Dezember"
 );
 
+// ------------------------------------------------------------------------------------------------
+// HTML Output for most pages - variants with and without Sponsor entries.
+// ------------------------------------------------------------------------------------------------
+function rm_displayPage(string $renderedHTML, string $bodyStart = NULL) {
+    $pageStart = <<<EOT
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<style type="text/css">
+	<!--
+	@import url(../css/rm.css);
+	-->
+	</style>
+	<base target="_self">
+</head>
+EOT;
+
+    if (empty($bodyStart)) {    
+        $pageStart .= <<<EOT
+<body>
+    <div class=main_block>
+EOT;
+    } else {
+        $pageStart .= $bodyStart;
+    }
+    
+    $renderedHTML .= <<<EOT
+	</div>    	
+</body>
+</html>
+EOT;
+    $renderedHTML = encodeToUtf8($renderedHTML);
+    
+    header('Content-Type: text/html; charset=UTF-8');
+    echo $pageStart;
+    echo $renderedHTML;
+    return;
+}
+
+function rm_displayPageAndSponsors(string $renderedHTML, string $bodyStart = NULL) {
+    $renderedHTML .= <<<EOT
+    <div class=rm_end>
+EOT;
+    $renderedHTML .= file_get_contents('../sponsoren/sponsorenblock.txt');    
+    return rm_displayPage($renderedHTML, $bodyStart);
+}
+
+function rm_displayFrame(string $frameset) {
+    $frameset = encodeToUtf8($frameset);
+    
+    $renderedPage = <<<EOT
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+	<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<style type="text/css">
+	<!--
+	@import url(../../css/rm.css);
+	-->
+	</style>
+	</head>
+    {$frameset}
+</html>
+EOT;
+    
+    header('Content-Type: text/html; charset=UTF-8');
+    echo $renderedPage;
+    return;
+}
+
 ?>

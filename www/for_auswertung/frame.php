@@ -26,35 +26,21 @@ else {
         }
     }
 }
-$menu = getRequestOrInit('menu', "menu.php");
+$menu = getRequestOrInit('menu', 'menu.php');
 $main = getRequestOrInit('main', "igc_download.php?date={$competitionDate}");
 
-
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-?>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<style type="text/css">
-<!--
-@import url(../css/rm.css);
--->
-</style>
-</head>
-
-<frameset rows="28,*" border="0" frameborder=yes framespacing="0">
-	<frame name="menu" marginwidth="5" marginheight="2" scrolling="no"
-		noresize src="<?php
-echo "$menu";
-?>">
-	<frame name="main" marginwidth="5" marginheight="2" scrolling="auto"
-		noresize src="<?php
-echo "$main";
-?>">
+$frameset = <<<EOT
+<frameset rows="30,*" border="0" frameborder=yes framespacing="0">
+	<frame name="menu" marginwidth="5" marginheight="2" scrolling="no" noresize src="{$menu}">
+	<frame name="main" marginwidth="5" marginheight="2" scrolling="auto" noresize src="{$main}">
 	<noframes>
 	</noframes>
 </frameset>
+EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayFrame($frameset);
+?>

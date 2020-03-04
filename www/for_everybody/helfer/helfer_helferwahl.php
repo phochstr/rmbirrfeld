@@ -42,13 +42,7 @@ if ($vorname == "" || $name == "" || $ort == "" || $jahrgang == "" || $phone == 
     $text = "anmelden";
 }
 
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-
-echo <<< EOT
+$renderedPage = <<< EOT
 <html>
 	<head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -126,18 +120,12 @@ echo <<< EOT
 				</div>
 			</div>
 		</div>
-		<div class=rm_end></div>
 EOT;
 
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
 
-include '../sponsoren/sponsorenblock.txt';
-
-?>
-
-	</div>
-</body>
-
-</html>
-
+rm_displayPageAndSponsors($renderedHTML);
 
 ?>

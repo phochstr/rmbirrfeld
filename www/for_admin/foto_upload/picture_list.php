@@ -4,31 +4,23 @@ require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 require_once ("../../../include/rm.class.upload.php");
 
-
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-echo "<html>";
-echo "<style type=\"text/css\">";
-echo "<!--";
-echo "@import url(../../css/rm.css);";
-echo "-->";
-echo "</style>";
-
-echo "<body>";
-echo '<script type="text/javascript">';
-
-echo "function DoSubmit() { document.anmeldung.submit(); }";
-echo "</script>";
-
 $folder = getRequestOrInit('folder', $rm_root . "/resources/photos/teilnehmer");
 $deletefile = getRequestOrInit('deletefile', '');
 $action = getRequestOrInit('action', '');
 $submitted = getRequestOrInit('submitted', 'no');
 
 $link = str_replace($rm_root, '../..', $folder);
+
+$bodyStart = <<<EOT
+<body>
+    <script type="text/javascript">
+        function DoSubmit() {
+            document.anmeldung.submit();
+        }
+    </script>
+EOT;
+
+$renderedHTML = '';
 
 if ($submitted != 'no') {
     $myfile = $_FILES['userfile'];
@@ -42,18 +34,20 @@ if ($submitted != 'no') {
         // now that we've done all conversions, remove the uploaded source file.
         $handle->clean();
     } else {
-        echo "<p><b>Dies ist kein Bild!</b><br>Bitte w&auml;hlen Sie ein JPEG, GIF oder PNG Bild.<br></p>";
+        $renderedHTML .= <<<EOT
+    <p><b>Dies ist kein Bild!</b><br>Bitte w&auml;hlen Sie ein JPEG, GIF oder PNG Bild.<br></p>
+EOT;
     }
 }
-
-echo '<div class="rm_h1">Verwaltung der Bilder auf ' . $link . '</div>';
-
-echo '<form enctype="multipart/form-data" action="picture_list.php" method="POST">';
-echo '	<input type="file" name="userfile" size="80" onchange="DoSubmit()">';
-echo '	<input type="submit" value="Datei &uuml;bertragen">';
-echo '	<input type="hidden" name="folder" value="' . $folder . '">';
-echo '	<input type="hidden" name="submitted" value="true">';
-echo '</form>';
+$renderedHTML .= <<<EOT
+    <div class="rm_h1">Verwaltung der Pilotenbilder</div>
+    <form enctype="multipart/form-data" action="picture_list.php" method="POST">
+    	<input type="file" name="userfile" size="80" onchange="DoSubmit()">
+    	<input type="submit" value="Datei &uuml;bertragen">
+    	<input type="hidden" name="folder" value="{$folder}">
+    	<input type="hidden" name="submitted" value="true">
+    </form>
+EOT;
 
 if ($action == 'delete') {
     $lookfor = "/.jpg/";
@@ -63,23 +57,33 @@ if ($action == 'delete') {
         $name = substr($deletefile, 0, strrpos($deletefile, "."));
         if (preg_match("/" . $name . "_mini.jpg/", $file)) {
             if (! unlink($folder . "/" . $file))
-                echo "<div class=rm_h3>Datei $file nicht gel&ouml;scht</div>";
+                $renderedHTML .= <<<EOT
+    <div class=rm_h3>Datei $file nicht gel&ouml;scht</div>
+EOT;
         }
         if (preg_match("/" . $name . "_small.jpg/", $file)) {
             if (! unlink($folder . "/" . $file))
-                echo "<div class=rm_h3>Datei $file nicht gel&ouml;scht</div>";
+                $renderedHTML .= <<<EOT
+    <div class=rm_h3>Datei $file nicht gel&ouml;scht</div>
+EOT;
         }
         if (preg_match("/" . $name . "_midi.jpg/", $file)) {
             if (! unlink($folder . "/" . $file))
-                echo "<div class=rm_h3>Datei $file nicht gel&ouml;scht</div>";
+                $renderedHTML .= <<<EOT
+    <div class=rm_h3>Datei $file nicht gel&ouml;scht</div>
+EOT;
         }
         if (preg_match("/" . $name . "_middle.jpg/", $file)) {
             if (! unlink($folder . "/" . $file))
-                echo "<div class=rm_h3>Datei $file nicht gel&ouml;scht</div>";
+                $renderedHTML .= <<<EOT
+    <div class=rm_h3>Datei $file nicht gel&ouml;scht</div>
+EOT;
         }
         if (preg_match("/" . $name . ".jpg/", $file)) {
             if (! unlink($folder . "/" . $file))
-                echo "<div class=rm_h3>Datei $file nicht gel&ouml;scht</div>";
+                $renderedHTML .= <<<EOT
+    <div class=rm_h3>Datei $file nicht gel&ouml;scht</div>
+EOT;
         }
     }
 }
@@ -90,7 +94,10 @@ $files = filelist($folder, $lookfor);
 $count = count($files);
 sort($files);
 
-echo "<table><tr>";
+$renderedHTML .= <<<EOT
+        <table>
+            <tr>
+EOT;
 $count = 0;
 $col = 5;
 $teiln = new Teilnehmer();
@@ -100,18 +107,39 @@ foreach ($files as $file) {
     $activ_foto = $teiln->is_foto_in_use($filename);
     
     // $userDaten['foto'];
-    if ($count % $col == 1)
-        echo "</tr><tr>";
-    echo "<td class=\"td_1_c\"><b>$filename</b><br><img src=$link/$file>";
-    if ($activ_foto)
-        echo "<br><b>Foto verwendet</b>";
-    else
-        echo "<br><a href=\"picture_list.php?action=delete&folder=$folder&deletefile=$file\" onclick=\"return confirm('$file wirklich l&ouml;schen?')\">l&ouml;schen</a>";
-    echo "</td>";
+    if ($count % $col == 1) {
+        $renderedHTML .= <<<EOT
+            </tr>
+            <tr>
+EOT;
+    }
+    $renderedHTML .= <<<EOT
+                <td class=\"td_1_c\">
+                    <b>$filename</b><br />
+                    <img src=$link/$file><br />
+EOT;
+    if ($activ_foto) {
+        $renderedHTML .= <<<EOT
+                    <b>Foto verwendet</b>
+EOT;
+    } else {
+        $renderedHTML .= <<<EOT
+                    <a href=\"picture_list.php?action=delete&folder=$folder&deletefile=$file\" onclick=\"return confirm('$file wirklich l&ouml;schen?')\">l&ouml;schen</a>";
+EOT;
+    }
+    $renderedHTML .= <<<EOT
+                </td>
+EOT;
 }
-echo "</tr></table>";
+$renderedHTML .= <<<EOT
+            </tr>
+        </table>
+EOT;
 
-echo "</body>";
-echo "</html>";
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPage($renderedHTML);
 
 ?>

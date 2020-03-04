@@ -1,19 +1,6 @@
 <?php
 
-$renderedTable = <<<EOT
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-
-<title>RM2011 Birrfeld, Informationen f&uuml;r Teilnehmer, Flugbetrieb</title>
-</head>
-<body>
-	<div class=main_block>
+$renderedHTML = <<<EOT
 		<div class=rm_h1>Ankunft und Landung</div>
 		<div class=big_col_block>
 
@@ -64,22 +51,12 @@ $renderedTable = <<<EOT
 				werden durch mittels Quad oder durch die Helfer zu Fuss geborgen. W&auml;hrend dieser Phase sind keine Privatfahrzeuge auf der Piste zugelassen.</div>
 
 		</div>
-		<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

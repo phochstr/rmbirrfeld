@@ -26,11 +26,19 @@ if ($login != '') {
 	}
 }
 
-$renderedTable = '';
+$renderedHTML = <<<EOT
+			<div class=rm_h1>Verwaltung Logger-Id und Index</div>
+			<div class=big_col_block>
+				<table>
+					<tr>
+						<td valign=top>
+
+EOT;
+
 $cnt = 0;
 foreach ($class_key as $class) {
 	if ($class != 0) {
-		$renderedTable .= <<<EOT
+		$renderedHTML .= <<<EOT
 							<table bgcolor={$class_bgcolor[$class]} border=0>
 								<tr><th colspan=11>$class_name[$class]</th></tr>
 								<tr>
@@ -59,7 +67,7 @@ EOT;
 			$flarmDisplayClass 		= (isFlarmIdString($flarmId)) 		? "td_1_c" : "td_e_c";
 			$fsbDisplayClass 		= ($fsb != '0') 					? "td_1_c" : "td_e_c";
 			
-			$renderedTable .= <<<EOT
+			$renderedHTML .= <<<EOT
 								<tr>
 									<form method="POST" name="speichern" action="teilnehmerdaten.php">
 										<td class={$fsbDisplayClass}><input type="text" name="fsb" size="3" value="{$teilnehmer['fsb']}"/></td>
@@ -77,49 +85,24 @@ EOT;
 EOT;
 		}
 		
-		$renderedTable .= <<<EOT
+		$renderedHTML .= <<<EOT
 							</table>
 							<br>
 EOT;
 		
 	}
 }
-
-$renderedTable = encodeToUtf8($renderedTable);
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-header('Content-Type: text/html; charset=UTF-8');
-echo <<<EOT
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<style type="text/css">
-		<!--
-		@import url(../css/rm.css);
-        -->
-	   		input { font-size: 10px;line-height: 10px;padding: 0px;margin: 0px;}
-		</style>
-		<title>Auswertung - RM Birrfeld</title>
-	</head>
-	<body>
-		<div class=main_block>
-			<div class=rm_h1>Verwaltung Logger-Id und Index</div>
-			<div class=big_col_block>
-				<table>
-					<tr>
-						<td valign=top>
-{$renderedTable}
+$renderedHTML .= <<<EOT
 						</td>
 					</tr>
 				</table>
 			</div>
-			<div class=rm_end></div>
-		</div>
-		</div>
-	</body>
-</html>
 EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML);
 
 ?>

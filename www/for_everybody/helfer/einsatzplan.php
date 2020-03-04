@@ -55,7 +55,7 @@ $left = $total_einsaetze - $total_meldungen;
 // --------------------------------------------------------------------------------
 // Tabelle Aufbau
 
-$renderedTable = <<<EOT
+$renderedHTML = <<<EOT
 
 					<tr>
 						<th class=th_1>Aufbau</th>
@@ -76,7 +76,7 @@ foreach ($rm_aufbau_dates as $curDate) {
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
@@ -86,7 +86,7 @@ foreach ($rm_aufbau_dates as $curDate) {
 EOT;
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 					<tr>
 						<td></td>
 					</tr>
@@ -96,7 +96,7 @@ EOT;
 // --------------------------------------------------------------------------------
 // Tabelle Er�ffnung
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr>
 						<th class=th_1>Er�ffnung</th>
@@ -112,7 +112,7 @@ foreach ($rm_eroeffnung_date as $curDate) {
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top colspan=5>{$timeSlotInfo[1]['names']}</td>
@@ -121,7 +121,7 @@ foreach ($rm_eroeffnung_date as $curDate) {
 EOT;
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 					<tr>
 						<td></td>
 					</tr>
@@ -131,7 +131,7 @@ EOT;
 // --------------------------------------------------------------------------------
 // Tabelle RM (Betrieb)
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr>
 						<th class=th_1>SM</th>
@@ -159,7 +159,7 @@ foreach ($rm_dates as $curDate) {
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top>{$timeSlotInfo[1]['names']}</td>
@@ -172,7 +172,7 @@ foreach ($rm_dates as $curDate) {
 EOT;
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 					<tr>
 					</tr>
 
@@ -181,7 +181,7 @@ EOT;
 // --------------------------------------------------------------------------------
 // Tabelle Abschluss
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr>
 						<th class=th_1>Abschluss</th>
@@ -197,7 +197,7 @@ foreach ($rm_abschluss_date as $curDate) {
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top colspan=5>{$timeSlotInfo[1]['names']}</td>
@@ -206,7 +206,7 @@ foreach ($rm_abschluss_date as $curDate) {
 EOT;
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 					<tr>
 					</tr>
 
@@ -215,7 +215,7 @@ EOT;
 // --------------------------------------------------------------------------------
 // Tabelle Abbau
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr>
 						<th class=th_1>Abbau</th>
@@ -233,7 +233,7 @@ foreach ($rm_abbau_dates as $curDate) {
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 			<tr>
 				<th class=th_1_c valign=top>{$weekday} {$today}</th>
 				<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
@@ -270,7 +270,7 @@ echo <<<EOT
 						<col width='200px'>
 						<col width='200px'>
 					</colgroup>
-					{$renderedTable}
+					{$renderedHTML}
 				</table>
 				{$errMsg}
 			<div class=rm_end></div>

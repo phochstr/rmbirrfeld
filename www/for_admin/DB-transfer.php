@@ -25,7 +25,7 @@ $Schein = 'Scheininhaber';
 $FiBuKonto = '1100';
 $Gruppe = 'Birrfeld';
 
-for ($i = 0, $Export = ""; $i < mysqli_num_rows($ResultPointer); $i ++) {
+for ($i = 0, $renderedHTML = ""; $i < mysqli_num_rows($ResultPointer); $i ++) {
     $Daten = mysqli_fetch_object($ResultPointer);
     
     $Schein = 'Scheininhaber'; // n�tig als Segelflugpilot
@@ -69,14 +69,14 @@ for ($i = 0, $Export = ""; $i < mysqli_num_rows($ResultPointer); $i ++) {
     $Spalte[] = str_replace("\"", "\"\"", $leer);
     
     for ($j = 0; $j < count($Spalte); $j ++) {
-        $Export .= "\"" . $Spalte[$j] . "\"";
+        $renderedHTML .= "\"" . $Spalte[$j] . "\"";
         if ($j != count($Spalte) - 1) {
-            $Export .= ";";
+            $renderedHTML .= ";";
         }
     }
-    $Export .= "\r\n";
+    $renderedHTML .= "\r\n";
     $Spalte = "";
 }
-$Export = utf8_decode($Export);
-echo $Export;
+$renderedHTML = utf8_decode($renderedHTML);
+echo $renderedHTML;
 ?>

@@ -4,49 +4,31 @@ require_once ("../../include/functions.php");
 
 $menuEntries = $rm_dates;
 
-$renderedTable = '';
+$bodyStart = <<<EOT
+<body class=menu_body>
+    <div class=menu_body>
+EOT;
+$renderedHTML = <<<EOT
+        <table>
+            <tr>
+            <td class="nav" width="100">IGC Download</td>
+EOT;
+
 foreach ($menuEntries as $menuEntry) {
     
     $formattedDate = formattedDate($menuEntry);
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 				<td class="navlink">
 					<a target=main href="igc_download.php?date={$menuEntry}">{$formattedDate}</a>
 				</td>
 EOT;
 }
-
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-
-echo <<<EOT
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<style type="text/css">
-<!--
-@import url(../css/rm.css);
--->
-</style>
-<base target="main">
-</head>
-<body class=menu_body>
-
-	<table>
-		<tr>
-			<td class="nav" width="100">IGC Download</td>
 EOT;
 
-echo $renderedTable;
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
 
-echo <<<EOT
-			</tr>
-	</table>
-</body>
+rm_displayPage($renderedHTML);
 
-
-</html>
-EOT;
 ?>

@@ -45,7 +45,7 @@ $files = filelist($folder, "/.igc/i");
 sort($files);
 $teilnehmerListe = new Teilnehmer();
 $newest_file = "2000-01-01 00:00:00";
-$renderedTable = '';
+$renderedHTML = '';
 
 if (count($files) != 0) {
     foreach ($files as $file) {
@@ -65,7 +65,7 @@ if (count($files) != 0) {
             $className = $class_name[$teilnehmer['klasse']];
         }
 
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 				<tr>
 					<td class=td_1>{$file}</td>
 					<td class=td_1>{$timestamp}</td>
@@ -80,7 +80,7 @@ EOT;
     }
 }
 
-$renderedTable = encodeToUtf8($renderedTable);
+$renderedHTML = encodeToUtf8($renderedHTML);
 // Tabelle wird nicht dargestellt.
 // <table>
 // <tr>

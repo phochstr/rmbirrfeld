@@ -4,7 +4,7 @@ require_once ("../../include/classes.php");
 require_once ("../../include/functions.php");
 
 
-$message = "<p/><h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";
+$renderedHTML = "<p/><h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";
 
 $teilnehmerListe = new Teilnehmer ();
 
@@ -36,34 +36,15 @@ foreach ( $class_key as $class ) {
 	}
 	fclose ( $handle );
 
-	$message .= "<p>Das File <a href=\"{$rm_tracking_dir_url}/{$filename}\"  target=\"_blank\">" . $filename . "</a> f&uuml;r Klasse {$class_name[$class]} wurde erzeugt<br/>";
+	$renderedHTML .= "<p>Das File <a href=\"{$rm_tracking_dir_url}/{$filename}\"  target=\"_blank\">" . $filename . "</a> f&uuml;r Klasse {$class_name[$class]} wurde erzeugt<br/>";
 
 }
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header ( 'Content-Type: text/html; charset=UTF-8' );
-echo <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<style type="text/css">
-	<!--
-	@import url(../css/rm.css);
-	-->
-	</style>
-	<base target="_self">
-</head>
-
-<body>
-	{$message}
-</body>
-</html>
-EOT;
+rm_displayPageAndSponsors($renderedHTML);
 
 ?>
-
 

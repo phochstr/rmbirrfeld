@@ -1,15 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
-<html>
-<head>
-<link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>RM Birrfeld {$rm_year}, Restaurant, Einleitung</title>
-</head>
-<body>
-
-<div class=main_block>
+$renderedHTML = <<<EOT
 	<div class=rm_h1>Festwirtschaft</div>
 	<div class=big_block>
 		<div class=rm_h2>Herzlich willkommen</div>
@@ -24,7 +15,7 @@ EOT;
 
 switch ($rm_ausrichter) {
     case "AFG" :
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 <!--
 				<th class=td_1><b>Restauration</b><br>Paul Keller</th>
 				<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
@@ -98,7 +89,7 @@ switch ($rm_ausrichter) {
 EOT;
         break;
     case "SFB" :
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 <!--
 				<th class=td_1><b>Restauration</b><br>Paul Keller</th>
 				<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
@@ -172,7 +163,7 @@ EOT;
 EOT;
         break;
     case "SGL" :
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 <!--
 				<th class=td_1><b>Restauration</b><br>Paul Keller</th>
 				<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
@@ -246,25 +237,11 @@ EOT;
 EOT;
         break;
 }
-$renderedTable .= <<<EOT
-	<div class=rm_end></div>
-
-	</div>
-EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

@@ -541,7 +541,7 @@ $left = $total_einsaetze - $total_meldungen;
 $bookedEngagements = $helfers->load_number_of_engagements_per_slot();
 // printArray($bookedEngagements);
 
-$renderedTable = <<<EOT
+$renderedHTML = <<<EOT
 
 				<table class=einsatzplan>
 					<colgroup>
@@ -571,9 +571,9 @@ foreach($aufbau_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('aufbau'), array('aufbau' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('aufbau'), array('aufbau' => $tmp_einsaetze), $selectedBoxes);
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 <tr><td>&nbsp;</td></tr>
 
@@ -595,11 +595,11 @@ foreach($eroeffnung_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('eroeffnung'), array('eroeffnung' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('eroeffnung'), array('eroeffnung' => $tmp_einsaetze), $selectedBoxes);
 
 
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr><td>&nbsp;</td></tr>
 
@@ -629,10 +629,10 @@ foreach($beiz_dates_und_einsatz as $date_und_einsatz)
 	$tmp_beiz_einsaetze[]		= $date_und_einsatz['einsaetze'];
 	$tmp_betrieb_einsaetze[]	= $date_und_einsatz_2['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('beiz', 'betrieb'), array('beiz' => $tmp_beiz_einsaetze, 'betrieb' => $tmp_betrieb_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('beiz', 'betrieb'), array('beiz' => $tmp_beiz_einsaetze, 'betrieb' => $tmp_betrieb_einsaetze), $selectedBoxes);
 
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 <tr><td>&nbsp;</td></tr>
 
@@ -655,11 +655,11 @@ foreach($abschluss_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('abschluss'), array('abschluss' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('abschluss'), array('abschluss' => $tmp_einsaetze), $selectedBoxes);
 
 
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr><td>&nbsp;</td></tr>
 
@@ -681,7 +681,7 @@ foreach($abbau_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('abbau'), array('abbau' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('abbau'), array('abbau' => $tmp_einsaetze), $selectedBoxes);
 
 $clubSelection = ausgabeHelferVereinOptionen($gruppe);
 
@@ -701,8 +701,8 @@ if ($errMsg != '') {
 EOT;
 }
 
-$renderedTable = encodeToUtf8($renderedTable);
-$renderedTable = encodeToIso($renderedTable);
+$renderedHTML = encodeToUtf8($renderedHTML);
+$renderedHTML = encodeToIso($renderedHTML);
 
 // --------------------------------------------------------------------------------
 // no output before this line!
@@ -723,7 +723,7 @@ echo <<<EOT
 					<col width='18%'>
 					<col width='18%'>
 				</colgroup>
-{$renderedTable}
+{$renderedHTML}
 			</table>
 
 			<hr>

@@ -164,32 +164,43 @@ foreach ($files as $file) {
     }
 }
 
-$last_class = "";
-$renderedTable = '';
+$last_class = '';
 $cnt = 0;
+$renderedHTML = <<<EOT
+    <div class=main_block>
+        <div class=rm_h1>IGC Dateien f&uuml;r Fl&uuml;ge von {$formattedCompetitionDate}</div>
+        <div class=big_col_block>
+            <table width ="100%">
+                <colgroup>
+                <col width="50%">
+                <col width="50%">
+                </colgroup>
+                <tr>
+                    <td valign=top>
+EOT;
 
 // we render a table for each class. there are 3 tables per column.
 foreach ($class_key as $class) {
     if ($class != 0) {
         $klasse = $class_name[$class];
         $bgcolor = $class_bgcolor[$class];
-        $renderedTable .= <<<EOT
-								<table bgcolor={$bgcolor} width="100%" border=0>
-									<colgroup>
-										<col width="50px">
-										<col width="40px">
-										<col width="20px">
-										<col width="10px">
-										<col width="100px">
-									</colgroup>
-									<tr><th colspan=5>{$klasse}</th<tr>
-									<tr>
-										<th class=th_1_c>Datei</td>
-										<th class=th_1_c>geladen</td>
-										<th class=th_1_c>Id</td>
-										<th class=th_1_c>WZ</td>
-										<th class=th_1>TeilnehmerIn</td>
-									</tr>
+        $renderedHTML .= <<<EOT
+						<table bgcolor={$bgcolor} width="100%" border=0>
+							<colgroup>
+								<col width="50px">
+								<col width="40px">
+								<col width="20px">
+								<col width="10px">
+								<col width="100px">
+							</colgroup>
+							<tr><th colspan=5>{$klasse}</th<tr>
+							<tr>
+								<th class=th_1_c>Datei</td>
+								<th class=th_1_c>geladen</td>
+								<th class=th_1_c>Id</td>
+								<th class=th_1_c>WZ</td>
+								<th class=th_1>TeilnehmerIn</td>
+							</tr>
 EOT;
         // now, generate the table entries
         foreach ($list as $item) {
@@ -200,41 +211,41 @@ EOT;
             
             if ($item['klasse'] != $class)
                 continue;
-            $renderedTable .= <<<EOT
-									<tr>
-										<td class=td_1><a href="{$fileUrl}">{$fileName}</a></td>
-										<td class=td_1_c>{$uploadTime}</td>
-										<td class=td_1_c>{$loggerid}</td>
-										<td class=td_1_c>{$item['wk']}</td>
-										<td class=td_1>{$item['pilot']}</td>
-									</tr>
+            $renderedHTML .= <<<EOT
+							<tr>
+								<td class=td_1><a href="{$fileUrl}">{$fileName}</a></td>
+								<td class=td_1_c>{$uploadTime}</td>
+								<td class=td_1_c>{$loggerid}</td>
+								<td class=td_1_c>{$item['wk']}</td>
+								<td class=td_1>{$item['pilot']}</td>
+							</tr>
 EOT;
         }
-        $renderedTable .= finishTable();
+        $renderedHTML .= finishTable();
         
         $cnt ++;
         if ($cnt % 3 == 0) {
-            $renderedTable .= <<<EOT
-								</td>
-								<td valign=top>
+            $renderedHTML .= <<<EOT
+						</td>
+						<td valign=top>
 EOT;
         }
     }
 }
 // compress button etc.
-$renderedTable .= <<<EOT
-								<table bgcolor="#cccccc" width="100%" border=0>
-									<tr>
-										<th class=th_1>
-											<form>
-												<input type="hidden" name="date" value="{$competitionDate}">
-												<input type="submit" name="action" value="Dateien komprimieren">
-											</form>
-										</th>
-										<th class=th_1_c>Anzahl Dateien</td>
-										<th class=th_1_c>erstellt</td>
-										<th class=th_1_c>aktuell?</td>
-									</tr>
+$renderedHTML .= <<<EOT
+    						<table bgcolor="#cccccc" width="100%" border=0>
+    							<tr>
+    								<th class=th_1>
+    									<form>
+    										<input type="hidden" name="date" value="{$competitionDate}">
+    										<input type="submit" name="action" value="Dateien komprimieren">
+    									</form>
+    								</th>
+    								<th class=th_1_c>Anzahl Dateien</td>
+    								<th class=th_1_c>erstellt</td>
+    								<th class=th_1_c>aktuell?</td>
+    							</tr>
 EOT;
 
 // now, list all zip files.
@@ -252,30 +263,30 @@ if (count($files) > 0) {
         $num = $zip->numFiles;
         $actualityMsg = "<img src=\"{$rm_icon_url}/" . (($newestFile < $timestamp) ? "nav_plain_green.png" : "nav_plain_red.png") . "\" width=15 height=15>";
         $timestamp = htmlentities($timestamp);
-        $renderedTable .= <<<EOT
-									<tr>
-										<td class="td_1">
-											<a href="{$folderUrl}/{$file}">{$file}<a>
-										</td>
-										<td class="td_1_c">{$num}</td>
-										<td class="td_1_r">{$timestamp}</td>
-										<td class="td_1_c">{$actualityMsg}</td>
-									</tr>
+        $renderedHTML .= <<<EOT
+								<tr>
+									<td class="td_1">
+										<a href="{$folderUrl}/{$file}">{$file}<a>
+									</td>
+									<td class="td_1_c">{$num}</td>
+									<td class="td_1_r">{$timestamp}</td>
+									<td class="td_1_c">{$actualityMsg}</td>
+								</tr>
 EOT;
     }
 }
-$renderedTable .= finishTable();
+$renderedHTML .= finishTable();
 
 // finally, the unknown logger files
 
-$renderedTable .= <<<EOT
-								<table bgcolor="#cccccc" width="100%" border=0>
-									<tr>
-										<th class=th_1>nicht registrierte Logger</th>
-										<th class=th_1_c>geladen</th>
-										<th class=th_1_c>ID (name)</th>
-										<th class=th_1_c>ID (Inhalt)</th>
-									</tr>
+$renderedHTML .= <<<EOT
+							<table bgcolor="#cccccc" width="100%" border=0>
+								<tr>
+									<th class=th_1>nicht registrierte Logger</th>
+									<th class=th_1_c>geladen</th>
+									<th class=th_1_c>ID (name)</th>
+									<th class=th_1_c>ID (Inhalt)</th>
+								</tr>
 EOT;
 
 foreach ($list as $item) {
@@ -292,66 +303,38 @@ foreach ($list as $item) {
             $info_text .= "<tr><td class=th_1>" . htmlentities($tmp_txt) . "</td></tr>";
         }
         $info_text .= "</table></div>";
-        $renderedTable .= <<<EOT
-									<tr>
-										<td class=td_1><a href="{$fileUrl}" onMouseover="showtip('{$info_text}')" onMouseout="hidetip()">{$fileName}</a></td>
-										<td class=td_1_c>{$item['zeit']}</td>
-										<td class=td_1_c>{$item['id']}</td>
-										<td class=td_1_c>{$tmp_id}</td>
-									</tr>
+        $renderedHTML .= <<<EOT
+								<tr>
+									<td class=td_1><a href="{$fileUrl}" onMouseover="showtip('{$info_text}')" onMouseout="hidetip()">{$fileName}</a></td>
+									<td class=td_1_c>{$item['zeit']}</td>
+									<td class=td_1_c>{$item['id']}</td>
+									<td class=td_1_c>{$tmp_id}</td>
+								</tr>
 EOT;
         $cnt ++;
     }
 }
-$renderedTable .= finishTable();
+$renderedHTML .= finishTable();
 
-$renderedTable = encodeToUtf8($renderedTable);
-
-$errorMsgBlock = ($errorMsg != '') ? encodeToUtf8("<div class=\"td_e\">{$errorMsg}</div>") : ('');
-
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-echo <<<EOT
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<style type="text/css">
-		<!--
-		@import url(../css/rm.css);
-		-->
-		</style>
-		<script type="text/javascript" src="../../include/helpers.js"></script>
-	</head>
-	<body onload="redirect('igc_download.php', 30000)">
-{$errorMsgBlock}
-		<div class=main_block>
-			<div class=rm_h1>IGC Dateien f&uuml;r Fl&uuml;ge von {$formattedCompetitionDate}</div>
-			<div class=big_col_block>
-				<table width ="100%">
-					<colgroup>
-						<col width="50%">
-						<col width="50%">
-					</colgroup>
-					<tr>
-						<td valign=top>
-{$renderedTable}
+$renderedHTML .= <<<EOT
 						</td>
 					</tr>
 				</table>
 			<div id="dhtmltooltip"></div>
 			<script type="text/javascript" src="../../include/tooltips.js"></script>
-			</div>
-			<div class="rm_end"></div>
-			<div class="rm_sponsor"></div>
 		</div>
-
-	</body>
-</html>
 EOT;
 
+$errorMsgBlock = ($errorMsg != '') ? encodeToUtf8("<div class=\"td_e\">{$errorMsg}</div>") : ('');
+$bodyStart = <<<EOT
+	<body onload="redirect('igc_download.php', 30000)">
+{$errorMsgBlock}
+EOT;
 
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
 
+rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+
+?>

@@ -25,7 +25,7 @@ if ($class_indexed[$class] == "1") {
 
 $tnlist = new Teilnehmer($class);
 
-$renderedTable = '';
+$renderedHTML = '';
 foreach ($tnlist->list as $tn) {
     if ($tn['name'] != '') {
         $immatrikulation = $tn['immatrikulation'];
@@ -52,23 +52,23 @@ foreach ($tnlist->list as $tn) {
             }
         }
         
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 			<a href=teilnehmer_detail.php?immatrikulation={$websafe_immatrikulation}>{$name} / {$immatrikulation} / {$tn['flugzeug']} / {$tn['wk']} $indexwert
 				<span>
 					<table class=tn_tbl>
 EOT;
         
         if ($class == $rm_TeamClassIndex) {
-            $renderedTable .= <<<EOT
+            $renderedHTML .= <<<EOT
 						<tr><td class=th_1>Team</td><td class=td_1>{$teamname}</td></tr>
 						<tr><td class=th_1>Piloten</td><td class=td_1>{$pilots}</td></tr>
 EOT;
         } else {
-            $renderedTable .= <<<EOT
+            $renderedHTML .= <<<EOT
 						<tr><td class=th_1>Pilot</td><td class=td_1>{$name}</td></tr>
 EOT;
         }
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr><td class=th_1>Wohnort</td><td class=td_1>{$tn['wohnort']} </td></tr>
 						<tr><td class=th_1>Gruppe</td><td class=td_1>{$tn['gruppe']} </td></tr>
 						<tr><td class=th_1>Flugzeug</td><td class=td_1>{$tn['immatrikulation']} / {$tn['flugzeug']} / {$tn['wk']}</td></tr>
@@ -78,12 +78,12 @@ EOT;
             $idx = ($i == 1) ? '' : (string) $i;
             if ($tn["foto{$idx}"] != "") {
                 $foto = $tn["foto{$idx}"];
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 						<tr><td class=td_1 colspan=2 align=center><img border=0 src={$rm_tn_photos_url}/{$foto}_midi.jpg></td></tr>
 EOT;
             }
         }
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 					</table>
 				</span>
 			</a>
@@ -168,7 +168,7 @@ tn_tbl {
 		<div class=rm_h1>Teilnehmer der Klasse "{$class_name[$class]}" {$rm_name_lang}</div>
 		<div class=big_col_block>
 			<div class="tn">
-				{$renderedTable}
+				{$renderedHTML}
 			</div>
 		</div>
 

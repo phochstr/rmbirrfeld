@@ -50,14 +50,14 @@ $row = DBFetchRow($result);
 $total_meldungen = $row[0];
 $left = $total_einsaetze - $total_meldungen;
 
-$renderedTable = "";
+$renderedHTML = "";
 // --------------------------------------------------------------------------------
 // Tabelle Aufbau
 
 foreach ($einsatz_gebiete as $einsatz_gebiet) if ($einsatz_gebiet['key'] == 'aufbau') break;
 if ( $einsatz_gebiet['activ'] == 1)
 { 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1>Aufbau</th>
 						<th class=th_1 valign=top colspan=2>{$schichtzeiten_aufbau[1]}</th>
@@ -74,7 +74,7 @@ foreach ($aufbau_dates_und_einsatz as $date_und_einsatz)
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
   
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
@@ -83,7 +83,7 @@ foreach ($aufbau_dates_und_einsatz as $date_und_einsatz)
 EOT;
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 	<tr><td>&nbsp;</td></tr>
 EOT;
 }
@@ -93,7 +93,7 @@ EOT;
 foreach ($einsatz_gebiete as $einsatz_gebiet) if ($einsatz_gebiet['key'] == 'eroeffnung') break;
 if ( $einsatz_gebiet['activ'] == 1)
 { 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr>
 						<th class=th_1>Er&ouml;ffnungsfeier</th>
@@ -110,7 +110,7 @@ foreach ($eroeffnung_dates_und_einsatz as $date_und_einsatz) {
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
@@ -119,7 +119,7 @@ foreach ($eroeffnung_dates_und_einsatz as $date_und_einsatz) {
 EOT;
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 	<tr><td>&nbsp;</td></tr>
 EOT;
 }
@@ -127,7 +127,7 @@ EOT;
 // --------------------------------------------------------------------------------
 // Tabelle RM (Beiz und Flugbetrieb Betrieb)
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr>
 						<th class=th_1>SM</th>
@@ -157,7 +157,7 @@ foreach ($beiz_dates_und_einsatz as $date_und_einsatz)
     $timeSlotInfo[4] = getTimeSlotInfo($dates_und_einsatz['datum'], 1, 'Betrieb', $dates_und_einsatz['einsaetze'][1]);
     $timeSlotInfo[5] = getTimeSlotInfo($dates_und_einsatz['datum'], 2, 'Betrieb', $dates_und_einsatz['einsaetze'][2]);
 
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top>{$timeSlotInfo[1]['names']}</td>
@@ -170,7 +170,7 @@ EOT;
 }
 
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 	<tr><td>&nbsp;</td></tr>
 EOT;
 
@@ -180,7 +180,7 @@ EOT;
 foreach ($einsatz_gebiete as $einsatz_gebiet) if ($einsatz_gebiet['key'] == 'abschluss') break;
 if ( $einsatz_gebiet['activ'] == 1)
 { 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 
 					<tr>
 						<th class=th_1>Abschlusszeremonie</th>
@@ -197,7 +197,7 @@ foreach ($abschluss_dates_und_einsatz as $date_und_einsatz) {
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
@@ -206,7 +206,7 @@ foreach ($abschluss_dates_und_einsatz as $date_und_einsatz) {
 EOT;
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 	<tr><td>&nbsp;</td></tr>
 EOT;
 }
@@ -216,7 +216,7 @@ EOT;
 foreach ($einsatz_gebiete as $einsatz_gebiet) if ($einsatz_gebiet['key'] == 'abbau') break;
 if ( $einsatz_gebiet['activ'] == 1)
 { 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1>Abbau</th>
 						<th class=th_1 valign=top colspan=2>{$schichtzeiten_abbau[1]}</th>
@@ -233,7 +233,7 @@ foreach ($abbau_dates_und_einsatz as $date_und_einsatz)
     $weekday = substr($curDay->format('l'), 0, 2) . ".";
     $today = $curDay->format('d.m.');
   
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1 valign=top>{$weekday} {$today}</th>
 						<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
@@ -271,7 +271,7 @@ echo <<<EOT
 						<col width='200px'>
 						<col width='200px'>
 					</colgroup>
-					{$renderedTable}
+					{$renderedHTML}
 				</table>
 				{$errMsg}
 			<div class=rm_end></div>

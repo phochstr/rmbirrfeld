@@ -88,7 +88,7 @@ $id = getRequestOrInit ( 'id', '' );
 $welcome = getRequestOrInit ( 'welcome', 'Liebe Teilnehmende' );
 $subject = getRequestOrInit ( 'subject', $rm_name_lang );
 $greeting = getRequestOrInit ( 'greeting', 'Liebe Gr&uuml;sse, das RM Birrfeld Team' );
-$message = getRequestOrInit ( 'message', '' );
+$renderedHTML = getRequestOrInit ( 'message', '' );
 $mode = getRequestOrInit ( 'mode', '' );
 $class = getRequestOrInit ( 'class', '' );
 $participant = getRequestOrInit ( 'participant', 'off' );
@@ -96,7 +96,7 @@ $nonparticipant = getRequestOrInit ( 'nonparticipant', 'off' );
 $ok = getRequestOrInit ( 'ok', 'off' );
 
 $error_message = '';
-$tmp_message = "{$welcome}\n\n{$message}\n\n{$greeting}\n";
+$tmp_message = "{$welcome}\n\n{$renderedHTML}\n\n{$greeting}\n";
 // $tmp_message = encodeToIso($tmp_message);
 $emails = new emails ();
 
@@ -107,14 +107,14 @@ switch ($action) {
 		break;
 
 	case 'speichern' :
-		$emails->insert ( $subject, $welcome, $message, $greeting );
+		$emails->insert ( $subject, $welcome, $renderedHTML, $greeting );
 		break;
 
 	case 'kopieren' :
 		$email = $emails->item_by_id ( $id );
 		$subject = $email ['subject'];
 		$welcome = $email ['welcome'];
-		$message = $email ['message'];
+		$renderedHTML = $email ['message'];
 		$greeting = $email ['greeting'];
 		break;
 
@@ -155,7 +155,7 @@ switch ($action) {
 		}
 
 		// save mail in database.
-		$emails->insert ( $subject, $welcome, $message, $greeting );
+		$emails->insert ( $subject, $welcome, $renderedHTML, $greeting );
 		break;
 
 	case 'testen' :
@@ -177,7 +177,7 @@ switch ($action) {
 		}
 
 		// save mail in database.
-		$emails->insert ( $subject, $welcome, $message, $greeting );
+		$emails->insert ( $subject, $welcome, $renderedHTML, $greeting );
 		break;
 }
 
@@ -192,30 +192,15 @@ if ($ok == 'on') {
 	$tmp_list_ok = $mailto_list_ok;
 }
 
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header ( 'Content-Type: text/html; charset=UTF-8' );
-echo <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<style type="text/css">
-	<!--
-	@import url(../css/rm.css);
-	-->
-	</style>
-	<base target="_self">
-</head>
-
+$bodyStart = <<<EOT
 <body>
-<script LANGUAGE="javascript">
-	function doSubmit() { document.email.submit(); }
-</script>
+    <script LANGUAGE="javascript">
+    	function doSubmit() { document.email.submit(); }
+    </script>
+    <div class=main_block>
+EOT;
 
-
+$renderedHTML = <<<EOT
 <div class=rm_h1>E-Mails an die Teilnehmer</div><br>
 	<form name="email">
 		<table>
@@ -270,7 +255,7 @@ echo <<<EOT
 			</tr>
 			<tr>
 				<td class=td_1>Text</td>
-				<td><textarea 		name="message" 	cols="80" rows="10">{$message}</textarea></td>
+				<td><textarea 		name="message" 	cols="80" rows="10">{$renderedHTML}</textarea></td>
 			</tr>
 			<tr>
 				<td class=td_1>Gruss</td>
@@ -285,9 +270,12 @@ echo <<<EOT
 
 	{$emsg}
 	{$mailTable}
-
-</body>
-</html>
 EOT;
-?>
 
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+
+?>

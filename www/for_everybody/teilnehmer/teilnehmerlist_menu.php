@@ -58,12 +58,9 @@ $renderedHTML .= <<<EOT
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
+rm_displayPageAndSponsors($renderedHTML);
 
-header('Content-Type: text/html; charset=UTF-8');
-
-echo $renderedHTML;
 ?>
-

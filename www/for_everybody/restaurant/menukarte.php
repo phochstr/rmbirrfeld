@@ -1,6 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
+$renderedHTML = <<<EOT
 <html>
 <head>
 <link rel="stylesheet" media="screen" href="../../css/rm.css">
@@ -99,22 +99,12 @@ $renderedTable = <<<EOT
 		</div>
 
 	</div>
-	<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

@@ -390,19 +390,9 @@ EOT;
 }
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
-
-echo $renderedHTML;
+rm_displayPageAndSponsors($renderedHTML);
 
 ?>
-		<div class=rm_end></div>
-
-<?php
-include '../sponsoren/sponsorenblock.txt';
-?>
-	</div>
-</body>
-</html>

@@ -45,7 +45,18 @@ foreach ($newsDates->list as $newsDate)
 }
 
 // Birrfeld Roundshot Kamera Einbindung
-$renderedTable = <<<EOT
+$renderedHTML = <<<EOT
+<html>
+<head>
+	<style type="text/css">
+	<!--
+	@import url(../../css/rm.css);
+	-->
+	</style>
+	<title>LiveTicker</title>
+</head>
+<body onLoad="redirect('news.php?datum={$datum}', 60000)">
+<div>
 	<div class=main_block>
 		<table>
 			<tr>
@@ -87,14 +98,14 @@ if ($isVorbereitung)
 	} else {
 		$miss = '';
 	}
-	$renderedTable .= <<<EOT
+	$renderedHTML .= <<<EOT
  		<div class="rm_h1">Noch $rest Tage | $msg $miss</div>	   		
 		<div class=big_col_block>
 EOT;
 }
 else
 {
-	$renderedTable .= <<<EOT
+	$renderedHTML .= <<<EOT
  		<div class="rm_h1">News am {$newsDate['titel']}</div>	   		
 		<div class=big_col_block>
 EOT;
@@ -111,7 +122,7 @@ if ($newsDatePublished)
 		if ($isVorbereitung && $count++ > 3 && !$more) break;
 		if ($newsItem['released'] == 'off')		continue;
         $tmp = (($isVorbereitung) ? "" : substr($newsItem['zeit'], 0, 5)." | ");
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 		  	<div class=rm_h2>{$tmp}{$newsItem['titel']}</div>
 			<div class=rm_text>{$newsItem['text']}</div>
 
@@ -119,44 +130,27 @@ EOT;
     }
 	if ($isVorbereitung && !$more)
 	{
-		$renderedTable .= <<<EOT
+		$renderedHTML .= <<<EOT
 		<div class=rm_h2><a href=news.php?more=1&datum={$datum}>mehr ...</a></div>
 EOT;
 	}
 	if ($isVorbereitung && $more)
 	{
-		$renderedTable .= <<<EOT
+		$renderedHTML .= <<<EOT
 		<div class=rm_h2><a href=news.php?more=0&datum={$datum}>weniger ...</a></div>
 EOT;
 	}
 }
     
-$renderedTable = encodeToUtf8($renderedTable);
+$renderedHTML .= <<<EOT
+    </div>
+EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
-echo <<<EOT
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<style type="text/css">
-		<!--
-		@import url(../../css/rm.css);
-		-->
-		</style>
-		<title>LiveTicker</title>
-	</head>
-	<body onLoad="redirect('news.php?datum={$datum}', 60000)">
-		<div>{$renderedTable}</div>
-		<div class=rm_end></div>
-EOT;
-		
-include ('../sponsoren/sponsorenblock.txt');
-echo <<<EOT
-</body>
-</html>
-EOT;
+rm_displayPageAndSponsors($renderedHTML);
+
 ?>
+

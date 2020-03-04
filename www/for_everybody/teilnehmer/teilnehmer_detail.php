@@ -23,13 +23,8 @@ function displayFotoFor($pilotNr, $pilotData)
     return false;
 }
 
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
 // echo "<body onLoad=\"redirect('teilnehmer_detail.php?immatrikulation=" . $next_immatrikulation . "', 15000)\">";
-$generatedHTML = <<<EOT
+$renderedHTML = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
 
 <html>
@@ -52,7 +47,7 @@ $immatrikulation = getRequestOrInit('immatrikulation', '');
 $pilotData = getParticipantsFor("rmactiv = 'ja' AND immatrikulation = '{$immatrikulation}' ORDER BY klasse, name, vorname");
 
 if ($pilotData['klasse'] == $rm_TeamClassIndex) {
-    $generatedHTML .= <<<EOT
+    $renderedHTML .= <<<EOT
 		<div class=rm_h1>{$pilotData['teamname']} ({$class_name[$pilotData['klasse']]})</div>
 		<table>
 			<tr>
@@ -68,7 +63,7 @@ if ($pilotData['klasse'] == $rm_TeamClassIndex) {
 EOT;
     
     if ($pilotData['pilot2'] != '') {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=th_pd>Pilot 2</td>
 							<td class=td_pd>{$pilotData['pilot2']}</td>
@@ -76,7 +71,7 @@ EOT;
 EOT;
     }
     if ($pilotData['pilot3'] != '') {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=th_pd>Pilot 3</td>
 							<td class=td_pd>{$pilotData['pilot3']}</td>
@@ -84,7 +79,7 @@ EOT;
 EOT;
     }
     if ($pilotData['pilot4'] != '') {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=th_pd>Pilot 4</td>
 							<td class=td_pd>{$pilotData['pilot4']}</td>
@@ -92,14 +87,14 @@ EOT;
 EOT;
     }
     if ($pilotData['pilot5'] != '') {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=th_pd>Pilot 5</td>
 							<td class=td_pd>{$pilotData['pilot5']}</td>
 						</tr>
 EOT;
     }
-    $generatedHTML .= <<<EOT
+    $renderedHTML .= <<<EOT
 						<tr>
 							<td class=th_pd>Flugzeug</td>
 							<td class=td_pd>{$pilotData['immatrikulation']} / {$pilotData['flugzeug']}</td>
@@ -117,11 +112,11 @@ EOT;
 EOT;
     
     if ($pilotData['foto'] != '') {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<td valign=top align=center width=300><img src={$rm_tn_photos_url}/{$pilotData['foto']}_midi.jpg width=300><br>{$pilotData['vorname']} {$pilotData['name']}</td>
 EOT;
     } else {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<td align=center width=300>{$pilotData['vorname']} {$pilotData['vorname']} <br>Bitte ein Foto hochladen!</td>
 EOT;
     }
@@ -130,7 +125,7 @@ EOT;
         if (displayFotoFor($i, $pilotData)) {
             $fotos += 1;
             if ($fotos == 2) {
-                $generatedHTML .= <<<EOT
+                $renderedHTML .= <<<EOT
 					</tr>
 				</table>
 			</td>
@@ -144,13 +139,13 @@ EOT;
         }
     }
     if ($pilotData['angaben'] != "")
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=td_pd colspan=2 width=900><textarea name=\"angaben\" cols=\"124\" rows=\"10\" readonly>{$pilotData['angaben']}</textarea></td>
 						</tr>
 EOT;
     else
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=td_pd colspan=2 width=900>Bitte noch ein paar Angaben eingeben!</td>
 						</tr>
@@ -164,7 +159,7 @@ EOT;
     // Beginn Einzelpilot
     
     // echo "<div class=rm_h1>{$pilotData['vorname']} {$pilotData['name']} ({$class_name[$pilotData['klasse']]}){$pilotData['klasse']}</div>";
-    $generatedHTML .= <<<EOT
+    $renderedHTML .= <<<EOT
 		<table>
 			<tr>
 				<td valign=top width=450>
@@ -184,49 +179,42 @@ EOT;
 EOT;
     
     if ($pilotData['foto'] != '') {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 							<td valign=top align=center width=500><img src={$rm_tn_photos_url}/{$pilotData['foto']}_midi.jpg><br></td>
 EOT;
     } else {
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 							<td align=center width=500><br><h1>Bitte ein Foto hochladen!</h1></td>
 EOT;
     }
-    $generatedHTML .= <<<EOT
+    $renderedHTML .= <<<EOT
 						</tr>
 EOT;
     if ($pilotData['angaben'] != "")
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=td_pd colspan=2><textarea name="angaben" width = 100% rows="10" readonly style="width:500px; height:206px; ">{$pilotData['angaben']}</textarea></td>
 						</tr>
 EOT;
     else
-        $generatedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 						<tr>
 							<td class=td_pd colspan=2>Bitte noch ein paar Angaben eingeben!</td>
 						</tr>
 EOT;
 }
-$generatedHTML .= <<<EOT
+$renderedHTML .= <<<EOT
 					</table>
 				</td>
 			</tr>
 		</table>
 	</div>
-	<div class=rm_end></div>
 EOT;
 
-echo $generatedHTML;
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
 
-include ('../sponsoren/sponsorenblock.txt');
-
-echo <<<EOT
-		</div>
-	</body>
-</html>
-EOT;
-
-
+rm_displayPageAndSponsors($renderedHTML);
 
 ?>

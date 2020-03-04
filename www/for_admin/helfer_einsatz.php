@@ -533,16 +533,27 @@ EOT;
         break;
 }
 
-$select = "SELECT COUNT(*) FROM {$rm_tbl_einsaetze} WHERE deleted is NULL";
+$select = "SELECT COUNT(*) FROM {$rm_tbl_einsaetze} WHERE deleted IS NULL";
 $result = DBQuery($select);
 $row = DBFetchRow($result);
 $total_meldungen = $row[0];
 $left = $total_einsaetze - $total_meldungen;
 $bookedEngagements = $helfers->load_number_of_engagements_per_slot();
-// printArray($bookedEngagements);
 
-$renderedTable = <<<EOT
-
+$renderedHTML = <<<EOT
+	<div class=rm_h1>Anmeldeformular f&uuml;r Helfer (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
+	<div class=big_col_block>
+		<br>
+		<form method=POST action="helfer_einsatz.php">
+			<table class="einsatzplan">
+				<colgroup>
+					<col width='10%'>
+					<col width='18%'>
+					<col width='18%'>
+					<col width='18%'>
+					<col width='18%'>
+					<col width='18%'>
+				</colgroup>
 				<table class=einsatzplan>
 					<colgroup>
 						<col width='15%'>
@@ -560,7 +571,6 @@ $renderedTable = <<<EOT
 						<th>&nbsp;</th>
 						<th>&nbsp;</th>
 					</tr>
-
 EOT;
 
 $tmp_dates		= array();
@@ -570,21 +580,18 @@ foreach($aufbau_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('aufbau'), array('aufbau' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('aufbau'), array('aufbau' => $tmp_einsaetze), $selectedBoxes);
 
-$renderedTable .= <<<EOT
-
-<tr><td>&nbsp;</td></tr>
-
-<tr>
-<th class=th_1>Er&ouml;ffnung</th>
-<th class=th_1_c valign=top>{$schichtzeiten_eroeffnung[1]}</th>
-<th>&nbsp;</th>
-<th>&nbsp;</th>
-<th>&nbsp;</th>
-<th>&nbsp;</th>
-</tr>
-
+$renderedHTML .= <<<EOT
+                    <tr><td>&nbsp;</td></tr>
+                    <tr>
+                        <th class=th_1>Er&ouml;ffnung</th>
+                        <th class=th_1_c valign=top>{$schichtzeiten_eroeffnung[1]}</th>
+                        <th>&nbsp;</th>
+                        <th>&nbsp;</th>
+                        <th>&nbsp;</th>
+                        <th>&nbsp;</th>
+                    </tr>
 EOT;
 
 $tmp_dates 		= array();
@@ -594,14 +601,10 @@ foreach($eroeffnung_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('eroeffnung'), array('eroeffnung' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('eroeffnung'), array('eroeffnung' => $tmp_einsaetze), $selectedBoxes);
 
-
-
-$renderedTable .= <<<EOT
-
+$renderedHTML .= <<<EOT
 					<tr><td>&nbsp;</td></tr>
-
 					<tr>
 						<th class=th_1>RM</th>
 						<th colspan=3 class=th_1>Beiz</th>
@@ -615,7 +618,6 @@ $renderedTable .= <<<EOT
 						<th class=th_1_c valign=top>{$schichtzeiten_betrieb[1]}</th>
 						<th class=th_1_c valign=top>{$schichtzeiten_betrieb[2]}</th>
 					</tr>
-
 EOT;
 
 $tmp_dates = array();
@@ -628,22 +630,19 @@ foreach($beiz_dates_und_einsatz as $date_und_einsatz)
 	$tmp_beiz_einsaetze[]		= $date_und_einsatz['einsaetze'];
 	$tmp_betrieb_einsaetze[]	= $date_und_einsatz_2['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('beiz', 'betrieb'), array('beiz' => $tmp_beiz_einsaetze, 'betrieb' => $tmp_betrieb_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('beiz', 'betrieb'), array('beiz' => $tmp_beiz_einsaetze, 'betrieb' => $tmp_betrieb_einsaetze), $selectedBoxes);
 
 
-$renderedTable .= <<<EOT
-
-<tr><td>&nbsp;</td></tr>
-
-<tr>
-<th class=th_1>Abschluss</th>
-<th class=th_1_c valign=top>{$schichtzeiten_abschluss[1]}</th>
-<th>&nbsp;</th>
-<th>&nbsp;</th>
-<th>&nbsp;</th>
-<th>&nbsp;</th>
-</tr>
-
+$renderedHTML .= <<<EOT
+                    <tr><td>&nbsp;</td></tr>                    
+                    <tr>
+                        <th class=th_1>Abschluss</th>
+                        <th class=th_1_c valign=top>{$schichtzeiten_abschluss[1]}</th>
+                        <th>&nbsp;</th>
+                        <th>&nbsp;</th>
+                        <th>&nbsp;</th>
+                        <th>&nbsp;</th>
+                    </tr>
 EOT;
 
 
@@ -654,14 +653,12 @@ foreach($abschluss_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('abschluss'), array('abschluss' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('abschluss'), array('abschluss' => $tmp_einsaetze), $selectedBoxes);
 
 
 
-$renderedTable .= <<<EOT
-
+$renderedHTML .= <<<EOT
 					<tr><td>&nbsp;</td></tr>
-
 					<tr>
 						<th class=th_1>Abbau</th>
 						<th class=th_1_c valign=top>{$schichtzeiten_abbau[1]}</th>
@@ -670,7 +667,6 @@ $renderedTable .= <<<EOT
 						<th>&nbsp;</th>
 						<th>&nbsp;</th>
 					</tr>
-
 EOT;
 
 $tmp_dates 		= array();
@@ -680,7 +676,7 @@ foreach($abbau_dates_und_einsatz as $date_und_einsatz)
 	$tmp_dates[] 			= $date_und_einsatz['datum'];
 	$tmp_einsaetze[]		= $date_und_einsatz['einsaetze'];
 }
-$renderedTable .= renderBoxes($tmp_dates, array('abbau'), array('abbau' => $tmp_einsaetze), $selectedBoxes);
+$renderedHTML .= renderBoxes($tmp_dates, array('abbau'), array('abbau' => $tmp_einsaetze), $selectedBoxes);
 
 $clubSelection = ausgabeHelferVereinOptionen($gruppe);
 
@@ -700,33 +696,7 @@ if ($errMsg != '') {
 EOT;
 }
 
-$renderedTable = encodeToUtf8($renderedTable);
-$renderedTable = encodeToIso($renderedTable);
-
-
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-
-echo <<<EOT
-<body>
-	<div class=main_block>
-	<div class=rm_h1>Anmeldeformular f&uuml;r Helfer (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
-	<div class=big_col_block>
-		<br>
-		<form method=POST action="helfer_einsatz.php">
-			<table class="einsatzplan">
-				<colgroup>
-					<col width='10%'>
-					<col width='18%'>
-					<col width='18%'>
-					<col width='18%'>
-					<col width='18%'>
-					<col width='18%'>
-				</colgroup>
-{$renderedTable}
+$renderedHTML .= <<<EOT
 			</table>
 
 			<hr>
@@ -779,10 +749,12 @@ echo <<<EOT
 {$errorTable}
 {$thankYouTable}
 		</div>
-		<div class=rm_end></div>
-	</div>
-</body>
-</html>
-
 EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML);
+
 ?>

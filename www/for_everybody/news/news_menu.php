@@ -4,10 +4,10 @@ require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
-$renderedTable = '';
+$renderedHTML = '';
 $newsDates = new NewsDates();
 $width = 100 + count($newsDates->list) * 80;
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 		<table border="0" width="{$width}">
 			<tr>
 				<td class=nav>News</td>
@@ -15,9 +15,9 @@ $renderedTable .= <<<EOT
 EOT;
 
 foreach ($newsDates->list as $newsDate) {
-    $renderedTable .= "				<td class=navlink><a href=news.php?datum={$newsDate['datum']} target=news_main>{$newsDate['titel']}</a></td>\n";
+    $renderedHTML .= "				<td class=navlink><a href=news.php?datum={$newsDate['datum']} target=news_main>{$newsDate['titel']}</a></td>\n";
 }
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 			</tr>
 		</table>
 EOT;
@@ -34,7 +34,7 @@ echo <<<EOT
 		<base target=news_main>
 	</head>
 	<body class=menu_body>
-{$renderedTable}
+{$renderedHTML}
 	</body>
 </html>
 

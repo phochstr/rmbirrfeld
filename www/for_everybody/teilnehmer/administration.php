@@ -1,15 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
-<html>
-<head>
-<link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>RM Birrfeld 2019, Informationen f&uuml;r Teilnehmer, Administration</title>
-</head>
-<body>
-
-	<div class=main_block>
+$renderedHTML = <<<EOT
 		<div class=rm_h1>Administration</div>
 		<div class=col_block>
 			<div class=rm_h2>Termine</div>
@@ -64,7 +55,7 @@ $preiskategorien = 'Nenngeld, Camping';
 
 if ($rm_angebot_rueckholer) {
     
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1>R&uuml;ckholservice</th>
 						<td class=td_1_r>CHF {$rm_rueckholen_senior}.-</td>
@@ -74,7 +65,7 @@ EOT;
     $preiskategorien .= ', R&uuml;holservice';
 }
 
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
                 </table>
 			</div>
 			<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
@@ -88,7 +79,7 @@ EOT;
 switch ($rm_ausrichter) {
     
     case "AFG":
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<div class=rm_text>
 				Einzahlung f&uuml;r: <br /> <b>Akademische Fluggruppe<br />8000 Z&uuml;rich
@@ -103,7 +94,7 @@ switch ($rm_ausrichter) {
 EOT;
         break;
     case "Lenzburg":
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<table>
 				<tr>
@@ -134,7 +125,7 @@ EOT;
 EOT;
         break;
     case "SFB":
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<div class=rm_text>
 				Einzahlung f&uuml;r: <br /> <b>Segelfluggruppe Birrfeld<br /> Flugplatz
@@ -155,7 +146,7 @@ EOT;
         break;
         
 }
-$renderedTable .= <<<EOT
+$renderedHTML .= <<<EOT
 		</div>
 		<div class=lst_col_block>
 			<div class=rm_h2>Dokumentenkontrolle</div>
@@ -212,22 +203,12 @@ $renderedTable .= <<<EOT
 		</div>
 -->
 	</div>
-    <div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

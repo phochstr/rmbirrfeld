@@ -2,33 +2,29 @@
 require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-?>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-<base target=main>
-</head>
+$bodyStart = <<<EOT
 <body class=menu_body>
-<?php
+    <div>   
+EOT;
+
+
 $teilnehmer = $rm_root . "/resources/photos/teilnehmer/";
 
-echo "<table><tr>";
-echo "<td class=nav width=150>Galerie</td>";
-echo "<td class=navlink><a href=picture_list.php?folder=$teilnehmer target=main>Teilnehmer</a></d>";
+$renderedHTML = <<<EOT
+        <table>
+            <tr>
+                <td class=nav width=150>Galerie</td>
+                <td class=navlink><a href=picture_list.php?folder={$teilnehmer} target=main>Teilnehmer</a></d>
+            </tr>
+        </table>
 
-echo "</table></tr>";
+EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPage($renderedHTML);
+
 ?>
-
-</body>
-</html>
 

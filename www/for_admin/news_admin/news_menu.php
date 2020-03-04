@@ -3,40 +3,35 @@ require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/html; charset=UTF-8');
-?>
-<html>
-<head>
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-
-
-<body class=menu_body>
-
-
-</head>
+$bodyStart = <<<EOT
 <base target=main>
-
-<?php
+<body class=menu_body>
+EOT;
 
 $newsDates = new NewsDates();
 $width = 150 + (count($newsDates->list) +1) * 100;
-echo "<table><tr>";
-echo "<td class=nav width=\"150\">Liveticker verwalten</td>";
+$renderedHTML = <<<EOT
+        <table>
+            <tr>
+                <td class=nav width=150>Liveticker verwalten</td>
+EOT;
 foreach ($newsDates->list as $newDate)
 {
-    echo "<td class=navlink width=\"80\"><a href=news.php?datum={$newDate['datum']} target=news_main>{$newDate['titel']}</a></td>";
+    $renderedHTML .= <<<EOT
+                <td class=navlink width=80>
+                    <a href=news.php?datum={$newDate['datum']} target=news_main>{$newDate['titel']}</a>
+                </td>
+EOT;
 }
-echo "</tr></table>";
+$renderedHTML .= <<<EOT
+            </tr>
+        </table>
+EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPage($renderedHTML);
+
 ?>
-
-</body>
-</html>
-

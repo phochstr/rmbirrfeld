@@ -1,15 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
-$renderedTable = <<<EOT
-<html>
-<head>
-<link rel="stylesheet" media="screen" href="../../css/rm.css">
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>RM Birrfeld 2019, Informationen f&uuml;r Teilnehmer, Willkommen</title>
-</head>
-<body>
-
-<div class=main_block>
+$renderedHTML = <<<EOT
 	<div class=rm_h1>Landungen in Deutschland</div>
 	<div class=big_col_block>
 		<div class=rm_h2>Vorgehen</div>
@@ -31,22 +22,12 @@ $renderedTable = <<<EOT
 		</table>
 		<br/><img border="0" src="../../resources/graphics/organisation/hza_map.png" width="500"><br/>
  		</div>
-	<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo $renderedTable;
-
-include '../sponsoren/sponsorenblock.txt';
-echo <<<EOT
-	</div>
-	
-</body>
-</html>
-EOT;
 ?>

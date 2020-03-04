@@ -17,18 +17,19 @@ if ($action == 'delete') {
 }
 
 // header
-$renderedTable_1 = <<<EOT
-<table>
-<tr>
-	<th class=th_1>Gruppe</td>
-	<th class=th_1>Helfer</td>
-	<th class=th_1>E-Mail</td>
-	<th class=th_1>Telefon</td>
-	<th class=th_1>Eins&auml;tze</td>
-	<th class=th_1></td>
-	<th class=th_1></td>
-	<th class=th_1>Letzte &Auml;</td>
-</tr>
+$renderedTable = <<<EOT
+		<div class=rm_h1>Eins&auml;tze pro Helfer</div>
+        <table>
+        <tr>
+        	<th class=th_1>Gruppe</td>
+        	<th class=th_1>Helfer</td>
+        	<th class=th_1>E-Mail</td>
+        	<th class=th_1>Telefon</td>
+        	<th class=th_1>Eins&auml;tze</td>
+        	<th class=th_1></td>
+        	<th class=th_1></td>
+        	<th class=th_1>Letzte &Auml;</td>
+        </tr>
 
 EOT;
 
@@ -39,7 +40,7 @@ foreach ($helfer_liste as $helfer) {
     $phone = $helfer['phone'];
     if ($helfer['activ'] == 'aktiv') {
         $tot += $helfer['einsaetze'];
-        $renderedTable_1 .= <<<EOT
+        $renderedTable .= <<<EOT
 		<tr>
 			<td class=td_1>{$helfer['gruppe']}</td>
 			<td class=td_1>{$helfer['name']} {$helfer['vorname']}, {$helfer['wohnort']} ,{$helfer['jahrgang']} </td>
@@ -55,7 +56,7 @@ foreach ($helfer_liste as $helfer) {
 		</tr>
 EOT;
     } else {
-        $renderedTable_1 .= <<<EOT
+        $renderedTable .= <<<EOT
 			<tr>
 			<td class=td_1>{$helfer['gruppe']}</td>
 			<td class=td_1>{$helfer['name']} {$helfer['vorname']}, {$helfer['wohnort']} ,{$helfer['jahrgang']} </td>
@@ -76,13 +77,12 @@ EOT;
     }
 }
 
-$renderedTable_1 .= <<<EOT
+$renderedTable .= <<<EOT
 			<tr>
 				<th class=th_1 colspan=8>Total aktive Eins&auml;tze {$tot}</th>
 			</tr>
 		</table>
-EOT;
-$renderedTable_2 = <<<EOT
+		<div class=rm_h1>Eins&auml;tze pro Gruppe</div>
 		<table>
 			<tr>
 				<th class=th_1>Gruppe</td>
@@ -94,7 +94,7 @@ $tot = 0;
 $helferlist = new Helfer();
 $helfer_liste = $helferlist->load_gruppe();
 foreach ($helfer_liste as $helfer) {
-    $renderedTable_2 .= <<<EOT
+    $renderedTable .= <<<EOT
 			<tr>
 				<td class=td_1>{$helfer['gruppe']}</td>
 				<td class=td_1>{$helfer['einsaetze']} ({$helfer['activ']})</td>
@@ -103,38 +103,17 @@ EOT;
     if ($helfer['activ'] == 'aktiv')
         $tot += $helfer['einsaetze'];
 }
-$renderedTable_2 .= <<<EOT
+$renderedTable .= <<<EOT
 			<tr>
 				<th class=th_1 colspan=2>Total aktive Eins&auml;tze {$tot}</td>
 			</tr>
 		</table>
 EOT;
 
-
 // ------------------------------------------------------------------------------------------------
-// HTML Output starts here
+// Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPageAndSponsors($renderedHTML);
 
-echo <<<EOT
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<style type="text/css">
-		<!--
-		@import url(../css/rm.css);
-		-->
-		</style>
-	</head>
-	<body>
-		<div class=rm_h1>Eins&auml;tze pro Helfer</div>
-		{$renderedTable_1}
-		
-		<div class=rm_h1>Eins&auml;tze pro Gruppe</div>
-		{$renderedTable_2}
-		
-	</body>
-</html>
-EOT;
 ?>

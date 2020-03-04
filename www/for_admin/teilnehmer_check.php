@@ -59,7 +59,16 @@ switch ($action) {
         break;
 }
 
-$renderedTable = '';
+$bodyStart = <<<EOT
+	<body onLoad="redirect('teilnehmer_check.php', 30000)">
+		<div class="main_block">
+EOT;
+
+$renderedHTML = <<<EOT
+			<div class="rm_h1">Check In</div>
+			<div class="big_col_block">
+EOT;
+
 $tot_betrag = 0;
 $tot_camping = 0;
 $tot_rueckholen = 0;
@@ -69,7 +78,7 @@ $summe_nenngeld = 0;
 foreach ($class_key as $class) {
     if ($class != 0) {
         
-        $renderedTable .= <<<EOT
+        $renderedHTML .= <<<EOT
 							<table bgcolor={$class_bgcolor[$class]} border=0">
 								<colgroup>
 									<col width="40">
@@ -154,7 +163,7 @@ EOT;
 				$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
 			
             $commontext = "&login={$teilnehmer['login']}\" onclick=\"return confirm('Hat {$teilnehmer['vorname']} {$teilnehmer['name']} wirklich ";
-            $renderedTable .= <<<EOT
+            $renderedHTML .= <<<EOT
 
 								<tr>
 									<td class=td_1_c>{$tmp_image}</td>
@@ -163,67 +172,67 @@ EOT;
 									<td class=td_1_c>{$betrag_str}</td>
 EOT;
             if ($teilnehmer['bezahlt'] != "" && $teilnehmer['bezahlt'] != '0000-00-00') {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=notpayed{$commontext}NICHT bezahlt?')"> {$teilnehmer['bezahlt']}</a></td>
 EOT;
             } else {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=payed{$commontext}bezahlt?')"><img src="{$rm_icon_url}/nav_plain_red.png" width="16"></a></td>
 EOT;
             }
             
             if ($teilnehmer['ausweise'] != "nein") {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=ausweisenotok{$commontext}KEINE g&uuml;ltigen Papiere?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
 EOT;
             } else {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=ausweiseok{$commontext}g&uuml;ltige Papiere?')"><img src="{$rm_icon_url}/nav_plain_red.png" width="16"></a></td>
 EOT;
             }
-            $renderedTable .= <<<EOT
+            $renderedHTML .= <<<EOT
 									<td class=td_1_c>{$nenngeld_str}</td>
 									<td class=td_1_c>{$rueckholen_str}</td>
 EOT;
             
             if ($teilnehmer['rueckholen'] != "nein") {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=notrueckholen{$commontext}den R&uuml;ckholservice abbestellt?')"><img src="{$rm_icon_url}/car_compact_green.png" width="16"></a></td>
 EOT;
             } else {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=rueckholen{$commontext}den R&uuml;ckholservice gebucht?')">&nbsp;</a></td>
 EOT;
             }
-             $renderedTable .= <<<EOT
+             $renderedHTML .= <<<EOT
 									<td class=td_1_c>{$camping_str}</td>
 EOT;
            
             if ($teilnehmer['camping'] != "nein") {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=keincamping{$commontext}keine Campingabsicht?')"><img src="{$rm_icon_url}/zelt.png" width="30"></a></td>
 EOT;
             } else {
-                $renderedTable .= <<<EOT
+                $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=camping{$commontext}Campingabsicht?')">&nbsp;</a></td>
 EOT;
             }
             
 			if ($teilnehmer['junior'] != "nein") {
-				$renderedTable .= <<<EOT
+				$renderedHTML .= <<<EOT
 				<td class=td_1_c><a href="teilnehmer_check.php?action=keinjunior{$commontext}keinen Junior Status?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
 EOT;
             }
             else {
-				$renderedTable .= <<<EOT
+				$renderedHTML .= <<<EOT
 				<td class=td_1_c><a href="teilnehmer_check.php?action=junior{$commontext}Jonior Status?')">&nbsp;</a></td>
 EOT;
              }
@@ -265,12 +274,12 @@ EOT;
              // BEGINN KAFFEETASSE ODER GEGENSTAND AUSSER T-SHIRT
              
 			if ($teilnehmer['gotgift'] != "nein") {
-				$renderedTable .= <<<EOT
+				$renderedHTML .= <<<EOT
 				<td class=td_1_c><a href="teilnehmer_check.php?action=notgotgift{$commontext}das Mitnahmegeschenk noch nicht bezogen?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
 EOT;
             }
             else {
-				$renderedTable .= <<<EOT
+				$renderedHTML .= <<<EOT
 				<td class=td_1_c><a href="teilnehmer_check.php?action=gotgift{$commontext}das Mitnahmegeschenk bezogen?')"><img src="{$rm_icon_url}/nav_plain_red.png" width="16"></a></td>
 EOT;
              }
@@ -281,14 +290,14 @@ EOT;
             // ------------------------------------------------------------------------------------------------------------
             
             $cnt ++;
-            $renderedTable .= <<<EOT
+            $renderedHTML .= <<<EOT
 
 								</tr>
 EOT;
         }
 				
 
-    $renderedTable .= <<<EOT
+    $renderedHTML .= <<<EOT
 							</table><br>
 EOT;
 
@@ -300,68 +309,46 @@ EOT;
  	$tot_betrag 			= $summe_nenngeld + $summe_camping + $summe_rueckholen;
 	$tot_betrag_str 		= strtochf($tot_betrag);
 
-    $renderedTable .= <<<EOT
-							<table border=0>
-								<colgroup>
-									<col width="40">
-									<col width="40">
-									<col width="180">
-									<col width="80">
-									<col width="80">
-									<col width="80">
-									<col width="80">
-									<col width="60">
-									<col width="40">
-									<col width="60">
-									<col width="60">
-									<col width="50">
-									<col width="50">
-								</colgroup>
-								<tr>
-									<th class=th_1></th>
-									<th class=th_1></th>
-									<th class=th_1>Total</th>
-									<th class=th_1_c>{$tot_betrag_str}</th>
-									<th class=th_1_c></th>
-									<th class=th_1_c></th>
-									<th class=th_1_c>{$summe_nenngeld_str}</th>
-									<th class=th_1_c>{$summe_rueckholen_str}</th>
-									<th class=th_1_c></th>
-									<th class=th_1_c>{$summe_camping_str}</th>
-									<th class=th_1_c></th>
-									<th class=th_1_c></th>
-									<th class=th_1_c></th>
-								</tr>
-							</table>
+    $renderedHTML .= <<<EOT
+				<table border=0>
+					<colgroup>
+						<col width="40">
+						<col width="40">
+						<col width="180">
+						<col width="80">
+						<col width="80">
+						<col width="80">
+						<col width="80">
+						<col width="60">
+						<col width="40">
+						<col width="60">
+						<col width="60">
+						<col width="50">
+						<col width="50">
+					</colgroup>
+					<tr>
+						<th class=th_1></th>
+						<th class=th_1></th>
+						<th class=th_1>Total</th>
+						<th class=th_1_c>{$tot_betrag_str}</th>
+						<th class=th_1_c></th>
+						<th class=th_1_c></th>
+						<th class=th_1_c>{$summe_nenngeld_str}</th>
+						<th class=th_1_c>{$summe_rueckholen_str}</th>
+						<th class=th_1_c></th>
+						<th class=th_1_c>{$summe_camping_str}</th>
+						<th class=th_1_c></th>
+						<th class=th_1_c></th>
+						<th class=th_1_c></th>
+					</tr>
+				</table>
+            </div>
 EOT;
-// ------------------------------------------------------------------------------------------------
-// HTML Output starts here
-// ------------------------------------------------------------------------------------------------
-    
-header('Content-Type: text/html; charset=UTF-8');
 
-echo <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<style type="text/css">
-		<!--
-		@import url(../css/rm.css);
-		-->		
-		</style>
-		<script type="text/javascript" src="../../include/helpers.js"></script>
-	</head>
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
 
-	<body onLoad="redirect('teilnehmer_check.php', 30000)">
-		<div class="main_block">
-			<div class="rm_h1">Check In</div>
-			<div class="big_col_block">
-{$renderedTable}
-			</div>
-	
-		</div>
-	</body>
-</html>
-EOT;
+rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+
 ?>
