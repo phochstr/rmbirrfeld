@@ -1,19 +1,11 @@
 <?php
 require_once ('../../include/inc.php');
 
-$renderedHTML = <<<EOT
-<html>
-<head>
-<style type="text/css">
-<!--
-@import url(../css/rm.css);
--->
-</style>
-<title>RM Birrfeld</title>
-<base target="start">
-</head>
-
+$bodyStart = <<<EOT
 <body class=menu_body>
+EOT;
+
+$renderedHTML = <<<EOT
      <div align="center"><a class="non" href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 
 	<div class="sidebar">Kommunikation</div>
@@ -37,10 +29,9 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
 
-
 EOT;
-if ($rm_use_startliste) 
-{
+
+if ($rm_use_startliste) {
     // 	VIP-Uebernahme ist eine CSV-Datei welche fuer das Startlistenprogramm startlist.de von Christian Thomann/SFB benoetigt wird.
     //  Das DB-transfer.php darf nicht veraendert werden.
     $renderedHTML .= <<<EOT
@@ -48,7 +39,6 @@ if ($rm_use_startliste)
 
 EOT;
 } 
-
 if ($rm_use_helfer) {
     $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a href="../for_admin/helfer_liste.php">Helferliste</a></div>
@@ -56,12 +46,13 @@ EOT;
 }
 $renderedHTML .= <<<EOT
     <div class="sidebar">Web-Master</div>
-	<div class="sidebarlink"><a href="../for_admin/adminaccess.php" target=_blank>Admin</a>
-	</div>
-</body>
-</html>
+	<div class="sidebarlink"><a href="../for_admin/adminaccess.php" target=_blank>Admin</a></div>
 EOT;
 
-header('Content-Type: text/html; charset=UTF-8');
-echo $renderedHTML;
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPage($renderedHTML, $bodyStart);
+
 ?>

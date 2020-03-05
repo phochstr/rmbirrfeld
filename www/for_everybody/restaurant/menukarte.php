@@ -1,14 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
 $renderedHTML = <<<EOT
-<html>
-<head>
-<link rel="stylesheet" media="screen" href="../../css/rm.css">
-<title>RM Birrfeld {$rm_year}, Restaurant, Menukarte</title>
-</head>
-<body>
-
-<div class=main_block>
 	<div class=rm_h1>Menukarte</div>
 	<div class=col_block>
 		<div class=rm_h2>Tagesmeu</div>

@@ -400,21 +400,6 @@ EOT;
 // init form fields from request headers.
 //
 
-echo <<<EOT
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	<!--
-	@import url(../css/rm.css);
-	-->
-	</style>
-</head>
-EOT;
-
 $errMsg = '';
 
 // print "<p>\$_REQUEST = ";

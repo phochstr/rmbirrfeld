@@ -1,12 +1,6 @@
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-</head>
+<?php
+require_once ("../../../include/inc.php");
+$bodyStart = <<<EOT
 <body>
 	<script type="text/javascript">
 
@@ -101,6 +95,9 @@ function DateAdd(objDate, strInterval, intIncrement) {
 </script>
 
 	<div class="main_block">
+EOT;
+
+$renderedHTML = <<<EOT
 		<div class="rm_h1">DABS Informationen f&uuml;r heute und morgen</div>
 		<div class="big_col_block">
 
@@ -134,8 +131,13 @@ function DateAdd(objDate, strInterval, intIncrement) {
 			</div>
 
 		</div>
-		<div class="rm_end"></div>
-		<div class="rm_sponsor"></div>
-	</div>
-</body>
-</html>
+EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+
+?>
+

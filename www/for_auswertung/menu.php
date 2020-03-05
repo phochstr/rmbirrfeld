@@ -8,6 +8,7 @@ $bodyStart = <<<EOT
 <body class=menu_body>
     <div class=menu_body>
 EOT;
+
 $renderedHTML = <<<EOT
         <table>
             <tr>
@@ -23,12 +24,11 @@ foreach ($menuEntries as $menuEntry) {
 				</td>
 EOT;
 }
-EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML);
+rm_displayPage($renderedHTML, $bodyStart);
 
 ?>

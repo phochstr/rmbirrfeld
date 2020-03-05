@@ -1,8 +1,6 @@
 <SCRIPT LANGUAGE="JavaScript">
 function redirect(url, seconds) {
-   x = url;
-   y = seconds;
-   window.setTimeout("window.location.href = x", y);
+   window.setTimeout("window.location.href = url", seconds);
 }
 </script>
 

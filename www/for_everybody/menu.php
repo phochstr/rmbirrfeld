@@ -1,19 +1,14 @@
 <?php
 require_once ('../../include/inc.php');
 
-$renderedHTML = <<<EOT
-<html>
-<head>
-<style type="text/css">
-<!--
-@import url(../css/rm.css);
--->
-</style>
-<title>RM Birrfeld</title>
-<base target="start">
-</head>
+$off_site = ' &#x0e28697;';
 
+$bodyStart = <<<EOT
 <body class=menu_body>
+    <div class=menu_body>
+EOT;
+
+$renderedHTML = <<<EOT
     <div align="center"><a class="non" href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 	<div class="sidebar">Allgemein</div>
 	<div class="sidebarlink"><a href="../index.php" target="_top">News</a></div>
@@ -21,7 +16,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=organisation/kontakte.php">Das OK</a></div>
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=woistwas/uebersicht.php">Lageplan</a></div>
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=restaurant/einleitung.php">Restaurant</a></div>
-	<div class="sidebarlink"><a href="http://piwigo.rmbirrfeld.ch" target="_blank">Fotos</a></div>  
+	<div class="sidebarlink"><a href="http://piwigo.rmbirrfeld.ch" target="_blank">Fotos{$off_site}</a></div>  
 	<div class="sidebar">Anmelden</div>
 	<div class="sidebarlink"><a	href="frame.php?menu=empty.php&main=teilnehmer/anmeld-start.php">Piloten</a></div>
 EOT;
@@ -34,11 +29,11 @@ EOT;
 
 $renderedHTML .= <<<EOT
 	<div class="sidebar">Briefing</div>
-	<div class="sidebarlink"><a	href="https://www.skybriefing.com/portal/de" target="_blank">DABS</a></div>
-	<div class="sidebarlink"><a	href="http://notaminfo.com/switzerlandmap" target="_blank">Notam CH</a></div>
-	<div class="sidebarlink"><a	href="http://notaminfo.com/germanymap" target="_blank">Notam D</a></div>
-	<div class="sidebarlink"><a	href="http://notaminfo.com/francemap" target="_blank">Notam F</a></div>
-	<div class="sidebarlink"><a	href="https://www.sia.aviation-civile.gouv.fr/schedules" target="_blank">Tieflugstrecken F</a></div>
+	<div class="sidebarlink"><a	href="https://www.skybriefing.com/portal/de" target="_blank">DABS{$off_site}</a></div>
+	<div class="sidebarlink"><a	href="http://notaminfo.com/switzerlandmap" target="_blank">Notam CH{$off_site}</a></div>
+	<div class="sidebarlink"><a	href="http://notaminfo.com/germanymap" target="_blank">Notam D{$off_site}</a></div>
+	<div class="sidebarlink"><a	href="http://notaminfo.com/francemap" target="_blank">Notam F{$off_site}</a></div>
+	<div class="sidebarlink"><a	href="https://www.sia.aviation-civile.gouv.fr/schedules" target="_blank">Tieflugstrecken F{$off_site}</a></div>
 	
 	<div class="sidebar">Informationen</div>
 	<div class="sidebarlink"><a	href="frame.php?menu=teilnehmer/teilnehmer_menu.php&main=teilnehmer/einleitung.php">f&uuml;r Teilnehmer</a></div>
@@ -50,9 +45,12 @@ $renderedHTML .= <<<EOT
     <div class="sidebarlink"><a href="resultate/frame.php">Aufgaben Resultate</a></div>
     <div class="sidebarlink"><a href="tracking/frame.php">Live Tracking</a></div>
 	<div class="sidebarlink"><a href="igc/igc_upload.php" target="_blank">IGC Upload</a></div>
-		
 EOT;
 
-header('Content-Type: text/html; charset=UTF-8');
-echo $renderedHTML;
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPage($renderedHTML, $bodyStart);
+
 ?>

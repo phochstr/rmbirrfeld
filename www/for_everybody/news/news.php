@@ -43,21 +43,13 @@ foreach ($newsDates->list as $newsDate)
     $newsDatePublished = ($newsDate['released'] == 'on');
     break;
 }
+$bodyStart = <<<EOT
+<body onLoad="redirect('news.php?datum={$datum}', 60000)">
+	<div class=main_block>
+EOT;
 
 // Birrfeld Roundshot Kamera Einbindung
 $renderedHTML = <<<EOT
-<html>
-<head>
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	</style>
-	<title>LiveTicker</title>
-</head>
-<body onLoad="redirect('news.php?datum={$datum}', 60000)">
-<div>
-	<div class=main_block>
 		<table>
 			<tr>
 				<td align="center">
@@ -141,16 +133,12 @@ EOT;
 EOT;
 	}
 }
-    
-$renderedHTML .= <<<EOT
-    </div>
-EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors($renderedHTML, $bodyStart);
 
 ?>
 

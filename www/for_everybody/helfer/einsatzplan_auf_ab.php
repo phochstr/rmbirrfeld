@@ -11,7 +11,6 @@ require_once ("../../../include/rm.class.datetime.php");
 function getTimeSlotInfo($date, $shift, $type, $maxEntries)
 {
     global $rm_tbl_einsaetze;
-    global $errMsg;
     $timeSlot = array();
     $timeSlot['name'] = array();
     $tmp_cnt = 0;
@@ -56,13 +55,22 @@ $left = $total_einsaetze - $total_meldungen;
 // Tabelle Aufbau
 
 $renderedHTML = <<<EOT
-
+		<div class=rm_h1>Helfereins�tze Auf- und Abbau</div>
+			<div class=big_col_block>
+				<table>
+					<colgroup>
+						<col width='80px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+					</colgroup>
 					<tr>
 						<th class=th_1>Aufbau</th>
 						<th class=th_1 valign=top colspan=2>{$schichtzeiten_aufbau[1]}</th>
 						<th class=th_1 valign=top colspan=2>{$schichtzeiten_aufbau[2]}</th>
 					</tr>
-
 EOT;
 
 foreach ($rm_aufbau_dates as $curDate) {
@@ -87,7 +95,8 @@ EOT;
 }
 
 $renderedHTML .= <<<EOT
-	<tr><td></td></tr><tr><td></td></tr>
+                    <tr><td></td></tr>
+                    <tr><td></td></tr>
 EOT;
 
 // --------------------------------------------------------------------------------
@@ -112,51 +121,26 @@ foreach ($rm_abbau_dates as $curDate) {
     $today = $curDay->format('d.m.');
     
     $renderedHTML .= <<<EOT
-			<tr>
-				<th class=th_1 valign=top>{$weekday} {$today}</th>
-				<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
-				<td class={$timeSlotInfo[2]['style']} valign=top colspan=2>{$timeSlotInfo[2]['names']}</td>
-			</tr>
+        			<tr>
+        				<th class=th_1 valign=top>{$weekday} {$today}</th>
+        				<td class={$timeSlotInfo[1]['style']} valign=top colspan=2>{$timeSlotInfo[1]['names']}</td>
+        				<td class={$timeSlotInfo[2]['style']} valign=top colspan=2>{$timeSlotInfo[2]['names']}</td>
+        			</tr>
 
 EOT;
 }
 
-// --------------------------------------------------------------------------------
-// no output before this line!
-
-echo <<<EOT
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	</style>
-</head>
-
-<body>
-	<div class=main_block>
-		<div class=rm_h1>Helfereins�tze Auf- und Abbau</div>
-			<div class=big_col_block>
-				<table>
-					<colgroup>
-						<col width='80px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-					</colgroup>
-					{$renderedHTML}
+$renderedHTML .= <<<EOT
 				</table>
 				{$errMsg}
-			<div class=rm_end></div>
-
-		</div>
-	</div>
-</body>
-</html>
-
+    		</div>
+    	</div>
 EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML);
+
 ?>

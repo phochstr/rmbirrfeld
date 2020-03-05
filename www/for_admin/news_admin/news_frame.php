@@ -1,6 +1,5 @@
 <?php
 require_once ("../../../include/inc.php");
-require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
 $main = "news.php?datum=" . $rm_new_year;
@@ -14,18 +13,17 @@ if ($lastNewsDate) {
     $main = "news.php?datum=" . $lastNewsDate;
 }
 
-$renderedPage = <<<EOT
+$frameset = <<<EOT
 	<frameset rows="30,*" border="0" frameborder=yes framespacing="0">
 		<frame name="news_menu" marginwidth="5" marginheight="2" scrolling="no" noresize src=news_menu.php >
 		<frame name="news_main" marginwidth="5" marginheight="2" scrolling="auto" noresize src="{$main}">
 	</frameset>
 	<noframes></noframes>
-</html>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayFrame($renderedPage);
+rm_displayFrame($frameset);
 ?>

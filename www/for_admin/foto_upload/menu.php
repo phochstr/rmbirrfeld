@@ -24,7 +24,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML);
+rm_displayPage($renderedHTML, $bodyStart);
 
 ?>
-

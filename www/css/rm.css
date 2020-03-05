@@ -6,6 +6,13 @@ body {
 	color: #000077;
 }
 
+div.tn {
+	position: absolute;
+	top: 60px;
+	left: 10px;
+	width: 400px;
+}
+
 table {
 	border-width: 0;
 	font-size: 12px;
@@ -73,9 +80,17 @@ a {
 	border-bottom-color: #000077;
 }
 
+a span {
+	display: none;
+}
+
 a:hover {
 	color: #3366CC;
 	background-color: #dcdcdc;
+}
+
+a:hover span {
+
 }
 
 a:link {
@@ -86,30 +101,6 @@ a:active {
 	color: #3366CC;
 	background-color: #dcdcdc;
 }
-
-.non {
-	background-color: #ffffff;
-	display:;
-	border-top-width: 0px;
-	border-top-style: solid;
-	border-top-color: #000077;
-	border-bottom-width: 0px;
-	border-bottom-style: solid;
-	border-bottom-color: #000077;
-}
-
-.menu_body {
-
-}
-
-.main_block {
-	width: 1036px;
-}
-
-.main_block	div {
-	float: left;
-}
-
 .big_col_block {
 	margin: 5px;
 	width: 1036px;
@@ -138,6 +129,41 @@ a:active {
 .lst_col_block {
 	margin: 5px;
 	width: 500px;
+}
+
+.non {
+	background-color: #ffffff;
+	display:;
+	border-top-width: 0px;
+	border-top-style: solid;
+	border-top-color: #000077;
+	border-bottom-width: 0px;
+	border-bottom-style: solid;
+	border-bottom-color: #000077;
+}
+
+.menu_body {
+
+}
+
+.main_block {
+	width: 1036px;
+}
+
+.main_block	div {
+	float: left;
+}
+.nav {
+	font-weight: bold;
+	line-height: 20px;
+	font-size: 14px;
+}
+
+.navlink {
+	font-weight: bold;
+	color: #000077;
+	line-height: 18px;
+	text-align: center;
 }
 
 .sponsor_body {
@@ -251,6 +277,14 @@ a:active {
 	color: #000077;
 	text-align: left;
 }
+.th_1_tn {
+	padding: 2px 2px;
+	margin: 0 0 2px;
+	text-decoration: none;
+	line-height: 15px;
+	font-size: 13px;
+}
+
 
 .th_1 input, .th1 form input {
 	background-color: #DCDCDC;
@@ -270,17 +304,19 @@ a:active {
 	text-align: right;
 }
 
-.nav {
-	font-weight: bold;
-	line-height: 20px;
+.tn a:hover span {
+	position: absolute;
+	top: -3px;
+	left: 420px;
+	width: 450px;
+	display: block;
+	line-height: 25px;
 	font-size: 14px;
 }
 
-.navlink {
-	font-weight: bold;
-	color: #000077;
-	line-height: 18px;
-	text-align: center;
+.tn_tbl {
+	border: 2;
+	cellspacing: 1;
 }
 
 .sidebar {
@@ -497,16 +533,14 @@ rm_entry_check {
 	color: #000077;
 }
 
-.navlink
-	a span {
+.navlink a span {
 	display: none;
 	padding-left: 2px;
 	padding-right: 2px;
 
 }
 
-.navlink a:hover
-	span {
+.navlink a:hover span {
 	display: block;
 	position: absolute;
 	top: 0px;
@@ -674,5 +708,4 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 .tooltip {
 	width: 500px;
-}
 }

@@ -1,19 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
 $renderedHTML = <<<EOT
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-<title>RM Birrfeld, Informationen f&uuml;r Besucher, Einleitung</title>
-</head>
-<body>
-
-	<div class=main_block>
 		<div class=rm_h1>Einleitung</div>
 		<div class=big_col_block>
 

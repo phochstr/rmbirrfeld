@@ -1,20 +1,7 @@
 <?php
 require_once ("../../../include/inc.php");
 require_once ("../../../include/helfer_inc.php");
-?>
-
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-<title>SM Birrfeld 2012, Informationen f�r Helfer, Einleitung</title>
-</head>
-<body>
-	<div class=main_block>
+$renderedHTML = <<<EOT
 		<div class=rm_h1>Einleitung</div>
 		<div class=big_col_block>
 
@@ -23,23 +10,26 @@ require_once ("../../../include/helfer_inc.php");
 				Segelfluges</div>
 
 			<div class=rm_text>
-				Ab Freitag 18. Mai bis am Samstag 26. Mai 2012 finden im Birrfeld
-				die Schweizermeisterschaften im Streckensegelflug statt. Die
-				Veranstaltung soll f�r die Teilnehmenden, die Zuschauer und die
-				G�ste zum unvergesslichen Erlebnis werden. Grossen Wert wird auf
-				aktuelle Wettbewerbsinformationen und auf ein attraktives
-				Rahmenprogramm gelegt. S&auml;mtliche Informationen, Resultate und
-				Bilder werden laufend auf dieser Homepage ver�ffentlicht. <br> <br>
+				Am {$rm_datum} wird die {$rm_name_lang} durch die {$rm_ausrichter_lang} ausgerichtet.<br />
+				Die Veranstaltung soll f&uuml;r die Teilnehmenden, die Zuschauer und die G&auml;ste 
+                zum unvergesslichen Erlebnis werden. Grossen Wert legen wir auf
+				aktuelle Wettbewerbsinformationen und ein attraktives Rahmenprogramm.<br /> 
+                S&auml;mtliche Informationen, Resultate und Bilder werden laufend auf dieser Homepage ver&ouml;ffentlicht.<p />
 
-				All diese Aktivit&auml;ten sind jedoch nicht ohne Hilfe aller
-				Birrfelder Segelflieger und Freunde des Segelfluges m�glich. Daher
-				bitten wir Dich um tatkr�ftige Unterst�tzung dieses Anlasses. Es
-				w�rde uns freuen, Dich als Helfer dabei zu haben. <br> <br>
+				All diese Aktivit&auml;ten sind jedoch nicht ohne Hilfe aller Birrfelder Segelflieger und Freunde des Segelfluges m&ouml;glich. <p />
+                Daher bitten wir Dich um tatkr&auml;ftige Unterst&uuml;tzung dieses Anlasses. Es w&uuml;rde uns freuen, Dich als Helfer dabei zu haben. <p />
+
 				Anmeldungen online oder per <a href="mailto:ok@smbirrfeld.ch">E-Mail</a>
-				ab 1. Februar 2012.
+				ab sofort.
 			</div>
 		</div>
 		<div class=rm_end></div>
+EOT;
 
-	</div>
-</body>
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML);
+
+?>

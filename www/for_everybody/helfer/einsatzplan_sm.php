@@ -50,7 +50,20 @@ $row = DBFetchRow($result);
 $total_meldungen = $row[0];
 $left = $total_einsaetze - $total_meldungen;
 
-$renderedHTML = "";
+$renderedHTML = <<<EOT
+		<div class=big_col_block>
+			<div class=rm_h1>Helfereins&auml;tze w&auml;hrend der SM (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
+				<table>
+					<colgroup>
+						<col width='100px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+					</colgroup>
+EOT;
+
 // --------------------------------------------------------------------------------
 // Tabelle Aufbau
 
@@ -247,42 +260,16 @@ EOT;
 
 // $renderedTable = encodeToUtf8($renderedTable);
 
-echo <<<EOT
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	</style>
-</head>
-
-<body>
-	<div class=main_block>
-		<div class=big_col_block>
-			<div class=rm_h1>Helfereins&auml;tze w&auml;hrend der SM (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
-				<table>
-					<colgroup>
-						<col width='100px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-					</colgroup>
-					{$renderedHTML}
+$renderedHTML .= <<<EOT
 				</table>
 				{$errMsg}
-			<div class=rm_end></div>
+		</div>
 EOT;
 
-include '../sponsoren/sponsorenblock.txt';
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML);
+
 ?>
-
-		</div>
-	</div>
-</body>
-</html>
-
-

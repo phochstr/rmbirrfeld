@@ -1,20 +1,17 @@
 <?php
-?>
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<style type="text/css">
-<!--
-@import url("css/rm.css");
--->
-<link rel="shortcut icon" href="favicon.ico">
-<title>RM Birrfeld</title>
-</style>
-</head>
-<frameset cols="125,*" framespacing="2" border="0" frameborder="no"
-	bordercolor="#ffffff">
-	<frame name="menu" noresize src="for_everybody/menu.php" marginwidth="2" marginheight="2" scrolling="auto" />
-	<frame name="start" src="for_everybody/start/frame.php" marginwidth="2" marginheight="2" scrolling="auto" />
+require_once ('../include/inc.php');
+
+$frameset = <<<EOT
+<frameset cols="125,*" framespacing="2" border="0" frameborder="no"	bordercolor="#ffffff">
+	<frame name="menu"  marginwidth="2" marginheight="2" scrolling="auto" src="for_everybody/menu.php" noresize />
+	<frame name="start" marginwidth="2" marginheight="2" scrolling="auto" src="for_everybody/start/frame.php" />
 	<noframes></noframes>
 </frameset>
-</html>
+EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayFrame($frameset);
+?>

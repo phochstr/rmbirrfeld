@@ -4,8 +4,8 @@ require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
 $bodyStart = <<<EOT
-<base target=main>
 <body class=menu_body>
+    <div class=menu_body>
 EOT;
 
 $newsDates = new NewsDates();
@@ -32,6 +32,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML);
+rm_displayPage($renderedHTML, $bodyStart);
 
 ?>

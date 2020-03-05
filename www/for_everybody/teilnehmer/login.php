@@ -49,19 +49,6 @@ if ($debug != "") {
 // header('Content-Type: text/html; charset=UTF-8');
 
 $renderedHTML = <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	</style>
-	<title>{$rm_name_lang} Login</title>
-	</head>
-	<body>	
-		<div class=main_block>
 		<div class=rm_h1>Login zum Update der Pilotendaten {$rm_name_lang}</div>
 		<div class=big_col_block><br>
 {$msg}

@@ -16,6 +16,7 @@ error_reporting(E_ALL);
  */
 
 $folder = $rm_igc;
+$renderedHTML = '';
 
 // all set - user pressed "Datei uebertragen".
 if (isset($_REQUEST['submitted'])) {
@@ -33,9 +34,19 @@ if (isset($_REQUEST['submitted'])) {
         $handle->check_and_save_igc_file($folder);
     }
     if ($handle->error) {
-        echo "<body onLoad=\"redirect('igc_upload.php', 15000)\"><div width=\"100%\" class=\"td_e\">Es trat folgender Fehler auf:<br>$handle->error</div>";
+        $startBody = <<<EOT
+<body onLoad="redirect('igc_upload.php', 15000)">
+    <div width="100%" class="td_e">Es trat folgender Fehler auf:<br>
+        $handle->error
+    </div>
+EOT;
     } else {
-        echo "<body onLoad=\"redirect('igc_upload.php', 15000)\"><div width=\"100%\" class=\"td_o\">Alles OK - Datei hochgeladen</div>";
+        $startBody = <<<EOT
+<body onLoad="redirect('igc_upload.php', 15000)">
+    <div width="100%" class="td_o">
+        Alles OK - Datei hochgeladen
+    </div>
+EOT;
     }
     // remove the uploaded source file.
     $handle->clean();
@@ -80,7 +91,6 @@ EOT;
     }
 }
 
-$renderedHTML = encodeToUtf8($renderedHTML);
 // Tabelle wird nicht dargestellt.
 // <table>
 // <tr>
@@ -96,24 +106,7 @@ $renderedHTML = encodeToUtf8($renderedHTML);
 // {$renderedTable}
 // </table>
 
-header('Content-Type: text/html; charset=UTF-8');
-echo <<<EOT
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
-	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<style type="text/css">
-		<!--
-		@import url(../../css/rm.css);
-		-->
-		</style>
-		<script type="text/javascript" src="../../../include/helpers.js"></script>
-		<title>IGC Uploads - RM Birrfeld</title>
-	</head>
-	<body>
-		<div class=main_block>
-	<body>
-		<div class=main_block>
+$renderedHTML = <<<EOT
 		<div class=rm_h1>IGC Dateien hochladen f&uuml;r Fl&uuml;ge an der {$rm_name_lang}</div>
 		<div class=big_col_block>
 			<div class=rm_h3>Datei ausw&auml;hlen</div>
@@ -128,13 +121,12 @@ echo <<<EOT
 					<input type="hidden" name="submitted" value="true">
 				</form>
 			</div>
-			<div class=rm_end></div>
 EOT;
 
-include ('../sponsoren/sponsorenblock.txt');
-echo <<<EOT
-	</body>
-</html>
-EOT;
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML, $startBody);
 
 ?>

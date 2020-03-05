@@ -3,20 +3,12 @@ require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
-$renderedHTML = <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	</style>
-	<title>Menu Teilnehmer-Info</title>
-	<base target="page">
-</head>
+$bodyStart = <<<EOT
 <body class=menu_body>
+    <div class=main_block>
+EOT;
+
+$renderedHTML = <<<EOT
 	<table border="0" width="1000">
 		<tr>
 			<td class="nav" width="100">Teilnehmer</td>
@@ -53,14 +45,12 @@ EOT;
 $renderedHTML .= <<<EOT
 		</tr>
 	</table>
-</body>
-</html>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPage($renderedHTML, $bodyStart);
 
 ?>

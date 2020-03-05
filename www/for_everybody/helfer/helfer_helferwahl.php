@@ -42,24 +42,7 @@ if ($vorname == "" || $name == "" || $ort == "" || $jahrgang == "" || $phone == 
     $text = "anmelden";
 }
 
-$renderedPage = <<< EOT
-<html>
-	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<style type="text/css"><!--@import url(../../css/rm.css);--></style>
-	<title>Helferverwaltung</title>
-	<script type="text/javascript" src="../../../include/helpers.js"></script>
-	<SCRIPT LANGUAGE="JavaScript">
-		function redirect(url, seconds) 
-		{
-			x = url;
-			y = seconds;
-			window.setTimeout("window.location.href = x", y);
-		}
-	</script>
-	</head>
-	<body>
-	<div class=main_block>
+$renderedHTML = <<< EOT
 		<div class=rm_h1>Einleitung</div>
 		<div class=big_col_block>	
 			<div class=rm_h2>Liebe Segelflieger/Innen, Liebe Freunde/Innen des Segelfluges</div>

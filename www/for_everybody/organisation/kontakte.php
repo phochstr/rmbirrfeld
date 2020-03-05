@@ -1,128 +1,49 @@
 <?php
 require_once ("../../../include/inc.php");
+
+function okEntry(string $title, string $firstname, string $fullname, string $pic_small, string $pic_large) {
+
+    $l_okEntry = <<<EOT
+						<th class=td_1>{$title}<br>{$fullname}</th>
+						<th class=td_1>
+                            <a class="highslide" href="../../resources/photos/organisation/{$pic_large}" onclick="return hs.expand(this)"> 
+                                <img src="../../resources/photos/organisation/{$pic_small}" 
+                                title= "{$firstname}" height="70px;" border="0" />
+                            </a>
+                        </th>
+
+EOT;
+    return $l_okEntry;
+}
+
 $renderedHTML = <<<EOT
 		<div class="rm_h1">Kontakte</div>
 		<div class=big_col_block>
 			<div class="rm_text">
 				<table border="0">
+                    <tr>
 EOT;
 
 switch ($rm_ausrichter) {
     case "AFG" :
+        $renderedHTML .= okEntry( 'Pr&auml;sident',     'Pascal', 'Pascal Schneider', 'p_schneider_2.jpg', 'p_schneider_2.jpg');
+        $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael<br />Michi', 'Raphael Zimmermann<br />Michi Geissh&uuml;sler', 'rz.jpg', 'michi_geisshuesler_88.jpg');
+        $renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Faist', 'o_faist.jpg', 'o_faist.jpg');
+        $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'c_dornes.jpg', 'c_dornes.jpg');
+        $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'p_schneider_2.jpg', 'p_schneider_2.jpg');
+        $renderedHTML .= okEntry( 'Luftraumchef',       'Roger', 'Roger Walt', 'r_walt.jpg', 'r_walt.jpg');
+        $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'b_guidi.jpg', 'b_guidi_small.jpg');
+        $renderedHTML .= okEntry( 'Startchef',          'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');
+        $renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Sponsoring / PR',    'David', 'David Humair', 'd_humair_278_small.png', 'd_humair_278.jpg');
+        $renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al.jpg', 'al.jpg');
+        $renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', 'schild1.jpg');
         $renderedHTML .= <<<EOT
-					<tr>
-						<th class=td_1>OK Pr&auml;sident<br>Pascal Schneider</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/p_schneider_2.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/p_schneider_2.jpg" title= "Pascal"
-								height="70px;" border="0" /></a></th>
-
-						<th class=td_1>Konkurrenzleiter<br>Raphael Zimmermann<br>Michael Geissh&uuml;sler</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/michi_geisshuesler_88.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/rz.jpg"
-								title="Du?" height="70px;" border="0" /></a>
-						</th>
-
-						<th class=td_1>Meteo<br>Olivier Faist</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/o_faist.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/o_faist.jpg" 
-								title="Oli Faist" height="70px;" border="0" /></a></th>
-
-						<th class=td_1>Auswertung<br>Christian Dornes</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/c_dornes.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/c_dornes.jpg"
-								title="Christian" height="70px;" border="0" /></a>					
-					</tr>
-
-					<tr>
-						<th class=td_1>K&uuml;che<br>Pascal Schneider</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/p_schneider_2.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/p_schneider_2.jpg" title="Pascal"
-								height="70px;" border="0" /></a></th>
-
-						<th class=td_1>Luftraumchef<br>Roger Walt</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/r_walt_small.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/r_walt.jpg"
-								title="Roger" height="70px;" border="0" /></a>
-						</th>
-						
-						<th class=td_1>Schlepp<br>Bruno Guidi</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/b_guidi.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/b_guidi_small.jpg"
-								title="Bruno Guidi" height="70px;" border="0" /></a>
-						</th>
-						
-						<th class=td_1>Startchef<br>Du?</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/nopic.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/nopic.jpg"
-								title="Du?" height="70px;" border="0" /></a>
-
-
-					</tr>
-
-
-					<tr>
-						<th class=td_1>Web Portal<br>Peter Hochstrasser</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/Peter_Hochstrasser.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/Peter_Hochstrasser_small.jpg"
-								title="Peter" height="70px;" border="0"  /></a>
-						</th>
-
-						<th class=td_1>Medien / PR<br>Medienchef</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/nopic.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/uncle-sam-we-want-you_middle.png"
-								title="Du?" height="70px;" border="0"  /></a>
-						</th>
-
-						<th class=td_1>Sponsoring / PR<br>David Humair</th>
-						<th class=td_1><a
-							href="../../resources/photos/organisation/d_humair_278.jpg"
-							class="highslide" onclick="return hs.expand(this)"> <img
-								src="../../resources/photos/organisation/d_humair_278_small.png"
-								title="David" height="70px;" border="0"  /></a>
-						</th>
-
-					</tr>
-					
-					<tr>
-
-
-						<th class=td_1>Aussenlandungen<br>+41 79 205 6474</th>
-						<th class=td_1><img
-							src="../../resources/photos/organisation/al.jpg" height="70px;"
-							border="0" /></th>
-
-						<th class=td_1>Flugplatz Birrfeld<br>+41 56 464 4040</th>
-						<th class=td_1><img
-							src="../../resources/photos/organisation/schild1.jpg"
-							height="70px;" border="0" /></th>
-
 						<th class=td_1>&nbsp;<br>&nbsp;</th>
 						<th class=td_1>&nbsp;</th>
-
 						<th class=td_1>&nbsp;<br>&nbsp;</th>
 						<th class=td_1>&nbsp;</th>
-
-
 					</tr>
 EOT;
         break;
@@ -200,7 +121,8 @@ EOT;
 					</tr>
 					<tr>
 						<th class=td_1>Sponsoring / PR<br>Markus Dietiker</th>
-						<th class=td_1><a
+						<th class=td_1>
+                          <a
 							href="../../resources/photos/organisation/madi2.jpg"
 							class="highslide" onclick="return hs.expand(this)"> <img
 								src="../../resources/photos/organisation/madi.jpg"

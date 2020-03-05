@@ -25,20 +25,6 @@ function displayFotoFor($pilotNr, $pilotData)
 
 // echo "<body onLoad=\"redirect('teilnehmer_detail.php?immatrikulation=" . $next_immatrikulation . "', 15000)\">";
 $renderedHTML = <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	<style type="text/css">
-<!--
-		@import url(../../css/rm.css);
--->
-	</style>
-	<script type="text/javascript" src="../../../include/helpers.js"></script>
-</head>
-<body>
-	<div class=main_block>
 	<div class=big_col_block>
 EOT;
 

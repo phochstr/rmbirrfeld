@@ -220,25 +220,6 @@ switch ($rm_ausrichter) {
 		$mailto_list_test = 'marcelsigner@hotmail.com';
 		$mailto_list_test .= ', peter@hochstrasser.net';		
 				
-		// SFB - SMS Empfaenger Bitte inaktive Gruppenlisten nicht loeschen, sondern nur auskommentieren mit /* ... */
-		$smsto_list_ok = '+41793238504@sms.ecall.ch'; // Andi Hofer
-// 		$smsto_list_ok .= ', +41793328557@sms.ecall.ch'; // Chregel Thomannn
-		$smsto_list_ok .= ', +41786080911@sms.ecall.ch'; // Marcel Signer
-		$smsto_list_ok .= ', +41797537634@sms.ecall.ch'; // Markus Berner
-		$smsto_list_ok .= ', +41796967242@sms.ecall.ch'; // René Hunziker
-//		$smsto_list_ok .= ', +41798303077@sms.ecall.ch'; // Beat Marfurt
-		$smsto_list_ok .= ', +41792000130@sms.ecall.ch'; // Walter Spatny
-		$smsto_list_ok .= ', +41794319424@sms.ecall.ch'; // Ruedi Bieri
-		$smsto_list_ok .= ', +41786185457@sms.ecall.ch'; // Pascal Wenker
-//		$smsto_list_ok .= ', +41763835641@sms.ecall.ch'; // Luca Scheuchzer
-		$smsto_list_ok .= ', +41793400781@sms.ecall.ch'; // Kurt Oswald
-		$smsto_list_ok .= ', +41792902936@sms.ecall.ch'; // Bruno Guidi
-		$smsto_list_ok .= ', +41794218073@sms.ecall.ch'; // Markus Dietiker
-		$smsto_list_ok .= ', +41793707131@sms.ecall.ch'; // Remo Marley
-		$smsto_list_ok .= ', +41795015760@sms.ecall.ch'; // Ernst Kneuss
-		
-
-		$smsto_list_test = '+41786080911@sms.ecall.ch';
 		$rm_ausrichter_lang ='Segelfluggruppe Birrfeld';
 		break;
 
@@ -410,7 +391,6 @@ $rm_name_kurz = "RM " . $rm_year;
 $rm_name_lang = "RM Birrfeld " . $rm_year;
 
 $rm_root = $base . $rm_web_offset;
-$base = substr ( $rm_root, 0, strrpos ( $rm_root, "/" ) ); // base is just 1 directory above root.
 $rm_root_url = $rm_protocol . $rm_web_url . $rm_web_offset;
 
 $link = null;
@@ -461,6 +441,8 @@ $monate = array (
 		"Dezember"
 );
 
+// TODO: add page title parameter string $pageTitle
+
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
@@ -477,6 +459,11 @@ function rm_displayPage(string $renderedHTML, string $bodyStart = NULL, $with_hs
 	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
+    <link rel="shortcut icon" href="{$base}/favicon.ico">
+    <script type="text/javascript">
+        function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
+        function redirect(url, milliseconds) {window.setTimeout("window.location.href = url", milliseconds);}
+    </script>
 EOT;
     if ($with_hs) {
         $pageStart .= <<<EOT
@@ -488,6 +475,7 @@ EOT;
 	hs.graphicsDir = '/include/highslide/graphics/';
 	hs.wrapperClassName = 'borderless';
 </script>
+
 EOT;
     }
     
@@ -530,7 +518,8 @@ EOT;
 
 function rm_displayFrame(string $frameset) {
     global $rm_web_offset;
-    $frameset = encodeToUtf8($frameset);
+    $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+    
     
     $renderedPage = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">

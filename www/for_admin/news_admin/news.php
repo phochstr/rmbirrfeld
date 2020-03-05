@@ -172,7 +172,6 @@ EOT;
 EOT;
 }
 $renderedHTML .= <<<EOT
-        <hr>
         <br />
         <div class=rm_h2>
             {$result}

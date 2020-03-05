@@ -3,28 +3,21 @@ require_once ("../../../include/inc.php");
 require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
-$renderedHTML = <<<EOT
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	</style>
-	<base target="main">
-</head>
+$bodyStart = <<<EOT
 <body class=menu_body>
+    <div class=menu_body>
+EOT;
+$renderedHTML = <<<EOT
 	<table border="0">
 		<tr>
-			<td class=\"nav\" width=\"200\">Aufgaben & Resultate</td>
+			<td class="nav" width="200">Aufgaben & Resultate</td>
 EOT;
 if ($rm_RMSM) {
 	$mode = getRequestOrInit('type', 'sm');
 
 	$renderedHTML .= <<<EOT
-			<td class=navlink width=\"100\"><a href=\"frame.php?type=sm\" target=\"_parent\">SM</a></td>
-			<td class=navlink width=\"100\"><a href=\"frame.php?type=rm\" target=\"_parent\">RM</a></td>
+			<td class=navlink width="100"><a href="frame.php?type=sm" target="_parent">SM</a></td>
+			<td class=navlink width="100"><a href="frame.php?type=rm" target="_parent">RM</a></td>
 EOT;
 	
 } 
@@ -32,12 +25,12 @@ EOT;
 $renderedHTML .= <<<EOT
 		</tr>
 	</table>
-</body>
-</html>
 EOT;
 
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
 
-header('Content-Type: text/html; charset=UTF-8');
+rm_displayPage($renderedHTML, $bodyStart);
 
-echo $renderedHTML;
 ?>

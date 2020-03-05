@@ -1,20 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
 $renderedHTML = <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-
-<title>RM Birrfeld {$rm_year}, Informationen f&uuml;r Teilnehmer, Flugbetrieb</title>
-</head>
-<body>
-
-	<div class=main_block>
 		<div class=rm_h1>Sicherheit</div>
 		<div class=col_block>
 

@@ -15,7 +15,7 @@ if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
     header("Location: anmeld-start.php");
 }
 
-if (isset($_POST['aktion']) && $_POST['aktion'] == "join") {
+if (isset($_POST['aktion']) && $_POST['aktion'] == 'join') {
     $login = trim($_POST['login']);
     $passwort = trim($_POST['passwort']);
     $pass2 = trim($_POST['pass2']);
@@ -40,22 +40,7 @@ if (isset($_POST['aktion']) && $_POST['aktion'] == "join") {
     }
 }
 
-header('Content-Type: text/html; charset=UTF-8');
-?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-<title><?php echo $rm_name_lang?> Anmeldungen</title>
-</head>
-
-<body>
-
+$renderedHTML = <<<EOT
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">
 			<td>
@@ -69,22 +54,21 @@ header('Content-Type: text/html; charset=UTF-8');
 							<div class=rm_h1>Registrierung / Anmeldung <?php print $rm_name_lang; ?>&nbsp;&nbsp;&nbsp;&nbsp;<small>(Schritt
 									2 von 3)</small>
 							</div> <br>
-				Um sich f&uuml;r die <?php echo $rm_name_kurz ?> einschreiben zu
-				k&ouml;nnen, musst du dich zuerst einmalig <b>registrieren</b>.<br>
-							Das Feld <b>Login</b> kannst du frei w&auml;hlen, z.B. aus dem
-							Vor- und Nachnamen.<br> <br> Diese Daten werden gespeichert und
-							sind <b>f&uuml;r sp&auml;tere RM's</b> falls n&ouml;tig wieder
-							abruf- und ver&auml;nderbar!<br> <br> W&auml;hle ein eigenes
-							Passwort aus. Notiere Dir <b>Login + Passwort</b>. Es wird Dir <b>nicht</b>
-							zugeschickt!<br> <br> Sp&auml;ter kannst Du mit diesem
-							Login/Passwort Deine Angaben jederzeit &auml;ndern.
+							Um Dich f&uuml;r die <?php echo $rm_name_kurz ?> einschreiben zu k&ouml;nnen, musst Du dich zuerst einmalig <b>registrieren</b>.<br />
+							Das Feld <b>Login</b> kannst du frei w&auml;hlen, z.B. aus dem Vor- und Nachnamen.<p /> 
+							Diese Daten werden gespeichert und sind <b>f&uuml;r sp&auml;tere RM's</b> falls n&ouml;tig wieder abruf- und ver&auml;nderbar!<p /> 
+							
+							W&auml;hle ein eigenes Passwort aus. Notiere Dir <b>Login + Passwort</b>. Es wird Dir <b>nicht</b> zugeschickt!<p />
+							
+							Sp&auml;ter kannst Du mit diesem Login/Passwort Deine Angaben jederzeit &auml;ndern.
 							<hr>
 
-				<?php
-    if ($nachricht != "")
-        print "<b class=\"nachricht\">$nachricht</b>";
-    ?>
-
+EOT;
+if ($nachricht != '')
+    $renderedHTML .= <<<EOT
+                            <b class="nachricht">$nachricht</b>
+EOT;
+    $renderedHTML .= <<<EOT
 				<form method="POST" name="join"
 								action="<?php $_SERVER['SCRIPT_NAME']; ?>">
 								<input type="hidden" name="aktion" value="join"> <input
@@ -139,5 +123,13 @@ header('Content-Type: text/html; charset=UTF-8');
 			</td>
 		</tr>
 	</table>
-</body>
-</html>
+EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML);
+
+?>
+

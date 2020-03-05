@@ -1,17 +1,13 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-<title>Menu Teilnehmer-Info</title>
-<base target="page">
-</head>
+<?php
+require_once ("../../../include/inc.php");
+
+$bodyStart = <<<EOT
 <body class=menu_body>
-	<table border="0" width="1000">
+    <div class=main_block>
+EOT;
+
+$renderedHTML = <<<EOT
+    <table border="0" width="1000">
 		<tr>
 			<td class="nav" width="175">Infos f&uuml;r Teilnehmer</td>
 			<td class="navlink"><a href="einleitung.php">Willkommen</a></td>
@@ -26,6 +22,12 @@
 			<td class="navlink"><a href="al_deutschland.php">Landungen in D</a></td>
 		</tr>
 	</table>
-</body>
+EOT;
 
-</html>
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPage($renderedHTML, $bodyStart);
+
+?>

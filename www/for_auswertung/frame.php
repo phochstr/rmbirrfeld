@@ -31,8 +31,8 @@ $main = getRequestOrInit('main', "igc_download.php?date={$competitionDate}");
 
 $frameset = <<<EOT
 <frameset rows="30,*" border="0" frameborder=yes framespacing="0">
-	<frame name="menu" marginwidth="5" marginheight="2" scrolling="no" noresize src="{$menu}">
-	<frame name="main" marginwidth="5" marginheight="2" scrolling="auto" noresize src="{$main}">
+	<frame name="menu" marginwidth="5" marginheight="2" scrolling="no"   noresize src="{$menu}" />
+	<frame name="main" marginwidth="5" marginheight="2" scrolling="auto" noresize src="{$main}" />
 	<noframes>
 	</noframes>
 </frameset>

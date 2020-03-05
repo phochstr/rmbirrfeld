@@ -1,17 +1,6 @@
 <?php
 require_once ("../../../include/inc.php");
 $renderedHTML = <<<EOT
-<html>
-<head>
-<style type="text/css">
-<!--
-@import url(../../css/rm.css);
--->
-</style>
-<title>Sponsoren RM Birrfeld</title>
-</head>
-<body>
-
 	<div class=main_block>
 		<div class="rm_h1">Unsere Sponsoren</div>
 		<div class=big_col_block>
@@ -20,12 +9,11 @@ $renderedHTML = <<<EOT
 				Solche Anl&auml;sse sind undenkbar ohne eine entsprechende Unterst&uuml;tzung.
 			</div>
 		</div>
-		<div class=rm_end></div>
-
 EOT;
 
 if ($classkey["JSM"]) {
     $renderedHTML .= <<<EOT
+		<div class=rm_end></div>
 		<div class=big_col_block>
 		<br><br>
 		<div class="rm_h1">Unterst&uuml;zung f&uuml;r die CH-Junioren</div>

@@ -56,13 +56,22 @@ $left = $total_einsaetze - $total_meldungen;
 // Tabelle Aufbau
 
 $renderedHTML = <<<EOT
-
+		<div class=rm_h1>Einsatzplan f&uuml;r Helfer (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
+			<div class=big_col_block>
+				<table>
+					<colgroup>
+						<col width='80px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+						<col width='200px'>
+					</colgroup>
 					<tr>
 						<th class=th_1>Aufbau</th>
 						<th class=th_1 valign=top colspan=2>{$schichtzeiten_aufbau[1]}</th>
 						<th class=th_1 valign=top colspan=2>{$schichtzeiten_aufbau[2]}</th>
 					</tr>
-
 EOT;
 
 foreach ($rm_aufbau_dates as $curDate) {
@@ -246,39 +255,16 @@ EOT;
 // --------------------------------------------------------------------------------
 // no output before this line!
 
-echo <<<EOT
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-	<style type="text/css">
-	<!--
-	@import url(../../css/rm.css);
-	-->
-	</style>
-</head>
-
-<body>
-	<div class=main_block>
-		<div class=rm_h1>Einsatzplan f&uuml;r Helfer (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
-			<div class=big_col_block>
-				<table>
-					<colgroup>
-						<col width='80px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-						<col width='200px'>
-					</colgroup>
-					{$renderedHTML}
+$renderedHTML .= <<<EOT
 				</table>
 				{$errMsg}
-			<div class=rm_end></div>
-
 		</div>
-	</div>
-</body>
-</html>
-
 EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors($renderedHTML);
+
 ?>

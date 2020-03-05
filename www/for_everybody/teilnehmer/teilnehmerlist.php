@@ -4,22 +4,11 @@ require_once ("../../../include/functions.php");
 require_once ("../../../include/classes.php");
 
 $total = 0;
-$renderedHTML = <<<EOT
-<TYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-	<head>
-		<style type="text/css">
-		<!--
-		@import url(../../css/rm.css);
-		-->
-		.td_1 a {
-			border-width: 0px;
-		}
-		</style>
-		<script type="text/javascript" src="../../../include/helpers.js"></script>
-	</head>
+$bodyStart = <<<EOT
 	<body onLoad="redirect('teilnehmerlist_class.php?class=Offene', 90000)">
-		<div class=main_block>
+EOT;
+
+$renderedHTML = <<<EOT
 		<div class=rm_h1>Teilnehmer aller Klassen {$rm_name_lang}</div>
 		<div class=big_col_block>
 			<table border=0 width=100%>
@@ -107,7 +96,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors($renderedHTML, $bodyStart);
 
 ?>
 
