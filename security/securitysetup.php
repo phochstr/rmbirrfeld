@@ -1,5 +1,5 @@
 <?php
-require_once ('../include/inc.php');
+require_once ('inc.php');
 
 // mittels http://www.htaccesstools.com/htpasswd-generator/ ein Login und Passwort erstellen
 // der Eintrag wird aus Login, Verschlüsselungsalgorithmus und Passworthash erzeugt, getrennt mit Doppelpunkt
