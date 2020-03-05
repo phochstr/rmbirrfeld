@@ -64,49 +64,34 @@ $renderedHTML = <<<EOT
 							<hr>
 
 EOT;
-if ($nachricht != '')
+if ($nachricht != '') {
     $renderedHTML .= <<<EOT
                             <b class="nachricht">$nachricht</b>
 EOT;
-    $renderedHTML .= <<<EOT
-				<form method="POST" name="join"
-								action="<?php $_SERVER['SCRIPT_NAME']; ?>">
-								<input type="hidden" name="aktion" value="join"> <input
-									type="hidden" name="<?php print session_name() ?>"
-									value="<?php print session_id() ?>">
+}
+$renderedHTML .= <<<EOT
+				            <form method="POST" name="join"
+								action="{$_SERVER['SCRIPT_NAME']}">
+								<input type="hidden" name="aktion" value="join"> 
+                                <input type="hidden" name="{session_name()}" value="{session_id()}">
 
 								<table border="0" cellspacing="0" cellpadding="0">
-
 									<tr>
-										<td width="170px"><img
-											src="../../resources/graphics/icons/mem.gif" width="9"
-											height="13" border="0" alt=""> Login:</td>
-										<td><input type="text" name="login"
-											value="<?php print $login ?>"></td>
-
+										<td width="170px"><img src="../../resources/graphics/icons/mem.gif" width="9" height="13" border="0" alt=""> Login:</td>
+										<td><input type="text" name="login" value="{$login}"></td>
 									</tr>
-
 									<tr>
-										<td width="170px"><img
-											src="../../resources/graphics/icons/key.gif" width="9"
-											height="15" border="0" alt=""> Passwort:</td>
-										<td><input type="password" name="passwort"
-											value="<?php print $passwort ?>"></td>
+										<td width="170px"><img src="../../resources/graphics/icons/key.gif" width="9" height="15" border="0" alt=""> Passwort:</td>
+										<td><input type="password" name="passwort" value="{$passwort}"></td>
 									</tr>
-
 									<tr>
-										<td width="170px"><img
-											src="../../resources/graphics/icons/key.gif" width="9"
-											height="15" border="0" alt=""> Passwort wiederholen:</td>
+										<td width="170px"><img src="../../resources/graphics/icons/key.gif" width="9" height="15" border="0" alt=""> Passwort wiederholen:</td>
 										<td><input type="password" name="pass2" value=""></td>
 									</tr>
-
 									<tr>
 										<td colspan="2"><br> <input type="submit" value="Registieren"></td>
-
 									</tr>
 								</table>
-
 							</form>
 							<hr>
 						</td>
@@ -114,9 +99,7 @@ EOT;
 				</table>
 				<table border="0" cellspacing="0" cellpadding="0">
 					<tr>
-						<td align=center><input type="button" name="goback"
-							value="zur&uuml;ck zur Auswahl"
-							onClick="self.location.href='./anmeld-start.php'"></td>
+						<td align=center><input type="button" name="goback" value="zur&uuml;ck zur Auswahl" onClick="self.location.href='./anmeld-start.php'"></td>
 					</tr>
 				</table>
 
