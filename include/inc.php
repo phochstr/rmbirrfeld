@@ -294,7 +294,7 @@ $rm_mail_sender = "noreply@rmbirrfeld.ch";
 $rm_protocol = 'https://';
 
 $base = $_SERVER ['DOCUMENT_ROOT'];
-echo $base
+
 $rm_web_url = $_SERVER ['SERVER_NAME'] . ":" . $_SERVER ['SERVER_PORT'];
 
 $rm_web_offset = '';
@@ -450,6 +450,7 @@ $monate = array (
 
 function rm_displayPage(string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_web_offset;
+    global $base;
     $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
