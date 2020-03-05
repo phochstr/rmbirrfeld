@@ -1,5 +1,5 @@
 <?php
-require_once ('../../include/functions.php');
+require_once ('../include/inc.php');
 
 $frameset = <<<EOT
 <frameset cols="125,*" framespacing="2" border="0" frameborder="no"	bordercolor="#ffffff">
