@@ -1,5 +1,5 @@
 <?php
-require_once ("../../include/inc.php");
+require_once ('inc.php');
 // redirect to admin UI of the hosting / website
 // do a simple, immediate (0 sec) redirect to the real URL.
 // Parameter to be set in inc.php

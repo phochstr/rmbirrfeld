@@ -1,6 +1,6 @@
 <?php
-require_once ("../../../include/inc.php");
-require_once ("../../../include/functions.php");
+require_once ('inc.php');
+require_once ('functions.php');
 
 $menu = getRequestOrInit('menu', 'menu.php');
 $folder = getRequestOrInit('folder', '');

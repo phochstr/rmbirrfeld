@@ -1,5 +1,5 @@
 <?php
-require_once ("../../../include/inc.php");
+require_once ('inc.php');
 $renderedHTML = <<<EOT
 	<div class=rm_h1>Menukarte</div>
 	<div class=col_block>

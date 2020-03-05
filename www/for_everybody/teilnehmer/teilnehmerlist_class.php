@@ -2,9 +2,9 @@
 session_start();
 error_reporting(E_ALL);
 // var_dump($_SESSION);
-require_once ("../../../include/inc.php");
-require_once ("../../../include/classes.php");
-require_once ("../../../include/functions.php");
+require_once ('inc.php');
+require_once ('classes.php');
+require_once ('functions.php');
 
 // main code ...
 

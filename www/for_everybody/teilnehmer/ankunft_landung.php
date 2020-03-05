@@ -1,4 +1,5 @@
 <?php
+require_once('inc.php');
 
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Ankunft und Landung</div>

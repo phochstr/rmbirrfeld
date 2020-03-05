@@ -1,5 +1,5 @@
 <?php
-require_once ("../../../include/inc.php");
+require_once ('inc.php');
 
 function okEntry(string $title, string $firstname, string $fullname, string $pic_small, string $pic_large) {
 

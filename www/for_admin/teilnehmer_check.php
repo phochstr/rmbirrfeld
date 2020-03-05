@@ -1,6 +1,6 @@
 <?php
-require_once ("../../include/inc.php");
-require_once ("../../include/classes.php");
+require_once ('inc.php');
+require_once ('classes.php');
 
 $action = getRequestOrInit('action');
 $login = getRequestOrInit('login');

@@ -1,5 +1,5 @@
 <?php
-require_once ('../../include/functions.php');
+require_once ('functions.php');
 
 // TODO unify frameset settings (row height) and frame names (nav, page not menu, main)
 // TODO rename top menus to nav

@@ -2,11 +2,11 @@
 error_reporting(E_ALL);
 ini_set("display_errors", 1);
 
-require_once ("../../../include/inc.php");
-require_once ("../../../include/helfer_inc.php");
-require_once ("../../../include/dblib.inc.php");
-require_once ("../../../include/functions.php");
-require_once ("../../../include/rm.class.datetime.php");
+require_once ('inc.php');
+require_once ('helfer_inc.php');
+require_once ('dblib.inc.php');
+require_once ('functions.php');
+require_once ('rm.class.datetime.php');
 
 function getTimeSlotInfo($date, $shift, $type, $maxEntries)
 {

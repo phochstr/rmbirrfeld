@@ -4,10 +4,10 @@
 
 session_start();
 error_reporting(E_ALL);
-require_once ("../../../include/inc.php");
-require_once ("../../../include/dblib.inc.php");
-require_once ("../../../include/class.form.php");
-require_once ("../../../include/functions.php");
+require_once ('inc.php');
+require_once ('dblib.inc.php');
+require_once ('class.form.php');
+require_once ('functions.php');
 
 $class = '';
 

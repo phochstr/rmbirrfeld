@@ -1,6 +1,6 @@
 <?php
-require_once ("../../include/inc.php");
-require_once ("../../include/dblib.inc.php");
+require_once ('inc.php');
+require_once ('dblib.inc.php');
 
 /*
  * ** BITTE NICHT VERÄNDERN! ***

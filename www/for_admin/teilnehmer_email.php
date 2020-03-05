@@ -1,8 +1,8 @@
 <?php
-require_once ("../../include/inc.php");
-require_once ("../../include/functions.php");
-require_once ("../../include/classes.php");
-require_once ("../../include/class.phpmailer.php");
+require_once ('inc.php');
+require_once ('functions.php');
+require_once ('classes.php');
+require_once ('class.phpmailer.php');
 
 /**
  * create list of mail recipients as "F.

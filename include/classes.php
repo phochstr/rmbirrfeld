@@ -1,11 +1,11 @@
 <?php
-require_once ("inc.php");
-require_once ("dblib.inc.php");
+require_once ('inc.php');
+require_once ('dblib.inc.php');
 
 class rm
 {
 
-    function load_table($tableName, $whereClause = "", $orderClause = "")
+    function load_table($tableName, $whereClause = '', $orderClause = '')
     {
         $table = array();
         $result = DBQuery("SELECT * FROM {$tableName} {$whereClause} {$orderClause}");
@@ -42,13 +42,13 @@ class Helfer
     function load_all_helfers()
     {
         global $rm_tbl_einsaetze;
-        $select = "SELECT DISTINCT name, vorname, jahrgang, mail, phone, wohnort, gruppe FROM {$rm_tbl_einsaetze} WHERE deleted <=> NULL ORDER BY name, vorname, wohnort, gruppe";
+        $select = "SELECT DISTINCT name, vorname, jahrgang, mail, phone, wohnort, gruppe FROM {$rm_tbl_einsaetze} WHERE deleted <> NULL ORDER BY name, vorname, wohnort, gruppe";
         return $this->queryResult($select);
     }
 
     function load_number_of_engagements_per_slot()
     {
-        $select = "SELECT gebiet,datum,schicht, COUNT(*) AS anzahl FROM einsaetze WHERE deleted <=> NULL GROUP BY datum, gebiet, schicht";
+        $select = "SELECT gebiet,datum,schicht, COUNT(*) AS anzahl FROM einsaetze WHERE deleted <> NULL GROUP BY datum, gebiet, schicht";
         $tempTbl = $this->queryResult($select);
         // now create a value associative array instead of column name associative as delivered by MySQL.
         $retval = array();

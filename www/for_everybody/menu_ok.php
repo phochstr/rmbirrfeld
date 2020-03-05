@@ -1,5 +1,5 @@
 <?php
-require_once ('../../include/inc.php');
+require_once ('inc.php');
 
 $bodyStart = <<<EOT
 <body class=menu_body>

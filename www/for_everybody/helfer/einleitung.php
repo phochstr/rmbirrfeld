@@ -1,6 +1,6 @@
 <?php
-require_once ("../../../include/inc.php");
-require_once ("../../../include/helfer_inc.php");
+require_once ('inc.php');
+require_once ('helfer_inc.php');
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Einleitung</div>
 		<div class=big_col_block>

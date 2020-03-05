@@ -1,5 +1,5 @@
 <?php
-require_once ("../../include/inc.php");
+require_once ('inc.php');
 $renderedHTML = <<<EOT
 <b>empty</b>
 EOT;

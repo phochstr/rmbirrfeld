@@ -1,5 +1,5 @@
 <?php
-require_once ("../../../include/inc.php");
+require_once ('inc.php');
 $renderedHTML = <<<EOT
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr>

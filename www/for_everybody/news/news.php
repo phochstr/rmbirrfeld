@@ -1,9 +1,9 @@
 <?php
 error_reporting(E_ALL);
-require_once ("../../../include/inc.php");
-require_once ("../../../include/classes.php");
-require_once ("../../../include/functions.php");
-require_once ("../../../include/helfer_2018_inc.php");
+require_once ('inc.php');
+require_once ('classes.php');
+require_once ('functions.php');
+require_once ('helfer_2018_inc.php');
 
 // Datumsrechnung - wieviele Tage dauert's noch, bis die RM losgeht
 $datum = getRequestOrInit('datum', $rm_dates[0]);

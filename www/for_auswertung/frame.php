@@ -1,6 +1,6 @@
 <?php
-require_once ("../../include/inc.php");
-require_once ("../../include/functions.php");
+require_once ('inc.php');
+require_once ('functions.php');
 // set today's date as the tentative competition day.
 $compDateStr = getRequestOrInit('date', '');
 

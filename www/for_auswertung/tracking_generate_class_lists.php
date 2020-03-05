@@ -1,7 +1,7 @@
 <?php
-require_once ("../../include/inc.php");
-require_once ("../../include/classes.php");
-require_once ("../../include/functions.php");
+require_once ('inc.php');
+require_once ('classes.php');
+require_once ('functions.php');
 
 
 $renderedHTML = "<p/><h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";

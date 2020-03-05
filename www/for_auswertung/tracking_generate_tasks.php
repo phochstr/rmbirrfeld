@@ -1,7 +1,7 @@
 <?php
-require_once ("../../../include/classes.php");
-require_once ("../../../include/functions.php");
-require_once ("../../../include/rm.class.upload.php");
+require_once ('classes.php');
+require_once ('functions.php');
+require_once ('rm.class.upload.php');
 error_reporting(E_ALL);
 
 /*

@@ -2,7 +2,7 @@
 session_start();
 error_reporting(E_ALL);
 // var_dump($_SESSION);
-require_once ("../../../include/dblib.inc.php");
+require_once ('dblib.inc.php');
 $email = "";
 $nachricht = "";
 $subject = "Passwort zu www.rmbirrfeld.ch $rm_name_lang";

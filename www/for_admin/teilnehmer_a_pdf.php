@@ -1,7 +1,7 @@
 ﻿<?php
-require_once ("../../include/inc.php");
-require_once ("../../include/classes.php");
-require_once ("../../include/fpdf.php");
+require_once ('inc.php');
+require_once ('classes.php');
+require_once ('fpdf.php');
 
 class PDF extends FPDF
 {

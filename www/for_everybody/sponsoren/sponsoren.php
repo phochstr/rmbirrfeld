@@ -1,5 +1,5 @@
 <?php
-require_once ("../../../include/inc.php");
+require_once ('inc.php');
 $renderedHTML = <<<EOT
 	<div class=main_block>
 		<div class="rm_h1">Unsere Sponsoren</div>

@@ -1,5 +1,5 @@
 <?php
-require_once ('../../include/inc.php');
+require_once ('inc.php');
 
 // TODO: Implement for all used classes using $class_name and $class_tracking_name arrays
 

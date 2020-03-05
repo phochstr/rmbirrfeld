@@ -1,5 +1,5 @@
 <?php
-require_once ('../../include/inc.php');
+require_once ('inc.php');
 
 $off_site = '<img src="../resources/graphics/icons/arrow_right_blue.png">';
 

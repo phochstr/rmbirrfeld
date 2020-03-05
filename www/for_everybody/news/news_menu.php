@@ -1,8 +1,8 @@
 <?php
 header('Content-Type: text/html; charset=UTF-8');
-require_once ("../../../include/inc.php");
-require_once ("../../../include/functions.php");
-require_once ("../../../include/classes.php");
+require_once ('inc.php');
+require_once ('functions.php');
+require_once ('classes.php');
 
 $bodyStart = <<<EOT
 <body class=menu_body>

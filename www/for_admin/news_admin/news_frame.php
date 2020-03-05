@@ -1,6 +1,6 @@
 <?php
-require_once ("../../../include/inc.php");
-require_once ("../../../include/classes.php");
+require_once ('inc.php');
+require_once ('classes.php');
 
 $main = "news.php?datum=" . $rm_new_year;
 

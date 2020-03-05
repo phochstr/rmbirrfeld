@@ -1,8 +1,8 @@
 <?php
-require_once ("../../include/inc.php");
-require_once ("../../include/functions.php");
-require_once ("../../include/classes.php");
-require_once ("../../include/rm.class.zip.php");
+require_once ('inc.php');
+require_once ('functions.php');
+require_once ('classes.php');
+require_once ('rm.class.zip.php');
 
 error_reporting(E_ALL);
 
@@ -321,7 +321,7 @@ $renderedHTML .= <<<EOT
 					</tr>
 				</table>
 			<div id="dhtmltooltip"></div>
-			<script type="text/javascript" src="../../include/tooltips.js"></script>
+			<script type="text/javascript" src='tooltips.js'></script>
 		</div>
 EOT;
 
