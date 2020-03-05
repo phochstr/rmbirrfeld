@@ -1,5 +1,6 @@
 <?php
 require_once ('../../include/inc.php');
+require_once ('../../include/functions.php');
 
 $menu = getRequestOrInit('menu', '');
 $main = getRequestOrInit('main', '');
