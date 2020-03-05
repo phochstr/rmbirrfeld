@@ -1,7 +1,7 @@
 <?php
 require_once ('../../include/inc.php');
 
-$off_site = ' &#x0e28697;';
+$off_site = '<img src="../resources/graphics/icons/arrow_right_blue.png">';
 
 $bodyStart = <<<EOT
 <body class=menu_body>
