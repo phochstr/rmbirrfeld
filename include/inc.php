@@ -294,6 +294,7 @@ $rm_mail_sender = "noreply@rmbirrfeld.ch";
 $rm_protocol = 'https://';
 
 $base = $_SERVER ['DOCUMENT_ROOT'];
+echo $base
 $rm_web_url = $_SERVER ['SERVER_NAME'] . ":" . $_SERVER ['SERVER_PORT'];
 
 $rm_web_offset = '';
