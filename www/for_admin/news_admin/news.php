@@ -50,7 +50,6 @@ switch ($action) {
 
 // create readable date
 $int_date = strtotime($datum);
-$compDay = date("w", $int_date);
 $this_year = date("Y", $int_date);
 $this_month = date("n", $int_date);
 
@@ -145,12 +144,13 @@ EOT;
                 </td>
 EOT;
     }
-    $renderedHTML .= <<<EOT
+}
+$renderedHTML .= <<<EOT
             </tr>
             <tr>
                 <td class=th_1>Diesen Eintrag an gleichen Tag nochmals verwenden (um $zeit)</td>
 EOT;
-}
+
 $newsDates = new NewsDates();
 foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] == $datum) {
@@ -166,11 +166,11 @@ EOT;
                 </td>
 EOT;
     }
-    $renderedHTML .= <<<EOT
+}
+$renderedHTML .= <<<EOT
             </tr>
         <table>
 EOT;
-}
 $renderedHTML .= <<<EOT
         <br />
         <div class=rm_h2>
