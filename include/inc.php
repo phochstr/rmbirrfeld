@@ -517,29 +517,28 @@ EOT;
 
     if (empty($bodyStart)) {
         switch ($pageType) {
-            case 'hnav':
+            case 'hnav': {
                 $pageStart .= <<<EOT
-<body class=hnav_body>
-    <div class=hnav_body>
+<body>
+    <div class=hnav>
 EOT;
                 break;
-            case 'page':
+            }
+            case 'page': {
                 $pageStart .= <<<EOT
 <body>
     <div class=main_block>
 EOT;
                 break;
-            case 'vnav':
+            }
+            case 'vnav': {
                 $pageStart .= <<<EOT
-<body class=vnav_body>
-    <div class=vnav_body>
+<body>
+    <div class=vnav>
 EOT;
                 break;
+            }
         }
-        $pageStart .= <<<EOT
-<body>
-    <div class=main_block>
-EOT;
     } else {
         $pageStart .= $bodyStart;
     }
