@@ -555,6 +555,7 @@ EOT;
 }
 
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+    global $rm_web_offset;
     global $rm_root;
     $renderedHTML .= <<<EOT
     <div class=rm_end>
