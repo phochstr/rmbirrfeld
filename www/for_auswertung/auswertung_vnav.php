@@ -15,7 +15,7 @@ foreach ($menuEntries as $menuEntry) {
     $formattedDate = formattedDate($menuEntry);
     $renderedHTML .= <<<EOT
 				<td class="navlink">
-					<a target=main href="igc_download.php?date={$menuEntry}">{$formattedDate}</a>
+					<a href="igc_download.php?date={$menuEntry}">{$formattedDate}</a>
 				</td>
 EOT;
 }

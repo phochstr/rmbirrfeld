@@ -14,7 +14,7 @@ foreach ($newsDates->list as $newDate)
 {
     $renderedHTML .= <<<EOT
                 <td class=navlink width=80>
-                    <a href=news.php?datum={$newDate['datum']} target=news_main>{$newDate['titel']}</a>
+                    <a href=news.php?datum={$newDate['datum']}>{$newDate['titel']}</a>
                 </td>
 EOT;
 }

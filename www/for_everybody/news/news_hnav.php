@@ -14,7 +14,7 @@ $renderedHTML = <<<EOT
 EOT;
 
 foreach ($newsDates->list as $newsDate) {
-    $renderedHTML .= "				<td class=navlink><a href=news.php?datum={$newsDate['datum']} target=news_main>{$newsDate['titel']}</a></td>\n";
+    $renderedHTML .= "				<td class=navlink><a href=news.php?datum={$newsDate['datum']}>{$newsDate['titel']}</a></td>\n";
 }
 
 $renderedHTML .= <<<EOT

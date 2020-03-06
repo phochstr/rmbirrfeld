@@ -36,7 +36,7 @@ $renderedHTML = <<<EOT
     			Die Versicherung ist Sache der Teilnehmenden. Der Organisator lehnt jede Haftung f&uuml;r Sch&auml;den im Zusammenhang mit dem Service ab.
     		</div>	
     		<div class=rm_h2>Pl&auml;ne und Karten</div>
-    		<div class="sidebarlink"><b><a	href="../woistwas/uebersicht.php" target="_self">Was Ist Wo&nbsp;</a></b></div>		   
+    		<div class="sidebarlink"><b><a	href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></b></div>		   
 EOT;
 
 // ------------------------------------------------------------------------------------------------

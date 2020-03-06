@@ -8,7 +8,7 @@ $renderedHTML = <<<EOT
         <table>
             <tr>
                 <td class=nav width=150>Galerie</td>
-                <td class=navlink><a href=picture_list.php?folder={$teilnehmer} target="page">Teilnehmer</a></d>
+                <td class=navlink><a href=picture_list.php?folder={$teilnehmer}>Teilnehmer</a></d>
             </tr>
         </table>
 
