@@ -564,7 +564,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     <div class=rm_end>
 EOT;
     $renderedHTML .= file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");    
-    return rm_displayPage($renderedHTML, $bodyStart);
+    return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
 }
 
 function rm_displayFrameset(string $frameset) {
