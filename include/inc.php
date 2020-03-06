@@ -567,7 +567,7 @@ EOT;
     return rm_displayPage($renderedHTML, $bodyStart);
 }
 
-function rm_displayFrame(string $frameset) {
+function rm_displayFrameset(string $frameset) {
     global $rm_web_offset;
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
     

@@ -17,5 +17,5 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayFrame($frameset);
+$rm_displayFrameset($frameset);
 ?>
