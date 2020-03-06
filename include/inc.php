@@ -560,7 +560,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     <div class=rm_end>
 EOT;
     $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
-    $sponsors = preg_replace("../../", $rm_root, $sponsors);
+    $sponsors = preg_replace("\.\.\/\.\.\/", $rm_root, $sponsors);
     
     
     $renderedHTML .= $sponsors;    
