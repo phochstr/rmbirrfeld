@@ -465,6 +465,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>{$pageTitle}</title>
 	<style type="text/css">
 	<!--
 	@import url({$rm_web_offset}/css/rm.css);
