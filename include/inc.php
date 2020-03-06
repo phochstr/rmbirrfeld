@@ -559,7 +559,11 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     $renderedHTML .= <<<EOT
     <div class=rm_end>
 EOT;
-    $renderedHTML .= file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");    
+    $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
+    $sponsors = preg_replace('\.\./\.\./', $rm_root, $sponsors);
+    
+    
+    $renderedHTML .= $sponsors;    
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
 }
 
