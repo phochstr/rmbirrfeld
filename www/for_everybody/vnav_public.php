@@ -11,7 +11,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=restaurant/einleitung.php">Restaurant</a></div>
 	<div class="sidebarlink"><a class="external_link" href="http://piwigo.rmbirrfeld.ch" target="_blank">Fotos</a></div>  
 	<div class="sidebar">Anmelden</div>
-	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&main=teilnehmer/anmeld-start.php">Piloten</a></div>
+	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=teilnehmer/anmeld-start.php">Piloten</a></div>
 EOT;
 
 if ($rm_use_helfer) {
@@ -29,11 +29,11 @@ $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a	class="external_link" href="https://www.sia.aviation-civile.gouv.fr/schedules" target="_blank">Tieflugstrecken F</a></div>
 	
 	<div class="sidebar">Informationen</div>
-	<div class="sidebarlink"><a	href="frame.php?hnav=teilnehmer/teilnehmer_hnav.php&main=teilnehmer/einleitung.php">f&uuml;r Teilnehmer</a></div>
-	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&main=besucher/einleitung.php">f&uuml;r Besucher</a></div>
+	<div class="sidebarlink"><a	href="frame.php?hnav=teilnehmer/teilnehmer_hnav.php&page=teilnehmer/einleitung.php">f&uuml;r Teilnehmer</a></div>
+	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=besucher/einleitung.php">f&uuml;r Besucher</a></div>
 	
 	<div class="sidebar">Wettbewerb</div>
-	<div class="sidebarlink"><a href="teilnehmer/frame.php?hnav=teilnehmerlist_hnav.php&main=teilnehmerlist.php">Teilnehmer</a></div>
+	<div class="sidebarlink"><a href="frame.php?hnav=teilnehmer/teilnehmerlist_hnav.php&page=teilnehmer/teilnehmerlist.php">Teilnehmer</a></div>
 	
     <div class="sidebarlink"><a href="resultate/frame.php">Aufgaben Resultate</a></div>
     <div class="sidebarlink"><a href="tracking/frame.php">Live Tracking</a></div>
