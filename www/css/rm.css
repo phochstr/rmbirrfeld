@@ -142,10 +142,6 @@ a:active {
 	border-bottom-color: #000077;
 }
 
-.hnav_body {
-
-}
-
 .main_block {
 	width: 1036px;
 }
@@ -154,8 +150,13 @@ a:active {
 	float: left;
 }
 
-.hnav
-.vnav
+.hnav {
+	
+}
+
+.vnav{
+	
+}
 .nav {
 	font-weight: bold;
 	line-height: 20px;

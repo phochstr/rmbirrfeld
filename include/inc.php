@@ -300,27 +300,29 @@ $rm_web_url = $_SERVER ['SERVER_NAME'] . ":" . $_SERVER ['SERVER_PORT'];
 $rm_web_offset = '';
 
 switch ($rm_web_url) { // test domain
-	case 'rmbirrfeld.ch:443' :
+    case 'rmbirrfeld.ch:443' : {
 		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
-	case 'www.rmbirrfeld.ch:443' :
-		{ // "the real thing"
-			$rm_server = 'localhost';
-			$rm_db = 'rmbirrfeld_prod';
-			$rm_user = 'rm_prg';
-			$rm_password = 'fly4ls4';
+		// this continues to next break!
+    }
+	case 'www.rmbirrfeld.ch:443' : { // "the real thing"
+		$rm_server = 'localhost';
+		$rm_db = 'rmbirrfeld_prod';
+		$rm_user = 'rm_prg';
+		$rm_password = 'fly4ls4';
 
-			$mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-			$rm_webadmin_url = "https://rmbirrfeld.ch:8443";
-			$rm_web_offset = '/www';
-			$rm_pfbc_jsIncludesPath = '/include/includes';
+		$mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+		$rm_webadmin_url = "https://rmbirrfeld.ch:8443";
+		$rm_web_offset = '/www';
+		$rm_pfbc_jsIncludesPath = '/include/includes';
 
-			break;
-		}
+		break;
+	}
 
-	case 'smbirrfeld.ch:443' :
+	case 'smbirrfeld.ch:443' : {
 		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
-	case 'www.smbirrfeld.ch:443' :
-		{ // "the real thing"
+		// this continues to next break!
+	}
+	case 'www.smbirrfeld.ch:443' : { // "the real thing"
 			$rm_server = 'localhost';
 			$rm_db = 'smbirrfeld_prod';
 			$rm_user = 'sm_prg';
@@ -334,8 +336,7 @@ switch ($rm_web_url) { // test domain
 			break;
 		}
 
-	case 'rm.hochstrasser.net:443' :
-		{
+	case 'rm.hochstrasser.net:443' : {
 			$rm_server = 'localhost';
 			$rm_db = 'rmbirrfeld_test';
 			$rm_user = 'rm_prg_test';
@@ -349,8 +350,7 @@ switch ($rm_web_url) { // test domain
 			break;
 		}
 
-	case 'sm.hochstrasser.net:443' :
-		{
+	case 'sm.hochstrasser.net:443' : {
 			$rm_server = 'localhost';
 			$rm_db = 'smbirrfeld_test';
 			$rm_user = 'sm_prg_test';
@@ -368,9 +368,7 @@ switch ($rm_web_url) { // test domain
 	case 'rm.local' :
 	case '127.0.0.1' :
 	case 'localhost' :
-	case 'localhost:80':
-		{
-			// on XAMPP on my Machine at home
+	case 'localhost:80': { // on XAMPP on my Machine at home
 			$rm_server = 'localhost';
 			$rm_db = 'rmbirrfeld_dev';
 			$rm_user = 'rmbirrfeld_prg';
@@ -383,9 +381,8 @@ switch ($rm_web_url) { // test domain
 
 			break;
 		}
-	default :
-		{
-			echo 'please define site and database parameters for host "' . $rm_web_url . '" in inc.php.';
+	default : {
+			echo 'please define site and database parameters for host "' . $rm_web_url . '" in {__FILE__}';
 		}
 }
 $rm_name_kurz = "RM " . $rm_year;

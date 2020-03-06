@@ -2,7 +2,7 @@
 require_once ('inc.php');
 
 $renderedHTML = <<<EOT
-     <div align="center"><a href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
+     <div class="rm_logo"><a href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="../for_admin/news_admin/news_frame.php">News</a></div>
