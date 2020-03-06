@@ -157,6 +157,10 @@ a:active {
 .vnav{
 	
 }
+.rm_logo {
+	display:block;
+}
+
 .nav {
 	font-weight: bold;
 	line-height: 20px;

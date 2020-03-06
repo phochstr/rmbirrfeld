@@ -38,7 +38,7 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Sponsoring / PR',    'David', 'David Humair', 'd_humair_278_small.png', 'd_humair_278.jpg');
         $renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al.jpg', 'al.jpg');
-        $renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', 'schild1.jpg');
+        $renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', 'schild1.jpg', 'schild1.jpg');
         $renderedHTML .= <<<EOT
 						<th class=td_1>&nbsp;<br>&nbsp;</th>
 						<th class=td_1>&nbsp;</th>
