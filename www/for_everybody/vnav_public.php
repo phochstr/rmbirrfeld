@@ -5,7 +5,7 @@ $renderedHTML = <<<EOT
     <div class="rm_logo"><a href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 	<div class="sidebar">Allgemein</div>
 	<div class="sidebarlink"><a href="frame.php?hnav=news/news_hnav.php&page=news/news.php">News</a></div>
-	<div class="sidebarlink"><a href="frame.php?page=sponsoren/sponsoren.php">Sponsoren</a></div>
+	<div class="sidebarlink"><a href="frame.php?hnav=empty_hnav.php&page=sponsoren/sponsoren.php">Sponsoren</a></div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=organisation/kontakte.php">Das OK</a></div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=woistwas/uebersicht.php">Lageplan</a></div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=restaurant/einleitung.php">Restaurant</a></div>
