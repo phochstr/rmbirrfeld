@@ -80,13 +80,13 @@ if ($isVorbereitung)
 	else					$msg = "Es sind {$total} Teilnehmer angemeldet";
 
 	$errMsg = '';
-	$result = DBQuery("SELECT count(*) FROM {$rm_tbl_einsaetze} where deleted is NULL");
-	$row = DBFetchRow($result);
-	$total_meldungen = $row[0];
-	$left = $total_einsaetze - $total_meldungen;
 	if ($rm_use_helfer) 
 	{
-		if 		($left < 1)			$miss = "| Es sind alle Helfereins&auml;tze besetzt! Danke!";
+	    $result = DBQuery("SELECT count(*) FROM {$rm_tbl_einsaetze} where deleted is NULL");
+	    $row = DBFetchRow($result);
+	    $total_meldungen = $row[0];
+	    $left = $total_einsaetze - $total_meldungen;
+	    if 		($left < 1)			$miss = "| Es sind alle Helfereins&auml;tze besetzt! Danke!";
 		elseif 	($left < 2)			$miss = "| Es ist noch 1 Helfereinsatz offen.";
 		else						$miss = "| Es sind noch {$left} Helfereins&auml;tze offen.";
 	} else {
