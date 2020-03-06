@@ -18,6 +18,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('Wendeorte Download', 'page', $renderedHTML);
 
 ?>

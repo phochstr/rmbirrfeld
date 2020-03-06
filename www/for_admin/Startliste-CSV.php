@@ -50,12 +50,5 @@ for($i = 0, $renderedHTML = ""; $i < mysqli_num_rows ( $ResultPointer ); $i ++) 
 	$renderedHTML .= "\r\n";
 	$Spalte = "";
 }
-
-// ------------------------------------------------------------------------------------------------
-// Common HTML Output
-// ------------------------------------------------------------------------------------------------
-
-rm_displayPageAndSponsors($renderedHTML);
-
 ?>
 

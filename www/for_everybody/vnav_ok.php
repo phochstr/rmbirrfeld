@@ -1,10 +1,6 @@
 <?php
 require_once ('inc.php');
 
-$bodyStart = <<<EOT
-<body class=menu_body>
-EOT;
-
 $renderedHTML = <<<EOT
      <div align="center"><a class="non" href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 
@@ -16,8 +12,8 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank" title="firefox geht nicht">WhatsApp beitreten</a></div>
 
 	<div class="sidebar">Verwaltung</div>
-	<div class="sidebarlink"><a	href="../for_admin/foto_upload/frame.php?menu=menu.php&main=picture_list.php">Foto Upload</a></div>
-	<div class="sidebarlink"><a href="../for_admin/teilnehmer_pdf.php" target=_blank	title="PDF-Form">Teilnehmerliste</a></div>
+	<div class="sidebarlink"><a	href="../for_admin/foto_upload/frame.php?menu=foto_upload_hnav.php&main=picture_list.php">Foto Upload</a></div>
+	<div class="sidebarlink"><a href="../for_admin/teilnehmer_pdf.php" target=_blank>Teilnehmer-PDF</a></div>
 	<div class="sidebarlink"><a href="../for_admin/teilnehmer_csv.php" target=_blank>Teilnehmer-CSV</a></div>
 	<div class="sidebarlink"><a href="../for_admin/teilnehmer_check.php">Doku-Kontrolle</a></div>
 	<div class="sidebarlink"><a href="../for_admin/nichtteilnehmerdaten.php">Ehemalige</a></div>
@@ -44,6 +40,7 @@ if ($rm_use_helfer) {
 	<div class="sidebarlink"><a href="../for_admin/helfer_liste.php">Helferliste</a></div>
 EOT;
 }
+
 $renderedHTML .= <<<EOT
     <div class="sidebar">Web-Master</div>
 	<div class="sidebarlink"><a href="../for_admin/adminaccess.php" target=_blank>Admin</a></div>
@@ -53,6 +50,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML, $bodyStart);
+rm_displayPage('Admin Menu', 'vnav', $renderedHTML);
 
 ?>

@@ -276,6 +276,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+rm_displayPageAndSponsors('KL - Mail an Teilnehmer', 'page', $renderedHTML, $bodyStart);
 
 ?>

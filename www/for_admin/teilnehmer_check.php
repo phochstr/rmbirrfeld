@@ -1,4 +1,6 @@
 <?php
+
+// TODO - Querchecken mit anderen Berechnungen (Barzahlungs-Zuschlag)
 require_once ('inc.php');
 require_once ('classes.php');
 
@@ -349,6 +351,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+rm_displayPageAndSponsors('KL - Teilnehmer-Check', 'page', $renderedHTML, $bodyStart);
 
 ?>

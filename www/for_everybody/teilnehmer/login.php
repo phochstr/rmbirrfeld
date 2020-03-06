@@ -78,16 +78,11 @@ $renderedHTML = <<<EOT
 		</div>
 EOT;
 
-echo $renderedHTML;
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors('Restaurant - Einleitung', 'page', $renderedHTML);
+
 ?>
-		<div class=rm_end></div>
-
-<?php
-include '../sponsoren/sponsorenblock.txt';
-?>
-
-</div>
-
-</body>
-</html>
 

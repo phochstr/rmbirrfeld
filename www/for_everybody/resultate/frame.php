@@ -1,26 +1,24 @@
 <?php
+require_once ('inc.php');
 require_once ('functions.php');
 
-// TODO unify frameset settings (row height) and frame names (nav, page not menu, main)
-// TODO rename top menus to nav
-// TODO make sure all framesets have a noframes clause
-
+// TODO unify frameset settings (row height) and frame names (hnav, page not menu, main)
 
 $type = getRequestOrInit('type', $rm_RMSM ? 'sm' : 'rm');
 $mode = getRequestOrInit('mode', 'res');
 
-$menu = "menu.php";
+$hnav = 'resultate_hnav.php';
 
-if ($type == 'rm')		$main = $rm_soaringspot_url . "/results?lang=de";
-if ($type == 'sm')		$main = $sm_soaringspot_url . "/results?lang=de";
+if ($type == 'rm')		$page = $rm_soaringspot_url . "/results?lang=de";
+if ($type == 'sm')		$page = $sm_soaringspot_url . "/results?lang=de";
 
-$menu = getRequestOrInit('menu', '');
-$main = getRequestOrInit('main', '');
+$hnav = getRequestOrInit('hnav', '');
+$page = getRequestOrInit('main', '');
 
 $frameset = <<<EOT
 <frameset rows="60,*" border="0" frameborder=yes framespacing="0">
-	<frame name="menu"  marginwidth="5" marginheight="2" scrolling="no"   src="{$menu}" noresize>
-	<frame name="main" marginwidth="5" marginheight="2" scrolling="auto" src="{$main}" noresize>
+	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
+	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
 	<noframes></noframes>
 </frameset>
 EOT;

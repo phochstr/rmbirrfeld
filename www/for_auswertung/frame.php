@@ -26,15 +26,14 @@ else {
         }
     }
 }
-$menu = getRequestOrInit('menu', 'menu.php');
-$main = getRequestOrInit('main', "igc_download.php?date={$competitionDate}");
+$hnav = getRequestOrInit('hnav', 'auswertung_hnav.php');
+$page = getRequestOrInit('main', "igc_download.php?date={$competitionDate}");
 
 $frameset = <<<EOT
 <frameset rows="30,*" border="0" frameborder=yes framespacing="0">
-	<frame name="menu" marginwidth="5" marginheight="2" scrolling="no"   noresize src="{$menu}" />
-	<frame name="main" marginwidth="5" marginheight="2" scrolling="auto" noresize src="{$main}" />
-	<noframes>
-	</noframes>
+	<frame name="hnav" marginwidth="5" marginheight="2" scrolling="no"   noresize src="{$hnav}" />
+	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" noresize src="{$page}" />
+	<noframes></noframes>
 </frameset>
 EOT;
 

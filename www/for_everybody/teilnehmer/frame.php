@@ -1,22 +1,21 @@
 <?php
+require_once ('inc.php');
 require_once ('functions.php');
 
-$menu = getRequestOrInit('menu', '');
-$main = getRequestOrInit('main', '');
+$hnav = getRequestOrInit('hnav', '');
+$page = getRequestOrInit('main', '');
 
-header('Content-Type: text/html; charset=UTF-8');
-?>
-<html>
-
+$frameset = <<<EOT
 <frameset rows="60,*" border="0" frameborder=no framespacing="2">
-	<frame name="nav" src="<?php
-echo "$menu";
-?>" marginwidth="5"
-		marginheight="2" scrolling="no" noresize>
-	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto"
-		src="<?php
-echo "$main";
-?>" noresize>
+	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
+	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
+	<noframes></noframes>
 </frameset>
+EOT;
 
-</html>
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayFrame($frameset);
+?>

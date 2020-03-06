@@ -140,6 +140,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML);
+rm_displayPage('OK - Fotoverwaltung', 'page', $renderedHTML);
 
 ?>

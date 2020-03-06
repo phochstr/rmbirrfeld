@@ -686,15 +686,10 @@ if ($errMsg != '') {
 EOT;
 }
 
-$renderedHTML = encodeToUtf8($renderedHTML);
-$renderedHTML = encodeToIso($renderedHTML);
-
 // --------------------------------------------------------------------------------
 // no output before this line!
 
-echo <<<EOT
-<body>
-	<div class=main_block>
+$renderedHTML = <<<EOT
 	<div class=rm_h1>Anmeldeformular f&uuml;r Helfer (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
 	<div class=big_col_block>
 		<br>
@@ -761,10 +756,12 @@ echo <<<EOT
 {$errorTable}
 {$thankYouTable}
 		</div>
-		<div class=rm_end></div>
-	</div>
-</body>
-</html>
-
 EOT;
+
+// ------------------------------------------------------------------------------------------------
+// Common HTML Output
+// ------------------------------------------------------------------------------------------------
+
+rm_displayPageAndSponsors('Auswertung - IGC Downloads', 'page', $renderedHTML, $bodyStart);
+
 ?>

@@ -44,7 +44,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML);
+rm_displayPageAndSponsors('OK - News verwalten', 'page', $renderedHTML);
 
 ?>
 

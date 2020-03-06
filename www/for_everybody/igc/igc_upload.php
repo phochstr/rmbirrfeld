@@ -127,6 +127,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, $startBody);
+rm_displayPageAndSponsors('IGC Uploads', 'page', $renderedHTML, $startBody);
 
 ?>

@@ -38,6 +38,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, NULL, TRUE);
+rm_displayPageAndSponsors('Wo ist was?', 'page', $renderedHTML, NULL, TRUE);
 
 ?>

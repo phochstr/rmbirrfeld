@@ -141,6 +141,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('Start und Abflug', 'page', $renderedHTML);
 
 ?>

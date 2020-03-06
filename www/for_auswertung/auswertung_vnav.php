@@ -4,11 +4,6 @@ require_once ('functions.php');
 
 $menuEntries = $rm_dates;
 
-$bodyStart = <<<EOT
-<body class=menu_body>
-    <div class=menu_body>
-EOT;
-
 $renderedHTML = <<<EOT
         <table>
             <tr>
@@ -29,6 +24,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML, $bodyStart);
+rm_displayPage('Auswertung - IGC Download', 'hnav', $renderedHTML);
 
 ?>

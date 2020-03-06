@@ -3,11 +3,6 @@ require_once ('inc.php');
 require_once ('functions.php');
 require_once ('classes.php');
 
-$bodyStart = <<<EOT
-<body class=menu_body>
-    <div class=menu_body>
-EOT;
-
 $newsDates = new NewsDates();
 $width = 150 + (count($newsDates->list) +1) * 100;
 $renderedHTML = <<<EOT
@@ -32,6 +27,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML, $bodyStart);
+rm_displayPage('Newsverwaltung', 'hnav', $renderedHTML);
 
 ?>

@@ -1,6 +1,5 @@
 <?php
 require_once ('inc.php');
-require_once ('helfer_inc.php');
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Einleitung</div>
 		<div class=big_col_block>
@@ -30,6 +29,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('Helfer - Einleitung', 'page', $renderedHTML);
 
 ?>

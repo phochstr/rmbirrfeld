@@ -109,6 +109,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('Helfer - Helferauswahl', 'page', $renderedHTML);
 
 ?>

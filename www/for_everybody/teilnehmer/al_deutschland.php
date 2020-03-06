@@ -28,6 +28,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('Aussenlandungen in Deutschland', 'page', $renderedHTML);
 
 ?>

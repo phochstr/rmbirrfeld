@@ -260,7 +260,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, NULL, TRUE);
+rm_displayPageAndSponsors('OK - Kontakte', 'page', $renderedHTML, NULL, TRUE);
 
 ?>
         

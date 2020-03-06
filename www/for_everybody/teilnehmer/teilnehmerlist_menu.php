@@ -3,11 +3,6 @@ require_once ('inc.php');
 require_once ('functions.php');
 require_once ('classes.php');
 
-$bodyStart = <<<EOT
-<body class=menu_body>
-    <div class=main_block>
-EOT;
-
 $renderedHTML = <<<EOT
 	<table border="0" width="1000">
 		<tr>
@@ -51,6 +46,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML, $bodyStart);
+rm_displayPage('Teilnehmer', 'hnav', $renderedHTML);
 
 ?>

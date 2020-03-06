@@ -442,13 +442,22 @@ $monate = array (
 		"Dezember"
 );
 
-// TODO: add page title parameter string $pageTitle
-
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
 
-function rm_displayPage(string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+
+/**
+ * @param string $pageTitle - the title in the head section
+ * @param string $pageType - vnav, hnav or page
+ *                           vnav: vertical navigation - menu to the left, targets the right-hand frame
+ *                           hnav: horizontal navigation - menu at the top, targets the bottom frame
+ *                           page: a "normal" web page, targets itself ("_self")
+ * @param string $renderedHTML
+ * @param string $bodyStart
+ * @param boolean $with_hs
+ */
+function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_web_offset;
     global $base;
     $pageStart = <<<EOT
@@ -480,13 +489,52 @@ EOT;
 
 EOT;
     }
+    switch ($pageType) {
+        case 'hnav':
+            $pageStart .= <<<EOT
+	<base target="page">
+EOT;
+            break;
+        case 'page':
+            $pageStart .= <<<EOT
+	<base target="_self">
+EOT;
+            break;
+        case 'vnav':
+            $pageStart .= <<<EOT
+	<base target="frameset">
+EOT;
+            break;
+        default: 
+            echo 'unknown page type in rm_displayPage';
+            break;
+    }
     
     $pageStart .= <<<EOT
-	<base target="_self">
 </head>
 EOT;
 
-    if (empty($bodyStart)) {    
+    if (empty($bodyStart)) {
+        switch ($pageType) {
+            case 'hnav':
+                $pageStart .= <<<EOT
+<body class=hnav_body>
+    <div class=hnav_body>
+EOT;
+                break;
+            case 'page':
+                $pageStart .= <<<EOT
+<body>
+    <div class=main_block>
+EOT;
+                break;
+            case 'vnav':
+                $pageStart .= <<<EOT
+<body class=vnav_body>
+    <div class=vnav_body>
+EOT;
+                break;
+        }
         $pageStart .= <<<EOT
 <body>
     <div class=main_block>
@@ -509,7 +557,7 @@ EOT;
     return;
 }
 
-function rm_displayPageAndSponsors(string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_root;
     $renderedHTML .= <<<EOT
     <div class=rm_end>

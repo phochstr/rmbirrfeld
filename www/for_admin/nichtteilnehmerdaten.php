@@ -54,6 +54,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('OK - Mail an Nichtteilnehmer', 'page', $renderedHTML);
 
 ?>

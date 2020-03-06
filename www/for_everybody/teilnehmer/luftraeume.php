@@ -153,6 +153,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, NULL, true);
+rm_displayPageAndSponsors('Luftr&auml;ume', 'page', $renderedHTML, NULL, true);
 
 ?>

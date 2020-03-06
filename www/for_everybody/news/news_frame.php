@@ -2,19 +2,20 @@
 require_once ('inc.php');
 require_once ('classes.php');
 
-$main = "news.php?datum={$rm_new_year}";
+$page = "news.php?datum={$rm_new_year}";
 
 $newsItem = new NewsItems();
 $lastNewsDate = $newsItem->getLastNewsEntryDate();
 if ($lastNewsDate) {
-    $main = "news.php?datum=" . $lastNewsDate;
+    $page = "news.php?datum=" . $lastNewsDate;
 }
-$menu = 'news_menu.php';
+$hnav = 'news_hnav.php';
 
 $frameset = <<<EOT
 <frameset rows="30,*" border="0" frameborder=no framespacing="0">
-	<frame name="nav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$menu}" noresize>
-	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$main}" noresize>
+	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
+	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
+    <noframes></noframes>
 </frameset>
 EOT;
 

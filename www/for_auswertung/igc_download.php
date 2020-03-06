@@ -335,6 +335,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+rm_displayPageAndSponsors('Auswertung - IGC Downloads', 'page', $renderedHTML, $bodyStart);
 
 ?>

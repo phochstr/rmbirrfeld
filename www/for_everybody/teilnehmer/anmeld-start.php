@@ -372,6 +372,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, NULL, TRUE);
+rm_displayPageAndSponsors('Teilnehmer - Anmeldung', 'page', $renderedHTML, NULL, TRUE);
 
 ?>

@@ -48,6 +48,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('Unsere Sponsoren', 'page', $renderedHTML);
 
 ?>

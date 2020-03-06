@@ -19,6 +19,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage($renderedHTML, NULL, TRUE);
+rm_displayPage('Bild', 'page', $renderedHTML, $bodyStart, TRUE);
 
 ?>

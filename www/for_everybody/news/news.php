@@ -138,7 +138,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML, $bodyStart);
+rm_displayPageAndSponsors('News', 'page', $renderedHTML, $bodyStart);
 
 ?>
 

@@ -97,6 +97,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors($renderedHTML);
+rm_displayPageAndSponsors('Restaurant - Menu', 'page', $renderedHTML);
 
 ?>
