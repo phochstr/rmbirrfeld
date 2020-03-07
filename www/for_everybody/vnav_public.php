@@ -34,6 +34,7 @@ $renderedHTML .= <<<EOT
 	
 	<div class="sidebar">Wettbewerb</div>
 	<div class="sidebarlink"><a href="frame.php?hnav=teilnehmer/teilnehmerlist_hnav.php&page=teilnehmer/teilnehmerlist.php">Teilnehmer</a></div>
+	<div class="sidebarlink"><a	class="external_link" href="{$rm_soaringspot_url}" target="_blank">Aufgaben &amp; Resultate</a></div>
 	
     <div class="sidebarlink"><a href="frame.php?hnav=resultate/resulate_hnav.php">Aufgaben Resultate</a></div>
     <div class="sidebarlink"><a href="tracking/frame.php">Live Tracking</a></div>

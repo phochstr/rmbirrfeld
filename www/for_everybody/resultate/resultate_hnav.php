@@ -11,11 +11,18 @@ if ($rm_RMSM) {
 	$mode = getRequestOrInit('type', 'sm');
 
 	$renderedHTML .= <<<EOT
-			<td class=navlink width="100"><a href="frame.php?type=sm" target="_parent">SM</a></td>
-			<td class=navlink width="100"><a href="frame.php?type=rm" target="_parent">RM</a></td>
+			<td class=navlink width="100"><a href="frame.php?type=sm">SM</a></td>
+			<td class=navlink width="100"><a href="frame.php?type=rm">RM</a></td>
 EOT;
 	
-} 
+} else {
+    $mode = getRequestOrInit('type', 'rm');
+
+    $renderedHTML .= <<<EOT
+			<td class=navlink width="100"><a href="frame.php?type=rm">RM</a></td>
+EOT;
+    
+}
 	
 $renderedHTML .= <<<EOT
 		</tr>
