@@ -102,6 +102,9 @@ a:active {
 	background-color: #dcdcdc;
 }
 a.highslide {
+	background-color: white;
+	outline: none;
+	text-decoration:none;
 }
 
 .big_col_block {
