@@ -4,7 +4,7 @@ require_once ('functions.php');
 // set today's date as the tentative competition day.
 $compDateStr = getRequestOrInit('date', '');
 
-// if we're still in morning, set yesterday as tentative competition day.
+// if we're still in morning (before 11:00), set yesterday as tentative competition day.
 if ($compDateStr == '') {
     if (date('G') <= 11) {
         $compDateStr = strftime("%Y-%m-%d", strtotime("-1 days"));

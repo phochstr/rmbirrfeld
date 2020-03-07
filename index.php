@@ -1,4 +1,7 @@
 <?php
+require_once ('inc.php');
+require_once ('functions.php');
+
 if (! empty($_SERVER['HTTPS']) && ('on' == $_SERVER['HTTPS'])) {
     $uri = 'https://';
 } else {
@@ -12,7 +15,7 @@ if (substr($request, - 1) != '/') {
 }
 $uri .= $request;
 
-header('Location: ' . $uri . 'www/frame.php');
+header('Location: ' . $uri . 'www/frame.php?c="public"');
 exit();
 
 ?>

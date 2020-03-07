@@ -13,7 +13,7 @@ if (substr($request, - 1) != '/') {
 }
 $uri .= $request;
 
-header('Location: ' . $uri . '../www/frame_ok.php');
+header('Location: ' . $uri . '../www/for_admin/frame_ok.php');
 exit();
 
 ?>
