@@ -172,96 +172,6 @@ $renderedHTML = <<<EOT
         <div class=big_col_block>
 EOT;
 
-// the unknown logger files
-
-$renderedHTML .= <<<EOT
-			<table class="rm_todo">
-				<colgroup>
-					<col width="20%">
-					<col width="40%">
-					<col width="40%">
-				</colgroup>
-				<tr>
-					<th class=th_1>nicht registrierte Logger</th>
-					<th class=th_1_c>geladen</th>
-					<th class=th_1_c>ID (name)</th>
-					<th class=th_1_c>ID (Inhalt)</th>
-				</tr>
-EOT;
-
-foreach ($list as $item) {
-    if ($item['klasse'] == "") {
-        
-        $fileName = htmlentities(strtolower($item['file']));
-        $fileUrl = $rm_igc_url . "/" . $item['file'];
-        
-        $inhalt = file($folder . "/" . $item['file']);
-        $info_text = "<div class=tooltip><table width=100%>";
-        $tmp_id = substr($inhalt[0], 1, 1) . substr($inhalt[0], 4, 3);
-        for ($pnt = 0; $pnt < 15; $pnt ++) {
-            $tmp_txt = substr($inhalt[$pnt], 0, - 2);
-            $info_text .= "<tr><td class=th_1>" . htmlentities($tmp_txt) . "</td></tr>";
-        }
-        $info_text .= "</table></div>";
-        $renderedHTML .= <<<EOT
-				<tr>
-					<td class=td_1><a href="{$fileUrl}" onMouseover="showtip('{$info_text}')" onMouseout="hidetip()">{$fileName}</a></td>
-					<td class=td_1_c>{$item['zeit']}</td>
-					<td class=td_1_c>{$item['id']}</td>
-					<td class=td_1_c>{$tmp_id}</td>
-				</tr>
-EOT;
-        $cnt ++;
-    }
-}
-$renderedHTML .= finishTable();
-
-// render a table for each class
-foreach ($class_key as $class) {
-    if ($class != 0) {
-        $klasse = $class_name[$class];
-        $bgcolor = $class_bgcolor[$class];
-        $renderedHTML .= <<<EOT
-			<table bgcolor={$bgcolor} width="100%" border=0>
-				<colgroup>
-					<col width="20%">
-					<col width="10%">
-					<col width="20%">
-					<col width="10%">
-					<col width="40%">
-				</colgroup>
-				<tr><th colspan=5>{$klasse}</th<tr>
-				<tr>
-					<th class=th_1_c>Datei</td>
-					<th class=th_1_c>geladen</td>
-					<th class=th_1_c>Id</td>
-					<th class=th_1_c>WZ</td>
-					<th class=th_1>TeilnehmerIn</td>
-				</tr>
-EOT;
-        // now, generate the table entries
-        foreach ($list as $item) {
-            $fileUrl = $folderUrl . "/" . $item['file'];
-            $fileName = strtolower($item['file']);
-            $uploadTime = (($item['zeit'] == $newestFile) ? "<b>{$item['zeit']}</b>" : $item['zeit']);
-            $loggerid = $item['id'];
-            
-            if ($item['klasse'] != $class)
-                continue;
-            $renderedHTML .= <<<EOT
-				<tr>
-					<td class=td_1><a href="{$fileUrl}">{$fileName}</a></td>
-					<td class=td_1_c>{$uploadTime}</td>
-					<td class=td_1_c>{$loggerid}</td>
-					<td class=td_1_c>{$item['wk']}</td>
-					<td class=td_1>{$item['pilot']}</td>
-				</tr>
-EOT;
-        }
-        $renderedHTML .= finishTable();        
-        $cnt ++;
-    }
-}
 // compress button etc.
 $renderedHTML .= <<<EOT
 			<table class="rm_todo">
@@ -312,9 +222,101 @@ EOT;
 }
 $renderedHTML .= finishTable();
 
+// the unknown logger files
+
 $renderedHTML .= <<<EOT
-			<div id="dhtmltooltip"></div>
-			<script type="text/javascript" src='tooltips.js'></script>
+			<table class="rm_todo">
+				<colgroup>
+					<col width="20%">
+					<col width="40%">
+					<col width="40%">
+				</colgroup>
+				<tr>
+					<th class=th_1>nicht registrierte Logger</th>
+					<th class=th_1_c>geladen</th>
+					<th class=th_1_c>ID (name)</th>
+					<th class=th_1_c>ID (Inhalt)</th>
+				</tr>
+EOT;
+
+foreach ($list as $item) {
+    if ($item['klasse'] == "") {
+        
+        $fileName = htmlentities(strtolower($item['file']));
+        $fileUrl = $rm_igc_url . "/" . $item['file'];
+        
+        $inhalt = file($folder . "/" . $item['file']);
+        $info_text = "<div class=tooltip><table width=100%>";
+        $tmp_id = substr($inhalt[0], 1, 1) . substr($inhalt[0], 4, 3);
+        for ($pnt = 0; $pnt < 15; $pnt ++) {
+            $tmp_txt = substr($inhalt[$pnt], 0, - 2);
+            $info_text .= "<tr><td class=th_1>" . htmlentities($tmp_txt) . "</td></tr>";
+        }
+        $info_text .= "</table></div>";
+        $renderedHTML .= <<<EOT
+				<tr>
+					<td class=td_1><a href="{$fileUrl}" onMouseover="showtip('{$info_text}')" onMouseout="hidetip()">{$fileName}</a></td>
+					<td class=td_1_c>{$item['zeit']}</td>
+					<td class=td_1_c>{$item['id']}</td>
+					<td class=td_1_c>{$tmp_id}</td>
+				</tr>
+EOT;
+        $cnt ++;
+    }
+}
+$renderedHTML .= finishTable();
+$renderedHTML .= <<<EOT
+            <div id="dhtmltooltip"></div>
+            <script type="text/javascript" src='tooltips.js'></script>
+EOT;
+
+// render a table for each class
+foreach ($class_key as $class) {
+    if ($class != 0) {
+        $klasse = $class_name[$class];
+        $bgcolor = $class_bgcolor[$class];
+        $renderedHTML .= <<<EOT
+			<table bgcolor={$bgcolor} width="100%" border=0>
+				<colgroup>
+					<col width="20%">
+					<col width="10%">
+					<col width="20%">
+					<col width="10%">
+					<col width="40%">
+				</colgroup>
+				<tr><th colspan=5>{$klasse}</th<tr>
+				<tr>
+					<th class=th_1_c>Datei</td>
+					<th class=th_1_c>geladen</td>
+					<th class=th_1_c>Id</td>
+					<th class=th_1_c>WZ</td>
+					<th class=th_1>TeilnehmerIn</td>
+				</tr>
+EOT;
+        // now, generate the table entries
+        foreach ($list as $item) {
+            $fileUrl = $folderUrl . "/" . $item['file'];
+            $fileName = strtolower($item['file']);
+            $uploadTime = (($item['zeit'] == $newestFile) ? "<b>{$item['zeit']}</b>" : $item['zeit']);
+            $loggerid = $item['id'];
+            
+            if ($item['klasse'] != $class)
+                continue;
+            $renderedHTML .= <<<EOT
+				<tr>
+					<td class=td_1><a href="{$fileUrl}">{$fileName}</a></td>
+					<td class=td_1_c>{$uploadTime}</td>
+					<td class=td_1_c>{$loggerid}</td>
+					<td class=td_1_c>{$item['wk']}</td>
+					<td class=td_1>{$item['pilot']}</td>
+				</tr>
+EOT;
+        }
+        $renderedHTML .= finishTable();        
+        $cnt ++;
+    }
+}
+$renderedHTML .= <<<EOT
 		</div>
 EOT;
 
