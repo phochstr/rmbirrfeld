@@ -53,8 +53,8 @@ $renderedHTML = <<<EOT
      <div class="rm_logo"><a class="non" href="/index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 
 	<div class="sidebar">Kommunikation</div>
-	<div class="sidebarlink"><a href="frame.php?hnav=news_admin/news_admin_hnav.php&page=news_admin/{$newspage}">News</a></div>
-	<div class="sidebarlink"><a href="../for_admin/teilnehmer_email.php">Mail --&gt; Piloten</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=news_admin/news_admin_hnav.php&page=news_admin/{$newspage}">News</a></div>
+	<div class="sidebarlink"><a href="/teilnehmer_email.php">Mail --&gt; Piloten</a></div>
 	
 	<div class="sidebar">Social Media</div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp beitreten</a></div>
@@ -67,7 +67,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="nichtteilnehmerdaten.php">Ehemalige</a></div>
 
 	<div class="sidebar">Auswertung</div>
-	<div class="sidebarlink"><a href="frame.php?hnav={$evalhnav}&page={$evalpage}">IGC Download</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page={$evalpage}">IGC Download</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/teilnehmerdaten.php">Teilnehmerdaten</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
