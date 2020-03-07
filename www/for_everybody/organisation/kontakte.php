@@ -13,6 +13,22 @@ function okEntry(string $title, string $firstname, string $fullname, string $pic
 EOT;
     return $l_okEntry;
 }
+function emptyEntry() {
+    return <<<EOT
+						<th class=td_1>&nbsp;<br />&nbsp;</th>
+						<th class=td_1>&nbsp;</th>
+						<th class=td_1>&nbsp;<br />&nbsp;</th>
+						<th class=td_1>&nbsp;</th>
+					</tr>
+EOT;
+}
+
+function nextRow() {
+    return <<<EOT
+                    </tr>
+                    <tr>
+EOT;
+}
 
 $renderedHTML = <<<EOT
 		<div class="rm_h1">Kontakte</div>
@@ -38,30 +54,23 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael<br />Michi', 'Raphael Zimmermann<br />Michi Geissh&uuml;sler', 'rz.jpg', 'michi_geisshuesler_88.jpg');
         $renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Faist', 'o_faist.jpg', 'o_faist.jpg');
         $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'c_dornes.jpg', 'c_dornes.jpg');
-        $renderedHTML .= <<<EOT
-                    </tr>
-                    <tr>
-EOT;
+        $renderedHTML .= nextRow();
+        
         $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'p_schneider_2.jpg', 'p_schneider_2.jpg');
         $renderedHTML .= okEntry( 'Luftraumchef',       'Roger', 'Roger Walt', 'r_walt.jpg', 'r_walt.jpg');
         $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'b_guidi.jpg', 'b_guidi_small.jpg');
         $renderedHTML .= okEntry( 'Startchef',          'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
-        $renderedHTML .= <<<EOT
-                    </tr>
-                    <tr>
-EOT;
+        $renderedHTML .= nextRow();
+        
         $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');
         $renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Sponsoring / PR',    'David', 'David Humair', 'd_humair_278_small.png', 'd_humair_278.jpg');
+        $renderedHTML .= nextRow();
+        
         $renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al.jpg', 'al.jpg');
         $renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', 'schild1.jpg', 'schild1.jpg');
-        $renderedHTML .= <<<EOT
-						<th class=td_1>&nbsp;<br />&nbsp;</th>
-						<th class=td_1>&nbsp;</th>
-						<th class=td_1>&nbsp;<br />&nbsp;</th>
-						<th class=td_1>&nbsp;</th>
-					</tr>
-EOT;
+
+        
         break;
     case "SFB" :
         $renderedHTML .= <<<EOT
