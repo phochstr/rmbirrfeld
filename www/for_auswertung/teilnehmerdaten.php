@@ -29,28 +29,33 @@ if ($login != '') {
 $renderedHTML = <<<EOT
 			<div class=rm_h1>Verwaltung Logger-Id und Index</div>
 			<div class=big_col_block>
-				<table>
-					<tr>
-						<td valign=top>
-
 EOT;
 
-$cnt = 0;
 foreach ($class_key as $class) {
 	if ($class != 0) {
 		$renderedHTML .= <<<EOT
-							<table bgcolor={$class_bgcolor[$class]} border=0>
-								<tr><th colspan=11>$class_name[$class]</th></tr>
-								<tr>
-									<th class=th_1 width=40>FSB</td>
-									<th class=th_1>Teilnehmer</td>
-									<th class=th_1>Immatr.</td>
-									<th class=th_1>Flz</td>
-									<th class=th_1>WK</td>
-									<th class=th_1 width=60>Logger</td>
-									<th class=th_1 width=60>Flarm</td>
-									<th class=th_1>Index</td>
-								</tr>
+			<table bgcolor={$class_bgcolor[$class]} border=0 width=100%>
+				<colgroup>
+					<col width="10%">
+					<col width="30%">
+					<col width="10%">
+					<col width="10%">
+					<col width="10%">
+					<col width="10%">
+					<col width="10%">
+					<col width="10%">
+				</colgroup>
+				<tr><th colspan=8>$class_name[$class]</th></tr>
+				<tr>
+					<th class=th_1>FSB</td>
+					<th class=th_1>Teilnehmer</td>
+					<th class=th_1>Immatr.</td>
+					<th class=th_1>Flz</td>
+					<th class=th_1>WK</td>
+					<th class=th_1>Logger</td>
+					<th class=th_1>Flarm</td>
+					<th class=th_1>Index</td>
+				</tr>
 EOT;
 		
 		$teilnehmerListe->load_class_by_wk($class);
