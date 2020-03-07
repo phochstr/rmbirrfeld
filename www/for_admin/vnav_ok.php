@@ -30,8 +30,8 @@ else {
         }
     }
 }
-$evalhnav = '../auswertung/auswertung_hnav.php';
-$evalpage = "../auswertung/igc_download.php?date={$competitionDate}";
+$evalhnav = '../for_auswertung/auswertung_hnav.php';
+$evalpage = "../for_auswertung/igc_download.php?date={$competitionDate}";
 
 
 // --- prepare for news ---
