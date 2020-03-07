@@ -34,7 +34,7 @@ EOT;
 foreach ($class_key as $class) {
 	if ($class != 0) {
 		$renderedHTML .= <<<EOT
-			<table bgcolor={$class_bgcolor[$class]} border=0 width=100%>
+			<table bgcolor={$class_bgcolor[$class]} border=0 width=80%>
 				<colgroup>
 					<col width="10%">
 					<col width="35%">
@@ -45,7 +45,7 @@ foreach ($class_key as $class) {
 					<col width="05%">
 					<col width="05%">
 				</colgroup>
-				<tr><th colspan=8>$class_name[$class]</th></tr>
+				<tr><th colspan=8 text-align="left">$class_name[$class]</th></tr>
 				<tr>
 					<th class=th_1>FSB</td>
 					<th class=th_1>Teilnehmer</td>
@@ -68,22 +68,22 @@ EOT;
 			$fsb 					= $teilnehmer['fsb'];
 			$flugz 					= $teilnehmer['flugzeug'];
 			$immatrikulation 		= $teilnehmer['immatrikulation'];
-			$loggerDisplayClass 	= (isLoggerIdString($loggerId)) 	? "td_1_c" : "td_e_c";
-			$flarmDisplayClass 		= (isFlarmIdString($flarmId)) 		? "td_1_c" : "td_e_c";
-			$fsbDisplayClass 		= ($fsb != '0') 					? "td_1_c" : "td_e_c";
+			$loggerDisplayClass 	= (isLoggerIdString($loggerId)) 	? "td_1" : "td_e";
+			$flarmDisplayClass 		= (isFlarmIdString($flarmId)) 		? "td_1" : "td_e";
+			$fsbDisplayClass 		= ($fsb != '0') 					? "td_1" : "td_e";
 			
 			$renderedHTML .= <<<EOT
 								<tr>
 									<form method="POST" name="speichern" action="teilnehmerdaten.php">
 										<td class={$fsbDisplayClass}><input type="text" name="fsb" value="{$teilnehmer['fsb']}"/></td>
 										<td class=td_1>{$pilot}</td>
-										<td class=td_1_c>{$immatrikulation}</td>
+										<td class=td_1>{$immatrikulation}</td>
 										<td class=td_1>{$flugz}</td>
-										<td class=td_1_c>{$teilnehmer['wk']}</td>
+										<td class=td_1>{$teilnehmer['wk']}</td>
 										<td class={$loggerDisplayClass}><input type="text" name="id" value="{$loggerId}"/></td>
 										<td class={$flarmDisplayClass}><input type="text" name="flarmid" value="{$flarmId}"/></td>
-										<td class=td_1_c><input type="text" name="index" value="{$teilnehmer['indexwert']}"/></td>
-										<td class=td_1_c><input type="submit" name="speichern" value="Update!"/></td>
+										<td class=td_1><input type="text" name="index" value="{$teilnehmer['indexwert']}"/></td>
+										<td class=td_1><input type="submit" name="speichern" value="Update!"/></td>
 										<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
 									</form>
 								</tr>
