@@ -113,17 +113,6 @@ $renderedHTML .= <<<EOT
 		</div>
 EOT;
 
-// --------------------------------------------------------------------------------
-// no output above this line....
-$renderedHTML = <<<EOT
-		<div class=rm_h1>Teilnehmer der Klasse "{$class_name[$class]}" {$rm_name_lang}</div>
-		<div class=big_col_block>
-			<div class="tn">
-				{$renderedHTML}
-			</div>
-		</div>
-EOT;
-
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
