@@ -96,7 +96,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Teilnehmer', 'page', $renderedHTML, $bodyStart);
+rm_displayPageAndSponsors('Teilnehmer', 'page', $renderedHTML, $bodyStart);
 
 ?>
 
