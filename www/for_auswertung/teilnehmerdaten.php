@@ -45,17 +45,20 @@ foreach ($class_key as $class) {
 					<col width="50px">
 					<col width="50px">
 				</colgroup>
-				<tr><th colspan=8 text-align="left">$class_name[$class]</th></tr>
-				<tr>
-					<th class=th_1>FSB</td>
-					<th class=th_1>Teilnehmer</td>
-					<th class=th_1>Immatr.</td>
-					<th class=th_1>Flz</td>
-					<th class=th_1>WK</td>
-					<th class=th_1>Logger</td>
-					<th class=th_1>Flarm</td>
-					<th class=th_1>Index</td>
-				</tr>
+                <thead>
+    				<tr><th colspan=8 text-align="left">$class_name[$class]</th></tr>
+    				<tr>
+    					<th class=th_1>FSB</td>
+    					<th class=th_1>Teilnehmer</td>
+    					<th class=th_1>Immatr.</td>
+    					<th class=th_1>Flz</td>
+    					<th class=th_1>WK</td>
+    					<th class=th_1>Logger</td>
+    					<th class=th_1>Flarm</td>
+    					<th class=th_1>Index</td>
+    				</tr>
+                </thead>
+                <tbody>
 EOT;
 		
 		$teilnehmerListe->load_class_by_wk($class);
@@ -73,26 +76,27 @@ EOT;
 			$fsbDisplayClass 		= ($fsb != '0') 					? "td_1" : "td_e";
 			
 			$renderedHTML .= <<<EOT
-								<tr>
-									<form method="POST" name="speichern" action="teilnehmerdaten.php">
-										<td class={$fsbDisplayClass}><input type="text" name="fsb" value="{$teilnehmer['fsb']}"/></td>
-										<td class=td_1>{$pilot}</td>
-										<td class=td_1>{$immatrikulation}</td>
-										<td class=td_1>{$flugz}</td>
-										<td class=td_1>{$teilnehmer['wk']}</td>
-										<td class={$loggerDisplayClass}><input type="text" name="id" value="{$loggerId}"/></td>
-										<td class={$flarmDisplayClass}><input type="text" name="flarmid" value="{$flarmId}"/></td>
-										<td class=td_1><input type="text" name="index" value="{$teilnehmer['indexwert']}"/></td>
-										<td class=td_1><input type="submit" name="speichern" value="Update!"/></td>
-										<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
-									</form>
-								</tr>
+					<tr>
+						<form method="POST" name="speichern" action="teilnehmerdaten.php">
+							<td class={$fsbDisplayClass}><input type="text" name="fsb" value="{$teilnehmer['fsb']}"/></td>
+							<td class=td_1>{$pilot}</td>
+							<td class=td_1>{$immatrikulation}</td>
+							<td class=td_1>{$flugz}</td>
+							<td class=td_1>{$teilnehmer['wk']}</td>
+							<td class={$loggerDisplayClass}><input type="text" name="id" value="{$loggerId}"/></td>
+							<td class={$flarmDisplayClass}><input type="text" name="flarmid" value="{$flarmId}"/></td>
+							<td class=td_1><input type="text" name="index" value="{$teilnehmer['indexwert']}"/></td>
+							<td class=td_1><input type="submit" name="speichern" value="Update!"/></td>
+							<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
+						</form>
+					</tr>
 EOT;
 		}
 		
 		$renderedHTML .= <<<EOT
-							</table>
-							<br />
+                </tbody>
+			</table>
+			<hr />
 EOT;
 		
 	}
