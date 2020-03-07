@@ -47,10 +47,6 @@ $renderedHTML = <<<EOT
 		<div class=rm_h1>Teilnehmer der Klasse "{$class_name[$class]}" {$rm_name_lang}</div>
 		<div class=big_col_block>
 			<div class="tn">
-				
-		<div class=rm_h1>Teilnehmer der Klasse "{$class_name[$class]}" {$rm_name_lang}</div>
-		<div class=big_col_block>
-			<div class="tn">
 EOT;
 
 foreach ($tnlist->list as $tn) {
@@ -74,25 +70,25 @@ foreach ($tnlist->list as $tn) {
         }
      
         $renderedHTML .= <<<EOT
-			<a href=teilnehmer_detail.php?immatrikulation={$websafe_immatrikulation}>{$name} / {$immatrikulation} / {$tn['flugzeug']} / {$tn['wk']} $indexwert
-				<span>
-					<table class=tn_tbl>
+    			<a href=teilnehmer_detail.php?immatrikulation={$websafe_immatrikulation}>{$name} / {$immatrikulation} / {$tn['flugzeug']} / {$tn['wk']} $indexwert
+    				<span>
+    					<table class=tn_tbl>
 EOT;
         
         if ($class == $rm_TeamClassIndex) {
             $renderedHTML .= <<<EOT
-						<tr><td class=th_1_tn>Team</td><td class=td_1>{$teamname}</td></tr>
-						<tr><td class=th_1_tn>Piloten</td><td class=td_1>{$pilots}</td></tr>
+    						<tr><td class=th_1_tn>Team</td><td class=td_1>{$teamname}</td></tr>
+    						<tr><td class=th_1_tn>Piloten</td><td class=td_1>{$pilots}</td></tr>
 EOT;
         } else {
             $renderedHTML .= <<<EOT
-						<tr><td class=th_1_tn>Pilot</td><td class=td_1>{$name}</td></tr>
+    						<tr><td class=th_1_tn>Pilot</td><td class=td_1>{$name}</td></tr>
 EOT;
         }
         $renderedHTML .= <<<EOT
-						<tr><td class=th_1_tn>Wohnort</td><td class=td_1>{$tn['wohnort']} </td></tr>
-						<tr><td class=th_1_tn>Gruppe</td><td class=td_1>{$tn['gruppe']} </td></tr>
-						<tr><td class=th_1_tn>Flugzeug</td><td class=td_1>{$tn['immatrikulation']} / {$tn['flugzeug']} / {$tn['wk']}</td></tr>
+    						<tr><td class=th_1_tn>Wohnort</td><td class=td_1>{$tn['wohnort']} </td></tr>
+    						<tr><td class=th_1_tn>Gruppe</td><td class=td_1>{$tn['gruppe']} </td></tr>
+    						<tr><td class=th_1_tn>Flugzeug</td><td class=td_1>{$tn['immatrikulation']} / {$tn['flugzeug']} / {$tn['wk']}</td></tr>
 EOT;
         
         for ($i = 1; $i <= 5; $i ++) {
@@ -100,14 +96,14 @@ EOT;
             if ($tn["foto{$idx}"] != "") {
                 $foto = $tn["foto{$idx}"];
                 $renderedHTML .= <<<EOT
-						<tr><td class=td_1 colspan=2 align=center><img border=0 src={$rm_tn_photos_url}/{$foto}_midi.jpg></td></tr>
+    						<tr><td class=td_1 colspan=2 align=center><img border=0 src={$rm_tn_photos_url}/{$foto}_midi.jpg></td></tr>
 EOT;
             }
         }
         $renderedHTML .= <<<EOT
-					</table>
-				</span>
-			</a>
+    					</table>
+    				</span>
+    			</a>
 EOT;
     }
 }
