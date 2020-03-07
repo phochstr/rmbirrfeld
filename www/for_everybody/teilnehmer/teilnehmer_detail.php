@@ -147,8 +147,6 @@ EOT;
 } else {
     
     // Beginn Einzelpilot
-    
-    // echo "<div class=rm_h1>{$pilotData['vorname']} {$pilotData['name']} ({$class_name[$pilotData['klasse']]}){$pilotData['klasse']}</div>";
     $renderedHTML .= <<<EOT
 		<table>
 			<tr>
@@ -180,7 +178,7 @@ EOT;
     $renderedHTML .= <<<EOT
 						</tr>
 EOT;
-    if ($pilotData['angaben'] != "")
+    if ($pilotData['angaben'] != '')
         $renderedHTML .= <<<EOT
 						<tr>
 							<td class=td_pd colspan=2><textarea name="angaben" width = 100% rows="10" readonly style="width:500px; height:206px; ">{$pilotData['angaben']}</textarea></td>

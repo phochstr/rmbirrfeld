@@ -70,7 +70,7 @@ foreach ($tnlist->list as $tn) {
         }
      
         $renderedHTML .= <<<EOT
-    			<a href=teilnehmer_detail.php?immatrikulation={$websafe_immatrikulation}>{$name} / {$immatrikulation} / {$tn['flugzeug']} / {$tn['wk']} $indexwert
+    			<a class="tn_popup" href=teilnehmer_detail.php?immatrikulation={$websafe_immatrikulation}>{$name} / {$immatrikulation} / {$tn['flugzeug']} / {$tn['wk']} $indexwert
     				<span>
     					<table class=tn_tbl>
 EOT;
@@ -111,6 +111,8 @@ EOT;
 $renderedHTML .= <<<EOT
 			</div>
 		</div>
+    </div>
+	<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
