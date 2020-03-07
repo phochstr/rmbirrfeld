@@ -1,8 +1,22 @@
 <?php
 require_once ('inc.php');
-// TODO unify column framsets into one with session attribute control
+require_once ('functions.php');
+require_once ('classes.php');
+
 
 // --- prepare for news ---
+
+$newsItem = new NewsItems();
+$lastNewsDate = $newsItem->getLastNewsEntryDate();
+if ($lastNewsDate) {
+    $datum = $lastNewsDate;
+} else {
+    $datum = $rm_new_year;
+}
+
+$datum = getRequestOrInit('datum', $datum);
+$hnav = getRequestOrInit('hnav', 'news_admin/news_admin_hnav.php');
+$page = getRequestOrInit('page', "news_admin/news.php?datum={$datum}");
 
 $newsItem = new NewsItems();
 $lastNewsDate = $newsItem->getLastNewsEntryDate();
@@ -19,7 +33,13 @@ $newsadmpath = 'news_admin';
 $frameset = <<<EOT
 <frameset cols="125,*" framespacing="2" frameborder="0">
 	<frame name="vnav" noresize src="vnav_ok.php" marginwidth="2" marginheight="2" scrolling="auto" />
+    <frameset rows="60,*" framespacing="2" frameborder="0">
+    	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
+    	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
+    </frameset>
+<!--
 	<frame name="frameset" src="frame.php?hnav=news_admin/news_admin_hnav.php&page=news_admin/{$newspage}" marginwidth="2" marginheight="2" scrolling="auto" />
+-->
 </frameset>
 EOT;
 
