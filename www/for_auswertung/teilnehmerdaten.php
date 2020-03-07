@@ -75,16 +75,16 @@ EOT;
 			$renderedHTML .= <<<EOT
 								<tr>
 									<form method="POST" name="speichern" action="teilnehmerdaten.php">
-										<td class={$fsbDisplayClass}><input type="text" name="fsb" size="3" value="{$teilnehmer['fsb']}"/></td>
+										<td class={$fsbDisplayClass}><input type="text" name="fsb" value="{$teilnehmer['fsb']}"/></td>
 										<td class=td_1>{$pilot}</td>
 										<td class=td_1_c>{$immatrikulation}</td>
 										<td class=td_1>{$flugz}</td>
 										<td class=td_1_c>{$teilnehmer['wk']}</td>
-										<td class={$loggerDisplayClass}><input type="text" name="id" size="5" value="{$loggerId}"/></td>
-										<td class={$flarmDisplayClass}><input type="text" name="flarmid" size="6" value="{$flarmId}"/></td>
-										<td class=td_1_c><input type="text" name="index" size="5" value="{$teilnehmer['indexwert']}"/></td>
+										<td class={$loggerDisplayClass}><input type="text" name="id" value="{$loggerId}"/></td>
+										<td class={$flarmDisplayClass}><input type="text" name="flarmid" value="{$flarmId}"/></td>
+										<td class=td_1_c><input type="text" name="index" value="{$teilnehmer['indexwert']}"/></td>
 										<td class=td_1_c><input type="submit" name="speichern" value="Update!"/></td>
-										<input type="hidden" name="login" size="50"	value="{$teilnehmer['login']}"/>
+										<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
 									</form>
 								</tr>
 EOT;
