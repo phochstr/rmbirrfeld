@@ -36,14 +36,14 @@ foreach ($class_key as $class) {
 		$renderedHTML .= <<<EOT
 			<table bgcolor={$class_bgcolor[$class]} border=0>
 				<colgroup>
-					<col width="60px">
+					<col width="65px">
 					<col width="150px">
 					<col width="60px">
 					<col width="80px">
 					<col width="40px">
-					<col width="60px">
-					<col width="60px">
-					<col width="60px">
+					<col width="65px">
+					<col width="65px">
+					<col width="65px">
 					<col width="40px">                    
 				</colgroup>
                 <thead>
