@@ -37,13 +37,13 @@ foreach ($class_key as $class) {
 			<table bgcolor={$class_bgcolor[$class]} border=0 width=100%>
 				<colgroup>
 					<col width="10%">
-					<col width="30%">
+					<col width="35%">
 					<col width="10%">
+					<col width="20%">
 					<col width="10%">
-					<col width="10%">
-					<col width="10%">
-					<col width="10%">
-					<col width="10%">
+					<col width="05%">
+					<col width="05%">
+					<col width="05%">
 				</colgroup>
 				<tr><th colspan=8>$class_name[$class]</th></tr>
 				<tr>
