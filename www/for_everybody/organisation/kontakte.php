@@ -5,22 +5,13 @@ function okEntry(string $title, string $firstname, string $fullname, string $pic
 
     $l_okEntry = <<<EOT
 						<th class=td_1>{$title}<br />{$fullname}</th>
-						<th class=td_1>
+						<th class=td_1_c_e>
                             <a class="highslide" href="../../resources/photos/organisation/{$pic_large}" onclick="return hs.expand(this)"> 
                                 <img src="../../resources/photos/organisation/{$pic_small}" title= "{$firstname}" height="70px;" border="0" />
                             </a>
                         </th>
 EOT;
     return $l_okEntry;
-}
-function emptyEntry() {
-    return <<<EOT
-						<th class=td_1>&nbsp;<br />&nbsp;</th>
-						<th class=td_1>&nbsp;</th>
-						<th class=td_1>&nbsp;<br />&nbsp;</th>
-						<th class=td_1>&nbsp;</th>
-					</tr>
-EOT;
 }
 
 function nextRow() {
@@ -58,7 +49,7 @@ switch ($rm_ausrichter) {
         
         $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'p_schneider_2.jpg', 'p_schneider_2.jpg');
         $renderedHTML .= okEntry( 'Luftraumchef',       'Roger', 'Roger Walt', 'r_walt.jpg', 'r_walt.jpg');
-        $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'b_guidi.jpg', 'b_guidi_small.jpg');
+        $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'b_guidi_small.jpg', 'b_guidi.jpg');
         $renderedHTML .= okEntry( 'Startchef',          'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= nextRow();
         
