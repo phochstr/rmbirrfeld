@@ -41,12 +41,13 @@ foreach ($class_key as $class) {
 					<col width="60px">
 					<col width="80px">
 					<col width="40px">
-					<col width="50px">
-					<col width="50px">
-					<col width="50px">
+					<col width="60px">
+					<col width="60px">
+					<col width="60px">
+					<col width="40px">                    
 				</colgroup>
                 <thead>
-    				<tr><th colspan=8 text-align="left">$class_name[$class]</th></tr>
+    				<tr><th colspan=9 text-align="left">$class_name[$class]</th></tr>
     				<tr>
     					<th class=th_1>FSB</td>
     					<th class=th_1>Teilnehmer</td>
@@ -56,6 +57,7 @@ foreach ($class_key as $class) {
     					<th class=th_1>Logger</td>
     					<th class=th_1>Flarm</td>
     					<th class=th_1>Index</td>
+    					<th class=th_1>&nbsp;</td>
     				</tr>
                 </thead>
                 <tbody>
@@ -86,7 +88,7 @@ EOT;
 							<td class={$loggerDisplayClass}><input type="text" name="id" value="{$loggerId}"/></td>
 							<td class={$flarmDisplayClass}><input type="text" name="flarmid" value="{$flarmId}"/></td>
 							<td class=td_1><input type="text" name="index" value="{$teilnehmer['indexwert']}"/></td>
-							<td class=td_1><input type="submit" name="speichern" value="Update!"/></td>
+							<td class=td_1><input type="submit" name="speichern" value="Update"/></td>
 							<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
 						</form>
 					</tr>
