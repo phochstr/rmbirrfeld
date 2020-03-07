@@ -106,6 +106,9 @@ a.highslide {
 	outline: none;
 	text-decoration:none;
 }
+a.non:hover {
+	display:;
+}
 
 .big_col_block {
 	margin: 5px;
