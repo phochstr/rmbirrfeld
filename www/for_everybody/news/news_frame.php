@@ -12,10 +12,9 @@ if ($lastNewsDate) {
 $hnav = 'news_hnav.php';
 
 $frameset = <<<EOT
-<frameset rows="30,*" border="0" frameborder=no framespacing="0">
+<frameset rows="60,*" framespacing="2" frameborder="0">
 	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
 	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
-    <noframes></noframes>
 </frameset>
 EOT;
 

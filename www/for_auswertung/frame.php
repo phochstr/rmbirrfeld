@@ -30,10 +30,9 @@ $hnav = getRequestOrInit('hnav', 'auswertung_hnav.php');
 $page = getRequestOrInit('main', "igc_download.php?date={$competitionDate}");
 
 $frameset = <<<EOT
-<frameset rows="30,*" border="0" frameborder=yes framespacing="0">
+<frameset rows="60,*" framespacing="2" frameborder="0">
 	<frame name="hnav" marginwidth="5" marginheight="2" scrolling="no"   noresize src="{$hnav}" />
 	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" noresize src="{$page}" />
-	<noframes></noframes>
 </frameset>
 EOT;
 

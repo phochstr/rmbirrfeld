@@ -18,10 +18,9 @@ if ($type == 'fr-o')	$page = "https://www.flightradar24.com/multiview/47.41,8.24
 if ($type == 'fr-s')	$page = "https://www.flightradar24.com/multiview/47.41,8.24/12";
 
 $frameset = <<<EOT
-<frameset rows="60,*" border="0" frameborder=yes framespacing="0">
+<frameset rows="60,*" framespacing="2" frameborder="0">
 	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
 	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
-	<noframes></noframes>
 </frameset>
 EOT;
 
