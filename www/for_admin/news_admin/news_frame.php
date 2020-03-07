@@ -24,5 +24,5 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayFrameset($frameset);
+rm_displayFrameset('admin news hFrame', $frameset);
 ?>

@@ -568,16 +568,16 @@ EOT;
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
 }
 
-function rm_displayFrameset(string $frameset) {
+function rm_displayFrameset(string $pageTitle, string $frameset) {
     global $rm_web_offset;
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-    
     
     $renderedPage = <<<EOT
 <!DOCTYPE HTML>
 <html>
 	<head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>{$pageTitle}</title>
 	<style type="text/css">
 	<!--
 	@import url({$rm_web_offset}/css/rm.css);

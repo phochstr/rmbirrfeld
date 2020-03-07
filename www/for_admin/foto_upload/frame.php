@@ -17,5 +17,5 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayFrameset($frameset);
+rm_displayFrameset('admin foto upload hFrame', $frameset);
 ?>
