@@ -2,7 +2,7 @@
 require_once ('inc.php');
 
 $renderedHTML = <<<EOT
-     <div class="rm_logo"><a href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
+     <div class="rm_logo"><a class="non" href="../../index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
 
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="../for_admin/news_admin/news_frame.php">News</a></div>
@@ -50,6 +50,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage("ADMIN - {$rm_name_lang}", 'vnav', $renderedHTML);
+rm_displayPage('Admin vNav', 'vnav', $renderedHTML);
 
 ?>
