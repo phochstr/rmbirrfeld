@@ -15,7 +15,7 @@ if ($lastNewsDate) {
 
 $datum = getRequestOrInit('datum', $datum);
 $hnav = getRequestOrInit('hnav', 'news/news_hnav.php');
-$page = getRequestOrInit('page', "news/news.php&datum={$datum}");
+$page = getRequestOrInit('page', "news/news.php?datum={$datum}");
 
 $frameset = <<<EOT
 <frameset rows="60,*" framespacing="2" frameborder="0">
