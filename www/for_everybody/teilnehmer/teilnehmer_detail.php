@@ -14,9 +14,13 @@ function displayFotoFor($pilotNr, $pilotData)
     if ($pilot != '') {
         $foto = $pilotData["foto{$pilotNr}"];
         if ($foto != '') {
-            echo "<td valign=top align=center width=300><img src={$rm_tn_photos_url}/{$foto}_midi.jpg width=300><br />{$pilot}</td>";
+            $renderedHTML = <<<EOT
+                <td valign=top align=center width=300><img src={$rm_tn_photos_url}/{$foto}_midi.jpg width=300><br />{$pilot}</td>
+EOT;
         } else {
-            echo "<td valign=top align=center width=300>{$pilot}<br />Bitte ein Foto hochladen!</td>";
+            $renderedHTML = <<<EOT
+                <td valign=top align=center width=300>{$pilot}<br />Bitte ein Foto hochladen!</td>
+EOT;
         }
         return true;
     }
@@ -201,6 +205,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Teilnehmerdetails', 'page', $renderedHTML);
+rm_displayPage('Teilnehmerdetails', 'page', $renderedHTML);
 
 ?>
