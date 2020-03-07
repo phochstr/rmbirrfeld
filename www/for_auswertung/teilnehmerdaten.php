@@ -34,16 +34,16 @@ EOT;
 foreach ($class_key as $class) {
 	if ($class != 0) {
 		$renderedHTML .= <<<EOT
-			<table bgcolor={$class_bgcolor[$class]} border=0 width=80%>
+			<table bgcolor={$class_bgcolor[$class]} border=0>
 				<colgroup>
 					<col width="60px">
-					<col width="35%">
-					<col width="10%">
-					<col width="20%">
-					<col width="10%">
-					<col width="05%">
-					<col width="05%">
-					<col width="05%">
+					<col width="150px">
+					<col width="60px">
+					<col width="80px">
+					<col width="40px">
+					<col width="50px">
+					<col width="50px">
+					<col width="50px">
 				</colgroup>
 				<tr><th colspan=8 text-align="left">$class_name[$class]</th></tr>
 				<tr>
