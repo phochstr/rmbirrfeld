@@ -118,6 +118,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Teilnehmer pro Klasse', 'page', $renderedHTML, $bodyStart, TRUE);
+rm_displayPage('Teilnehmer pro Klasse', 'page', $renderedHTML, $bodyStart, TRUE);
 
 ?>
