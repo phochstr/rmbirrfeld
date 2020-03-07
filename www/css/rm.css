@@ -27,6 +27,12 @@ table .rm_no_border {
 	margin-top: 20px;
 }
 
+table .rm_todo {
+	border-width: 0;
+	background-color: #cccccc;
+	width=400px;
+}
+
 input {
 	font-size: 12px;
 	line-height: 18px;
