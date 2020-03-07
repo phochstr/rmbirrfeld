@@ -7,7 +7,6 @@ $renderedHTML = <<<EOT
     			<td class="nav" width="100">Glidertracker</td>
 EOT;
 
-
 foreach ($class_key as $class) {
     if ($class == 0) {
         continue;
