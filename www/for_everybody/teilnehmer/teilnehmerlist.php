@@ -90,7 +90,6 @@ $renderedHTML .= <<<EOT
 		</table>
 		<div class=rm_h2>Total {$total} Teilnehmer</div>
 	</div>
-	<div class=rm_end></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
