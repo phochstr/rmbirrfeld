@@ -3,16 +3,7 @@ require_once ('inc.php');
 require_once ('functions.php');
 require_once ('classes.php');
 
-
 // --- prepare for news ---
-
-$newsItem = new NewsItems();
-$lastNewsDate = $newsItem->getLastNewsEntryDate();
-if ($lastNewsDate) {
-    $datum = $lastNewsDate;
-} else {
-    $datum = $rm_new_year;
-}
 
 $datum = getRequestOrInit('datum', $datum);
 $hnav = getRequestOrInit('hnav', 'news_admin/news_admin_hnav.php');
@@ -28,7 +19,6 @@ if ($lastNewsDate) {
 } else {
     $newspage = "news.php?datum=" . $rm_new_year;
 }
-$newsadmpath = 'news_admin';
 
 $frameset = <<<EOT
 <frameset cols="125,*" framespacing="2" frameborder="0">
