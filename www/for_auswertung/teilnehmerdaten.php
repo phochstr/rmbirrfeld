@@ -36,7 +36,7 @@ foreach ($class_key as $class) {
 		$renderedHTML .= <<<EOT
 			<table bgcolor={$class_bgcolor[$class]} border=0 width=80%>
 				<colgroup>
-					<col width="10%">
+					<col width="60px">
 					<col width="35%">
 					<col width="10%">
 					<col width="20%">
