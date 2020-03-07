@@ -101,6 +101,9 @@ a:active {
 	color: #3366CC;
 	background-color: #dcdcdc;
 }
+a.highslide {
+}
+
 .big_col_block {
 	margin: 5px;
 	width: 1036px;
