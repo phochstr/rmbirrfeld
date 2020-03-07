@@ -584,7 +584,9 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
 	-->
 	</style>
 	</head>
+    <body>
     {$frameset}
+    </body>
 </html>
 EOT;
     
