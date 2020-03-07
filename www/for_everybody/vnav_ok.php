@@ -50,6 +50,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Admin Menu', 'vnav', $renderedHTML);
+rm_displayPage("ADMIN - {$rm_name_lang}", 'vnav', $renderedHTML);
 
 ?>

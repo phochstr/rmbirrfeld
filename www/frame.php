@@ -14,5 +14,5 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayFrameset('Main vFrame', $frameset);
+rm_displayFrameset("{$rm_name_lang}", $frameset);
 ?>
