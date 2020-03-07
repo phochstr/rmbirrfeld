@@ -21,16 +21,16 @@ if (isset($_POST['aktion']) && $_POST['aktion'] == 'join') {
     $pass2 = trim($_POST['pass2']);
     
     if (empty($login))
-        $nachricht .= "F&uuml;lle login aus!<BR>\n";
+        $nachricht .= "F&uuml;lle login aus!<br />\n";
     if (empty($passwort))
-        $nachricht .= "F&uuml;lle passwort aus<BR>\n";
+        $nachricht .= "F&uuml;lle passwort aus<br />\n";
     if (empty($pass2))
-        $nachricht .= "F&uuml;lle passwort best&auml;tigen aus!<BR>\n";
+        $nachricht .= "F&uuml;lle passwort best&auml;tigen aus!<br />\n";
     if ($passwort != $pass2)
-        $nachricht .= "Die beiden Passworteingaben waren nicht identisch. Bitte wiederholen.<br>\n";
+        $nachricht .= "Die beiden Passworteingaben waren nicht identisch. Bitte wiederholen.<br />\n";
     
     if (holeDS($rm_tbl_teilnehmer, "login", $login)) {
-        $nachricht .= "Login <span style=color:red>" . $login . "</span> ist leider schon vergeben. Versuche bitte ein anderes.<br>\n";
+        $nachricht .= "Login <span style=color:red>" . $login . "</span> ist leider schon vergeben. Versuche bitte ein anderes.<br />\n";
     }
     if ($nachricht == "") { // keine Fehler. create user, init session, and go to userdata mask
         $id = neuerBenutzer($login, $passwort);
@@ -53,7 +53,7 @@ $renderedHTML = <<<EOT
 
 							<div class=rm_h1>Registrierung / Anmeldung <?php print $rm_name_lang; ?>&nbsp;&nbsp;&nbsp;&nbsp;<small>(Schritt
 									2 von 3)</small>
-							</div> <br>
+							</div> <br />
 							Um Dich f&uuml;r die <?php echo $rm_name_kurz ?> einschreiben zu k&ouml;nnen, musst Du dich zuerst einmalig <b>registrieren</b>.<br />
 							Das Feld <b>Login</b> kannst du frei w&auml;hlen, z.B. aus dem Vor- und Nachnamen.<p /> 
 							Diese Daten werden gespeichert und sind <b>f&uuml;r sp&auml;tere RM's</b> falls n&ouml;tig wieder abruf- und ver&auml;nderbar!<p /> 
@@ -89,7 +89,7 @@ $renderedHTML .= <<<EOT
 										<td><input type="password" name="pass2" value=""></td>
 									</tr>
 									<tr>
-										<td colspan="2"><br> <input type="submit" value="Registieren"></td>
+										<td colspan="2"><br /> <input type="submit" value="Registieren"></td>
 									</tr>
 								</table>
 							</form>

@@ -51,15 +51,15 @@ $renderedHTML = <<< EOT
 			unvergesslichen Erlebnis werden. Grossen Wert wird auf aktuelle
 			Wettbewerbsinformationen und auf ein attraktives Rahmenprogramm gelegt.
 			S&auml;mtliche Informationen, Resultate und Bilder werden laufend auf
-			dieser Homepage ver&ouml;ffentlicht. <br>
-			<br> All diese Aktivit&auml;ten sind jedoch nicht ohne Hilfe aller Birrfelder Segelflieger und Freunde des Segelfluges m&oumlglich. Daher bitten wir Dich um tatkr&auml;ftige Unterst&uuml;tzung dieses Anlasses. Es w&uuml;rde uns freuen, Dich als Helfer dabei zu haben. <br>
-			<br>
+			dieser Homepage ver&ouml;ffentlicht. <br />
+			<br /> All diese Aktivit&auml;ten sind jedoch nicht ohne Hilfe aller Birrfelder Segelflieger und Freunde des Segelfluges m&oumlglich. Daher bitten wir Dich um tatkr&auml;ftige Unterst&uuml;tzung dieses Anlasses. Es w&uuml;rde uns freuen, Dich als Helfer dabei zu haben. <br />
+			<br />
 			<div class=rm_h1>Anmeldung</div>
 			<div class=big_col_block>
 				<div class=rm_text>Hier kannst du dich f&uuml;r Eins&auml;tze melden, bzw. deine Eins&auml;tze &auml;ndern. Bitte beachte, dass bei Anpassungen in alle Felder die selben Werte einzugeben sind, wie bei der Anmeldung.<br/>Der Jahrgang wird ben&ouml;tigt, falls zwei Personen gleichen Namens im selben Ort wohnen; er erscheint nie auf &ouml;ffentlichen Seiten.
-					<a href="mailto:ok@smbirrfeld.ch?subject=Aenderung%20Einsatzplan"><br><br>Bei Schwierigkeit oder Fragen wende die bitte an das OK.</a>
-					<br>
-					<br>
+					<a href="mailto:ok@smbirrfeld.ch?subject=Aenderung%20Einsatzplan"><br /><br />Bei Schwierigkeit oder Fragen wende die bitte an das OK.</a>
+					<br />
+					<br />
 				</div>
 				<div class=rm_text>				
 					<form method="POST" action="{$link}">

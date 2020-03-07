@@ -101,10 +101,10 @@ $renderedHTML = <<<EOT
 			</div>
 			<div class=rm_text align="justify">
 				Die CTR Les Eplatures darf beflogen werden. Die Teilnehmenden sind
-				zur individuellen Kontaktaufnahme verpflichtet.<br> Wir empfehlen,
+				zur individuellen Kontaktaufnahme verpflichtet.<br /> Wir empfehlen,
 				keine Durchfl&uuml;ge einzuplanen. Bei Verz&ouml;gerungen kann kein
 				Nachteil geltend gemacht werden. Man beachte die Obergrenze von
-				2000m AMSL!<br>
+				2000m AMSL!<br />
 			</div>
 
 
@@ -118,7 +118,7 @@ $renderedHTML = <<<EOT
 
 
 			<!-- <div class=rm_h2>Normalsituation an Wochenenden!</div> -->
-			<br> <a href="../../resources/graphics/luftraum/TMA_ZRH1.jpg"
+			<br /> <a href="../../resources/graphics/luftraum/TMA_ZRH1.jpg"
 				class="highslide" onclick="return hs.expand(this)"> <img border="0"
 				src="../../resources/graphics/luftraum/TMA_ZRH1.jpg" width="1015"
 				title="Klick mich gross!" /></a>

@@ -17,13 +17,13 @@ switch ($rm_ausrichter) {
     case "AFG" :
         $renderedHTML .= <<<EOT
 <!--
-				<th class=td_1><b>Restauration</b><br>Paul Keller</th>
-				<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
-				<th class=td_1><b>Restauration</b><br>Ruedi Bieri</th>
-				<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
-				<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller </th>
-				<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
-				<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
+				<th class=td_1><b>Restauration</b><br />Paul Keller</th>
+				<th class=td_1><b>Restauration</b><br />Walter Spatny</th>
+				<th class=td_1><b>Restauration</b><br />Ruedi Bieri</th>
+				<th class=td_1><b>Restauration</b><br />Ernst Kneuss</th>
+				<th class=td_1><b>K&uuml;che</b><br />Kathrin Keller </th>
+				<th class=td_1><b>K&uuml;che</b><br />Marlen Spatny</th>
+				<th class=td_1><b>K&uuml;che</b><br />Katharina Schafroth </th>
 -->
 			</tr>
 			<tr>
@@ -64,8 +64,8 @@ switch ($rm_ausrichter) {
 		
 		<div class=rm_h2>Getr&auml;nke</div>
 		<div class=rm_text>
-			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
-			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br>
+			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br />
+			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br />
 			Kaffee frisch gemalen.
 		</div>
 		<div class=rm_text>
@@ -91,13 +91,13 @@ EOT;
     case "SFB" :
         $renderedHTML .= <<<EOT
 <!--
-				<th class=td_1><b>Restauration</b><br>Paul Keller</th>
-				<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
-				<th class=td_1><b>Restauration</b><br>Ruedi Bieri</th>
-				<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
-				<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller </th>
-				<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
-				<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
+				<th class=td_1><b>Restauration</b><br />Paul Keller</th>
+				<th class=td_1><b>Restauration</b><br />Walter Spatny</th>
+				<th class=td_1><b>Restauration</b><br />Ruedi Bieri</th>
+				<th class=td_1><b>Restauration</b><br />Ernst Kneuss</th>
+				<th class=td_1><b>K&uuml;che</b><br />Kathrin Keller </th>
+				<th class=td_1><b>K&uuml;che</b><br />Marlen Spatny</th>
+				<th class=td_1><b>K&uuml;che</b><br />Katharina Schafroth </th>
 -->
 			</tr>
 			<tr>
@@ -138,8 +138,8 @@ EOT;
 		
 		<div class=rm_h2>Getr&auml;nke</div>
 		<div class=rm_text>
-			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
-			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br>
+			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br />
+			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br />
 			Kaffee frisch gemalen.
 		</div>
 		<div class=rm_text>
@@ -165,13 +165,13 @@ EOT;
     case "SGL" :
         $renderedHTML .= <<<EOT
 <!--
-				<th class=td_1><b>Restauration</b><br>Paul Keller</th>
-				<th class=td_1><b>Restauration</b><br>Walter Spatny</th>
-				<th class=td_1><b>Restauration</b><br>Ruedi Bieri</th>
-				<th class=td_1><b>Restauration</b><br>Ernst Kneuss</th>
-				<th class=td_1><b>K&uuml;che</b><br>Kathrin Keller </th>
-				<th class=td_1><b>K&uuml;che</b><br>Marlen Spatny</th>
-				<th class=td_1><b>K&uuml;che</b><br>Katharina Schafroth </th>
+				<th class=td_1><b>Restauration</b><br />Paul Keller</th>
+				<th class=td_1><b>Restauration</b><br />Walter Spatny</th>
+				<th class=td_1><b>Restauration</b><br />Ruedi Bieri</th>
+				<th class=td_1><b>Restauration</b><br />Ernst Kneuss</th>
+				<th class=td_1><b>K&uuml;che</b><br />Kathrin Keller </th>
+				<th class=td_1><b>K&uuml;che</b><br />Marlen Spatny</th>
+				<th class=td_1><b>K&uuml;che</b><br />Katharina Schafroth </th>
 -->
 			</tr>
 			<tr>
@@ -212,8 +212,8 @@ EOT;
 		
 		<div class=rm_h2>Getr&auml;nke</div>
 		<div class=rm_text>
-			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br>
-			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br>
+			Die &uuml;blichen ges&uuml;ssten und unges&uuml;ssten Mineralwasser in 0.5- und 1.5-Liter Pet-Flaschen. Kein Offenausschank.<br />
+			Zapfbier in 0.3- und 0.5-Litergl&auml;sern.<br />
 			Kaffee frisch gemalen.
 		</div>
 		<div class=rm_text>

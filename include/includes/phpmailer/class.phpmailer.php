@@ -2173,7 +2173,7 @@ class PHPMailer
         if ($this->Mailer == 'smtp' and ! is_null($this->smtp)) {
             $lasterror = $this->smtp->getError();
             if (! empty($lasterror) and array_key_exists('smtp_msg', $lasterror)) {
-                $msg .= '<p>' . $this->Lang('smtp_error') . $lasterror['smtp_msg'] . "</p>\n";
+                $msg .= '<p />' . $this->Lang('smtp_error') . $lasterror['smtp_msg'] . "</p>\n";
             }
         }
         $this->ErrorInfo = $msg;

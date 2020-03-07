@@ -31,10 +31,10 @@ function getTimeSlotInfo($date, $shift, $type, $maxEntries)
         }
     }
     $rest_tmp = $maxEntries - $tmp_cnt;
-    if 		($tmp_cnt > 0 && $rest_tmp > 1)		$timeSlot['names'] = implode('<br> ', $timeSlot['name']) . "<br><b>noch $rest_tmp freie Eins&auml;tze</b>";
-    elseif 	($tmp_cnt > 0 && $rest_tmp > 0)		$timeSlot['names'] = implode('<br> ', $timeSlot['name']) . "<br><b>noch $rest_tmp freier Einsatz</b>";
-    elseif	($tmp_cnt == 0 && $rest_tmp > 0)	$timeSlot['names'] = "<br><b>noch $rest_tmp freie Eins&auml;tze</b>";
-    else										$timeSlot['names'] = implode('<br> ', $timeSlot['name']);
+    if 		($tmp_cnt > 0 && $rest_tmp > 1)		$timeSlot['names'] = implode('<br /> ', $timeSlot['name']) . "<br /><b>noch $rest_tmp freie Eins&auml;tze</b>";
+    elseif 	($tmp_cnt > 0 && $rest_tmp > 0)		$timeSlot['names'] = implode('<br /> ', $timeSlot['name']) . "<br /><b>noch $rest_tmp freier Einsatz</b>";
+    elseif	($tmp_cnt == 0 && $rest_tmp > 0)	$timeSlot['names'] = "<br /><b>noch $rest_tmp freie Eins&auml;tze</b>";
+    else										$timeSlot['names'] = implode('<br /> ', $timeSlot['name']);
     
     if ($maxEntries - count($timeSlot['name']) > 4)			$timeSlot['style'] = 'td_w3';
     elseif ($maxEntries - count($timeSlot['name']) > 2)		$timeSlot['style'] = 'td_w2';

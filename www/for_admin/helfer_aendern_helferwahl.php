@@ -5,11 +5,11 @@ require_once ('functions.php');
 
 $renderedHTML = <<<EOT
 		<div class=rm_h1>&Auml;ndern von Einsatzdaten</div>
-		<br>
+		<br />
 		<div class=rm_text>
 		W&auml;hle die Person aus, f&uuml;r welche du eine &Auml;nderung vornehmen m&ouml;chstest.
 		</div>
-		<br>
+		<br />
 		<form method="POST" action="../for_everybody/helfer/helfer_einsatz.php">
 			<select size=1 name="helfer">
 EOT;

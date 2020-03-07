@@ -300,7 +300,7 @@ EOT;
 				
 
     $renderedHTML .= <<<EOT
-							</table><br>
+							</table><br />
 EOT;
 
    }

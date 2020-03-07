@@ -3,7 +3,7 @@ require_once ('inc.php');
 require_once ('classes.php');
 require_once ('functions.php');
 
-$renderedHTML = "<p/><h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p/>";
+$renderedHTML = "<p /><h1>{$rm_name_lang} Live Tracking</h1>Folgende Tracking-Klassendateien wurden erzeugt:<p />";
 
 $teilnehmerListe = new Teilnehmer ();
 
@@ -37,7 +37,7 @@ foreach ($class_key as $class) {
 	fclose($handle);
 
 	$renderedHTML .= <<<EOT
-	<p>Das File <a href="{$rm_tracking_dir_url}/{$filename}" target="_blank">{$filename}</a> f&uuml;r Klasse {$class_name[$class]} wurde erzeugt<br/>
+	<p />Das File <a href="{$rm_tracking_dir_url}/{$filename}" target="_blank">{$filename}</a> f&uuml;r Klasse {$class_name[$class]} wurde erzeugt<br/>
 EOT;
 }
 

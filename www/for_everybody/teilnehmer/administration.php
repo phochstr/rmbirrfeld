@@ -99,7 +99,7 @@ EOT;
 			<table>
 				<tr>
 					<th class=th_1>Einzahlung f&uuml;r</th>
-					<td class=td_1>Schweizermeisterschaft {$rm_year}<br>Segelfluggruppe Lenzburg<br>5600 Lenzburg</td>
+					<td class=td_1>Schweizermeisterschaft {$rm_year}<br />Segelfluggruppe Lenzburg<br />5600 Lenzburg</td>
 				</tr>
 				<tr>
 					<th class=th_1>Bank</th>
@@ -174,9 +174,9 @@ $renderedHTML .= <<<EOT
 		<div class=rm_text>
 		<table width=100%>
 			<tr>
-				<th class=td_1_c><b>Pr&auml;sident<br>Thomas Frey</th>
-				<th class=td_1_c><b>Mitglied<br>Urs Isler</th>
-				<th class=td_1_c><b>Mitglied<br>Dirk Reich</th>
+				<th class=td_1_c><b>Pr&auml;sident<br />Thomas Frey</th>
+				<th class=td_1_c><b>Mitglied<br />Urs Isler</th>
+				<th class=td_1_c><b>Mitglied<br />Dirk Reich</th>
 			</tr>
 			<tr>
 				<td class=td_1_c><img src="../../resources/photos/organisation/Thomas_Frey_middle.jpg" height="150"></td>
@@ -192,8 +192,8 @@ $renderedHTML .= <<<EOT
 		<div class=rm_text>
 		<table width=100%>
 			<tr>
-				<td class=td_1_c><b>gem. offene Klasse</b><br>Gabriel Rossier</td>
-				<td class=td_1_c><b>gem. 15m-Klasse</b><br>David Leemann</td>
+				<td class=td_1_c><b>gem. offene Klasse</b><br />Gabriel Rossier</td>
+				<td class=td_1_c><b>gem. 15m-Klasse</b><br />David Leemann</td>
 			</tr>
 			<tr>
 				<td class=td_1_c><img src="../../resources/photos/teilnehmer/Gabriel_Rossier_middle.jpg" height="150"></td>

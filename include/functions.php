@@ -1,9 +1,3 @@
-<SCRIPT LANGUAGE="JavaScript">
-function redirect(url, seconds) {
-   window.setTimeout("window.location.href = url", seconds);
-}
-</script>
-
 <?php
 // setlocale(LC_CTYPE, 'de_CH.utf8');
 function encodeToUtf8($string)
@@ -18,7 +12,7 @@ function encodeToIso($string)
 
 function encodeHTML($myVar)
 {
-    // print ("<br>encodeHTML('$myVar') = ");
+    // print ("<br />encodeHTML('$myVar') = ");
     if (is_string($myVar)) {
         $myVar = encodeToUtf8(htmlentities($myVar));
         // print("'$myVar'");
@@ -38,7 +32,7 @@ function encodeHTML($myVar)
  */
 function decodeHTML($myVar)
 {
-    // print ("<br>decodeHTML('$myVar') = ");
+    // print ("<br />decodeHTML('$myVar') = ");
     if (is_string($myVar)) {
         $myVar = html_entity_decode($myVar);
         // print("'$myVar'");

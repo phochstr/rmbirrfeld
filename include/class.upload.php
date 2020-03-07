@@ -414,9 +414,9 @@ class upload {
      *
      * Default value is true
      *
-     * For instance, on uploading foo.ext,<br>
-     * if foo.ext already exists, upload will be renamed foo_1.ext<br>
-     * and if foo_1.ext already exists, upload will be renamed foo_2.ext<br>
+     * For instance, on uploading foo.ext,<br />
+     * if foo.ext already exists, upload will be renamed foo_1.ext<br />
+     * and if foo_1.ext already exists, upload will be renamed foo_2.ext<br />
      *
      * Note that this option doesn't have any effect if {@link file_overwrite} is true
      *
@@ -498,7 +498,7 @@ class upload {
      *
      * Possibles values are : ''; 'png'; 'jpeg'; 'gif'; 'bmp'
      *
-     * Default value is '' (no conversion)<br>
+     * Default value is '' (no conversion)<br />
      * If {@link resize} is true, {@link convert} will be set to the source file extension
      *
      * @access public

@@ -15,7 +15,7 @@ if ($classkey["JSM"]) {
     $renderedHTML .= <<<EOT
 		<div class=rm_end></div>
 		<div class=big_col_block>
-		<br><br>
+		<br /><br />
 		<div class="rm_h1">Unterst&uuml;zung f&uuml;r die CH-Junioren</div>
 			<div class="rm_text">
 				Wir haben ein "Sparschwein" aufgestellt, um den CH-Junioren nicht die vollen Schleppkosten verrechnen zu m&uuml;ssen.<br />

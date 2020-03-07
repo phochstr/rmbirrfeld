@@ -39,7 +39,7 @@ include ("../header.php");
 <div class="pfbc_doc_section">
 	<a name="Introduction"></a>
 	<h3>Introduction</h3>
-	<p>The purpose of this document is to provide a reference guide for
+	<p />The purpose of this document is to provide a reference guide for
 		users to access while incorporating this project into their
 		development.</p>
 </div>
@@ -47,7 +47,7 @@ include ("../header.php");
 <div class="pfbc_doc_section">
 	<a name="The-Hello-World-of-PHP-Form-Builder-Class"></a>
 	<h3>The "Hello World" of PHP Form Builder Class</h3>
-	<p>
+	<p />
 		Before getting started, you will need to <a
 			href="http://code.google.com/p/php-form-builder-class/downloads/list">download
 			the latest version of this project</a>, unzip formbuilder.zip, and
@@ -56,7 +56,7 @@ include ("../header.php");
 		get started creating your first form using this project.
 	</p>
 
-	<p>Let's begin by looking at the code snippet of our "Hello World" form
+	<p />Let's begin by looking at the code snippet of our "Hello World" form
 		seen below...</p>	
 
 	<?php
@@ -74,7 +74,7 @@ $form->render();
 ?>', true), '</pre>';
 ?>
 
-	<p>The first thing you'll notice is that class.form.php is included
+	<p />The first thing you'll notice is that class.form.php is included
 		with...</p>
 
 	<?php
@@ -83,10 +83,10 @@ include("php-form-builder-class/class.form.php");
 ?>', true), '</pre>';
 ?>
 
-	<p>This file can be found within the php-form-builder-class directory,
+	<p />This file can be found within the php-form-builder-class directory,
 		and must be included in each script that makes use of this project.</p>
 
-	<p>Next, a new form object is created with...</p>	
+	<p />Next, a new form object is created with...</p>	
 
 	<?php
 echo '<pre>', highlight_string('<?php
@@ -94,13 +94,13 @@ $form = new form("HelloWorld");
 ?>', true), '</pre>';
 ?>
 
-	<p>An identifier, "HelloWorld" in this case, is included. If this
+	<p />An identifier, "HelloWorld" in this case, is included. If this
 		identifier is not provided, "myform" will be used; however, it is
 		recommended that you include an identifier with each form you create.
 		This becomes increasingly important when multiple forms are rendered
 		on the same webpage.</p>
 
-	<p>Once the form object is created, the setAttributes() function is
+	<p />Once the form object is created, the setAttributes() function is
 		invoked...</p>
 
 	<?php
@@ -111,13 +111,13 @@ $form->setAttributes(array(
 ?>', true), '</pre>';
 ?>
 
-	<p>The setAttributes() function accepts an associative array of
+	<p />The setAttributes() function accepts an associative array of
 		key/value pairs, and is used to assign various attributes to the form.
 		Chances are, you will be calling this function in most all of the
 		forms you create. In this "Hello World" example, the form's width is
 		set to 600 pixels.</p>
 
-	<p>Now, we're ready to add our form elements. In our "Hello World"
+	<p />Now, we're ready to add our form elements. In our "Hello World"
 		example, there's only one element - a textbox.</p>
 
 	<?php
@@ -126,14 +126,14 @@ $form->addTextbox("My Textbox:", "MyTextbox", "Hello World");
 ?>', true), '</pre>';
 ?>
 	
-	<p>
+	<p />
 		More information on how to work with textboxes and all the other form
 		elements can be found in the <a href="#Form-Elements">Form Elements</a>
 		section. This textbox has a label assigned as "My Textbox:", a name
 		set to "MyTextbox", and a default value of "Hello World".
 	</p>
 
-	<p>A button is attached to the form with...</p>
+	<p />A button is attached to the form with...</p>
 
 	<?php
 echo '<pre>', highlight_string('<?php
@@ -141,11 +141,11 @@ $form->addButton();
 ?>', true), '</pre>';
 ?>
 
-	<p>The addButton() function has optional parameters for customizing the
+	<p />The addButton() function has optional parameters for customizing the
 		appearance and behavior of your buttons. With no paramaters provided,
 		it will render a submit button titled "Submit".</p>
 
-	<p>The final function called is render()...</p>
+	<p />The final function called is render()...</p>
 
 	<?php
 echo '<pre>', highlight_string('<?php
@@ -153,12 +153,12 @@ $form->render();
 ?>', true), '</pre>';
 ?>
 
-	<p>The render() function is responsible for a variety of tasks
+	<p />The render() function is responsible for a variety of tasks
 		including building the form's html markup, including the appropriate
 		javascript/css include files, and applying javascript validation if
 		applicable.</p>
 
-	<p>
+	<p />
 		Congratulations! You have just created your first form using the PHP
 		Form Builder Class. If you're like me, and like learning about a new
 		piece of software by jumping right in and using it, you should <a
@@ -173,14 +173,14 @@ $form->render();
 <div class="pfbc_doc_section">
 	<a name="Form-Elements"></a>
 	<h3>Form Elements</h3>
-	<p>The latest release of this project - version <?php echo(file_get_contents('../version'));?> - contains support for 26 form element types.  These 
+	<p />The latest release of this project - version <?php echo(file_get_contents('../version'));?> - contains support for 26 form element types.  These 
 	include button, captcha, checkbox, checksort, ckeditor, colorpicker, country, date, daterange, email, expdate, file, hidden, html, htmlexternal, latlng, 
 	password, radio, select, sort, state, textarea, textbox, truefalse, webeditor, and yesno.  Let's take a closer look at how each of these form element
 	types can be used in your development.</p>
 
 	<a name="Form-Elements-Textbox"></a>
 	<h4>Textbox:</h4>
-	<p>I chose to begin with textboxes because they're arguably the most
+	<p />I chose to begin with textboxes because they're arguably the most
 		frequently used form element on the web. Chances are, the first form
 		you build with this project will contain a textbox - so, let's get
 		started. Textboxes are added to your forms through the addTextbox
@@ -198,7 +198,7 @@ $form->addTextbox("My Required Textbox", "Textbox", "", array("required" => 1));
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. Many of the functions responsible for adding form
 		elements follow this same pattern. The table provided below describes
 		each of these parameters.</p>
@@ -236,7 +236,7 @@ $form->addTextbox("My Required Textbox", "Textbox", "", array("required" => 1));
 
 	<a name="Form-Elements-Selectbox"></a>
 	<h4>Selectbox:</h4>
-	<p>Selectboxes are added to your forms via the addSelect function. This
+	<p />Selectboxes are added to your forms via the addSelect function. This
 		function is very similar to addTextbox; however, there is one
 		additional parameter - options - that is used to populate the
 		selectbox's &lt;option&gt; tags. This parameter can be passed as
@@ -276,7 +276,7 @@ $form->addSelect("My Prefilled/Multiple Selectbox", "Selectbox",
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has five available parameters: label, name, value,
+	<p />This function has five available parameters: label, name, value,
 		options, and additionalParams. The table provided below describes each
 		of these parameters.</p>
 
@@ -329,7 +329,7 @@ $form->addSelect("My Prefilled/Multiple Selectbox", "Selectbox",
 
 	<a name="Form-Elements-Checkbox"></a>
 	<h4>Checkbox:</h4>
-	<p>Checkboxes are added to your forms via the addCheckbox function.
+	<p />Checkboxes are added to your forms via the addCheckbox function.
 		This function is used to generate a group of checkboxes, not just one.
 		Similar to the addSelect function, there is an options parameter that
 		is used to populate each checkbox's value and displayed text. This
@@ -364,7 +364,7 @@ $form->addCheckbox("My Selected Checkboxes", "Checkbox", array("1", "3"), array(
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has five available parameters: label, name, value,
+	<p />This function has five available parameters: label, name, value,
 		options, and additionalParams. The table provided below describes each
 		of these parameters.</p>
 
@@ -417,7 +417,7 @@ $form->addCheckbox("My Selected Checkboxes", "Checkbox", array("1", "3"), array(
 
 	<a name="Form-Elements-Radio-Button"></a>
 	<h4>Radio Button:</h4>
-	<p>Radio buttons are added to your forms via the addRadio function.
+	<p />Radio buttons are added to your forms via the addRadio function.
 		This function is used to generate a group of radio buttons, not just
 		one. There is an options parameter that is used to populate each radio
 		button's value and displayed text. This parameter can be passed as
@@ -450,7 +450,7 @@ $form->addRadio("My Selected Radio Buttons", "Radio", "1", array("1" => "Option 
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has five available parameters: label, name, value,
+	<p />This function has five available parameters: label, name, value,
 		options, and additionalParams. The table provided below describes each
 		of these parameters.</p>
 
@@ -500,7 +500,7 @@ $form->addRadio("My Selected Radio Buttons", "Radio", "1", array("1" => "Option 
 
 	<a name="Form-Elements-Textarea"></a>
 	<h4>Textarea:</h4>
-	<p>Textboxes are added to forms by invoking the addTextarea function,
+	<p />Textboxes are added to forms by invoking the addTextarea function,
 		which is nearly identical to the addTextbox function.</p>
 
 	<?php
@@ -514,7 +514,7 @@ $form->addTextarea("My Prefilled Textarea", "Textarea", "This is my default valu
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -550,7 +550,7 @@ $form->addTextarea("My Prefilled Textarea", "Textarea", "This is my default valu
 
 	<a name="Form-Elements-Hidden"></a>
 	<h4>Hidden:</h4>
-	<p>Hidden inputs are added to forms by invoking the addHidden function.
+	<p />Hidden inputs are added to forms by invoking the addHidden function.
 		The label parameter is not included in this function because hidden
 		inputs do not make use of labels.</p>
 
@@ -564,7 +564,7 @@ $form->addHidden("Hidden", "MyHiddenValue");
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has three available parameters: name, value, and
+	<p />This function has three available parameters: name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -595,7 +595,7 @@ $form->addHidden("Hidden", "MyHiddenValue");
 
 	<a name="Form-Elements-File"></a>
 	<h4>File:</h4>
-	<p>File inputs are added to forms by invoking the addFile function. The
+	<p />File inputs are added to forms by invoking the addFile function. The
 		&lt;form&gt; tag's enctype attribute will be automatically set to
 		"multipart/form-data" if this function is used on a form to attach a
 		file element type. There is no need for the value parameter, so it is
@@ -611,7 +611,7 @@ $form->addFile("My File", "File");
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has three available parameters: label, name, and
+	<p />This function has three available parameters: label, name, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -641,7 +641,7 @@ $form->addFile("My File", "File");
 
 	<a name="Form-Elements-State"></a>
 	<h4>State:</h4>
-	<p>The state element type is a shortcut for adding a selectbox with
+	<p />The state element type is a shortcut for adding a selectbox with
 		options for each of the 50 U.S. states, 13 Canadian
 		provinces/territories, and 7 U.S. territories. The values for these
 		options are set to their appropriate two character code. Because the
@@ -658,7 +658,7 @@ $form->addState("My State", "State");
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -695,7 +695,7 @@ $form->addState("My State", "State");
 
 	<a name="Form-Elements-Country"></a>
 	<h4>Country:</h4>
-	<p>Like the state element type, the addCountry function is a shortcut
+	<p />Like the state element type, the addCountry function is a shortcut
 		for adding a selectbox with options for countries throughout the
 		world. The values for these options are set to their appropriate two
 		character code. Because the options are pre-determined, the options
@@ -711,7 +711,7 @@ $form->addCountry("My Country", "Country");
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -748,7 +748,7 @@ $form->addCountry("My Country", "Country");
 
 	<a name="Form-Elements-Yes-No"></a>
 	<h4>Yes/No:</h4>
-	<p>The addYesNo function is a shortcut for adding a radio button group
+	<p />The addYesNo function is a shortcut for adding a radio button group
 		with options for "Yes" and "No". The values for these options are set
 		to "1" and "0" respectively. Because the options are pre-determined,
 		the options parameter is omitted from the function's declaration.</p>
@@ -763,7 +763,7 @@ $form->addYesNo("My Yes/No", "YesNo");
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -800,7 +800,7 @@ $form->addYesNo("My Yes/No", "YesNo");
 
 	<a name="Form-Elements-True-False"></a>
 	<h4>True/False:</h4>
-	<p>The addTrueFalse function is a shortcut for adding a radio button
+	<p />The addTrueFalse function is a shortcut for adding a radio button
 		group with options for "True" and "False". The values for these
 		options are set to "1" and "0" respectively. Because the options are
 		pre-determined, the options parameter is omitted from the function's
@@ -816,7 +816,7 @@ $form->addTrueFalse("My True/False", "TrueFalse");
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -853,7 +853,7 @@ $form->addTrueFalse("My True/False", "TrueFalse");
 
 	<a name="Form-Elements-Email"></a>
 	<h4>Email:</h4>
-	<p>
+	<p />
 		The email element type is essentially a textbox with built-in
 		javascript/php email validation. Javascript validation is triggered in
 		the form's pre-defined onsubmit function. If the element's value is
@@ -878,7 +878,7 @@ $form->addEmail("My Textbox w/Email Validation", "Email");
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. Many of the functions responsible for adding form
 		elements follow this same pattern. The table provided below describes
 		each of these parameters.</p>
@@ -916,14 +916,14 @@ $form->addEmail("My Textbox w/Email Validation", "Email");
 
 	<a name="Form-Elements-Date"></a>
 	<h4>Date:</h4>
-	<p>The date element type makes use of jQueryUI's datepicker
+	<p />The date element type makes use of jQueryUI's datepicker
 		functionality to allow a single date to be selected from a calendar.
 		The calendar is triggered from a pre-defined onclick javascript event.
 		By default, this element will have a hint set to "Click to Select
 		Date..."; however, this can be modified by applying the hint element
 		attribute as seen in the third example provided below.</p>
 
-	<p>
+	<p />
 		The formatting of the date returned from the calendar will be set to
 		"MM d, yy" by default, which is equivalent to "F j, Y" using php's
 		date function. If you want to modify this formatting, you can include
@@ -934,12 +934,12 @@ $form->addEmail("My Textbox w/Email Validation", "Email");
 		for a guide to using jQuery's date formatting options.
 	</p>
 
-	<p>When setting this element's default value via the function's value
+	<p />When setting this element's default value via the function's value
 		parameter, remember that the string passed to the function must match
 		the date format that is being used. See the second example below for
 		reference.</p>
 
-	<p>
+	<p />
 		jQueryUI's datepicker has many options you can use to tailor the
 		functionality to fit to your specific needs. To apply these options,
 		make use of the jqueryOptions element attribute. We've already seen
@@ -974,7 +974,7 @@ $form->addDate("My Date w/Multiple Months & Restricted Range", "Date", "", array
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. Many of the functions responsible for adding form
 		elements follow this same pattern. The table provided below describes
 		each of these parameters.</p>
@@ -1012,7 +1012,7 @@ $form->addDate("My Date w/Multiple Months & Restricted Range", "Date", "", array
 
 	<a name="Form-Elements-Date-Range"></a>
 	<h4>Date Range:</h4>
-	<p>
+	<p />
 		Like the date element, the addDateRange function makes use of
 		jQueryUI's datepicker functionality; however, it allows a date range
 		or single date to be selected from pre-defined list or a calendar -
@@ -1027,7 +1027,7 @@ $form->addDate("My Date w/Multiple Months & Restricted Range", "Date", "", array
 		third example provided below.
 	</p>
 
-	<p>
+	<p />
 		The formatting of the dates returned from the calendar will be set to
 		"MM d, yy" by default, which is equivalent to "F j, Y" using php's
 		date function. If you want to modify this formatting, you can include
@@ -1038,12 +1038,12 @@ $form->addDate("My Date w/Multiple Months & Restricted Range", "Date", "", array
 		for a guide to using jQuery's date formatting options.
 	</p>
 
-	<p>When setting this element's default value via the function's value
+	<p />When setting this element's default value via the function's value
 		parameter, remember that the string passed to the function must match
 		the date format that is being used. See the second example below for
 		reference.</p>
 
-	<p>
+	<p />
 		jQueryUI's datepicker has many options you can use to tailor the
 		functionality to fit to your specific needs. To apply these options,
 		make use of the jqueryOptions element attribute. We've already seen
@@ -1078,7 +1078,7 @@ $form->addDateRange("My Date Range w/Multiple Months & Restricted Range", "DateR
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. Many of the functions responsible for adding form
 		elements follow this same pattern. The table provided below describes
 		each of these parameters.</p>
@@ -1116,7 +1116,7 @@ $form->addDateRange("My Date Range w/Multiple Months & Restricted Range", "DateR
 
 	<a name="Form-Elements-TinyMCE"></a>
 	<h4>TinyMCE Web Editor:</h4>
-	<p>
+	<p />
 		TinyMCE's javascript WYSIWYG editor can be added with the addWebEditor
 		function. For more information on TinyMCE, see <a
 			href="http://tinymce.moxiecode.com/">http://tinymce.moxiecode.com/</a>.
@@ -1136,7 +1136,7 @@ $form->addWebEditor("My Basic TinyMCE Editor", "TinyMCE", "", array("basic" => 1
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -1172,7 +1172,7 @@ $form->addWebEditor("My Basic TinyMCE Editor", "TinyMCE", "", array("basic" => 1
 
 	<a name="Form-Elements-CKEditor"></a>
 	<h4>CKEditor:</h4>
-	<p>
+	<p />
 		CKEditor's WYSIWYG editor can be added with the addCKEditor function.
 		For more information on CKEditor, see <a href="http://ckeditor.com/">http://ckeditor.com/</a>.
 		Like the TinyMCE web editor, a simplified toolbar can be triggered by
@@ -1191,7 +1191,7 @@ $form->addCKEditor("My Basic TinyMCE Editor", "TinyMCE", "", array("basic" => 1)
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has four available parameters: label, name, value, and
+	<p />This function has four available parameters: label, name, value, and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -1227,7 +1227,7 @@ $form->addCKEditor("My Basic TinyMCE Editor", "TinyMCE", "", array("basic" => 1)
 
 	<a name="Form-Elements-Captcha"></a>
 	<h4>Captcha:</h4>
-	<p>
+	<p />
 		This project leverages reCAPTCHA's anti-bot services to help prevent
 		non-human activity by requiring the end-user to interpret and solve a
 		challenge phrase. See <a href="http://www.google.com/recaptcha">http://www.google.com/recaptcha</a>
@@ -1248,7 +1248,7 @@ $form->addCKEditor("My Required Captcha", array("required" => 1));
 ?>', true), '</pre>';
 ?>
 	
-	<p>This function has two available parameters: label and
+	<p />This function has two available parameters: label and
 		additionalParams. The table provided below describes each of these
 		parameters.</p>
 
@@ -1276,7 +1276,7 @@ $form->addCKEditor("My Required Captcha", array("required" => 1));
 <div class="pfbc_doc_section">
 	<a name="Additional-Parameters"></a>
 	<h3>additionalParams</h3>
-	<p>Nearly all the functions for adding form elements have an optional,
+	<p />Nearly all the functions for adding form elements have an optional,
 		last parameter called additionalParams that can be used to apply
 		various settings to form elements through an associative array of
 		key/value pairs. An example is provided below to demonstrate how this
@@ -1290,7 +1290,7 @@ $form->addTextbox("My Textbox w/additionalParams", "MyTextbox", "", array(
 ));
 ?>', true), '</pre>';
 ?>
-	<p>
+	<p />
 		Many of the available settings that can be passed to the
 		additionalParams parameter directly correspond with html attributes,
 		like "class" and "onkeyup" as seen in the code snippet above. If

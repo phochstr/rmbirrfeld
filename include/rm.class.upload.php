@@ -21,7 +21,7 @@ class rm_upload extends upload
                 }
                 $this->process($location);
                 if ($this->processed) {
-                    // echo "<br>saved file '" . $this->file_dst_pathname . "'";
+                    // echo "<br />saved file '" . $this->file_dst_pathname . "'";
                     return true;
                 } else {
                     echo "error: {$this->error}";

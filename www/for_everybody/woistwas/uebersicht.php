@@ -23,7 +23,7 @@ $renderedHTML = <<<EOT
 
 			</tr>
 			<tr>
-				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br>A3 Ausfahrt Lupfig!</td>
+				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br />A3 Ausfahrt Lupfig!</td>
 				<td class=rm_h2 align="center">Lageplan Fluggel&auml;nde</td>
 <!--
 				<td class=rm_h2 align="center">Zu- und Wegfahrt zum Fluggel&auml;nde und Camping nur von S&uuml;den!</td>

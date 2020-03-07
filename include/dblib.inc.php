@@ -29,7 +29,7 @@ function connectToDB() {
 		mysqli_select_db ( $db_link, $rm_db ) or die ( "Konnte DB " . $rm_db . " nicht &ouml;ffnen: " . mysqli_error ( $db_link ) );
 		mysqli_query ( $db_link, "SET NAMES 'utf8mb4'" );
 		if ($debug) {
-			print ("<br>connectToDB(): Link = " . print_r ( $db_link, true )) ;
+			print ("<br />connectToDB(): Link = " . print_r ( $db_link, true )) ;
 		}
 	}
 	return (isset ( $db_link ));
@@ -38,12 +38,12 @@ function DBQuery($query) {
 	global $db_link, $debug;
 	connectToDB ();
 	if ($debug) {
-		print ("<br>DBQuery: Link = " . print_r ( $db_link, true )) ;
+		print ("<br />DBQuery: Link = " . print_r ( $db_link, true )) ;
 	}
 
 	$retval = mysqli_query ( $db_link, $query );
 	if ($debug) {
-		print ("<br>DBQuery({$query}) = " . print_r ( $retval, true )) ;
+		print ("<br />DBQuery({$query}) = " . print_r ( $retval, true )) ;
 	}
 	return $retval;
 }
@@ -78,7 +78,7 @@ function ueberpruefePasswort($login, $passwort) {
 		die ( "Fehler bei der Passwortkontrolle: " . DBError () );
 	if (mysqli_num_rows ( $ergebnis )) {
 		$retval = DBFetchArray ( $ergebnis );
-		// print("<p>" . print_r($retval, true));
+		// print("<p />" . print_r($retval, true));
 		return $retval;
 	}
 	return false;

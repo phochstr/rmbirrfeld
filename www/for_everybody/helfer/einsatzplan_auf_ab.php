@@ -39,7 +39,7 @@ function getTimeSlotInfo($date, $shift, $type, $maxEntries)
     
     // ob_start();
     // print_r($timeSlot);
-    // $errMsg .= '<p>' . ob_get_contents();
+    // $errMsg .= '<p />' . ob_get_contents();
     // ob_end_clean();
     
     return $timeSlot;

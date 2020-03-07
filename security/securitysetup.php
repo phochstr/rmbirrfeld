@@ -20,16 +20,16 @@ function getFilenameAndPermsString($filename)
 function message($msg, $success = true)
 {
     if ($success) {
-        echo "<br><span style=\"background-color: #00ffdd; \"><b>{$msg}</b>";
+        echo "<br /><span style=\"background-color: #00ffdd; \"><b>{$msg}</b>";
     } else {
-        echo "<br><span style=\"background-color: #ffbb00; \"><b>{$msg}</b>";
+        echo "<br /><span style=\"background-color: #ffbb00; \"><b>{$msg}</b>";
     }
 }
 
 // construct the access management entry for one directory tree $relpath in web site $websiteroot with contents $contents
 function createHtaccess($relpath, $websiteroot, $contents)
 {
-    echo "<p><hr><p><b>createHtAccess( " . $relpath . ", " . $websiteroot . ")</b><br>";
+    echo "<p /><hr><p /><b>createHtAccess( " . $relpath . ", " . $websiteroot . ")</b><br />";
     $dirname = $websiteroot . "/" . $relpath;
     $filename = $dirname . '/.htaccess';
     $file = false;
@@ -58,8 +58,8 @@ function createHtaccess($relpath, $websiteroot, $contents)
         fclose($file);
         return false;
     } else {
-        echo "<br>habe " . $flength . " bytes in Datei " . $filename . " geschrieben:<br>";
-        echo (str_replace("\n", "<br>", htmlspecialchars($contents)) . "</p>");
+        echo "<br />habe " . $flength . " bytes in Datei " . $filename . " geschrieben:<br />";
+        echo (str_replace("\n", "<br />", htmlspecialchars($contents)) . "</p>");
     }
     if (fclose($file)) {
         message("Habe erstellt: " . $filename);

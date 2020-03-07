@@ -12,7 +12,7 @@
  * @see http://ckeditor.com Sample usage:
  *      @code
  *      $CKEditor = new CKEditor();
- *      $CKEditor->editor("editor1", "<p>Initial value.</p>");
+ *      $CKEditor->editor("editor1", "<p />Initial value.</p>");
  *      @endcode
  */
 class CKEditor
@@ -66,8 +66,8 @@ class CKEditor
      * @code
      * $CKEditor = new CKEditor();
      * $CKEditor->returnOutput = true;
-     * $code = $CKEditor->editor("editor1", "<p>Initial value.</p>");
-     * echo "<p>Editor 1:</p>";
+     * $code = $CKEditor->editor("editor1", "<p />Initial value.</p>");
+     * echo "<p />Editor 1:</p>";
      * echo $code;
      * @endcode
      */
@@ -129,7 +129,7 @@ class CKEditor
      *            Example usage:
      *            @code
      *            $CKEditor = new CKEditor();
-     *            $CKEditor->editor("field1", "<p>Initial value.</p>");
+     *            $CKEditor->editor("field1", "<p />Initial value.</p>");
      *            @endcode
      *            
      *            Advanced example:
@@ -143,7 +143,7 @@ class CKEditor
      *            $events['instanceReady'] = 'function (ev) {
      *            alert("Loaded: " + ev.editor.name);
      *            }';
-     *            $CKEditor->editor("field1", "<p>Initial value.</p>", $config, $events);
+     *            $CKEditor->editor("field1", "<p />Initial value.</p>", $config, $events);
      *            @endcode
      */
     public function editor($name, $value = "", $config = array(), $events = array())

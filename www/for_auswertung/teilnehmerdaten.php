@@ -87,7 +87,7 @@ EOT;
 		
 		$renderedHTML .= <<<EOT
 							</table>
-							<br>
+							<br />
 EOT;
 		
 	}

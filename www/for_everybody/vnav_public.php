@@ -16,7 +16,7 @@ EOT;
 
 if ($rm_use_helfer) {
 	$renderedHTML .= <<<EOT
-    <div class="sidebarlink"><a href="frame.php?hnav=helfer/helfer_hnav.php&main=helfer/einsatzplan_sm.php">Helfer</a></div>
+    <div class="sidebarlink"><a href="frame.php?hnav=helfer/helfer_hnav.php&page=helfer/einsatzplan_sm.php">Helfer</a></div>
 EOT;
 }
 

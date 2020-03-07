@@ -201,7 +201,7 @@ $bodyStart = <<<EOT
 EOT;
 
 $renderedHTML = <<<EOT
-<div class=rm_h1>E-Mails an die Teilnehmer</div><br>
+<div class=rm_h1>E-Mails an die Teilnehmer</div><br />
 	<form name="email">
 		<table>
 			<tr>

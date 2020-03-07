@@ -11,10 +11,10 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == "sendMail")) {
 	$email = strtolower(trim($_POST['email']));
 	
 	if (! holeDS($rm_tbl_teilnehmer, "email", $email)) {
-		$nachricht .= "Diese Email-Adresse ist nicht in der Datenbank eingetragen. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br>\n";
+		$nachricht .= "Diese Email-Adresse ist nicht in der Datenbank eingetragen. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
 	}
 	if (empty($email)) {
-		$nachricht .= "Du musst Deine Email-Adresse eingeben! Andernfalls bitte neu anmelden.<BR>\n";
+		$nachricht .= "Du musst Deine Email-Adresse eingeben! Andernfalls bitte neu anmelden.<br />\n";
 	}
 	if ($nachricht == "") { // keine Fehler
 		$ergebnis = DBQuery("SELECT vorname, login, passwort FROM $rm_tbl_teilnehmer WHERE email ='$email'");

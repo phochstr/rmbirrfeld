@@ -34,7 +34,7 @@ class Helfer
                 $row = DBFetchAssoc($dbobject);
             }
         }
-        // print "<br>queryResult($query):<br>";
+        // print "<br />queryResult($query):<br />";
         // print_r($table);
         return $table;
     }
@@ -63,7 +63,7 @@ class Helfer
         global $rm_tbl_einsaetze;
         $select = "SELECT gebiet AS area, datum AS date, schicht AS shift FROM $rm_tbl_einsaetze WHERE vorname = '{$vorname}' AND name = '{$name}' AND wohnort = '{$ort}' AND jahrgang = '{$jahrgang}' AND gruppe = '{$gruppe}' AND deleted <=> NULL GROUP BY gebiet, datum, schicht ORDER BY gebiet, datum, schicht";
         $retval = $this->queryResult($select);
-        // print "<br>load_helfer_Einsaetze($vorname, $name, $jahrgang, $ort, $gruppe):<br>";
+        // print "<br />load_helfer_Einsaetze($vorname, $name, $jahrgang, $ort, $gruppe):<br />";
         // print_r($retval);
         return $retval;
     }
@@ -192,7 +192,7 @@ class Teilnehmer
         $query = "UPDATE " . $this->tn_table . " SET {$key}=" . (($value == 'NULL') ? "NULL" : "'{$value}'") . " WHERE login='{$login}'";
         // print $query;
         if (! DBQuery($query)) {
-            print "<p> error updating database: " . DBErrNo() . ": " . DBError();
+            print "<p /> error updating database: " . DBErrNo() . ": " . DBError();
         }
     }
 
@@ -579,7 +579,7 @@ class IGCFileNameHandler
             $this->setComponents();
             return true;
         } else {
-            $this->error .= "Dateiname {$igcFilename} entspricht nicht den IGC Konventionen - bitte nicht umbenennen!<br>";
+            $this->error .= "Dateiname {$igcFilename} entspricht nicht den IGC Konventionen - bitte nicht umbenennen!<br />";
             return false;
         }
     }
@@ -618,7 +618,7 @@ class IGCFileNameHandler
             $this->completeYear = $year;
             return true;
         } else {
-            $this->error .= "year {$year} not numeric.<br>";
+            $this->error .= "year {$year} not numeric.<br />";
         }
         return false;
     }
@@ -630,10 +630,10 @@ class IGCFileNameHandler
                 $this->month = $month;
                 return true;
             } else {
-                $this->error .= "month {$month} outside range 1..12.<br>";
+                $this->error .= "month {$month} outside range 1..12.<br />";
             }
         } else {
-            $this->error .= "month {$month} not numeric.<br>";
+            $this->error .= "month {$month} not numeric.<br />";
         }
         return false;
     }
@@ -645,10 +645,10 @@ class IGCFileNameHandler
                 $this->day = $day;
                 return true;
             } else {
-                $this->error .= "day {$day} outside range 1..31.<br>";
+                $this->error .= "day {$day} outside range 1..31.<br />";
             }
         } else {
-            $this->error .= "day {$day} not numeric.<br>";
+            $this->error .= "day {$day} not numeric.<br />";
         }
         return false;
     }
@@ -662,7 +662,7 @@ class IGCFileNameHandler
             $this->setDay($dateObj->format('d'));
             return true;
         } else {
-            $this->error .= "date $datestring} not understandable; use 'Y-m-d' convention.<br>";
+            $this->error .= "date $datestring} not understandable; use 'Y-m-d' convention.<br />";
             return false;
         }
     }

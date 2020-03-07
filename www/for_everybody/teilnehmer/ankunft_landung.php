@@ -11,13 +11,13 @@ $renderedHTML = <<<EOT
 				Die Minimalh&ouml;he betr&auml;gt 596 Meter Meer. Anfl&uuml;ge aus n&ouml;rdlicher Richtung, werden immer &uuml;ber den Kontrollpunkt Schinznach gef&uuml;hrt.
 				Bei Anfl&uuml;gen aus westlicher und s&uuml;dlichen Richtungen ist der Teilnehmer frei in der Routenwahl.  
 				F&uuml;r die Zielankunft ist rechtzeitig auf die Platz-Frequenz zu wechseln. Direktlandungen bitte nur bei Piste 08 einplanen.
-				Die Teilnehmenden melden sich 10 und 5 km vor Erreichen und beim Einflug in den Kontrollpunkte bzw. den Zielkreis: <br>
+				Die Teilnehmenden melden sich 10 und 5 km vor Erreichen und beim Einflug in den Kontrollpunkte bzw. den Zielkreis: <br />
 				Z.B: <b>Birrfeld 7L, 10 km bis Zielkreis</b> <br /> 
 				Birrfeld quittiert: <b>Piste 08/26 Wind 270 Grad 5 kmh</b>. <br /> 
 				Es darf nicht in den Motorflugbereich eingeflogen werden! <br />
 				Das &uuml;berfliegen des aktiven Abgaskamins wird nicht empfohlen.
 			</div>
-			<br> <img border="0" src="../../resources/graphics/organisation/Folie5.PNG" width="980">
+			<br /> <img border="0" src="../../resources/graphics/organisation/Folie5.PNG" width="980">
 
 			<div class=rm_h2>Piste 08</div>
 			<div class=rm_text align="justify">
@@ -26,16 +26,16 @@ $renderedHTML = <<<EOT
 				F&uuml;r die direkt Landenden ist die n&ouml;rdliche H&auml;lfte des Segelflugbereichs reserviert. 
 				Auf anfliegende oder abfliegende Motorflugzeuge achten und gen&uuml;gend Distanz halten.
 				Auf Flugzeuge im Queranflug 08 achten.</div>
-			<br> <img border="0" src="../../resources/graphics/organisation/Folie6.PNG" width="980">
+			<br /> <img border="0" src="../../resources/graphics/organisation/Folie6.PNG" width="980">
 
 			<div class=rm_h2>Piste 26</div>
 			<div class=rm_text align="justify">
 				Ist situationsbedingt die Piste 26 in Betrieb (ab ca. 10 km/h Wind aus westlicher Richtung), sind Direktlandungen nicht erw&uuml;nscht.
 				Sie sind in Anbetracht des herrschenden Gegenverkehrs eine unn&ouml;tige Gefahr. 
-				Ist eine Direktlandung trotzdem notwendig, ist dies rechtzeitig unter Angabe der Position zu melden: <br>
+				Ist eine Direktlandung trotzdem notwendig, ist dies rechtzeitig unter Angabe der Position zu melden: <br />
 				Z.B.<b>Birrfeld, 7L, 1 km, tief, direkt 08</b>. Birrfeld quittiert: <b>7L, direkt 08</b>.
 			</div>
-			<br> <img border="0" src="../../resources/graphics/organisation/Folie7.PNG" width="980">
+			<br /> <img border="0" src="../../resources/graphics/organisation/Folie7.PNG" width="980">
 
 			<div class=rm_h2>Anfl&uuml;ge ohne Zeitwertung und &uuml;briger Verkehr</div>
 			<div class=rm_text align="justify">

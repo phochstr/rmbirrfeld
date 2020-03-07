@@ -14,9 +14,9 @@ function displayFotoFor($pilotNr, $pilotData)
     if ($pilot != '') {
         $foto = $pilotData["foto{$pilotNr}"];
         if ($foto != '') {
-            echo "<td valign=top align=center width=300><img src={$rm_tn_photos_url}/{$foto}_midi.jpg width=300><br>{$pilot}</td>";
+            echo "<td valign=top align=center width=300><img src={$rm_tn_photos_url}/{$foto}_midi.jpg width=300><br />{$pilot}</td>";
         } else {
-            echo "<td valign=top align=center width=300>{$pilot}<br>Bitte ein Foto hochladen!</td>";
+            echo "<td valign=top align=center width=300>{$pilot}<br />Bitte ein Foto hochladen!</td>";
         }
         return true;
     }
@@ -99,11 +99,11 @@ EOT;
     
     if ($pilotData['foto'] != '') {
         $renderedHTML .= <<<EOT
-						<td valign=top align=center width=300><img src={$rm_tn_photos_url}/{$pilotData['foto']}_midi.jpg width=300><br>{$pilotData['vorname']} {$pilotData['name']}</td>
+						<td valign=top align=center width=300><img src={$rm_tn_photos_url}/{$pilotData['foto']}_midi.jpg width=300><br />{$pilotData['vorname']} {$pilotData['name']}</td>
 EOT;
     } else {
         $renderedHTML .= <<<EOT
-						<td align=center width=300>{$pilotData['vorname']} {$pilotData['vorname']} <br>Bitte ein Foto hochladen!</td>
+						<td align=center width=300>{$pilotData['vorname']} {$pilotData['vorname']} <br />Bitte ein Foto hochladen!</td>
 EOT;
     }
     $fotos = 1;
@@ -166,11 +166,11 @@ EOT;
     
     if ($pilotData['foto'] != '') {
         $renderedHTML .= <<<EOT
-							<td valign=top align=center width=500><img src={$rm_tn_photos_url}/{$pilotData['foto']}_midi.jpg><br></td>
+							<td valign=top align=center width=500><img src={$rm_tn_photos_url}/{$pilotData['foto']}_midi.jpg><br /></td>
 EOT;
     } else {
         $renderedHTML .= <<<EOT
-							<td align=center width=500><br><h1>Bitte ein Foto hochladen!</h1></td>
+							<td align=center width=500><br /><h1>Bitte ein Foto hochladen!</h1></td>
 EOT;
     }
     $renderedHTML .= <<<EOT

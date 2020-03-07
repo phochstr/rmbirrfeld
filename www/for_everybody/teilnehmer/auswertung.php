@@ -11,7 +11,7 @@ $renderedHTML = <<<EOT
 				Die IGC-Dateien k&ouml;nnen anschliessend auf der Webseite www.smbirrfeld.ch unter IGC Upload hochgeladen werden.
 				Wer keinen eigenen PC dabei hat, kann die daf&uuml;r vorgesehenen PC's im Briefingraum benutzen.
 				Wer die M&ouml;glichkeit hat, kann die IGC auch per E-Mail an die Auswertung verschicken, insbesondere bei Landungen fern des Birrfeldes.
-				<br> <b><font color="#FF0000">Achtung: IGC-Datei nach dem Auslesen auf keinen Fall umbenennen!</font></b>
+				<br /> <b><font color="#FF0000">Achtung: IGC-Datei nach dem Auslesen auf keinen Fall umbenennen!</font></b>
 			</div>
 
 			<div class=rm_h2>Identifikation der IGC-Datei</div>
@@ -25,7 +25,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_text>
 				Die Zusammensetzung des Dateinamens wird anhand des folgenden
 				Beispiels ersichtlich: <b>95A<font color="#FF0000">FADN</font>1
-				</b>.igc<br>
+				</b>.igc<br />
 
 				<table>
 					<tr>

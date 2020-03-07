@@ -19,7 +19,7 @@
  * @code
  * <?php
  * $CKEditor = new CKEditor();
- * echo $CKEditor->textarea("field1", "<p>Initial value.</p>");
+ * echo $CKEditor->textarea("field1", "<p />Initial value.</p>");
  * ?>
  * @endcode
  */

@@ -309,7 +309,7 @@ EOT;
     ));
     $form->addTextbox("Logger ID:", "logger1id", $userDaten['logger1id'], array(
         "required" => 1,
-        "tooltip" => "Die Buchstaben 4-7 des Dateinamens: <br>Bei 14uzd641.igc ist das zd64.<br>Noch nicht fix --> XXXX - Danke!<br>mehrere Logger mit Komma (,) trennen."
+        "tooltip" => "Die Buchstaben 4-7 des Dateinamens: <br />Bei 14uzd641.igc ist das zd64.<br />Noch nicht fix --> XXXX - Danke!<br />mehrere Logger mit Komma (,) trennen."
     ));
     $form->closeFieldset();
     
@@ -355,7 +355,7 @@ EOT;
     }
     
     $form->openFieldset("Verschiedenes");
-    $form->addTextbox("T-Shirts:", "gift", $userDaten['gift'], array("tooltip" => "Anzahl (1 pro Pilot)<br>Gr&ouml;sse (S,M,L,XL)"));
+    $form->addTextbox("T-Shirts:", "gift", $userDaten['gift'], array("tooltip" => "Anzahl (1 pro Pilot)<br />Gr&ouml;sse (S,M,L,XL)"));
     $form->addSelect("M&ouml;chte Campieren:", "camping", $userDaten['camping'], $auswahl_ja_nein, array("required" => 1));
     $form->addSelect("Brauche R&uuml;ckholer:", "rueckholen", $userDaten['rueckholen'], $auswahl_ja_nein, array("required" => 1));
     $form->addTextarea("Angaben zu Dir:", 'angaben', $userDaten['angaben'], 

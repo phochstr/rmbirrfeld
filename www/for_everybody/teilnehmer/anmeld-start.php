@@ -88,9 +88,9 @@ function photoLabel($pilotNr, $filename, $setfile, $userDaten)
         return "";
     }
     if (strtolower($userDaten["foto{$pilotText}"]) == $filename) {
-        $html = "<br><b>{$pilotname}</b>";
+        $html = "<br /><b>{$pilotname}</b>";
     } else {
-        $html = "<br><a href=anmeld-start.php?setfoto{$pilotNr}={$setfile}>{$pilotname}?";
+        $html = "<br /><a href=anmeld-start.php?setfoto{$pilotNr}={$setfile}>{$pilotname}?";
     }
     return $html;
 }
@@ -151,7 +151,7 @@ EOT;
             $small = "{$fotoname}_small.jpg";
             $hash = filemtime($folder . "/" . $small); // this "hash" prevents the browser from caching old versions of the file, but the current version is taken from cache.
             $generatedHTML .= <<<EOT
-				<td class=\"td_1_c\"><b>{$fotoname}</b><br>
+				<td class=\"td_1_c\"><b>{$fotoname}</b><br />
 					<a href="{$rm_tn_photos_url}/{$foto}" class="highslide"  onclick="return hs.expand(this)">
 					<img src="{$rm_tn_photos_url}/{$small}?hash={$hash}" height="90"></a>
 			    </td>
@@ -211,7 +211,7 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == "login")) {
     $_POST['form']['login'] = trim($_POST['form']['login']);
     $_POST['form']['passwort'] = trim($_POST['form']['passwort']);
     if (empty($_POST['form']['login']) || empty($_POST['form']['passwort'])) {
-        $nachricht .= "Du musst alle Felder ausf&uuml;llen.<br>\n";
+        $nachricht .= "Du musst alle Felder ausf&uuml;llen.<br />\n";
     }
     if ($nachricht == '') {
         $id = ueberpruefePasswort($_POST['form']['login'], $_POST['form']['passwort']);
@@ -340,7 +340,7 @@ EOT;
                         $nr = 5;
                         break;
                     default:
-                        $errorMsg = "Gew&auml;hlter Pilot: '{$pilotname}'<br>kann nicht zugeordnet werden...<br>Datei {$handle->file_dst_name_body}</p>";
+                        $errorMsg = "Gew&auml;hlter Pilot: '{$pilotname}'<br />kann nicht zugeordnet werden...<br />Datei {$handle->file_dst_name_body}</p>";
                         break;
                 }
                 if ($nr != 0) {
@@ -350,7 +350,7 @@ EOT;
             // now that we've done all conversions, remove the uploaded source file.
             $handle->clean();
         } else {
-            $errorMsg .= "<b>Unbekanntes Bildformat!</b><br>Bitte w&auml;hle ein JPEG, GIF oder PNG Bild.</p>";
+            $errorMsg .= "<b>Unbekanntes Bildformat!</b><br />Bitte w&auml;hle ein JPEG, GIF oder PNG Bild.</p>";
         }
     }
 

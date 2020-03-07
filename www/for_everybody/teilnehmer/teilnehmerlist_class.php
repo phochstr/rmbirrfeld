@@ -62,10 +62,10 @@ foreach ($tnlist->list as $tn) {
         $pilots = $name;
         if ($class == $rm_TeamClassIndex) {
             $teamname = $tn['teamname'];
-            $pilots .= ($tn['pilot2'] == '') ? '' : ("<br>" . $tn['pilot2']);
-            $pilots .= ($tn['pilot3'] == '') ? '' : ("<br>" . $tn['pilot3']);
-            $pilots .= ($tn['pilot4'] == '') ? '' : ("<br>" . $tn['pilot4']);
-            $pilots .= ($tn['pilot5'] == '') ? '' : ("<br>" . $tn['pilot5']);
+            $pilots .= ($tn['pilot2'] == '') ? '' : ("<br />" . $tn['pilot2']);
+            $pilots .= ($tn['pilot3'] == '') ? '' : ("<br />" . $tn['pilot3']);
+            $pilots .= ($tn['pilot4'] == '') ? '' : ("<br />" . $tn['pilot4']);
+            $pilots .= ($tn['pilot5'] == '') ? '' : ("<br />" . $tn['pilot5']);
             $indexwert = ' ( ' . $tn['indexwert'] . ')';
         } elseif ($class_indexed[$class] == '1') {
             $indexwert = ' (' . $tn['indexwert'] . ')';

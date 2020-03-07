@@ -16,7 +16,7 @@ function printArray($array)
     $pattern = "/\\$(" . $x . "/";
     preg_match($pattern, $fLine, $match);
     $line = $match[1];
-    print "<p>$line: ";
+    print "<p />$line: ";
     print_r($array);
 }
 
@@ -55,7 +55,7 @@ function getEngagementComponents($boxAddress)
  */
 function getAllEngagementsInDbOf($person)
 {
-    // print "<br>getAllEngagementsOf($person): <br>";
+    // print "<br />getAllEngagementsOf($person): <br />";
     $selectedBoxes = Array();
     
     $myPerson = explode(',', $person);
@@ -121,12 +121,12 @@ function updateEngagementsInDb(&$errMsg)
 	  									AND	vorname = '{$vorname}' AND name = '{$name}' AND jahrgang = '{$jahrgang}'
 	  				 					AND wohnort = '{$ort}' AND gruppe = '{$gruppe}'";
                     if (! DBQuery($update)) {
-                        $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht anlegen:" . DBErrNo() . ": " . DBError() . "<br>";
+                        $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht anlegen:" . DBErrNo() . ": " . DBError() . "<br />";
                         $retval = FALSE;
                     }
                 }
             } else {
-                $errMsg .= "Konnte neuen Einsatz nicht identifizieren: {$engagement}<br>";
+                $errMsg .= "Konnte neuen Einsatz nicht identifizieren: {$engagement}<br />";
             }
         }
     }
@@ -144,12 +144,12 @@ function updateEngagementsInDb(&$errMsg)
 									AND wohnort = '{$initialComponents[3]}' AND gruppe = '{$initialComponents[4]}'";
                 
                 if (! DBQuery($delete)) {
-                    $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht l&ouml;schen:" . DBErrNo() . ": " . DBError() . "<br>";
+                    $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht l&ouml;schen:" . DBErrNo() . ": " . DBError() . "<br />";
                     $retval = FALSE;
                 }
             }
         } else {
-            $errMsg .= "Eins&ouml;tze k&ouml;nnen nicht mehr selbst gel&ouml;scht werden - wenden Sie sich an den OK-Chef!<br>";
+            $errMsg .= "Eins&ouml;tze k&ouml;nnen nicht mehr selbst gel&ouml;scht werden - wenden Sie sich an den OK-Chef!<br />";
         }
     }
     
@@ -170,16 +170,16 @@ function updateEngagementsInDb(&$errMsg)
 	  				 					AND wohnort = '{$initialComponents[3]}' AND gruppe = '{$initialComponents[4]}'";
                     
                     if (! DBQuery($delete)) {
-                        $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht l�schen:" . DBErrNo() . ": " . DBError() . "<br>";
+                        $errMsg .= "Konnte Einsatz {$area} Schicht {$shift} am {$date} nicht l�schen:" . DBErrNo() . ": " . DBError() . "<br />";
                         $retval = FALSE;
                     }
                 } else {
-                    $errMsg .= "Konnte zu l&ouml;schenden Einsatz nicht identifizieren: {$engagement}<br>";
+                    $errMsg .= "Konnte zu l&ouml;schenden Einsatz nicht identifizieren: {$engagement}<br />";
                     $retval = FALSE;
                 }
             }
         } else {
-            $errMsg .= "Eins&auml;tze k&ouml;nnen nicht mehr selbst gel&ouml;scht werden - wenden Sie sich an den OK-Chef!<br>";
+            $errMsg .= "Eins&auml;tze k&ouml;nnen nicht mehr selbst gel&ouml;scht werden - wenden Sie sich an den OK-Chef!<br />";
         }
     }
     
@@ -189,7 +189,7 @@ function updateEngagementsInDb(&$errMsg)
 	  							WHERE vorname = '{$initialComponents[0]}' AND name = '{$initialComponents[1]}' AND jahrgang = '{$initialComponents[2]}'
 	  				 				AND wohnort = '{$initialComponents[3]}' AND gruppe = '{$initialComponents[4]}'";
         if (! DBQuery($update)) {
-            $errMsg .= "Konnte Personendaten nicht anpassen von <br>{$initialPerson}<br>zu<br>{$currentPerson}:<br>" . DBErrNo() . ": " . DBError() . "<br>";
+            $errMsg .= "Konnte Personendaten nicht anpassen von <br />{$initialPerson}<br />zu<br />{$currentPerson}:<br />" . DBErrNo() . ": " . DBError() . "<br />";
             $retval = FALSE;
         }
         
@@ -204,7 +204,7 @@ function isConflictBeizBetrieb($shiftBeiz, $shiftBetrieb)
 {
     global $schicht_konflikt_beiz_betrieb;
     
-    // print "<br>isConflictBeizBetrieb($shiftBeiz, $shiftBetrieb)";
+    // print "<br />isConflictBeizBetrieb($shiftBeiz, $shiftBetrieb)";
     $retval = $schicht_konflikt_beiz_betrieb[$shiftBeiz - 1][$shiftBetrieb - 1];
     // print $retval;
     return $retval;
@@ -254,7 +254,7 @@ function engagementsOK(&$errMsg)
                 $conflict = true;
                 $area1 = ucfirst($area1);
                 $area2 = ucfirst($area2);
-                $errMsg .= "Konflikt zwischen Eins&auml;tzen am {$date1} in {$area1} Schicht {$shift1} und {$area2} Schicht {$shift2}<br>";
+                $errMsg .= "Konflikt zwischen Eins&auml;tzen am {$date1} in {$area1} Schicht {$shift1} und {$area2} Schicht {$shift2}<br />";
             }
         }
     }
@@ -402,7 +402,7 @@ EOT;
 
 $errMsg = '';
 
-// print "<p>\$_REQUEST = ";
+// print "<p />\$_REQUEST = ";
 // print_r($_REQUEST);
 
 $action = getRequestOrInit('submit');
@@ -472,27 +472,27 @@ switch ($action) {
     case 'speichern':
         $complete = true;
         if ($name == "") {
-            $errMsg .= "Name fehlt.<br>";
+            $errMsg .= "Name fehlt.<br />";
             $complete = false;
         }
         if ($vorname == "") {
-            $errMsg .= "Vorname fehlt.<br>";
+            $errMsg .= "Vorname fehlt.<br />";
             $complete = false;
         }
         if ($ort == "") {
-            $errMsg .= "Wohnort fehlt.<br>";
+            $errMsg .= "Wohnort fehlt.<br />";
             $complete = false;
         }
         if ($mail == '') {
-            $errMsg .= "E-Mail fehlt.<br>";
+            $errMsg .= "E-Mail fehlt.<br />";
             $complete = false;
         }
         if ($phone == "") {
-            $errMsg .= "Telefonnummer fehlt.<br>";
+            $errMsg .= "Telefonnummer fehlt.<br />";
             $complete = false;
         }
         if ($gruppe == "") {
-            $errMsg .= "Bitte Gruppe auswählen.<br>";
+            $errMsg .= "Bitte Gruppe auswählen.<br />";
             $complete = false;
         }
         
@@ -510,7 +510,7 @@ switch ($action) {
 
 EOT;
                 } else {
-                    $errMsg .= "Nichts gespeichert!<br>";
+                    $errMsg .= "Nichts gespeichert!<br />";
                 }
             }
         }
@@ -528,7 +528,7 @@ $bookedEngagements = $helfers->load_number_of_engagements_per_slot();
 $renderedHTML = <<<EOT
 	<div class=rm_h1>Anmeldeformular f&uuml;r Helfer (total Eins&auml;tze: {$total_einsaetze} / bisher gemeldet: {$total_meldungen} / noch ben&ouml;tigt: {$left})</div>
 	<div class=big_col_block>
-		<br>
+		<br />
 		<form method=POST action="helfer_einsatz.php">
 			<table class="einsatzplan">
 				<colgroup>

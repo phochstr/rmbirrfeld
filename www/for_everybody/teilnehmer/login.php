@@ -6,8 +6,8 @@ require_once ('dblib.inc.php');
 
 $nachricht = "";
 $debug = '';
-// $debug .= '<br>$_SESSION = ' . print_r( $_SESSION, TRUE);
-// $debug .= '<br>$_POST = ' . print_r($_POST, TRUE);
+// $debug .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
+// $debug .= '<br />$_POST = ' . print_r($_POST, TRUE);
 $login = "";
 $passwort = "";
 
@@ -20,12 +20,12 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
     $passwort = trim($_POST['passwort']);
     
     if (empty($login) || empty($passwort)) {
-        $nachricht = 'Du musst alle Felder ausf&uuml;llen.<BR>';
+        $nachricht = 'Du musst alle Felder ausf&uuml;llen.<br />';
     } else {
         $teilnehmer = ueberpruefePasswort($login, $passwort);
         
         if (! $teilnehmer) {
-            $nachricht = 'Falsches Login/Passwort. Versuche es nochmal!<br>';
+            $nachricht = 'Falsches Login/Passwort. Versuche es nochmal!<br />';
         }
         
         if ($nachricht == "") { // keine Fehler
@@ -41,7 +41,7 @@ if ($nachricht != "") {
 }
 if ($debug != "") {
     if ($nachricht != "") {
-        $msg .= "<br>";
+        $msg .= "<br />";
     }
     $msg .= "			<b class=\"nachricht\">DEBUG: $debug</b>";
 }
@@ -50,7 +50,7 @@ if ($debug != "") {
 
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Login zum Update der Pilotendaten {$rm_name_lang}</div>
-		<div class=big_col_block><br>
+		<div class=big_col_block><br />
 {$msg}
 			<form method="POST" name="join" action="{$_SERVER ['SCRIPT_NAME']}">
 			
