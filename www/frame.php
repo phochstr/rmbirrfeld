@@ -1,6 +1,6 @@
 <?php
 require_once ('inc.php');
-require_once ('functions.php');
+
 // TODO unify column framsets into one with session attribute control
 
 $frameset = <<<EOT
