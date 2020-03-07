@@ -7,11 +7,9 @@ function okEntry(string $title, string $firstname, string $fullname, string $pic
 						<th class=td_1>{$title}<br />{$fullname}</th>
 						<th class=td_1>
                             <a class="highslide" href="../../resources/photos/organisation/{$pic_large}" onclick="return hs.expand(this)"> 
-                                <img src="../../resources/photos/organisation/{$pic_small}" 
-                                title= "{$firstname}" height="70px;" border="0" />
+                                <img src="../../resources/photos/organisation/{$pic_small}" title= "{$firstname}" height="70px;" border="0" />
                             </a>
                         </th>
-
 EOT;
     return $l_okEntry;
 }
@@ -21,6 +19,16 @@ $renderedHTML = <<<EOT
 		<div class=big_col_block>
 			<div class="rm_text">
 				<table>
+				<colgroup>
+					<col width='12%'>
+					<col width='13%'>
+					<col width='12%'>
+					<col width='13%'>
+					<col width='12%'>
+					<col width='13%'>
+					<col width='12%'>
+					<col width='13%'>
+				</colgroup>
                     <tr>
 EOT;
 
@@ -38,6 +46,10 @@ EOT;
         $renderedHTML .= okEntry( 'Luftraumchef',       'Roger', 'Roger Walt', 'r_walt.jpg', 'r_walt.jpg');
         $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'b_guidi.jpg', 'b_guidi_small.jpg');
         $renderedHTML .= okEntry( 'Startchef',          'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
+        $renderedHTML .= <<<EOT
+                    </tr>
+                    <tr>
+EOT;
         $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');
         $renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Sponsoring / PR',    'David', 'David Humair', 'd_humair_278_small.png', 'd_humair_278.jpg');
