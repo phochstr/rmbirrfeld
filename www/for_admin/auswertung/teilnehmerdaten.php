@@ -27,7 +27,7 @@ if ($login != '') {
 }
 
 $renderedHTML = <<<EOT
-			<div class=rm_h1>Verwaltung Logger-Id und Index</div>
+			<div class=rm_h1>Verwaltung FSB-, Logger- und Flarm ID sowie Index</div>
 			<div class=big_col_block>
 EOT;
 
