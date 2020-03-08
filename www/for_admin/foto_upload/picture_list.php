@@ -124,7 +124,7 @@ EOT;
 EOT;
     } else {
         $renderedHTML .= <<<EOT
-                    <a href=\"picture_list.php?action=delete&folder=$folder&deletefile=$file\" onclick=\"return confirm('$file wirklich l&ouml;schen?')\">l&ouml;schen</a>";
+                    <a href="picture_list.php?action=delete&folder=$folder&deletefile=$file" onclick="return confirm('$file wirklich l&ouml;schen?')">l&ouml;schen</a>
 EOT;
     }
     $renderedHTML .= <<<EOT
