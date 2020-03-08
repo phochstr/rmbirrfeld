@@ -60,11 +60,11 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp beitreten</a></div>
 
 	<div class="sidebar">Verwaltung</div>
-	<div class="sidebarlink"><a	href="frame_ok.php?hnav=foto_upload/foto_upload_hnav.php&page=foto_upload/picture_list.php">Foto Upload</a></div>
+	<div class="sidebarlink"><a	href="frame_ok.php?hnav=foto_upload/foto_upload_hnav.php&page=foto_upload/picture_list.php">Foto Check</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=teilnehmer_check.php">Admin Check</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=auswertung/teilnehmerdaten.php">ID Check</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_pdf.php" target=_blank>Teilnehmer-PDF</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_csv.php" target=_blank>Teilnehmer-CSV</a></div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=teilnehmer_check.php">Admin-Check</a></div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=auswertung/teilnehmerdaten.php">ID-Check</a></div>
 	<div class="sidebarlink"><a href="nichtteilnehmerdaten.php">Ehemalige</a></div>
 
 	<div class="sidebar">Auswertung</div>
