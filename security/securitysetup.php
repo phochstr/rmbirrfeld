@@ -129,7 +129,7 @@ createHtaccess('for_admin/foto_upload', $rm_root, $authfilecontents);
 createHtaccess('for_admin/news_admin', $rm_root, $authfilecontents);
 
 $authfilecontents = <<<EOT
-Authname "RM Birrfeld Admin"
+Authname "RM Birrfeld Admin Auswertung"
 AuthUserFile {$mypath}.htpasswd
 AuthGroupFile {$mypath}.htgroup
 AuthType Basic
@@ -138,7 +138,7 @@ AuthType Basic
 #	require group auswertung
 </Limit>
 EOT;
-createHtaccess('for_auswertung', $rm_root, $authfilecontents);
+createHtaccess('for_admin/auswertung', $rm_root, $authfilecontents);
 
 echo <<<EOT
 </body>
