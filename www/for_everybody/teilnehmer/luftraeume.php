@@ -125,7 +125,6 @@ $renderedHTML = <<<EOT
 
 			<!-- <div class=rm_h2>Achtung auf der Nord-S&uuml;d-Passage &ouml;stlich Z&uuml;rich!</div> -->
 
-			<hr>
 			<a href="../../resources/graphics/luftraum/TMA_ZRH2.jpg"
 				class="highslide" onclick="return hs.expand(this)"> <img border="0"
 				src="../../resources/graphics/luftraum/TMA_ZRH2.jpg" width="1015"
@@ -133,7 +132,6 @@ $renderedHTML = <<<EOT
 
 			<!-- <div class=rm_h2>Erschwernisse f&uuml;r Sp&auml;theimkehrer!</div> -->
 
-			<hr>
 			<a href="../../resources/graphics/luftraum/TMA_ZRH3.jpg"
 				class="highslide" onclick="return hs.expand(this)"> <img border="0"
 				src="../../resources/graphics/luftraum/TMA_ZRH3.jpg" width="1015"
@@ -141,7 +139,6 @@ $renderedHTML = <<<EOT
 
 			<!-- <div class=rm_h2>Keine Fl&uuml;ge nach Osten wenn Emmen gesperrt!</div> -->
 
-			<hr>
 			<a href="../../resources/graphics/luftraum/TMA_ZRH4.jpg"
 				class="highslide" onclick="return hs.expand(this)"> <img border="0"
 				src="../../resources/graphics/luftraum/TMA_ZRH4.jpg" width="1015"

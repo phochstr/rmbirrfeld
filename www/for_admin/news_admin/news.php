@@ -96,7 +96,6 @@ EOT;
 $newsItems = new NewsItems($datum);
 foreach ($newsItems->list as $newsItem) {
     $renderedHTML .= <<<EOT
-        <hr>
         <table>
             <tr>
 EOT;
@@ -174,7 +173,6 @@ EOT;
 }
 
 $renderedHTML .= <<<EOT
-        <hr>
         <div class=rm_h2>
             {$result}
         </div>

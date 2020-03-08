@@ -61,7 +61,6 @@ $renderedHTML = <<<EOT
 							W&auml;hle ein eigenes Passwort aus. Notiere Dir <b>Login + Passwort</b>. Es wird Dir <b>nicht</b> zugeschickt!<p />
 							
 							Sp&auml;ter kannst Du mit diesem Login/Passwort Deine Angaben jederzeit &auml;ndern.
-							<hr>
 
 EOT;
 if ($nachricht != '') {
@@ -93,7 +92,6 @@ $renderedHTML .= <<<EOT
 									</tr>
 								</table>
 							</form>
-							<hr>
 						</td>
 					</tr>
 				</table>

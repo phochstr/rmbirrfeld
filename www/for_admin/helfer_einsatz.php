@@ -684,8 +684,6 @@ EOT;
 $renderedHTML .= <<<EOT
 			</table>
 
-			<hr>
-
 			<table class="einsatzplan">
 				<colgroup>
 					<col width='09%'>

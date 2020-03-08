@@ -22,7 +22,7 @@ function finishTable()
 {
     return <<<EOT
 			</table>
-			<hr>
+
 EOT;
 }
 
