@@ -88,7 +88,7 @@ $id = getRequestOrInit ( 'id', '' );
 $welcome = getRequestOrInit ( 'welcome', 'Liebe Teilnehmende' );
 $subject = getRequestOrInit ( 'subject', $rm_name_lang );
 $greeting = getRequestOrInit ( 'greeting', 'Liebe Gr&uuml;sse, das RM Birrfeld Team' );
-$renderedHTML = getRequestOrInit ( 'message', '' );
+$messageHTML = getRequestOrInit ( 'message', '' );
 $mode = getRequestOrInit ( 'mode', '' );
 $class = getRequestOrInit ( 'class', '' );
 $participant = getRequestOrInit ( 'participant', 'off' );
@@ -96,7 +96,7 @@ $nonparticipant = getRequestOrInit ( 'nonparticipant', 'off' );
 $ok = getRequestOrInit ( 'ok', 'off' );
 
 $error_message = '';
-$tmp_message = "{$welcome}\n\n{$renderedHTML}\n\n{$greeting}\n";
+$tmp_message = "{$welcome}\n\n{$messageHTML}\n\n{$greeting}\n";
 // $tmp_message = encodeToIso($tmp_message);
 $emails = new emails ();
 
@@ -107,14 +107,14 @@ switch ($action) {
 		break;
 
 	case 'speichern' :
-		$emails->insert ( $subject, $welcome, $renderedHTML, $greeting );
+		$emails->insert ( $subject, $welcome, $messageHTML, $greeting );
 		break;
 
 	case 'kopieren' :
 		$email = $emails->item_by_id ( $id );
 		$subject = $email ['subject'];
 		$welcome = $email ['welcome'];
-		$renderedHTML = $email ['message'];
+		$messageHTML = $email ['message'];
 		$greeting = $email ['greeting'];
 		break;
 
@@ -155,7 +155,7 @@ switch ($action) {
 		}
 
 		// save mail in database.
-		$emails->insert ( $subject, $welcome, $renderedHTML, $greeting );
+		$emails->insert ( $subject, $welcome, $messageHTML, $greeting );
 		break;
 
 	case 'testen' :
@@ -177,7 +177,7 @@ switch ($action) {
 		}
 
 		// save mail in database.
-		$emails->insert ( $subject, $welcome, $renderedHTML, $greeting );
+		$emails->insert ( $subject, $welcome, $messageHTML, $greeting );
 		break;
 }
 
@@ -255,7 +255,7 @@ $renderedHTML = <<<EOT
 			</tr>
 			<tr>
 				<td class=td_1>Text</td>
-				<td><textarea 		name="message" 	cols="80" rows="10">{$renderedHTML}</textarea></td>
+				<td><textarea 		name="message" 	cols="80" rows="10">{$messageHTML}</textarea></td>
 			</tr>
 			<tr>
 				<td class=td_1>Gruss</td>
