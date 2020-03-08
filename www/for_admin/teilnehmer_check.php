@@ -159,11 +159,15 @@ EOT;
 			$betrag_str = strtochf($betrag);
 			$tmp_name = $teilnehmer['name'].' '.$teilnehmer['vorname'];
 
-			if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) 
-				$tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
-			else
-				$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
-			
+			if ($rm_RMSM) {
+			    if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) {
+    				$tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
+			    } else {
+    				$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
+			    }
+			} else{
+			    $tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
+			}
             $commontext = "&login={$teilnehmer['login']}\" onclick=\"return confirm('Hat {$teilnehmer['vorname']} {$teilnehmer['name']} wirklich ";
             $renderedHTML .= <<<EOT
 
