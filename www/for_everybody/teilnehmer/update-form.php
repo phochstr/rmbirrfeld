@@ -363,7 +363,7 @@ EOT;
     $form->closeFieldset();
     
     $form->addButton("Zur&uuml;ck", "button", array("onclick" => "self.location.href='anmeld-start.php'"));
-    $form->addButton("Teilnehmerliste", "button", array("onclick" => "self.location.href='teilnehmerlist.php'"));
+//    $form->addButton("Teilnehmerliste", "button", array("onclick" => "self.location.href='teilnehmerlist.php'"));
     $form->addButton("Speichern", "submit");
     
     // this binds the subform Team into the form.
