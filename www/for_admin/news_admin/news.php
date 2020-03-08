@@ -140,7 +140,7 @@ EOT;
     } else {
         $renderedHTML .= <<<EOT
                 <td class=td_1>
-                    <a href=news.php?action=copy_item&id={$newsItem['id']}&datum={$newsDate['datum']}>{$newsDate['datum']}</a>
+                    <a href=news.php?action=copy_item&id={$newsItems['id']}&datum={$newsDate['datum']}>{$newsDate['datum']}</a>
                 </td>
 EOT;
     }
@@ -156,7 +156,7 @@ foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] == $datum) {
         $renderedHTML .= <<<EOT
                 <td class=td_1>
-                    <a href=news.php?action=duplicate_item&id={$newsItem['id']}&zeit={$zeit}>{$newsItem['datum']}</a>
+                    <a href=news.php?action=duplicate_item&id={$newsItems['id']}&zeit={$zeit}>{$newsItems['datum']}</a>
                 </td>
 EOT;
     } else {
