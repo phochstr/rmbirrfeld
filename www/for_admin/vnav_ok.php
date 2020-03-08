@@ -54,7 +54,7 @@ $renderedHTML = <<<EOT
 
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=news_admin/news_admin_hnav.php&page=news_admin/{$newspage}">News</a></div>
-	<div class="sidebarlink"><a href="/teilnehmer_email.php">Mail --&gt; Piloten</a></div>
+	<div class="sidebarlink"><a href="teilnehmer_email.php">Mail --&gt; Piloten</a></div>
 	
 	<div class="sidebar">Social Media</div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp beitreten</a></div>
