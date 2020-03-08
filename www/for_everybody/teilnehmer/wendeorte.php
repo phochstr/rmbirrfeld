@@ -1,13 +1,13 @@
 <?php
 require_once ('inc.php');
 $renderedHTML = <<<EOT
-		<div class=rm_h1>Wendepunktkatalog (Version 2016V1)</div>
+		<div class=rm_h1>Wendepunktkatalog</div>
 		<div class=big_col_block>
-			<div class=rm_text>Neu enth&auml;lt das ZIP auch das Format Excel</div>
+			<div class=rm_text>Wir legen die Wendepunkte auf Soaringspot ab.</div>
 			<div class=rm_text>
 				<table width=250>
 					<tr>
-						<td class=sidebarlink><a href='../../resources/downloads/LSZF2016V1.zip'>ZIP / Alle Formate</a></td>
+						<td class=sidebarlink><a href="{$rm_soaringspot_url}/downloads">Soaringspot Downloads {$rm_name_kurz}</a></td>
 					</tr>
 				</table>
 			</div>
