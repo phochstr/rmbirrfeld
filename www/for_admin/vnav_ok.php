@@ -63,12 +63,12 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a	href="frame_ok.php?hnav=foto_upload/foto_upload_hnav.php&page=foto_upload/picture_list.php">Foto Upload</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_pdf.php" target=_blank>Teilnehmer-PDF</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_csv.php" target=_blank>Teilnehmer-CSV</a></div>
-	<div class="sidebarlink"><a href="teilnehmer_check.php">Doku-Kontrolle</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=../for_everybody/empty_hnav.php&page=teilnehmer_check.php">Admin-Check</a></div>
 	<div class="sidebarlink"><a href="nichtteilnehmerdaten.php">Ehemalige</a></div>
 
 	<div class="sidebar">Auswertung</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page={$evalpage}">IGC Download</a></div>
-	<div class="sidebarlink"><a href="../for_auswertung/teilnehmerdaten.php">Teilnehmerdaten</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=../for_everybody/empty_hnav.php&page=../for_auswertung/teilnehmerdaten.php">Daten-Check</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
 	<div class="sidebarlink"><a href="../for_auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
