@@ -59,6 +59,11 @@ $renderedHTML = <<<EOT
 				den Luftraum mit der der Situation entsprechenden Priorit&auml;t zu &uuml;berwachen.
 			</div>
 
+			<div class=rm_h2>OGN Anmeldung ist erw&uuml;nscht</div>
+			<div class=rm_text>
+				F&uuml;r die Suche und Rettung bei Problemen bitten wir Euch, Euch im <a href="https://glidernet.org" target="_blank">Open Glider Network</a> anzumelden.
+			</div>
+
 			<div class=rm_h2>Verantwortung f&uuml;r die sichere Durchf&uuml;hrung der Fl&uuml;ge</div>
 			<div class=rm_text>
 				Die Teilnehmenden tragen die Verantwortung f&uuml;r die sichere Durchf&uuml;hrung der Fl&uuml;ge. 
