@@ -420,17 +420,20 @@ $monate = array (
 		"Dezember"
 );
 
+$rm_msg = '';
+
 /**
  * allow for autoload of classes so we can reduce the number of require_once statements in the source files.
  */
 spl_autoload_register(function ($class_name) {
+    global $rm_msg;
     switch ($class_name) {
         case 'upload':
-            $class_name = 'class.' . $class_name;
+            $classname = 'class.' . $class_name;
             break;
         case 'form':
         case 'pfbc':
-            $class_name = 'class.form';
+            $classname = 'class.form';
             break;
         case 'emails':
         case 'Helfer':
@@ -439,13 +442,16 @@ spl_autoload_register(function ($class_name) {
         case 'NewsItems':
         case 'rm':
         case 'Teilnehmer':
-            $class_name = 'classes';
+            $classname = 'classes';
             break;
             
         default:
+            $classname = $class_name;
             break;
     }
-    require_once $class_name . '.php';
+    
+    $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_name}.php";
+    require_once ($classname . '.php');
 });
     
 // ------------------------------------------------------------------------------------------------
@@ -550,6 +556,7 @@ EOT;
     }
     
     $renderedHTML .= <<<EOT
+    <div>{$rm_msg}</div>
 	</div>    	
 </body>
 </html>
