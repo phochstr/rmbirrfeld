@@ -6,6 +6,8 @@ require_once ('inc.php');
 require_once ('helfer_inc.php');
 require_once ('dblib.inc.php');
 require_once ('functions.php');
+require_once ('classes.php');
+require_once ('rm.class.datetime.php');
 
 // --------------------------------------------------------------------------------
 // main code
