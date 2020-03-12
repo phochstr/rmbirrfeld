@@ -25,6 +25,7 @@
 
 
 <!--
+	<td class="td_1_c_e"><a class="non" href="http://shop.vtec.ch/webshop/Products.aspx" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/VTEC.png" height="60" title="Vtec Electronics">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
 	<td class="td_1_c_e"><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau"></a></td>
 	<td class="td_1_c_e"><a class="non" href="https://hans-meyer-ag.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/HansMeyer.jpg" height="70" border="0" title="Hans Meyer AG&#10;Alte Lenzburgerstr.&#10;6;5242 Birr"></a></td>
 	<td class="td_1_c_e"><a class="non" href="https://www.camo-nt.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/CAMO NT Logo neu.jpg" height="40" border="0" title="CAMO NT GMBH&#10;Schmerlatstrasse 12&#10;8213 Neunkirch"></a></td>
