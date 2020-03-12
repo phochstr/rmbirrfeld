@@ -154,14 +154,7 @@ switch ($rm_ausrichter) {
 		// AFG - Mailers
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list = 'peter.hochstrasser@gmx.net, ziraphae@gmail.com,';
-		
-		// recipients of participant CSV files for tracking
-		$mailto_list_tracking = array(
-				'0' => 'peter.hochstrasser@gmx.net'
-				,'1' => 'ziraphae@gmail.com'
-		        ,'2' => 'michael.geisshuesler@gmail.com'
-		);
-		
+				
 		// members of organisation comittee.
 		$mailto_list_ok =         'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
 		$mailto_list_ok .= ', ' . 'pascal.schneider@hotmail.com'; // Pascal Schneider
@@ -170,9 +163,10 @@ switch ($rm_ausrichter) {
 		$mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
 		$mailto_list_ok .= ', ' . 'christian.dornes@gmail.com'; // Christian Dornes
 		$mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
-		$mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Alex Zwahlen
+		$mailto_list_ok .= ', ' . 'alexander.zwahlen@hotmail.com'; // Alex Zwahlen
+		$mailto_list_ok .= ', ' . 'rtfm89@gmail.com'; //
 		//$mailto_list_ok .= ', ' . ''; //
-		//$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
+		//2$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
 		//$mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
 		//$mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
 		//$mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
@@ -193,13 +187,6 @@ switch ($rm_ausrichter) {
 	case "SFB" :
 		// SFB - Mailers
 		$mailto_list = '';
-		
-		// recipients of participant CSV files for tracking
-		$mailto_list_tracking = array(
-				'0' => 'peter.hochstrasser@gmx.net'
-				,'1' => 'peter@hochstrasser.net'
-				,'2' => 'marcelsigner@hotmail.com'
-		);
 		
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list_ok  = 'marcelsigner@hotmail.com';
@@ -227,12 +214,6 @@ switch ($rm_ausrichter) {
 		// SGL - Mailers
 		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
 		$mailto_list = 'rihaechler@bluewin.ch';
-
-		// recipients of participant CSV files for tracking
-		$mailto_list_tracking = array( 
-				'0' => 'peter.hochstrasser@gmx.net'
-				,'1' => 'peter@hochstrasser.net'
-		);
 		
 		$mailto_list_ok = ' thomas.schiesser@toschi-academy.ch';
 		$mailto_list_ok .= ',rihaechler@bluewin.ch';

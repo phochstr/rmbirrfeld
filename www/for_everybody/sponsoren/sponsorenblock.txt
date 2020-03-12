@@ -4,6 +4,7 @@
 			<td class="td_1_c_e"><a class="non" href="http://www.birrfeld.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/logo_red.png" height="60" title="Aero Club Sektion Aargau">&nbsp;</a></td>
 			<td class="td_1_c_e"><a class="non" href="http://www.segelfliegen.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/sfvs.gif" height="50" title="Segelflug Verband Schweiz">&nbsp;</a></td>
 			<td class="td_1_c_e"><a class="non" href="http://www.avionitec.ch" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/Avionitec.jpg" height="60" title="Avionitec">&nbsp;</a></td>
+			<td class="td_1_c_e"><a class="non" href="http://igcrankings.fai.org/" target="_blank"><img src="../../resources/graphics/sponsoren/FAI_Gliding145.png" height="60" border="0" title="Pilot World Ranking"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 		</tr>
 		<tr>
 			<td class="td_1_c_e"><a class="non" href="http://shop.vtec.ch/webshop/Products.aspx" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/VTEC.png" height="60" title="Vtec Electronics">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
@@ -24,12 +25,12 @@
 
 
 <!--
+	<td class="td_1_c_e"><a class="non" href="http://shop.vtec.ch/webshop/Products.aspx" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/VTEC.png" height="60" title="Vtec Electronics">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
 	<td class="td_1_c_e"><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank">&nbsp;<img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau"></a></td>
 	<td class="td_1_c_e"><a class="non" href="https://hans-meyer-ag.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/HansMeyer.jpg" height="70" border="0" title="Hans Meyer AG&#10;Alte Lenzburgerstr.&#10;6;5242 Birr"></a></td>
 	<td class="td_1_c_e"><a class="non" href="https://www.camo-nt.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/CAMO NT Logo neu.jpg" height="40" border="0" title="CAMO NT GMBH&#10;Schmerlatstrasse 12&#10;8213 Neunkirch"></a></td>
 	<td class="td_1_c_e"><a class="non" href="https://www.ltb-peterneukom.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/LTB Schriftzug neu.jpg" height="40" border="0" title="LTB Peter Neukom GmbH&#10;Schmerlatstrasse 12&#10;8213 Neunkirch"></a></td>
 	<td class="td_1_c_e"><a class="non" href="https://www.schempp-hirth.com/" target="_blank"><img src="../../resources/graphics/sponsoren/schempp-hirth_logo.png" height="40" border="0" title="Schempp-Hirth"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
-	<td class="td_1_c_e"><a class="non" href="http://igcrankings.fai.org/" target="_blank"><img src="../../resources/graphics/sponsoren/FAI_Gliding145.png" height="60" border="0" title="Pilot World Ranking"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 	<td class="td_1_c_e"><a class="non" href="http://www.cellere.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Cellere.jpg" height="65" border="0" title="Cellere Bau AG&#10;Herzogstrasse 41&#10;5001 Aarau"></a></td>
 	<td class="td_1_c_e"><a class="non" href="https://wernli-fensterbau.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Theo-Wernli.jpg" height="60" border="0" title="Theo Wernli AG | Ihr Spezialist f�r Fenster &amp; Schreinerei"></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
 	<td class="td_1_c_e"><a class="non" href="http://www.suedbahngarage.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Wuest_Logo_klein.png" height="70" border="0" title="S&uuml;dbahngarage W&uuml;st AG - Windisch">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a></td>
