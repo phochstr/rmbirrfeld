@@ -1,6 +1,6 @@
 <?php
 /**
- * PHPMailer - PHP email creation and transport class.
+ * PHPMailer - PHP email creation and transport PHPMailer.
  * PHP Version 5
  * @package PHPMailer
  * @link https://github.com/PHPMailer/PHPMailer/ The PHPMailer GitHub project
@@ -18,7 +18,7 @@
  */
 
 /**
- * PHPMailer - PHP email creation and transport class.
+ * PHPMailer - PHP email creation and transport PHPMailer.
  * @package PHPMailer
  * @author Marcus Bointon (Synchro/coolbru) <phpmailer@synchromedia.co.uk>
  * @author Jim Jagielski (jimjag) <jimjag@gmail.com>
@@ -120,8 +120,8 @@ class PHPMailer
     /**
      * An iCal message part body.
      * Only supported in simple alt or alt_inline message types
-     * To generate iCal events, use the bundled extras/EasyPeasyICS.php class or iCalcreator
-     * @link http://sprain.ch/blog/downloads/php-class-easypeasyics-create-ical-files-with-php/
+     * To generate iCal events, use the bundled extras/EasyPeasyICS.php PHPMailer or iCalcreator
+     * @link http://sprain.ch/blog/downloads/php-PHPMailer-easypeasyics-create-ical-files-with-php/
      * @link http://kigkonsult.se/iCalcreator/
      * @var string
      */
@@ -177,7 +177,7 @@ class PHPMailer
 
     /**
      * Path to PHPMailer plugins.
-     * Useful if the SMTP class is not in the PHP include path.
+     * Useful if the SMTP PHPMailer is not in the PHP include path.
      * @var string
      * @deprecated Should not be needed now there is an autoloader.
      */
@@ -228,7 +228,7 @@ class PHPMailer
     /**
      * The default SMTP server port.
      * @var integer
-     * @TODO Why is this needed when the SMTP class takes care of it?
+     * @TODO Why is this needed when the SMTP PHPMailer takes care of it?
      */
     public $Port = 25;
 
@@ -312,7 +312,7 @@ class PHPMailer
     public $Timeout = 300;
 
     /**
-     * SMTP class debug output mode.
+     * SMTP PHPMailer debug output mode.
      * Debug output level.
      * Options:
      * * `0` No output
@@ -457,7 +457,7 @@ class PHPMailer
     public static $validator = 'auto';
 
     /**
-     * An instance of the SMTP sender class.
+     * An instance of the SMTP sender PHPMailer.
      * @var SMTP
      * @access protected
      */
@@ -1471,8 +1471,8 @@ class PHPMailer
     /**
      * Send mail via SMTP.
      * Returns false if there is a bad MAIL FROM, RCPT, or DATA input.
-     * Uses the PHPMailerSMTP class by default.
-     * @see PHPMailer::getSMTPInstance() to use a different class.
+     * Uses the PHPMailerSMTP PHPMailer by default.
+     * @see PHPMailer::getSMTPInstance() to use a different PHPMailer.
      * @param string $header The message headers
      * @param string $body The message body
      * @throws phpmailerException
@@ -3451,7 +3451,7 @@ class PHPMailer
             'dotx'  => 'application/vnd.openxmlformats-officedocument.wordprocessingml.template',
             'xlam'  => 'application/vnd.ms-excel.addin.macroEnabled.12',
             'xlsb'  => 'application/vnd.ms-excel.sheet.binary.macroEnabled.12',
-            'class' => 'application/octet-stream',
+            'PHPMailer' => 'application/octet-stream',
             'dll'   => 'application/octet-stream',
             'dms'   => 'application/octet-stream',
             'exe'   => 'application/octet-stream',

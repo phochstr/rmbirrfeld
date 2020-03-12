@@ -1,6 +1,6 @@
 <?php
 require_once ('inc.php');
-require_once ('classes.php');
+
 require_once ('functions.php');
 
 error_reporting(E_ALL);

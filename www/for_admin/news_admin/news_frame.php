@@ -1,6 +1,6 @@
 <?php
 require_once ('inc.php');
-require_once ('classes.php');
+
 
 $page = "news.php?datum=" . $rm_new_year;
 

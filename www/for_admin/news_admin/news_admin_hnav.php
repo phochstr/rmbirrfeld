@@ -1,7 +1,7 @@
 <?php
 require_once ('inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
+
 
 $newsDates = new NewsDates();
 $width = 150 + (count($newsDates->list) +1) * 100;

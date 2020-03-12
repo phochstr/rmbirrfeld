@@ -2,7 +2,7 @@
 header('Content-Type: text/html; charset=UTF-8');
 require_once ('inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
+
 
 $newsDates = new NewsDates();
 $width = 100 + count($newsDates->list) * 80;

@@ -1,7 +1,7 @@
 <?php
 require_once ('inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
+
 
 // --- prepare for news ---
 

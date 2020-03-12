@@ -1,6 +1,6 @@
 <?php
 // TODO: Tracking Task Dateien erstellen
-require_once ('classes.php');
+
 require_once ('functions.php');
 
 error_reporting(E_ALL);

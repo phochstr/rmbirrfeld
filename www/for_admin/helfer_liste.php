@@ -2,7 +2,7 @@
 require_once ('inc.php');
 require_once ('helfer_inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
+
 
 // get date and class selected by the user
 $action = getRequestOrInit('action', '');

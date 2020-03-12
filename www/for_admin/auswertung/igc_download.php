@@ -1,7 +1,7 @@
 <?php
 require_once ('inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
+
 
 error_reporting(E_ALL);
 
