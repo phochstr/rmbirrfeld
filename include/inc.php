@@ -439,6 +439,13 @@ $monate = array (
 		"Dezember"
 );
 
+/**
+ * allow for autoload of classes so we can reduce the number of require_once statements in the source files.
+ */
+spl_autoload_register(function ($class_name) {
+    require_once $class_name . '.php';
+});
+    
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
