@@ -1,6 +1,8 @@
 <?php
 require_once ('inc.php');
 require_once ('functions.php');
+require_once ('classes.php');
+require_once ('class.phpmailer.php');
 
 /**
  * create list of mail recipients as "F.
