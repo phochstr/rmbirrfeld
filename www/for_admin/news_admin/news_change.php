@@ -1,7 +1,6 @@
 <?php
 require_once ('inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
 
 $id = getRequestOrInit('id', '');
 $datum = getRequestOrInit('datum', '');
