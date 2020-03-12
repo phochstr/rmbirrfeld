@@ -2,7 +2,6 @@
 error_reporting(E_ALL);
 require_once ('inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
 
 $id =     getRequestOrInit('id', '');
 $datum =  getRequestOrInit('datum', "{$rm_new_year}"); // Init als Vorbereitungsnews

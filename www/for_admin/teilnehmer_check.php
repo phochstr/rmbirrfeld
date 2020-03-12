@@ -2,7 +2,6 @@
 
 // TODO - Querchecken mit anderen Berechnungen (Barzahlungs-Zuschlag)
 require_once ('inc.php');
-require_once ('classes.php');
 
 $action = getRequestOrInit('action');
 $login = getRequestOrInit('login');

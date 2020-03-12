@@ -1,8 +1,6 @@
 <?php
 require_once ('inc.php');
 require_once ('functions.php');
-require_once ('classes.php');
-require_once ('rm.class.upload.php');
 
 $folder = getRequestOrInit('folder', $rm_root . "/resources/photos/teilnehmer");
 $deletefile = getRequestOrInit('deletefile', '');
