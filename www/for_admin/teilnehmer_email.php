@@ -2,8 +2,6 @@
 require_once ('inc.php');
 require_once ('functions.php');
 
-require_once ('class.phpmailer.php');
-
 /**
  * create list of mail recipients as "F.
  * name, " entries, i.e. first char of first name and last name followed by comma space.
