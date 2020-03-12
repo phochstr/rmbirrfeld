@@ -443,13 +443,13 @@ $monate = array (
  * allow for autoload of classes so we can reduce the number of require_once statements in the source files.
  */
 spl_autoload_register(function ($class_name) {
-    switch ($classname) {
+    switch ($class_name) {
         case 'upload':
-            $classname = 'class.' . $classname;
+            $class_name = 'class.' . $class_name;
             break;
         case 'form':
         case 'pfbc':
-            $classname = 'class.form';
+            $class_name = 'class.form';
             break;
         case 'emails':
         case 'Helfer':
@@ -458,7 +458,7 @@ spl_autoload_register(function ($class_name) {
         case 'NewsItems':
         case 'rm':
         case 'Teilnehmer':
-            $classname = 'classes';
+            $class_name = 'classes';
             break;
             
         default:
