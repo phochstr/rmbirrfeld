@@ -17,7 +17,7 @@ $renderedHTML = <<<EOT
 				Das Briefing, an dem die Tagesaufgabe bekannt gegeben wird, findet jeweils um 10:00 statt. 
 				Anschliessend an das Briefing wird der Schleppbetrieb gestartet. Je nach Wetter und Aufgabe k&ouml;nnen die Abfl&uuml;ge der Piloten beobachtet werden.
 				Ziel&uuml;berfl&uuml;ge &uuml;ber dem Flugplatz sind jeweils ab 16:00 zu erwarten.
-                Zudem sind die Positionen der Teilnehmenden im <a href="../frame.php?hnav=tracking/tracking_hnav.php&page=sponsoren/sponsoren.php" target="_blank">Live Tracking</a> jederzeit sichtbar.<br />
+                Zudem sind die Positionen der Teilnehmenden im <a href="../frame.php?vnav=hnav=tracking/tracking_hnav.php&page=sponsoren/sponsoren.php" target="frameset">Live Tracking</a> jederzeit sichtbar.<br />
 				Das Live Tracking ist im Briefingraum aufgeschaltet.</div>
 
 			<div class=rm_h2>Festwirtschaft</div>
