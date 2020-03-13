@@ -6,7 +6,7 @@ $renderedHTML = <<<EOT
 		<tr>
 			<td class="nav" width="175">Infos f&uuml;r Teilnehmer</td>
 			<td class="navlink"><a href="einleitung.php">Willkommen</a></td>
-			<td class="navlink"><a href="einleitung.php">Was ist Wo?</a></td>
+			<td class="navlink"><a href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></td>
 			<td class="navlink"><a href="administration.php">Admin.</a></td>
 			<td class="navlink"><a href="sicherheit.php">Sicherheit</a></td>
 			<td class="navlink"><a href="aufbau.php">Aufbau</a></td>
