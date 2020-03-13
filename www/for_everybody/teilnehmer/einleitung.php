@@ -7,8 +7,8 @@ $renderedHTML = <<<EOT
     	<div class=big_col_block>
     		<div class=rm_h2>Willkommen auf dem Birrfeld</div>
     		<div class=rm_text>
-    			Die Segelfluggruppe Birrfeld heisst die Piloten und ihre Helfer herzlich willkommen. 
-    			Wir w&uuml;nschen uns einen spannenden Wettbewerb auf hohem sportlichen Niveau mit interessanten und lehrreichen Fl&uuml;gen.</br> 
+    			Die Segelfluggruppe Birrfeld heisst die Piloten und ihre Helfer herzlich willkommen.
+    			Wir w&uuml;nschen uns einen spannenden Wettbewerb auf hohem sportlichen Niveau mit interessanten und lehrreichen Fl&uuml;gen.</br>
     			Sicherheit ist unser h&ouml;chstes Gebot.</br>
             	Alle Beteiligten sind aufgerufen, uns in diesem Bestreben zu unterst&uuml;tzen.
     		</div>
@@ -25,18 +25,18 @@ $renderedHTML = <<<EOT
     		</div>
     		<div class=rm_h2>Zufahrt zum Segelflugbereich</div>
     		<div class=rm_text>
-    			Bitte beachten, dass die Zufahrt zum Segelflugbereich nur noch auf der westlichen Seite m&ouml;glich ist. 
-    		</div>		
+    			Bitte beachten, dass die Zufahrt zum Segelflugbereich nur noch auf der westlichen Seite m&ouml;glich ist.
+    		</div>
     		<div class=rm_h2>R&uuml;ckholservice</div>
     		<div class=rm_text>
-    			Wir bieten einen R&uuml;ckholservice an. Autoschl&uuml;ssel beim Infocorner abgeben und bei Bedarf anrufen. 
-    			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus (siehe unten). Es fallen keine weiteren Kosten an. 
+    			Wir bieten einen R&uuml;ckholservice an. Autoschl&uuml;ssel beim Infocorner abgeben und bei Bedarf anrufen.
+    			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus (siehe unten). Es fallen keine weiteren Kosten an.
     			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, werden CHF 100.00 zur&uuml;ckerstattet.
-    			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug ist durch die Teilnehmenden zu stellen und muss in einwandfreiem Zustand sein. 
+    			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug ist durch die Teilnehmenden zu stellen und muss in einwandfreiem Zustand sein.
     			Die Versicherung ist Sache der Teilnehmenden. Der Organisator lehnt jede Haftung f&uuml;r Sch&auml;den im Zusammenhang mit dem Service ab.
-    		</div>	
+    		</div>
     		<div class=rm_h2>Pl&auml;ne und Karten</div>
-    		<div class="sidebarlink"><b><a	href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></b></div>		   
+    		<div class="sidebarlink"><b><a href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></b></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
