@@ -2,7 +2,7 @@
 require_once 'class.upload.php';
 require_once 'inc.php';
 
-class rm_upload extends upload
+class rm_upload extends Verot\Upload\Upload
 {
 
     function resize_image($location, $max_x, $max_y, $filename_add = '', $newname = '')

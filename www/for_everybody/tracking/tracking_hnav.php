@@ -14,9 +14,9 @@ foreach ($class_key as $class) {
         continue;
     }
     $filename = $class_tracking_name[$class];
-    $classname = $class_name[$class];
+    $class_filename = $class_name[$class];
     $renderedHTML .= <<<EOT
-    			<td class=navlink width="100"><a href="http://www.glidertracker.org/#lst={$rm_root_url}/{$filename}.csv&lat=47.5&lon=7.5&z=7&nowelcome&z=9&tsk={$rm_root_url}/{$filename}.tsk" target="_blank">{$classname}</a></td>
+    			<td class=navlink width="100"><a href="http://www.glidertracker.org/#lst={$rm_root_url}/{$filename}.csv&lat=47.5&lon=7.5&z=7&nowelcome&z=9&tsk={$rm_root_url}/{$filename}.tsk" target="_blank">{$class_filename}</a></td>
 EOT;
 }
         

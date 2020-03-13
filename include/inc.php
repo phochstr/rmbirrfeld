@@ -256,6 +256,7 @@ $rm_tbl_ok = 'ok';
 // sender address for mails from rmbirrfeld.ch
 $rm_mail_sender = "noreply@rmbirrfeld.ch";
 
+$debug = false;
 /*
  * Web site structure constants:
  * site structure is:
@@ -426,14 +427,14 @@ $rm_msg = '';
  * allow for autoload of classes so we can reduce the number of require_once statements in the source files.
  */
 spl_autoload_register(function ($class_name) {
-    global $rm_msg;
+    global $debug, $rm_msg;
     switch ($class_name) {
         case 'upload':
-            $classname = 'class.' . $class_name;
+            $class_filename = 'class.' . $class_name;
             break;
         case 'form':
         case 'pfbc':
-            $classname = 'class.form';
+            $class_filename = 'class.form';
             break;
         case 'emails':
         case 'Helfer':
@@ -442,16 +443,17 @@ spl_autoload_register(function ($class_name) {
         case 'NewsItems':
         case 'rm':
         case 'Teilnehmer':
-            $classname = 'classes';
+            $class_filename = 'classes';
             break;
             
         default:
-            $classname = $class_name;
+            $class_filename = $class_name;
             break;
     }
-    
-    $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_name}.php";
-    require_once ($classname . '.php');
+    if ($debug) {
+        $rm_msg = $rm_msg . "<br />autoloading {$class_filename} from {$class_name}.php";
+    }
+    require_once ($class_filename . '.php');
 });
     
 // ------------------------------------------------------------------------------------------------
@@ -470,7 +472,7 @@ spl_autoload_register(function ($class_name) {
  * @param boolean $with_hs
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_msg, $base;
+    global $rm_web_offset, $rm_msg, $debug, $base;
     $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>

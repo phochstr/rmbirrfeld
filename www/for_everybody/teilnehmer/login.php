@@ -2,17 +2,18 @@
 session_start();
 error_reporting(E_ALL);
 // var_dump($_SESSION);
+require_once ('inc.php');
 require_once ('dblib.inc.php');
 
-$nachricht = "";
-$debug = '';
-// $debug .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
-// $debug .= '<br />$_POST = ' . print_r($_POST, TRUE);
+$msgHTML = "";
+
+// $debugmsg .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
+// $debugmsg .= '<br />$_POST = ' . print_r($_POST, TRUE);
 $login = "";
 $passwort = "";
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
-    $nachricht = 'Du bist bereits eingeloggt!';
+    $$msgHTML = 'Du bist bereits eingeloggt!';
 }
 
 if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
@@ -20,30 +21,31 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
     $passwort = trim($_POST['passwort']);
     
     if (empty($login) || empty($passwort)) {
-        $nachricht = 'Du musst alle Felder ausf&uuml;llen.<br />';
+        $$msgHTML = 'Du musst alle Felder ausf&uuml;llen.<br />';
     } else {
         $teilnehmer = ueberpruefePasswort($login, $passwort);
         
         if (! $teilnehmer) {
-            $nachricht = 'Falsches Login/Passwort. Versuche es nochmal!<br />';
+            $$msgHTML = 'Falsches Login/Passwort. Versuche es nochmal!<br />';
         }
         
-        if ($nachricht == "") { // keine Fehler
+        if ($$msgHTML == "") { // keine Fehler
             initSession($teilnehmer['id'], $login, $passwort);
             header("Location: anmeld-start.php");
             exit();
         }
     }
 }
-$msg = "";
-if ($nachricht != "") {
-    $msg = "			<b class=\"nachricht\">$nachricht</b>";
+$msgHTML = "";
+if ($$msgHTML != "") {
+    $msgHTML = "			<b class=\"nachricht\">$$msgHTML</b>";
 }
-if ($debug != "") {
-    if ($nachricht != "") {
-        $msg .= "<br />";
-    }
-    $msg .= "			<b class=\"nachricht\">DEBUG: $debug</b>";
+if ($debug && ($debugmsg != "")) {
+    $msgHTML .= <<<EOT
+            <br />
+			<b class="nachricht">DEBUG: $debugmsg</b>";
+EOT;
+    
 }
 
 // header('Content-Type: text/html; charset=UTF-8');
@@ -51,7 +53,7 @@ if ($debug != "") {
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Login zum Update der Pilotendaten {$rm_name_lang}</div>
 		<div class=big_col_block><br />
-{$msg}
+{$msgHTML}
 			<form method="POST" name="join" action="{$_SERVER ['SCRIPT_NAME']}">
 			
 				<input type="hidden" name="aktion" value="login"> <input type="hidden" name="{session_name()}" value="{session_id()}">
@@ -82,7 +84,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Restaurant - Einleitung', 'page', $renderedHTML);
+rm_displayPageAndSponsors('Anmeldung - Start', 'page', $renderedHTML);
 
 ?>
 

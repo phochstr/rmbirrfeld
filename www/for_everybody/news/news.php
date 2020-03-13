@@ -75,9 +75,9 @@ if ($isVorbereitung)
 	}
 
 
-	if 		($total < 1)	$msg = "Es sind noch keine Teilnehmer angemeldet";
-	elseif	($total < 2)	$msg = "Es ist ein Teilnehmer angemeldet";
-	else					$msg = "Es sind {$total} Teilnehmer angemeldet";
+	if 		($total < 1)	$msgHTML = "Es sind noch keine Teilnehmer angemeldet";
+	elseif	($total < 2)	$msgHTML = "Es ist ein Teilnehmer angemeldet";
+	else					$msgHTML = "Es sind {$total} Teilnehmer angemeldet";
 
 	$errMsg = '';
 	if ($rm_use_helfer) 
@@ -93,7 +93,7 @@ if ($isVorbereitung)
 		$miss = '';
 	}
 	$renderedHTML .= <<<EOT
- 		<div class="rm_h1">Noch $rest Tage | $msg $miss</div>	   		
+ 		<div class="rm_h1">Noch $rest Tage | $msgHTML $miss</div>	   		
 		<div class=big_col_block>
 EOT;
 }

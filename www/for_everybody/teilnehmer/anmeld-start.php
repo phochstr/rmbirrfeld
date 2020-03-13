@@ -355,7 +355,7 @@ EOT;
 
     $folder = $rm_tn_photos;
     $generatedPhotoDivision = generatedPhotoDivision($folder, $userDaten);
-    $debug = (! isset($debug)) ? "" : $debug;
+    $debug = (! isset($debug)) ? false : $debug;
     $errorMsg = (! isset($errorMsg)) ? "" : $errorMsg;
     $errorMsgBlock = ($errorMsg != '') ? encodeToUtf8("<div class=\"td_e\">{$errorMsg}</div>") : ('');
 
