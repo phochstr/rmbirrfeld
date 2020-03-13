@@ -32,6 +32,7 @@ else {
 }
 $evalhnav = 'auswertung/igc_download_hnav.php';
 $evalpage = "auswertung/igc_download.php?date={$competitionDate}";
+$trackinghnav = 'auswertung/tracking_hnav.php';
 
 
 // --- prepare for news ---
@@ -70,8 +71,8 @@ $renderedHTML = <<<EOT
 	<div class="sidebar">Auswertung</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page={$evalpage}">IGC Download</a></div>
 	<div class="sidebarlink"><a href="auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page=auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page=auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav={$trackinghnav}&page=auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav={$trackinghnav}&page=auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
 
 EOT;
 
