@@ -70,8 +70,8 @@ $renderedHTML = <<<EOT
 	<div class="sidebar">Auswertung</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page={$evalpage}">IGC Download</a></div>
 	<div class="sidebarlink"><a href="auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
-	<div class="sidebarlink"><a href="auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
-	<div class="sidebarlink"><a href="auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page=auswertung/tracking_generate_class_lists.php">Tracking: Teilnehmer</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page=auswertung/tracking_generate_tasks.php">Tracking: Aufgaben</a></div>
 
 EOT;
 
