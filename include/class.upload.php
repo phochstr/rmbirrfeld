@@ -179,7 +179,7 @@ class Upload {
      * Number of pixels
      *
      * @access public
-     * @var long
+     * @var int
      */
     var $image_src_pixels;
 
@@ -677,7 +677,7 @@ class Upload {
      * Default value is null
      *
      * @access public
-     * @var long
+     * @var int
      */
     var $image_max_pixels;
 
@@ -719,7 +719,7 @@ class Upload {
      * Default value is null
      *
      * @access public
-     * @var long
+     * @var int
      */
     var $image_min_pixels;
 
@@ -2854,7 +2854,7 @@ class Upload {
      * Decodes offsets
      *
      * @access private
-     * @param  misc    $offsets  Offsets, as an integer, a string or an array
+     // @param  misc    $offsets  Offsets, as an integer, a string or an array
      * @param  integer $x        Reference picture width
      * @param  integer $y        Reference picture height
      * @param  boolean $round    Round offsets before returning them
