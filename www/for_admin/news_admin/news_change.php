@@ -29,7 +29,7 @@ $renderedHTML .= <<<EOT
                 <tr><td>Datum:</td><td><input name="datum" value="{$newsItem['datum']}"></input></td></tr>
                 <tr><td>Zeit:</td><td><input name="zeit" value="{$newsItem['zeit']}"></input></td></tr>
                 <tr><td>Titel:</td><td><input name="titel"	size="100"	value="{$newsItem['titel']}"></input></td></tr>
-                <tr><td valign=top>Text:</td><td><textarea name="text" cols=$cols rows=$rows>"{$newsItem['text']}"</textarea></td></tr>
+                <tr><td valign=top>Text:</td><td><textarea name="text" cols=$cols rows=$rows>{$newsItem['text']}</textarea></td></tr>
             </table>
             <input type="hidden" name="id" value="{$newsItem['id']}"></input>
             <input type="submit" name="action" value=update></input>
