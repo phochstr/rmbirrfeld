@@ -350,7 +350,11 @@ EOT;
             // now that we've done all conversions, remove the uploaded source file.
             $handle->clean();
         } else {
-            $errorMsg .= "<b>Unbekanntes Bildformat!</b><br />Bitte w&auml;hle ein JPEG, GIF oder PNG Bild.</p>";
+            $errorMsg .= <<<EOT
+            <div class="td_e">
+				<b>Unbekanntes Bildformat!</b><br />Bitte w&auml;hle ein JPEG, GIF oder PNG Bild.</p>
+			</div>"
+EOT;
         }
     }
 
