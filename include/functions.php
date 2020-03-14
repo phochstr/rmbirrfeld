@@ -1,17 +1,15 @@
 <?php
+
 // setlocale(LC_CTYPE, 'de_CH.utf8');
-function encodeToUtf8($string)
-{
+function encodeToUtf8($string) {
     return mb_convert_encoding($string, "UTF-8", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 }
 
-function encodeToIso($string)
-{
+function encodeToIso($string) {
     return mb_convert_encoding($string, "ISO-8859-1", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 }
 
-function encodeHTML($myVar)
-{
+function encodeHTML($myVar) {
     // print ("<br />encodeHTML('$myVar') = ");
     if (is_string($myVar)) {
         $myVar = encodeToUtf8(htmlentities($myVar));
@@ -27,11 +25,10 @@ function encodeHTML($myVar)
 /**
  * recursively convert all string values in an array to contain native characters instead of characterset safe HTML entities like &auml;.
  *
- * @param array $myArray            
+ * @param array $myArray
  * @return array
  */
-function decodeHTML($myVar)
-{
+function decodeHTML($myVar) {
     // print ("<br />decodeHTML('$myVar') = ");
     if (is_string($myVar)) {
         $myVar = html_entity_decode($myVar);
@@ -47,24 +44,23 @@ function decodeHTML($myVar)
 /**
  * return specified files in specified directory (just files)
  *
- * @param string $haystack            
- * @param string $needle            
+ * @param string $haystack
+ * @param string $needle
  * @return array
  */
-function filelist($haystack, $needle = '/./')
-{
+function filelist($haystack, $needle = '/./') {
     $files = array();
     try {
         foreach (new DirectoryIterator($haystack) as $file) {
             if ($file->isDir())
                 continue;
-            
+
             if (preg_match($needle, $file->getFilename())) {
                 $files[] = $file->getFilename();
             }
         }
     } catch (UnexpectedValueException $e) {
-        print("Exception " . $e->getCode() . ":" . $e->getMessage() . "\nin " . $e->getFile() . " on line " . $e->getLine());
+        $debug_msg .= "Exception " . $e->getCode() . ":" . $e->getMessage() . "\nin " . $e->getFile() . " on line " . $e->getLine();
     }
     reset($files);
     return $files;
@@ -73,12 +69,11 @@ function filelist($haystack, $needle = '/./')
 /**
  * recursively returns directories containing specified files under start directory
  *
- * @param string $startdir            
- * @param string $lookfor            
+ * @param string $startdir
+ * @param string $lookfor
  * @return array
  */
-function folderlist($startdir, $lookfor = '', $folders = array())
-{
+function folderlist($startdir, $lookfor = '', $folders = array()) {
     // print("<div style=\"background-color:yellow;\">folderlist( startdir = " .$startdir . ", lookfor = {$lookfor});</div>");
     $currentdir = getcwd();
     if ($startdir) {
@@ -88,17 +83,17 @@ function folderlist($startdir, $lookfor = '', $folders = array())
     $hits = 0;
     $file = readdir($d);
     while ($file) {
-        
+
         if (is_dir($file)) {
             if ($file == ".." || $file == ".")
                 continue;
             $folders = folderlist($file, $lookfor, $folders);
         }
         // print("<div style=\"background-color:yellow;\">preg_match( lookfor = {$lookfor}, file = {$file});</div>");
-        
+
         if (preg_match($lookfor, $file))
             $hits ++;
-        
+
         $file = readdir($d);
     }
     if ($hits > 0)
@@ -111,11 +106,10 @@ function folderlist($startdir, $lookfor = '', $folders = array())
 /**
  * return list of directories under start directory
  *
- * @param string $startdir            
+ * @param string $startdir
  * @return array
  */
-function foldersInFolder($startDir)
-{
+function foldersInFolder($startDir) {
     $folders = foldersInFolderContaining($startDir);
     if ($folders) {
         foreach ($folders as $folder) {
@@ -128,16 +122,18 @@ function foldersInFolder($startDir)
 /**
  * return list of directories under start directory containing at least one of the file(s) specified by $needle
  *
- * @param string $startdir            
+ * @param string $startdir
  * @param string $needle
  *            - file(s) required
  * @return array $folders - directories (w/o path)
  */
-function foldersInFolderContaining($haystack, $needle = NULL)
-{
-    print("<div style=\"background-color:yellow;\">foldersInFolderContaining( startdir = {$haystack}, needle = {$needle});</div>");
+function foldersInFolderContaining($haystack, $needle = NULL) {
+    global $debug, $debug_msg;
+    if ($debug) {
+        $debug_msg .= "<br />foldersInFolderContaining(startdir={$haystack}, needle={$needle});";
+    }
     $folders = array();
-    
+
     try {
         foreach (new DirectoryIterator($haystack) as $dirCandidate) {
             if ($dirCandidate->isDot())
@@ -159,20 +155,19 @@ function foldersInFolderContaining($haystack, $needle = NULL)
             }
         }
     } catch (UnexpectedValueException $e) {
-        print("Exception " . $e->getCode() . ":" . $e->getMessage() . "\nin " . $e->getFile() . " on line " . $e->getLine());
+        $debug_msg .= "<br />Exception " . $e->getCode() . ":" . $e->getMessage() . "<br >in " . $e->getFile() . " on line " . $e->getLine();
     }
     return $folders;
 }
 
-function qsort_multiarray($array, $num = 0, $order = "ASC", $left = 0, $right = -1)
-{
+function qsort_multiarray($array, $num = 0, $order = "ASC", $left = 0, $right = - 1) {
     if ($right == - 1) {
         $right = count($array) - 1;
     }
-    
+
     $links = $left;
     $rechts = $right;
-    
+
     $mitte = $array[($left + $right) / 2][$num];
     if ($rechts > $links) {
         do {
@@ -201,8 +196,7 @@ function qsort_multiarray($array, $num = 0, $order = "ASC", $left = 0, $right = 
     return $array;
 }
 
-function auswahlVereine()
-{
+function auswahlVereine() {
     /*
      * return array("Bitte w&auml;hle aus...", "AFG Z&uuml;rich", "CSV Muottas", "FG Chestenberg", "FG Team", "GVV Bex les Martinets", "GVV Courtelary", "GVV Fribourg", "GVV Genevois de Montricher", "GVV Gruyères", "GVV Leventina", "GVV Montagnes Neuchâteloises", "GVV Neuchâtel",
      * "GVV Sud Alpin", "GVV Ticino", "GVV Vaudois de Montricher", "GVV Yverdon", "OCS Schänis", "Oldtimer Segelflug-Vereinigung CH", "SF Birrfeld", "SG Alpin", "SG Bad Ragaz", "SG Basel Fricktal", "SG Bern", "SG Biel", "SG Chestenberg", "SG Cumulus", "SG Dittingen",
@@ -288,8 +282,7 @@ function auswahlVereine()
     );
 }
 
-function ausgabeHelferVereinOptionen($gruppe)
-{
+function ausgabeHelferVereinOptionen($gruppe) {
     $select = "<select name=\"gruppe\" size=\"1\">";
     foreach (auswahlVereine() as $value) {
         $select .= "<option name=\"gruppe\" value=\"$value\"";
@@ -302,8 +295,7 @@ function ausgabeHelferVereinOptionen($gruppe)
     return $select;
 }
 
-function formattedPhone($phone)
-{
+function formattedPhone($phone) {
     $phone = str_replace(" ", "", $phone);
     $phone = str_replace(",", "", $phone);
     $phone = str_replace("/", "", $phone);
@@ -317,13 +309,12 @@ function formattedPhone($phone)
     return $phone;
 }
 
-function formattedDate($dateString)
-{
+function formattedDate($dateString) {
     global $wochentage_long;
-    
+
     $dateobj = new DateTime($dateString);
     $datestr = $wochentage_long[(int) $dateobj->format('w')] . ", " . $dateobj->format('d.m.y');
-    
+
     return $datestr;
 }
 
@@ -337,14 +328,13 @@ function formattedDate($dateString)
  *            int datetime $new_int_date
  * @return string
  */
-function getWeekdayDateString($curDate)
-{
+function getWeekdayDateString($curDate) {
     global $wochentage_long;
-    
+
     $this_year = date("Y", $curDate);
     $this_month = date("n", $curDate);
     $easter_int = easter_date($this_year);
-    
+
     switch (($curDate - $easter_int) / (24 * 3600)) {
         case 50:
             $compDay = 9; // Pfingstmontag
@@ -365,9 +355,9 @@ function getWeekdayDateString($curDate)
     $today = date("j", $curDate) . "." . $this_month . ".";
     return "{$wochentage_long[$compDay]} {$today}";
 }
+
 // holen oder initialisieren einer $_REQUEST Variablen
-function getRequestOrInit($var, $initialValue = '')
-{
+function getRequestOrInit($var, $initialValue = '') {
     if (isset($_REQUEST[$var])) {
         $val = $_REQUEST[$var];
     } else {
@@ -376,8 +366,7 @@ function getRequestOrInit($var, $initialValue = '')
     return encodeToUtf8(html_entity_decode($val));
 }
 
-function getRequestOrInitHTML($var, $initialValue = '')
-{
+function getRequestOrInitHTML($var, $initialValue = '') {
     if (isset($_REQUEST[$var])) {
         $val = $_REQUEST[$var];
     } else {
@@ -386,8 +375,7 @@ function getRequestOrInitHTML($var, $initialValue = '')
     return encodeToUtf8($val);
 }
 
-function isLoggerIdString($loggerIdString)
-{
+function isLoggerIdString($loggerIdString) {
     $loggerIds = explode(',', $loggerIdString);
     foreach ($loggerIds as $loggerId) {
         if (! isLoggerId($loggerId)) {
@@ -397,8 +385,7 @@ function isLoggerIdString($loggerIdString)
     return true;
 }
 
-function isLoggerId($loggerId)
-{
+function isLoggerId($loggerId) {
     global $rm_igc_manufacturerCodes;
     if (strlen($loggerId) == 4)
         return true;
@@ -407,8 +394,7 @@ function isLoggerId($loggerId)
     return (strpos($definedMfgrCodes, $mfgr) != false);
 }
 
-function isFlarmIdString($flarmIdString)
-{
+function isFlarmIdString($flarmIdString) {
     $flarmIds = explode(',', $flarmIdString);
     foreach ($flarmIds as $flarmId) {
         if (! isFlarmId($flarmId)) {
@@ -418,13 +404,24 @@ function isFlarmIdString($flarmIdString)
     return true;
 }
 
-function isFlarmId($loggerId)
-{
+function isFlarmId($loggerId) {
     if (substr_count($loggerId, "?") > 0)
         return false;
     if (strlen($loggerId) != 6)
         return false;
     return true;
+}
+
+function printArray($array) {
+    $trace = debug_backtrace();
+    $vLine = file(__FILE__);
+    $fLine = $vLine[$trace[0]['line'] - 1];
+    $x = '\w+)';
+    $pattern = "/\\$(" . $x . "/";
+    preg_match($pattern, $fLine, $match);
+    $line = $match[1];
+    print "<p />$line: ";
+    print_r($array);
 }
 
 ?>

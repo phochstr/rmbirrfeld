@@ -33,7 +33,7 @@ if (isset($_POST['aktion']) && $_POST['aktion'] == 'join') {
         $nachricht .= "Login <span style=color:red>" . $login . "</span> ist leider schon vergeben. Versuche bitte ein anderes.<br />\n";
     }
     if ($nachricht == "") { // keine Fehler. create user, init session, and go to userdata mask
-        $id = neuerBenutzer($login, $passwort);
+        $id = createParticipant($login, $passwort);
         initSession($id, $login, $passwort);
         header("Location: update-form.php");
         exit();
