@@ -472,7 +472,7 @@ spl_autoload_register(function ($class_name) {
             break;
     }
     if ($debug) {
-        $rm_msg = $rm_msg . "<br />autoloading {$class_filename} from {$class_name}.php";
+        $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_filename}.php";
     }
     require_once ($class_filename . '.php');
 });
