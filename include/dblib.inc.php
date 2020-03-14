@@ -5,7 +5,7 @@ require_once ('functions.php');
 global $db_link;
 
 function initSession($id, $login, $pass) {
-	global $debug;
+	global $debug, $debug_msg;
 	$_SESSION ['id'] = $id;
 	$_SESSION ['login'] = $login;
 	$_SESSION ['passwort'] = $pass;
@@ -16,7 +16,7 @@ function initSession($id, $login, $pass) {
 	}
 }
 function connectToDB() {
-	global $rm_server, $rm_user, $rm_password, $rm_db, $db_link, $debug;
+	global $rm_server, $rm_user, $rm_password, $rm_db, $db_link, $debug, $debug_msg;
 
 	if (! isset ( $db_link )) {
 		$db_link = mysqli_connect ( $rm_server, $rm_user, $rm_password, $rm_db );
@@ -33,7 +33,7 @@ function connectToDB() {
 	return (isset ( $db_link ));
 }
 function DBQuery($query) {
-	global $db_link, $debug;
+	global $db_link, $debug, $debug_msg;
 	connectToDB ();
 	if ($debug) {
 	    $debug_msg .= "<br />DBQuery: Link = " . print_r($db_link, true);
@@ -67,7 +67,7 @@ function DBAffectedRows() {
 	return mysqli_affected_rows ( $db_link );
 }
 function checkPassword($login, $passwort) {
-	global $db_link, $rm_tbl_teilnehmer, $debug;
+	global $db_link, $rm_tbl_teilnehmer, $debug, $debug_msg;
 	if ($debug) {
 		$debug_msg .= "<br /><h3>checkPassword('{$login}', '{$passwort}')</h3>" ;
 	}

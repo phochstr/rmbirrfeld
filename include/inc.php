@@ -488,7 +488,7 @@ spl_autoload_register(function ($class_name) {
  * @param boolean $with_hs
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_msg, $base;
+    global $rm_web_offset, $rm_msg, $base, $debug, $debug_msg;
     $pageStart = <<<EOT
     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
     <html>
@@ -577,6 +577,13 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 
     $renderedHTML .= <<<EOT
         <div>{$rm_msg}</div>
+EOT;  
+    if ($debug && ($debug_msg != '')) {
+	    $renderedHTML .= <<<EOT
+		<div>{$debug_msg}</div>
+EOT;  
+    }
+    $renderedHTML .= <<<EOT
     	</div>    	
     </body>
     </html>
@@ -591,8 +598,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 }
 
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset;
-    global $rm_root;
+    global $rm_web_offset, $rm_root;
     $renderedHTML .= <<<EOT
         <div class=rm_end>
     EOT;
