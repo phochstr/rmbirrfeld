@@ -5,15 +5,7 @@ error_reporting(E_ALL);
 require_once ('inc.php');
 require_once ('dblib.inc.php');
 
-<<<<<<< HEAD
 $msgHTML = "";
-
-// $debugmsg .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
-// $debugmsg .= '<br />$_POST = ' . print_r($_POST, TRUE);
-$login = "";
-$passwort = "";
-=======
-$nachricht = '';
 $login = '';
 $passwort = '';
 
@@ -22,7 +14,6 @@ if ($debug) {
 // $debug_output .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
 // $debug_output .= '<br />$_POST = ' . print_r($_POST, TRUE);
 }
->>>>>>> refs/heads/master
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
     $$msgHTML = 'Du bist bereits eingeloggt!';
@@ -52,20 +43,12 @@ $msgHTML = "";
 if ($$msgHTML != "") {
     $msgHTML = "			<b class=\"nachricht\">$$msgHTML</b>";
 }
-<<<<<<< HEAD
 if ($debug && ($debugmsg != "")) {
     $msgHTML .= <<<EOT
             <br />
 			<b class="nachricht">DEBUG: $debugmsg</b>";
 EOT;
     
-=======
-if ($debug) {
-    if ($nachricht != "") {
-        $msg .= "<br />";
-    }
-    $msg .= "			<b class=\"nachricht\">DEBUG: $debug_output</b>";
->>>>>>> refs/heads/master
 }
 
 // header('Content-Type: text/html; charset=UTF-8');
