@@ -2091,7 +2091,7 @@ class Upload {
      *    or   string $file Local filename
      * @param  string $lang Optional language code
      */
-/*    function upload($file, $lang = 'en_GB') {
+    function upload($file, $lang = 'en_GB') {
 
         $this->version            = '03/08/2019';
 
@@ -2649,7 +2649,7 @@ class Upload {
         }
 
     }
-*/
+
     
     
     /**
