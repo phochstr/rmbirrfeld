@@ -443,6 +443,10 @@ $rm_msg = '';
 spl_autoload_register(function ($class_name) {
     global $debug, $rm_msg;
     switch ($class_name) {
+        case 'rm_upload':
+        	require_once('class.upload.php');
+        	$classname = $class_name;
+        	break;
         case 'upload':
             $classname = 'class.' . $class_name;
             break;
@@ -468,6 +472,7 @@ spl_autoload_register(function ($class_name) {
         $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_name}.php";
     }
     require_once ($classname . '.php');
+    
 });
 
 // ------------------------------------------------------------------------------------------------
