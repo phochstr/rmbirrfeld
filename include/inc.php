@@ -254,8 +254,6 @@ $rm_tbl_ok = 'ok';
 // sender address for mails from rmbirrfeld.ch
 $rm_mail_sender = "noreply@rmbirrfeld.ch";
 
-$debug = false;
-=======
 // -----------------------
 // DO NOT CHANGE -- debug standard value
 // add a $debug = true; to declaration of the server below where you want debug to be active.
@@ -474,17 +472,9 @@ spl_autoload_register(function ($class_name) {
             break;
     }
     if ($debug) {
-<<<<<<< HEAD
         $rm_msg = $rm_msg . "<br />autoloading {$class_filename} from {$class_name}.php";
     }
     require_once ($class_filename . '.php');
-});
-=======
-        $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_name}.php";
-    }
-    require_once ($classname . '.php');
->>>>>>> refs/heads/master
-    
 });
 
 // ------------------------------------------------------------------------------------------------
@@ -505,11 +495,7 @@ spl_autoload_register(function ($class_name) {
  * @param boolean $with_hs
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-<<<<<<< HEAD
-    global $rm_web_offset, $rm_msg, $debug, $base;
-=======
     global $rm_web_offset, $rm_msg, $base, $debug, $debug_msg;
->>>>>>> refs/heads/master
     $pageStart = <<<EOT
     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
     <html>
