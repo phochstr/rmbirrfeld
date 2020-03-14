@@ -94,8 +94,8 @@ $nonparticipant = getRequestOrInit ( 'nonparticipant', 'off' );
 $ok = getRequestOrInit ( 'ok', 'off' );
 
 $error_message = '';
-$tmp_message = "{$welcome}\n\n{$messageHTML}\n\n{$greeting}\n";
-// $tmp_message = encodeToIso($tmp_message);
+$tmp_message = "{$welcome}\n\n{$messageHTML}\n";
+
 $emails = new emails ();
 
 switch ($action) {
