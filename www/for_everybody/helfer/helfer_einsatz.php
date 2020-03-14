@@ -7,18 +7,6 @@ require_once ('functions.php');
 
 
 
-function printArray($array)
-{
-    $trace = debug_backtrace();
-    $vLine = file(__FILE__);
-    $fLine = $vLine[$trace[0]['line'] - 1];
-    $x = '\w+)';
-    $pattern = "/\\$(" . $x . "/";
-    preg_match($pattern, $fLine, $match);
-    $line = $match[1];
-    print "<p />$line: ";
-    print_r($array);
-}
 
 function personAttributesToString()
 {

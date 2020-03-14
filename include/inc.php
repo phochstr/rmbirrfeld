@@ -16,11 +16,11 @@ $rm_new_year = $rm_year . '-01-01';
 $rm_datum = '29.Mai - 1. Juni ' . $rm_year;
 
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
-$rm_dates = array (
-		$rm_year . '-05-29',
-		$rm_year . '-05-30',
-		$rm_year . '-05-31',
-		$rm_year . '-06-01'
+$rm_dates = array(
+    $rm_year . '-05-29',
+    $rm_year . '-05-30',
+    $rm_year . '-05-31',
+    $rm_year . '-06-01'
 );
 
 // wird der Rückholservice angeboten?
@@ -74,19 +74,19 @@ $rm_ausrichter = "AFG";
 $msgSelect = "Bitte w&auml;hle aus...";
 // Klassen name und keys -- Hier bestimmst Du die Klassennamen, und nirgends sonst -- in der DB wird nur eine Zahl abgelegt.
 // Achtung: Alle Klassen aus $class_name, die mit Index gewertet werden, müssen in $class_indexed eine 1 gesetzt haben!
-// nicht verwendete Klassen bitte nur auskommentieren! 
-$class_name = array (
-	  "0" => $msgSelect
-//	, "1" => "Offene"
-	, "2" => "mixed Offene"
-//	, "3" => "20m 2-Sitzer"
-//	, "4" => "18m"
-//	, "5" => "15m"
-	, "6" => "mixed 15m"
-//	, "7" => "Standard"
-//	, "8" => "Team"
-//	, "9" => "Club"
-//	,"10" => "JSM"
+// nicht verwendete Klassen bitte nur auskommentieren!
+$class_name = array(
+    "0" => $msgSelect,
+    // , "1" => "Offene"
+    "2" => "mixed Offene",
+    // , "3" => "20m 2-Sitzer"
+    // , "4" => "18m"
+    // , "5" => "15m"
+    "6" => "mixed 15m"
+    // , "7" => "Standard"
+    // , "8" => "Team"
+    // , "9" => "Club"
+    // ,"10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
 $rm_TeamClass = FALSE;
@@ -96,165 +96,171 @@ $rm_TeamClassIndex = 8;
 $rm_RMSM = FALSE;
 
 // ist eine Klasse indiziert oder nicht?
-$class_indexed = array (
-	"0" => "0"
-	,"1" => "1"
-	,"2" => "1"
-	,"3" => "0"
-	,"4" => "0"
-	,"5" => "0"
-	,"6" => "1"
-	,"7" => "0"
-	,"8" => "0"
-	,"9" => "0"
-	,"10" => "0"
+$class_indexed = array(
+    "0" => "0",
+    "1" => "1",
+    "2" => "1",
+    "3" => "0",
+    "4" => "0",
+    "5" => "0",
+    "6" => "1",
+    "7" => "0",
+    "8" => "0",
+    "9" => "0",
+    "10" => "0"
 );
 
-$class_bgcolor = array (
-	"0" => "0"
-	,"1" => "LightSalmon"
-	,"2" => "LightSalmon"
-	,"3" => "Plum"
-	,"4" => "PaleTurquoise"
-	,"5" => "lightblue"
-	,"6" => "lightblue"
-	,"7" => "PaleGreen"
-	,"8" => "blue"
-	,"9" => "red"
-	,"10" => "yellow"
+$class_bgcolor = array(
+    "0" => "0",
+    "1" => "LightSalmon",
+    "2" => "LightSalmon",
+    "3" => "Plum",
+    "4" => "PaleTurquoise",
+    "5" => "lightblue",
+    "6" => "lightblue",
+    "7" => "PaleGreen",
+    "8" => "blue",
+    "9" => "red",
+    "10" => "yellow"
 );
 
- $class_tracking_name = array(
- 		"0" => $msgSelect
- 		,"1" => "offene"
- 		,"2" => "mix_offen"
- 		,"3" => "20m-ds"
- 		,"4" => "18m"
- 		,"5" => "15m"
- 		,"6" => "mix_15m"
- 		,"7" => "std"
- 		,"8" => "team"
- 		,"9" => "club"
- 		,"10" => "jsm" 		
- );
+$class_tracking_name = array(
+    "0" => $msgSelect,
+    "1" => "offene",
+    "2" => "mix_offen",
+    "3" => "20m-ds",
+    "4" => "18m",
+    "5" => "15m",
+    "6" => "mix_15m",
+    "7" => "std",
+    "8" => "team",
+    "9" => "club",
+    "10" => "jsm"
+);
 
 if ($rm_TeamClass) {
-	$rm_TeamClassname = $class_name [$rm_TeamClassIndex];
+    $rm_TeamClassname = $class_name[$rm_TeamClassIndex];
 } else {
-	unset ( $class_name [$rm_TeamClassIndex] );
-	unset ( $class_bgcolor [$rm_TeamClassIndex] );
-	unset ( $class_indexed [$rm_TeamClassIndex] );
-	$rm_TeamClassname = "";
+    unset($class_name[$rm_TeamClassIndex]);
+    unset($class_bgcolor[$rm_TeamClassIndex]);
+    unset($class_indexed[$rm_TeamClassIndex]);
+    $rm_TeamClassname = "";
 }
 
-$class_key = array_flip ( $class_name );
+$class_key = array_flip($class_name);
 
 switch ($rm_ausrichter) {
-	case "AFG" :
-		// AFG - Mailers
-		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-		$mailto_list = 'peter.hochstrasser@gmx.net, ziraphae@gmail.com,';
-				
-		// members of organisation comittee.
-		$mailto_list_ok =         'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
-		$mailto_list_ok .= ', ' . 'pascal.schneider@hotmail.com'; // Pascal Schneider
-		$mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
-		$mailto_list_ok .= ', ' . 'michael.geisshuesler@gmail.com'; // Michael Geisshüsler
-		$mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
-		$mailto_list_ok .= ', ' . 'christian.dornes@gmail.com'; // Christian Dornes
-		$mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
-		$mailto_list_ok .= ', ' . 'alexander.zwahlen@hotmail.com'; // Alex Zwahlen
-		$mailto_list_ok .= ', ' . 'rtfm89@gmail.com'; //
-		//$mailto_list_ok .= ', ' . ''; //
-		//2$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
-		//$mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
-		//$mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
-		//$mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
-		//$mailto_list_ok .= ', ' . 'max.humbel@hispeed.ch'; // Max Humbel
-		//$mailto_list_ok .= ', ' . 'sfschlepp@swissonline.ch'; // Guido Pellicioli / Schleppchef
-		//$mailto_list_ok .= ', ' . 'u_pzi@bluewin.ch'; // Urs Pestalozzi
+    case "AFG":
+        // AFG - Mailers
+        // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+        $mailto_list = 'peter.hochstrasser@gmx.net, ziraphae@gmail.com,';
 
-		/*
-		 * Template, for extending the list above
-		 * $mailto_list_ok .= ', ' . ''; //
-		 */
-		// recipient list of test news etc.
-		$mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
-		$rm_ausrichter_lang ='Akademische Fluggruppe Zürich';
+        // members of organisation comittee.
+        $mailto_list_ok = 'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
+        $mailto_list_ok .= ', ' . 'pascal.schneider@hotmail.com'; // Pascal Schneider
+        $mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
+        $mailto_list_ok .= ', ' . 'michael.geisshuesler@gmail.com'; // Michael Geisshüsler
+        $mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
+        $mailto_list_ok .= ', ' . 'christian.dornes@gmail.com'; // Christian Dornes
+        $mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
+        $mailto_list_ok .= ', ' . 'alexander.zwahlen@hotmail.com'; // Alex Zwahlen
+        $mailto_list_ok .= ', ' . 'rtfm89@gmail.com'; //
+      // $mailto_list_ok .= ', ' . ''; //
+      // $$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
+      // $mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
+      // $mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
+      // $mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
+      // $mailto_list_ok .= ', ' . 'max.humbel@hispeed.ch'; // Max Humbel
+      // $mailto_list_ok .= ', ' . 'sfschlepp@swissonline.ch'; // Guido Pellicioli / Schleppchef
+      // $mailto_list_ok .= ', ' . 'u_pzi@bluewin.ch'; // Urs Pestalozzi
 
-		break;
+        /*
+         * Template, for extending the list above
+         * $mailto_list_ok .= ', ' . ''; //
+         */
+        // recipient list of test news etc.
+        $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
+        $rm_ausrichter_lang = 'Akademische Fluggruppe Zürich';
 
-	case "SFB" :
-		// SFB - Mailers
-		$mailto_list = '';
-		
-		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-		$mailto_list_ok  = 'marcelsigner@hotmail.com';
-		$mailto_list_ok .= ', andreas.hofer@psi.ch';
-		$mailto_list_ok .= ', markus.berner@mht.ch';
-		$mailto_list_ok .= ', hunzikerrene@bluewin.ch';
-		$mailto_list_ok .= ', waspa@bluewin.ch';
-		$mailto_list_ok .= ', rudolf_hanni.bieri@bluewin.ch';
-		$mailto_list_ok .= ', pascalwenker@gmail.com';
-//		$mailto_list_ok .= ', luca.scheuchzer@hispeed.ch';
-		$mailto_list_ok .= ', koswald@bluewin.ch';
-		$mailto_list_ok .= ', schoetti@gmx.ch';
-		$mailto_list_ok .= ', rmarley@hispeed.ch';
-//		$mailto_list_ok .= ', peter.keller.sgl@gmx.ch';
-		$mailto_list_ok .= ', kneuss.e@bluewin.ch';
-		$mailto_list_ok .= ', sfschlepp@swissonline.ch';
-		
-		$mailto_list_test = 'marcelsigner@hotmail.com';
-		$mailto_list_test .= ', peter@hochstrasser.net';		
-				
-		$rm_ausrichter_lang ='Segelfluggruppe Birrfeld';
-		break;
+        break;
 
-	case "Lenzburg" :
-		// SGL - Mailers
-		// recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-		$mailto_list = 'rihaechler@bluewin.ch';
-		
-		$mailto_list_ok = ' thomas.schiesser@toschi-academy.ch';
-		$mailto_list_ok .= ',rihaechler@bluewin.ch';
-		$mailto_list_ok .= ',olivierliechtiauk@compuserve.com';
-		$mailto_list_ok .= ',bdmueller@swissonline.ch';
-		$mailto_list_ok .= ',koswald@bluewin.ch';
-		$mailto_list_ok .= ',michael.wegmann@hispeed.ch';
-		$mailto_list_ok .= ',rmarley@hispeed.ch';
-		$mailto_list_ok .= ',koswald@bluewin.ch';
-		$mailto_list_ok .= ',markus.romer@greenmail.ch';
-		$mailto_list_ok .= ',sfschlepp@swissonline.ch';
-		$mailto_list_ok .= ',joerg.muff@swissonline.ch';
-		$mailto_list_ok .= ',chris.mayer@silentwings.us';
-		$mailto_list_ok .= ',th.naegeli@gmx.ch';
-		$mailto_list_ok .= ',mark.kaeppeli@rothpletz.ch';
-		$mailto_list_ok .= ',mpanholzer@vmware.com';
-		$mailto_list_ok .= ',paul.a.keller@bluewin.ch';
-		$mailto_list_ok .= ',waspa@bluewin.ch';
-		$mailto_list_ok .= ',kneuss.e@bluewin.ch';
-		$mailto_list_ok .= ',kathrin.keller@aikq.org';
-		$mailto_list_ok .= ',kaschafroth@bluewin.ch';
+    case "SFB":
+        // SFB - Mailers
+        $mailto_list = '';
 
-		$mailto_list_test = 'rihaechler@bluewin.ch';
-		$rm_ausrichter_lang ='Segelfluggruppe Lenzburg';
+        // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+        $mailto_list_ok = 'marcelsigner@hotmail.com';
+        $mailto_list_ok .= ', andreas.hofer@psi.ch';
+        $mailto_list_ok .= ', markus.berner@mht.ch';
+        $mailto_list_ok .= ', hunzikerrene@bluewin.ch';
+        $mailto_list_ok .= ', waspa@bluewin.ch';
+        $mailto_list_ok .= ', rudolf_hanni.bieri@bluewin.ch';
+        $mailto_list_ok .= ', pascalwenker@gmail.com';
+        // $mailto_list_ok .= ', luca.scheuchzer@hispeed.ch';
+        $mailto_list_ok .= ', koswald@bluewin.ch';
+        $mailto_list_ok .= ', schoetti@gmx.ch';
+        $mailto_list_ok .= ', rmarley@hispeed.ch';
+        // $mailto_list_ok .= ', peter.keller.sgl@gmx.ch';
+        $mailto_list_ok .= ', kneuss.e@bluewin.ch';
+        $mailto_list_ok .= ', sfschlepp@swissonline.ch';
 
-		break;
+        $mailto_list_test = 'marcelsigner@hotmail.com';
+        $mailto_list_test .= ', peter@hochstrasser.net';
+
+        $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
+        break;
+
+    case "Lenzburg":
+        // SGL - Mailers
+        // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+        $mailto_list = 'rihaechler@bluewin.ch';
+
+        $mailto_list_ok = ' thomas.schiesser@toschi-academy.ch';
+        $mailto_list_ok .= ',rihaechler@bluewin.ch';
+        $mailto_list_ok .= ',olivierliechtiauk@compuserve.com';
+        $mailto_list_ok .= ',bdmueller@swissonline.ch';
+        $mailto_list_ok .= ',koswald@bluewin.ch';
+        $mailto_list_ok .= ',michael.wegmann@hispeed.ch';
+        $mailto_list_ok .= ',rmarley@hispeed.ch';
+        $mailto_list_ok .= ',koswald@bluewin.ch';
+        $mailto_list_ok .= ',markus.romer@greenmail.ch';
+        $mailto_list_ok .= ',sfschlepp@swissonline.ch';
+        $mailto_list_ok .= ',joerg.muff@swissonline.ch';
+        $mailto_list_ok .= ',chris.mayer@silentwings.us';
+        $mailto_list_ok .= ',th.naegeli@gmx.ch';
+        $mailto_list_ok .= ',mark.kaeppeli@rothpletz.ch';
+        $mailto_list_ok .= ',mpanholzer@vmware.com';
+        $mailto_list_ok .= ',paul.a.keller@bluewin.ch';
+        $mailto_list_ok .= ',waspa@bluewin.ch';
+        $mailto_list_ok .= ',kneuss.e@bluewin.ch';
+        $mailto_list_ok .= ',kathrin.keller@aikq.org';
+        $mailto_list_ok .= ',kaschafroth@bluewin.ch';
+
+        $mailto_list_test = 'rihaechler@bluewin.ch';
+        $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
+
+        break;
 }
 
 // Database Table Names
 $rm_tbl_teilnehmer = 'teilnehmer';
-$rm_tbl_prelres = 'preliminary_results';
 $rm_tbl_emails = 'emails';
 $rm_tbl_newsDates = 'news';
 $rm_tbl_newsItem = 'newsline';
 $rm_tbl_helfer = 'helfer';
 $rm_tbl_einsaetze = 'einsaetze';
-$rm_tbl_smses = 'sms';
 $rm_tbl_ok = 'ok';
 
 // sender address for mails from rmbirrfeld.ch
 $rm_mail_sender = "noreply@rmbirrfeld.ch";
+
+// -----------------------
+// DO NOT CHANGE -- debug standard value
+// add a $debug = true; to declaration of the server below where you want debug to be active.
+// this way, debug is not running in PRD environment.
+// -----------------------
+$debug = false;
+$debug_msg = '';
 
 /*
  * Web site structure constants:
@@ -262,11 +268,11 @@ $rm_mail_sender = "noreply@rmbirrfeld.ch";
  * www/ = $rm_root (where the main index.php is located)
  * include/ = this directory (__DIR__)
  * security/ = contains all the security definitions of the site.
- * ok/ = contains the index.php that fowards to the admin UI of the site. 
- * 		 So, admin users (OK, Auswertung, Webmaster) just open 
- * 			https://rmbirrfeld.ch/ok 
- * 		 to open the admin pages and log in.
- * 		 Access requires a uid:password line stored in security/.htpasswd 
+ * ok/ = contains the index.php that fowards to the admin UI of the site.
+ * So, admin users (OK, Auswertung, Webmaster) just open
+ * https://rmbirrfeld.ch/ok
+ * to open the admin pages and log in.
+ * Access requires a uid:password line stored in security/.htpasswd
  */
 
 // we use automatic redirect to HTTPS for all non-encrypted requests.
@@ -274,97 +280,106 @@ $rm_mail_sender = "noreply@rmbirrfeld.ch";
 
 $rm_protocol = 'https://';
 
-$base = $_SERVER ['DOCUMENT_ROOT'];
+$base = $_SERVER['DOCUMENT_ROOT'];
 
-$rm_web_url = $_SERVER ['SERVER_NAME'] . ":" . $_SERVER ['SERVER_PORT'];
+$rm_web_url = $_SERVER['SERVER_NAME'] . ":" . $_SERVER['SERVER_PORT'];
 
 $rm_web_offset = '';
 
 switch ($rm_web_url) { // test domain
-    case 'rmbirrfeld.ch:443' : {
-		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
-		// this continues to next break!
-    }
-	case 'www.rmbirrfeld.ch:443' : { // "the real thing"
-		$rm_server = 'localhost';
-		$rm_db = 'rmbirrfeld_prod';
-		$rm_user = 'rm_prg';
-		$rm_password = 'fly4ls4';
+    case 'rmbirrfeld.ch:443':
+        {
+            $rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
+                                                // this continues to next break!
+        }
+    case 'www.rmbirrfeld.ch:443':
+        { // "the real thing"
+            $rm_server = 'localhost';
+            $rm_db = 'rmbirrfeld_prod';
+            $rm_user = 'rm_prg';
+            $rm_password = 'fly4ls4';
 
-		$mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-		$rm_webadmin_url = "https://rmbirrfeld.ch:8443";
-		$rm_web_offset = '/www';
-		$rm_pfbc_jsIncludesPath = '/include/includes';
+            $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+            $rm_webadmin_url = "https://rmbirrfeld.ch:8443";
+            $rm_web_offset = '/www';
+            $rm_pfbc_jsIncludesPath = '/include/includes';
 
-		break;
-	}
+            break;
+        }
 
-	case 'smbirrfeld.ch:443' : {
-		$rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
-		// this continues to next break!
-	}
-	case 'www.smbirrfeld.ch:443' : { // "the real thing"
-			$rm_server = 'localhost';
-			$rm_db = 'smbirrfeld_prod';
-			$rm_user = 'sm_prg';
-			$rm_password = 'Fwfc59~0';
+    case 'smbirrfeld.ch:443':
+        {
+            $rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
+                                                // this continues to next break!
+        }
+    case 'www.smbirrfeld.ch:443':
+        { // "the real thing"
+            $rm_server = 'localhost';
+            $rm_db = 'smbirrfeld_prod';
+            $rm_user = 'sm_prg';
+            $rm_password = 'Fwfc59~0';
 
-			$mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-			$rm_webadmin_url = "https://smbirrfeld.ch:8443";
-			$rm_web_offset = '/www';
-			$rm_pfbc_jsIncludesPath = '/include/includes';
+            $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+            $rm_webadmin_url = "https://smbirrfeld.ch:8443";
+            $rm_web_offset = '/www';
+            $rm_pfbc_jsIncludesPath = '/include/includes';
 
-			break;
-		}
+            break;
+        }
 
-	case 'rm.hochstrasser.net:443' : {
-			$rm_server = 'localhost';
-			$rm_db = 'rmbirrfeld_test';
-			$rm_user = 'rm_prg_test';
-			$rm_password = 'Yck9y4!5';
+    case 'rm.hochstrasser.net:443':
+        {
+            $rm_server = 'localhost';
+            $rm_db = 'rmbirrfeld_test';
+            $rm_user = 'rm_prg_test';
+            $rm_password = 'Yck9y4!5';
 
-			$mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-			$rm_webadmin_url = "https://hochstrasser.net:8443";
-			$rm_web_offset = '/www';
-			$rm_pfbc_jsIncludesPath = '/include/includes';
+            $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+            $rm_webadmin_url = "https://hochstrasser.net:8443";
+            $rm_web_offset = '/www';
+            $rm_pfbc_jsIncludesPath = '/include/includes';
+            $debug = true;
 
-			break;
-		}
+            break;
+        }
 
-	case 'sm.hochstrasser.net:443' : {
-			$rm_server = 'localhost';
-			$rm_db = 'smbirrfeld_test';
-			$rm_user = 'sm_prg_test';
-			$rm_password = 'Yt4pf7$9';
+    case 'sm.hochstrasser.net:443':
+        {
+            $rm_server = 'localhost';
+            $rm_db = 'smbirrfeld_test';
+            $rm_user = 'sm_prg_test';
+            $rm_password = 'Yt4pf7$9';
 
-			$mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-			$rm_webadmin_url = "https://hochstrasser.net:8443";
-			$rm_web_offset = '/www';
-			$rm_pfbc_jsIncludesPath = '/include/includes';
+            $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+            $rm_webadmin_url = "https://hochstrasser.net:8443";
+            $rm_web_offset = '/www';
+            $rm_pfbc_jsIncludesPath = '/include/includes';
 
-			break;
-		}
+            break;
+        }
 
-	case 'rm' :
-	case 'rm.local' :
-	case '127.0.0.1' :
-	case 'localhost' :
-	case 'localhost:80': { // on XAMPP on my Machine at home
-			$rm_server = 'localhost';
-			$rm_db = 'rmbirrfeld_dev';
-			$rm_user = 'rmbirrfeld_prg';
-			$rm_password = 'fly4ls4';
+    case 'rm':
+    case 'rm.local':
+    case '127.0.0.1':
+    case 'localhost':
+    case 'localhost:80':
+        { // on XAMPP on my Machine at home
+            $rm_server = 'localhost';
+            $rm_db = 'rmbirrfeld_dev';
+            $rm_user = 'rmbirrfeld_prg';
+            $rm_password = 'fly4ls4';
 
-			$mailto_list = 'peter@hochstrasser.net, webmaster@rmbirrfeld.ch'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-			$rm_webadmin_url = "http://127.0.0.1:10081/phpmyadmin";
-			$rm_web_offset = '/www';
-			$rm_pfbc_jsIncludesPath = '/include/includes';
+            $mailto_list = 'peter@hochstrasser.net, webmaster@rmbirrfeld.ch'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+            $rm_webadmin_url = "http://127.0.0.1:10081/phpmyadmin";
+            $rm_web_offset = '/www';
+            $rm_pfbc_jsIncludesPath = '/include/includes';
 
-			break;
-		}
-	default : {
-			echo 'please define site and database parameters for host "' . $rm_web_url . '" in {__FILE__}';
-		}
+            break;
+        }
+    default:
+        {
+            echo 'please define site and database parameters for host "' . $rm_web_url . '" in {__FILE__}';
+        }
 }
 $rm_name_kurz = "RM " . $rm_year;
 $rm_name_lang = "RM Birrfeld " . $rm_year;
@@ -383,8 +398,8 @@ $rm_tn_photos_url = $rm_resources_url . "/photos/teilnehmer";
 $rm_igc = $rm_resources . "/igc/" . $rm_year;
 $rm_igc_url = $rm_resources_url . "/igc/" . $rm_year;
 
-$rm_tracking_dir = $rm_root . '/trk' ; // here we store tracking related files - tasks, participants.
-$rm_tracking_dir_url = $rm_root_url . '/trk' ;
+$rm_tracking_dir = $rm_root . '/trk'; // here we store tracking related files - tasks, participants.
+$rm_tracking_dir_url = $rm_root_url . '/trk';
 
 $rm_graphics = $rm_resources . "/graphics";
 $rm_graphics_url = $rm_resources_url . "/graphics";
@@ -392,32 +407,32 @@ $rm_icon_url = $rm_graphics_url . "/icons";
 $rm_logo_png = $rm_graphics . "/organisation/" . $rm_logo_file_png;
 $rm_logo_url = $rm_graphics_url . "/organisation/" . $rm_logo_file;
 
-$wochentage_long = array (
-		"Sonntag",
-		"Montag",
-		"Dienstag",
-		"Mittwoch",
-		"Donnerstag",
-		"Freitag",
-		"Samstag",
-		"Karfreitag",
-		"Ostermontag",
-		"Pfingstmontag",
-		"Auffahrt"
+$wochentage_long = array(
+    "Sonntag",
+    "Montag",
+    "Dienstag",
+    "Mittwoch",
+    "Donnerstag",
+    "Freitag",
+    "Samstag",
+    "Karfreitag",
+    "Ostermontag",
+    "Pfingstmontag",
+    "Auffahrt"
 );
-$monate = array (
-		"Januar",
-		"Februar",
-		"M&auml;rz",
-		"April",
-		"Mai",
-		"Juni",
-		"Juli",
-		"August",
-		"September",
-		"Oktober",
-		"November",
-		"Dezember"
+$monate = array(
+    "Januar",
+    "Februar",
+    "M&auml;rz",
+    "April",
+    "Mai",
+    "Juni",
+    "Juli",
+    "August",
+    "September",
+    "Oktober",
+    "November",
+    "Dezember"
 );
 
 $rm_msg = '';
@@ -426,7 +441,7 @@ $rm_msg = '';
  * allow for autoload of classes so we can reduce the number of require_once statements in the source files.
  */
 spl_autoload_register(function ($class_name) {
-    global $rm_msg;
+    global $debug, $rm_msg;
     switch ($class_name) {
         case 'upload':
             $classname = 'class.' . $class_name;
@@ -444,27 +459,30 @@ spl_autoload_register(function ($class_name) {
         case 'Teilnehmer':
             $classname = 'classes';
             break;
-            
+
         default:
             $classname = $class_name;
             break;
     }
-    
-    $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_name}.php";
+    if ($debug) {
+        $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_name}.php";
+    }
     require_once ($classname . '.php');
 });
-    
+
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
 
-
 /**
- * @param string $pageTitle - the title in the head section
- * @param string $pageType - vnav, hnav or page
- *                           vnav: vertical navigation - menu to the left, targets the right-hand frame
- *                           hnav: horizontal navigation - menu at the top, targets the bottom frame
- *                           page: a "normal" web page, targets itself ("_self")
+ *
+ * @param string $pageTitle
+ *            - the title in the head section
+ * @param string $pageType
+ *            - vnav, hnav or page
+ *            vnav: vertical navigation - menu to the left, targets the right-hand frame
+ *            hnav: horizontal navigation - menu at the top, targets the bottom frame
+ *            page: a "normal" web page, targets itself ("_self")
  * @param string $renderedHTML
  * @param string $bodyStart
  * @param boolean $with_hs
@@ -472,97 +490,100 @@ spl_autoload_register(function ($class_name) {
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_web_offset, $rm_msg, $base;
     $pageStart = <<<EOT
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<html>
-<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>{$pageTitle}</title>
-	<style type="text/css">
-	<!--
-	@import url({$rm_web_offset}/css/rm.css);
-	-->
-	</style>
-    <link rel="shortcut icon" href="{$base}/favicon.ico">
-    <script type="text/javascript">
-        function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
-        function redirect(url, milliseconds) {window.setTimeout("window.location.href = url", milliseconds);}
-    </script>
-EOT;
+    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>{$pageTitle}</title>
+    	<style type="text/css">
+    	<!--
+    	@import url({$rm_web_offset}/css/rm.css);
+    	-->
+    	</style>
+        <link rel="shortcut icon" href="{$base}/favicon.ico">
+        <script type="text/javascript">
+            function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
+            function redirect(url, milliseconds) {window.setTimeout("window.location.href = url", milliseconds);}
+        </script>
+    EOT;
     if ($with_hs) {
         $pageStart .= <<<EOT
-<script type="text/javascript"
-	src="/include/highslide/highslide.js"></script>
-<link rel="stylesheet" type="text/css"
-	href="/include/highslide/highslide.css" />
-<script type="text/javascript">
-	hs.graphicsDir = '/include/highslide/graphics/';
-	hs.wrapperClassName = 'borderless';
-</script>
-
-EOT;
+        <script type="text/javascript"
+        	src="/include/highslide/highslide.js"></script>
+        <link rel="stylesheet" type="text/css"
+        	href="/include/highslide/highslide.css" />
+        <script type="text/javascript">
+        	hs.graphicsDir = '/include/highslide/graphics/';
+        	hs.wrapperClassName = 'borderless';
+        </script>
+        
+        EOT;
     }
     switch ($pageType) {
         case 'hnav':
             $pageStart .= <<<EOT
-	<base target="page">
-EOT;
+            	<base target="page">
+            EOT;
             break;
         case 'page':
             $pageStart .= <<<EOT
-	<base target="_self">
-EOT;
+            	<base target="_self">
+            EOT;
             break;
         case 'vnav':
             $pageStart .= <<<EOT
-	<base target="frameset">
-EOT;
+            	<base target="frameset">
+            EOT;
             break;
-        default: 
+        default:
             echo 'unknown page type in rm_displayPage';
             break;
     }
-    
+
     $pageStart .= <<<EOT
-</head>
-EOT;
+    </head>
+    EOT;
 
     if (empty($bodyStart)) {
         switch ($pageType) {
-            case 'hnav': {
-                $pageStart .= <<<EOT
-<body>
-    <div class=hnav>
-EOT;
-                break;
-            }
-            case 'page': {
-                $pageStart .= <<<EOT
-<body>
-    <div class=main_block>
-EOT;
-                break;
-            }
-            case 'vnav': {
-                $pageStart .= <<<EOT
-<body>
-    <div class=vnav>
-EOT;
-                break;
-            }
+            case 'hnav':
+                {
+                    $pageStart .= <<<EOT
+                    <body>
+                        <div class=hnav>
+                    EOT;
+                    break;
+                }
+            case 'page':
+                {
+                    $pageStart .= <<<EOT
+                    <body>
+                        <div class=main_block>
+                    EOT;
+                    break;
+                }
+            case 'vnav':
+                {
+                    $pageStart .= <<<EOT
+                    <body>
+                        <div class=vnav>
+                    EOT;
+                    break;
+                }
         }
     } else {
         $pageStart .= $bodyStart;
     }
-    
+
     $renderedHTML .= <<<EOT
-    <div>{$rm_msg}</div>
-	</div>    	
-</body>
-</html>
-EOT;
- 
+        <div>{$rm_msg}</div>
+    	</div>    	
+    </body>
+    </html>
+    EOT;
+
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-    
+
     header('Content-Type: text/html; charset=UTF-8');
     echo $pageStart;
     echo $renderedHTML;
@@ -573,36 +594,35 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     global $rm_web_offset;
     global $rm_root;
     $renderedHTML .= <<<EOT
-    <div class=rm_end>
-EOT;
+        <div class=rm_end>
+    EOT;
     $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
     $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
-    
-    
-    $renderedHTML .= $sponsors;    
+
+    $renderedHTML .= $sponsors;
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
 }
 
 function rm_displayFrameset(string $pageTitle, string $frameset) {
     global $rm_web_offset;
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-    
+
     $renderedPage = <<<EOT
-<!DOCTYPE HTML>
-<html>
-	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>{$pageTitle}</title>
-	<style type="text/css">
-	<!--
-	@import url({$rm_web_offset}/css/rm.css);
-	-->
-	</style>
-	</head>
-    {$frameset}
-</html>
-EOT;
-    
+    <!DOCTYPE HTML>
+    <html>
+    	<head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>{$pageTitle}</title>
+    	<style type="text/css">
+    	<!--
+    	@import url({$rm_web_offset}/css/rm.css);
+    	-->
+    	</style>
+    	</head>
+        {$frameset}
+    </html>
+    EOT;
+
     header('Content-Type: text/html; charset=UTF-8');
     echo $renderedPage;
     return;

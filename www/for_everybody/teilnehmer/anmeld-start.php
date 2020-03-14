@@ -213,7 +213,7 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == "login")) {
         $nachricht .= "Du musst alle Felder ausf&uuml;llen.<br />\n";
     }
     if ($nachricht == '') {
-        $id = ueberpruefePasswort($_POST['form']['login'], $_POST['form']['passwort']);
+        $id = checkPassword($_POST['form']['login'], $_POST['form']['passwort']);
         initSession($id['id'], $_POST['form']['login'], $_POST['form']['passwort']);
         header("Location: join.php");
         exit();
@@ -355,7 +355,6 @@ EOT;
 
     $folder = $rm_tn_photos;
     $generatedPhotoDivision = generatedPhotoDivision($folder, $userDaten);
-    $debug = (! isset($debug)) ? "" : $debug;
     $errorMsg = (! isset($errorMsg)) ? "" : $errorMsg;
     $errorMsgBlock = ($errorMsg != '') ? encodeToUtf8("<div class=\"td_e\">{$errorMsg}</div>") : ('');
 

@@ -2,14 +2,18 @@
 session_start();
 error_reporting(E_ALL);
 // var_dump($_SESSION);
+require_once ('inc.php');
 require_once ('dblib.inc.php');
 
-$nachricht = "";
-$debug = '';
-// $debug .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
-// $debug .= '<br />$_POST = ' . print_r($_POST, TRUE);
-$login = "";
-$passwort = "";
+$nachricht = '';
+$login = '';
+$passwort = '';
+
+if ($debug) {
+    $debug_output = '';
+// $debug_output .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
+// $debug_output .= '<br />$_POST = ' . print_r($_POST, TRUE);
+}
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
     $nachricht = 'Du bist bereits eingeloggt!';
@@ -22,7 +26,7 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
     if (empty($login) || empty($passwort)) {
         $nachricht = 'Du musst alle Felder ausf&uuml;llen.<br />';
     } else {
-        $teilnehmer = ueberpruefePasswort($login, $passwort);
+        $teilnehmer = checkPassword($login, $passwort);
         
         if (! $teilnehmer) {
             $nachricht = 'Falsches Login/Passwort. Versuche es nochmal!<br />';
@@ -39,11 +43,11 @@ $msg = "";
 if ($nachricht != "") {
     $msg = "			<b class=\"nachricht\">$nachricht</b>";
 }
-if ($debug != "") {
+if ($debug) {
     if ($nachricht != "") {
         $msg .= "<br />";
     }
-    $msg .= "			<b class=\"nachricht\">DEBUG: $debug</b>";
+    $msg .= "			<b class=\"nachricht\">DEBUG: $debug_output</b>";
 }
 
 // header('Content-Type: text/html; charset=UTF-8');

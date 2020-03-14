@@ -3,9 +3,7 @@ require_once ('inc.php');
 require_once ('functions.php');
 
 global $db_link;
-global $debug;
 
-$debug = 0;
 function initSession($id, $login, $pass) {
 	global $debug;
 	$_SESSION ['id'] = $id;
@@ -14,7 +12,7 @@ function initSession($id, $login, $pass) {
 	$_SESSION ['logged_in'] = true;
 
 	if ($debug) {
-		print ('$_SESSION = ' . print_r ( $_SESSION, true )) ;
+	    $debug_msg .= '<br />$_SESSION = ' . print_r($_SESSION, true);
 	}
 }
 function connectToDB() {
@@ -23,13 +21,13 @@ function connectToDB() {
 	if (! isset ( $db_link )) {
 		$db_link = mysqli_connect ( $rm_server, $rm_user, $rm_password, $rm_db );
 		if (! $db_link) {
-			die ( $rm_server . " - " . $rm_user . " - " . $rm_db . " - Momentan ist keine Verbindung zur Datenbank m&ouml;glich!" );
+			die ( $rm_server . " - " . $rm_user . " - " . $rm_db . " - Keine Verbindung zur Datenbank!" );
 		}
 		mysqli_set_charset ( $db_link, "utf8mb4" );
 		mysqli_select_db ( $db_link, $rm_db ) or die ( "Konnte DB " . $rm_db . " nicht &ouml;ffnen: " . mysqli_error ( $db_link ) );
 		mysqli_query ( $db_link, "SET NAMES 'utf8mb4'" );
 		if ($debug) {
-			print ("<br />connectToDB(): Link = " . print_r ( $db_link, true )) ;
+		    $debug_msg .= "<br />connectToDB(): Link = " . print_r($db_link, true);
 		}
 	}
 	return (isset ( $db_link ));
@@ -38,12 +36,12 @@ function DBQuery($query) {
 	global $db_link, $debug;
 	connectToDB ();
 	if ($debug) {
-		print ("<br />DBQuery: Link = " . print_r ( $db_link, true )) ;
+	    $debug_msg .= "<br />DBQuery: Link = " . print_r($db_link, true);
 	}
 
 	$retval = mysqli_query ( $db_link, $query );
 	if ($debug) {
-		print ("<br />DBQuery({$query}) = " . print_r ( $retval, true )) ;
+	    $debug_msg .= "<br />DBQuery({$query}) = " . print_r($retval, true);
 	}
 	return $retval;
 }
@@ -68,22 +66,21 @@ function DBAffectedRows() {
 	global $db_link;
 	return mysqli_affected_rows ( $db_link );
 }
-function ueberpruefePasswort($login, $passwort) {
+function checkPassword($login, $passwort) {
 	global $db_link, $rm_tbl_teilnehmer, $debug;
 	if ($debug) {
-		print ("<h3>ueberpruefePasswort('" . $login . "', '" . $passwort . "')</h3>") ;
+		$debug_msg .= "<br /><h3>checkPassword('{$login}', '{$passwort}')</h3>" ;
 	}
-	$ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='$login' and passwort='$passwort'" );
+	$ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and passwort='{$passwort}'" );
 	if (! $ergebnis)
 		die ( "Fehler bei der Passwortkontrolle: " . DBError () );
 	if (mysqli_num_rows ( $ergebnis )) {
 		$retval = DBFetchArray ( $ergebnis );
-		// print("<p />" . print_r($retval, true));
 		return $retval;
 	}
 	return false;
 }
-function neuerBenutzer($login, $pass) {
+function createParticipant($login, $pass) {
 	global $db_link, $rm_tbl_teilnehmer;
 	$ergebnis = DBQuery ( "INSERT INTO $rm_tbl_teilnehmer ( login, passwort) VALUES( '$login', '$pass')", $db_link );
 	return mysqli_insert_id ( $db_link );
