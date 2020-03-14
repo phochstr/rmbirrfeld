@@ -45,7 +45,7 @@ $renderedHTML = <<<EOT
 					und Dein Login/Passwort wird Dir sofort zugeschickt!<br />
 					<br />
 					Falls diese Adresse nicht mehr stimmt, musst Du Dich komplett neu
-					anmelden oder mir eine <a href="mailto:webmaster@rmbirrfeld.ch&subject='RM Birrfeld: Account-Zugriff'">Mitteilung</a>
+					anmelden oder mir eine <a href="mailto:webmaster@rmbirrfeld.ch?subject='RM Birrfeld: Account-Zugriff'">Mitteilung</a>
 					schicken.</div>
 					<br />
 					<b class=\"nachricht\">$nachricht</b>
