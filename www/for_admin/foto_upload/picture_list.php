@@ -34,7 +34,9 @@ if ($submitted != 'no') {
         $handle->clean();
     } else {
         $renderedHTML .= <<<EOT
-    <p /><b>Dies ist kein Bild!</b><br />Bitte w&auml;hlen Sie ein JPEG, GIF oder PNG Bild.<br /></p>
+		<div class="td_e">
+    		<b>Unbekanntes Bildformat!</b><br />Bitte w&auml;hle ein JPEG, GIF oder PNG Bild.<br /></p>
+		</div>
 EOT;
     }
 }
