@@ -46,7 +46,7 @@ function ImportCSV2Array($filename)
 	return $results;
 }
 
-$filename = 'test.csv';
+$filename = "{$rm_resources}/seeyou/test.csv";
 $csvArray = ImportCSV2Task($filename);
 
 echo print_r($csvArray);
