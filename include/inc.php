@@ -181,6 +181,7 @@ switch ($rm_ausrichter) {
         // recipient list of test news etc.
         $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
         $rm_ausrichter_lang = 'Akademische Fluggruppe Zürich';
+        $rm_favicon = 'favicon-afg.ico';
 
         break;
 
@@ -208,6 +209,9 @@ switch ($rm_ausrichter) {
         $mailto_list_test .= ', peter@hochstrasser.net';
 
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
+
+        $$rm_favicon = 'favicon-sgl-fsb.ico';
+        
         break;
 
     case "Lenzburg":
@@ -238,7 +242,9 @@ switch ($rm_ausrichter) {
 
         $mailto_list_test = 'rihaechler@bluewin.ch';
         $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
-
+ 
+        $rm_favicon = 'favicon-sgl-fsb.ico';
+        
         break;
 }
 
@@ -507,7 +513,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     	@import url({$rm_web_offset}/css/rm.css);
     	-->
     	</style>
-        <link rel="shortcut icon" href="{$base}/favicon.ico">
+        <link rel="shortcut icon" href="{$base}/{$rm_favicon}">
         <script type="text/javascript">
             function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
             function redirect(url, milliseconds) {window.setTimeout("window.location.href = url", milliseconds);}
