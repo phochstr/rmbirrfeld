@@ -409,7 +409,7 @@ $rm_icon_url = $rm_graphics_url . "/icons";
 $rm_logo_png = $rm_graphics . "/organisation/" . $rm_logo_file_png;
 $rm_logo_url = $rm_graphics_url . "/organisation/" . $rm_logo_file;
 
-$rm_favicon_url = $rm_graphics_url . '/organisation/favicons/{$rm_ausrichter}';
+$rm_favicon_url = "{$rm_graphics_url}/organisation/favicons/{$rm_ausrichter}";
 
 $wochentage_long = array(
     "Sonntag",
@@ -499,7 +499,7 @@ spl_autoload_register(function ($class_name) {
  * @param boolean $with_hs
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-	global $rm_web_offset, $rm_favicon_url, $rm_msg, $rm_ausrichter, $debug, $debug_msg;
+	global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
     $pageStart = <<<EOT
     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
     <html>
