@@ -25,11 +25,6 @@ if ($class_indexed[$class] == '1') {
 
 $tnlist = new Teilnehmer($class);
 
-$bodyStart = <<<EOT
-<body onLoad="redirect('teilnehmerlist_class.php{$nextClassUrl}', 15000)">
-	<div class=main_block>
-EOT;
-
 /*
 a {
 	color: #000000;
@@ -118,6 +113,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Teilnehmer pro Klasse', 'page', $renderedHTML, $bodyStart, TRUE);
+rm_displayPage('Teilnehmer pro Klasse', 'page', $renderedHTML, NULL, TRUE);
 
 ?>
