@@ -46,7 +46,7 @@ foreach ($newsDates->list as $newsDate)
     break;
 }
 $bodyStart = <<<EOT
-<body onLoad="redirect('news.php?datum={$datum}', 60000)">
+<body onLoad="redirect('./news.php?datum={$datum}', 60000)">
 	<div class=main_block>
 EOT;
 

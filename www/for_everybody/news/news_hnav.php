@@ -26,6 +26,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('News', 'hnav', $renderedHTML);
+rm_displayPage('News hnav', 'hnav', $renderedHTML);
 
 ?>

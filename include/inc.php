@@ -505,6 +505,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     <html>
     <head>
     	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="page-type" content="{$pageType}">
         <title>{$pageTitle}</title>
     	<style type="text/css">
     	<!--
@@ -534,6 +535,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
             function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
             function redirect(url, milliseconds) {window.setTimeout("window.location.href = url", milliseconds);}
         </script>
+    
     EOT;
     if ($with_hs) {
         $pageStart .= <<<EOT
@@ -552,16 +554,19 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
         case 'hnav':
             $pageStart .= <<<EOT
             	<base target="page">
+            
             EOT;
             break;
         case 'page':
             $pageStart .= <<<EOT
             	<base target="_self">
+                
             EOT;
             break;
         case 'vnav':
             $pageStart .= <<<EOT
             	<base target="frameset">
+                
             EOT;
             break;
         default:
@@ -571,6 +576,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 
     $pageStart .= <<<EOT
     </head>
+    
     EOT;
 
     if (empty($bodyStart)) {
