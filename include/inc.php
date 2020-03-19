@@ -513,7 +513,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     	@import url({$rm_web_offset}/css/rm.css);
     	-->
     	</style>
-        <link rel="shortcut icon" href="/{$rm_favicon}">
+        <link rel="shortcut icon" type="image/x-icon" href="/{$rm_favicon}">
         <script type="text/javascript">
             function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
             function redirect(url, milliseconds) {window.setTimeout("window.location.href = url", milliseconds);}
