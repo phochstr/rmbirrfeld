@@ -533,7 +533,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
         
         <script type="text/javascript">
             function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
-            function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = """" + url + """"}, milliseconds);}
+            function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
         </script>
     
     EOT;
