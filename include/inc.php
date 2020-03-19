@@ -181,7 +181,6 @@ switch ($rm_ausrichter) {
         // recipient list of test news etc.
         $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
         $rm_ausrichter_lang = 'Akademische Fluggruppe Zürich';
-        $rm_favicon = '/www/resources/graphics/organisation/favicon/AFG/favicon-afg.ico';
 
         break;
 
@@ -210,7 +209,6 @@ switch ($rm_ausrichter) {
 
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
 
-        $$rm_favicon = 'favicon-sgl-fsb.ico';
         
         break;
 
@@ -242,9 +240,7 @@ switch ($rm_ausrichter) {
 
         $mailto_list_test = 'rihaechler@bluewin.ch';
         $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
- 
-        $rm_favicon = 'favicon-sgl-fsb.ico';
-        
+         
         break;
 }
 
@@ -501,7 +497,7 @@ spl_autoload_register(function ($class_name) {
  * @param boolean $with_hs
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_msg, $rm_favicon, $base, $debug, $debug_msg;
+    global $rm_web_offset, $rm_root, $rm_msg, $base, $debug, $debug_msg;
     $pageStart = <<<EOT
     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
     <html>
@@ -513,7 +509,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     	@import url({$rm_web_offset}/css/rm.css);
     	-->
     	</style>
-        <link rel="shortcut icon" type="image/x-icon" href="/{$rm_favicon}">
+        <link rel="shortcut icon" type="image/x-icon" href="{$rm_root}/resources/graphics/organisation/favicon/{$rm_ausrichter}/favicon.ico">
         <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
         <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
         <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
