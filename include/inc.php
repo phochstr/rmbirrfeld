@@ -511,7 +511,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     	@import url({$rm_web_offset}/css/rm.css);
     	-->
     	</style>
-        <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico">
+        <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
         <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
         <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
         <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
