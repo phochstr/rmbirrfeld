@@ -501,7 +501,7 @@ spl_autoload_register(function ($class_name) {
  * @param boolean $with_hs
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_msg, $base, $debug, $debug_msg;
+    global $rm_web_offset, $rm_msg, $rm_favicon, $base, $debug, $debug_msg;
     $pageStart = <<<EOT
     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
     <html>
