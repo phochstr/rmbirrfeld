@@ -86,10 +86,12 @@ foreach ($class_key as $class) {
                     <col width="30">
                     <col width="180">
                     <col width="60">
-                    <col width="30">
+                    <col width="50">
                     <col width="30">
                     <col width="60">
                     <col width="80">
+                    <col width="60">
+                    <col width="60">
                     <col width="60">
                     <col width="60">
                     <col width="60">
@@ -107,8 +109,8 @@ foreach ($class_key as $class) {
                     <th class=th_1_c>Bezahlt</th>
                     <th class=th_1_c>Total</th>
                     <th class=th_1_c>Nenngeld</th>
-                    <th class=th_1_c>R&uuml;ckholen</th>
-                    <th class=th_1_c>Camping</th>
+                    <th class=th_1_c colspan="2">R&uuml;ckholen</th>
+                    <th class=th_1_c colspan="2">Camping</th>
                     <th class=th_1_c>Barzuschlag</th>
                 </tr>
     EOT;
