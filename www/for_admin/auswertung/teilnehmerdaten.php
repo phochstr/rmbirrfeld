@@ -80,7 +80,7 @@ EOT;
 			$renderedHTML .= <<<EOT
 					<tr>
 						<form method="POST" name="speichern" action="teilnehmerdaten.php">
-							<td class={$fsbDisplayClass}><input type="text" name="fsb" size="8" value="{$teilnehmer['fsb']}"/></td>
+							<td class=""{$fsbDisplayClass}_c"><input type="text" name="fsb" size="8" value="{$teilnehmer['fsb']}"/></td>
 							<td class=td_1>{$pilot}</td>
 							<td class=td_1_c>{$immatrikulation}</td>
 							<td class=td_1_c>{$flugz}</td>
