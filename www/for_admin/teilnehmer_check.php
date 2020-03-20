@@ -82,17 +82,17 @@ $tableStart = <<<EOT
                     <col width="30">
                     <col width="180">
                     <col width="60">
+                    <col width="30">
+                    <col width="30">
+                    <col width="50">
+                    <col width="70">
+                    <col width="60">
+                    <col width="60">
+                    <col width="30">
+                    <col width="50">
                     <col width="40">
-                    <col width="30">
-                    <col width="50">
+                    <col width="40">
                     <col width="80">
-                    <col width="60">
-                    <col width="60">
-                    <col width="30">
-                    <col width="50">
-                    <col width="30">
-                    <col width="50">
-                    <col width="60">
                 </colgroup>
 
 EOT;
@@ -237,8 +237,8 @@ foreach ($class_key as $class) {
         }
         // Total Betrag, Nengeld
         $renderedHTML .= <<<EOT
-                <td class=td_1_c>{$betrag_str}</td>
-                <td class=td_1_c>{$nenngeld_str}</td>
+                <td class=td_1_r>{$betrag_str}</td>
+                <td class=td_1_r>{$nenngeld_str}</td>
         EOT;
 
         // Rueckholservice ja/nein
@@ -255,7 +255,7 @@ foreach ($class_key as $class) {
         }
         // Rueckholservice Preis
         $renderedHTML .= <<<EOT
-                <td class=td_1_c>{$rueckholen_str}</td>
+                <td class=td_1_r>{$rueckholen_str}</td>
         EOT;
 
         // Camping ja/nein
@@ -273,8 +273,8 @@ foreach ($class_key as $class) {
 
         // Camping Betrag und Barzuschlag Betrag
         $renderedHTML .= <<<EOT
-                <td class=td_1_c>{$camping_str}</td>       
-                <td class=td_1_c>{$barzuschlag_str}</td>                       
+                <td class=td_1_r>{$camping_str}</td>       
+                <td class=td_1_r>{$barzuschlag_str}</td>                       
             </tr>
         EOT;
     }
@@ -302,13 +302,13 @@ $renderedHTML .= <<<EOT
                 <th class=th_1_c></th>
                 <th class=th_1_c></th>
                 <th class=th_1_c></th>
-                <th class=th_1_c>{$summe_betrag_str}</th>
-                <th class=th_1_c>{$summe_nenngeld_str}</th>
+                <th class=th_1_r>{$summe_betrag_str}</th>
+                <th class=th_1_r>{$summe_nenngeld_str}</th>
                 <th class=th_1_c>{$tot_rueckholen}</th>
-                <th class=th_1_c>{$summe_rueckholen_str}</th>
-                <th class=th_1_c>{$tot_camping}</th>
-                <th class=th_1_c>{$summe_camping_str}</th>
-                <th class=th_1_c>{$summe_barzuschlag_str}</th>
+                <th class=th_1_r>{$summe_rueckholen_str}</th>
+                <th class=th_1_r>{$tot_camping}</th>
+                <th class=th_1_r>{$summe_camping_str}</th>
+                <th class=th_1_r>{$summe_barzuschlag_str}</th>
             </tr>
         </table>
     </div>
