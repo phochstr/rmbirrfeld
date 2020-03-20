@@ -36,28 +36,28 @@ foreach ($class_key as $class) {
 		$renderedHTML .= <<<EOT
 			<table bgcolor={$class_bgcolor[$class]} border=0>
 				<colgroup>
-					<col width="65px">
-					<col width="150px">
-					<col width="60px">
+					<col width="80px">
+					<col width="180px">
+					<col width="70px">
 					<col width="80px">
 					<col width="40px">
-					<col width="65px">
-					<col width="65px">
-					<col width="65px">
+					<col width="80px">
+					<col width="80px">
+					<col width="80px">
 					<col width="60px">                    
 				</colgroup>
                 <thead>
     				<tr><th colspan=9 text-align="left">$class_name[$class]</th></tr>
     				<tr>
-    					<th class=th_1>FSB</td>
-    					<th class=th_1>Teilnehmer</td>
-    					<th class=th_1>Immatr.</td>
-    					<th class=th_1>Flz</td>
-    					<th class=th_1>WK</td>
-    					<th class=th_1>Logger</td>
-    					<th class=th_1>Flarm</td>
-    					<th class=th_1>Index</td>
-    					<th class=th_1>&nbsp;</td>
+    					<th class=th_1_c>FSB</td>
+    					<th class=th_1  >Teilnehmer</td>
+    					<th class=th_1_c>Immatr.</td>
+    					<th class=th_1_c>Flz</td>
+    					<th class=th_1_c>WK</td>
+    					<th class=th_1_c>Logger</td>
+    					<th class=th_1_c>Flarm</td>
+    					<th class=th_1_c>Index</td>
+    					<th class=th_1_c>&nbsp;</td>
     				</tr>
                 </thead>
                 <tbody>
@@ -80,15 +80,15 @@ EOT;
 			$renderedHTML .= <<<EOT
 					<tr>
 						<form method="POST" name="speichern" action="teilnehmerdaten.php">
-							<td class={$fsbDisplayClass}><input type="text" name="fsb" size="8" value="{$teilnehmer['fsb']}"/></td>
+							<td class=""{$fsbDisplayClass}_c"><input type="text" name="fsb" size="8" value="{$teilnehmer['fsb']}"/></td>
 							<td class=td_1>{$pilot}</td>
-							<td class=td_1>{$immatrikulation}</td>
-							<td class=td_1>{$flugz}</td>
-							<td class=td_1>{$teilnehmer['wk']}</td>
-							<td class={$loggerDisplayClass}><input type="text" name="id" size="8" value="{$loggerId}"/></td>
-							<td class={$flarmDisplayClass}><input type="text" name="flarmid" size="8" value="{$flarmId}"/></td>
-							<td class=td_1><input type="text" name="index" size="8" value="{$teilnehmer['indexwert']}"/></td>
-							<td class=td_1><input type="submit" name="speichern" value="Update"/></td>
+							<td class=td_1_c>{$immatrikulation}</td>
+							<td class=td_1_c>{$flugz}</td>
+							<td class=td_1_c>{$teilnehmer['wk']}</td>
+							<td class="{$loggerDisplayClass}_c"><input type="text" name="id" size="8" value="{$loggerId}"/></td>
+							<td class="{$flarmDisplayClass}_c"><input type="text" name="flarmid" size="8" value="{$flarmId}"/></td>
+							<td class=td_1_c><input type="text" name="index" size="8" value="{$teilnehmer['indexwert']}"/></td>
+							<td class=td_1_c><input type="submit" name="speichern" value="Update"/></td>
 							<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
 						</form>
 					</tr>

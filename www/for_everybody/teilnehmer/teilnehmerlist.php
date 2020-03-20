@@ -3,10 +3,6 @@ require_once ('inc.php');
 require_once ('functions.php');
 
 $total = 0;
-$bodyStart = <<<EOT
-<body onLoad="redirect('teilnehmerlist_class.php?class=Offene', 90000)">
-    <div class="main_block">    
-EOT;
 
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Teilnehmer aller Klassen {$rm_name_lang}</div>
@@ -95,7 +91,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Teilnehmer', 'page', $renderedHTML, $bodyStart);
+rm_displayPageAndSponsors('Teilnehmer', 'page', $renderedHTML);
 
 ?>
 

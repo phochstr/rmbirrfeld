@@ -208,6 +208,8 @@ switch ($rm_ausrichter) {
         $mailto_list_test .= ', peter@hochstrasser.net';
 
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
+
+        
         break;
 
     case "Lenzburg":
@@ -238,7 +240,7 @@ switch ($rm_ausrichter) {
 
         $mailto_list_test = 'rihaechler@bluewin.ch';
         $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
-
+         
         break;
 }
 
@@ -407,6 +409,8 @@ $rm_icon_url = $rm_graphics_url . "/icons";
 $rm_logo_png = $rm_graphics . "/organisation/" . $rm_logo_file_png;
 $rm_logo_url = $rm_graphics_url . "/organisation/" . $rm_logo_file;
 
+$rm_favicon_url = "{$rm_graphics_url}/organisation/favicons/{$rm_ausrichter}";
+
 $wochentage_long = array(
     "Sonntag",
     "Montag",
@@ -495,52 +499,75 @@ spl_autoload_register(function ($class_name) {
  * @param boolean $with_hs
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_msg, $base, $debug, $debug_msg;
+	global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
     $pageStart = <<<EOT
-    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-    <html>
-    <head>
-    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>{$pageTitle}</title>
-    	<style type="text/css">
-    	<!--
-    	@import url({$rm_web_offset}/css/rm.css);
-    	-->
-    	</style>
-        <link rel="shortcut icon" href="{$base}/favicon.ico">
-        <script type="text/javascript">
-            function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
-            function redirect(url, milliseconds) {window.setTimeout("window.location.href = url", milliseconds);}
-        </script>
-    EOT;
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="page-type" content="{$pageType}">
+    <title>{$pageTitle}</title>
+	<style type="text/css">
+	<!--
+	@import url({$rm_web_offset}/css/rm.css);
+	-->
+	</style>
+    <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
+    <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
+    <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    
+    <script type="text/javascript">
+        function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
+        function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
+    </script>
+
+EOT;
     if ($with_hs) {
         $pageStart .= <<<EOT
-        <script type="text/javascript"
-        	src="/include/highslide/highslide.js"></script>
-        <link rel="stylesheet" type="text/css"
-        	href="/include/highslide/highslide.css" />
-        <script type="text/javascript">
-        	hs.graphicsDir = '/include/highslide/graphics/';
-        	hs.wrapperClassName = 'borderless';
-        </script>
+    <script type="text/javascript"
+    	src="/include/highslide/highslide.js"></script>
+    <link rel="stylesheet" type="text/css"
+    	href="/include/highslide/highslide.css" />
+    <script type="text/javascript">
+    	hs.graphicsDir = '/include/highslide/graphics/';
+    	hs.wrapperClassName = 'borderless';
+    </script>
         
-        EOT;
+EOT;
     }
     switch ($pageType) {
         case 'hnav':
             $pageStart .= <<<EOT
-            	<base target="page">
-            EOT;
+    <base target="page">
+            
+EOT;
             break;
         case 'page':
             $pageStart .= <<<EOT
-            	<base target="_self">
-            EOT;
+    <base target="_self">
+                
+EOT;
             break;
         case 'vnav':
             $pageStart .= <<<EOT
-            	<base target="frameset">
-            EOT;
+    <base target="frameset">
+                
+EOT;
             break;
         default:
             echo 'unknown page type in rm_displayPage';
@@ -548,53 +575,52 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     }
 
     $pageStart .= <<<EOT
-    </head>
-    EOT;
+</head>
+<body>    
+EOT;
 
     if (empty($bodyStart)) {
         switch ($pageType) {
             case 'hnav':
                 {
                     $pageStart .= <<<EOT
-                    <body>
-                        <div class=hnav>
-                    EOT;
+    <div class=hnav>
+EOT;
                     break;
                 }
             case 'page':
                 {
                     $pageStart .= <<<EOT
-                    <body>
-                        <div class=main_block>
-                    EOT;
+    <div class=main_block>
+EOT;
                     break;
                 }
             case 'vnav':
                 {
                     $pageStart .= <<<EOT
-                    <body>
-                        <div class=vnav>
-                    EOT;
+    <div class=vnav>
+EOT;
                     break;
                 }
         }
     } else {
         $pageStart .= $bodyStart;
     }
-
+    // for runtime (error) messages
     $renderedHTML .= <<<EOT
-        <div>{$rm_msg}</div>
-EOT;  
+        <div class="">{$rm_msg}</div>
+EOT;
+    // for runtime debug messages
     if ($debug && ($debug_msg != '')) {
 	    $renderedHTML .= <<<EOT
 		<div>{$debug_msg}</div>
 EOT;  
     }
     $renderedHTML .= <<<EOT
-    	</div>    	
-    </body>
-    </html>
-    EOT;
+	</div>    	
+</body>
+</html>
+EOT;
 
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
@@ -608,7 +634,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     global $rm_web_offset, $rm_root;
     $renderedHTML .= <<<EOT
         <div class=rm_end>
-    EOT;
+EOT;
     $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
     $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
@@ -621,20 +647,20 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     $renderedPage = <<<EOT
-    <!DOCTYPE HTML>
-    <html>
-    	<head>
-    	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <title>{$pageTitle}</title>
-    	<style type="text/css">
-    	<!--
-    	@import url({$rm_web_offset}/css/rm.css);
-    	-->
-    	</style>
-    	</head>
-        {$frameset}
-    </html>
-    EOT;
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>{$pageTitle}</title>
+	<style type="text/css">
+	<!--
+	@import url({$rm_web_offset}/css/rm.css);
+	-->
+	</style>
+	</head>
+    {$frameset}
+</html>
+EOT;
 
     header('Content-Type: text/html; charset=UTF-8');
     echo $renderedPage;

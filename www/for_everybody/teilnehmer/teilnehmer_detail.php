@@ -27,7 +27,6 @@ EOT;
     return false;
 }
 
-// echo "<body onLoad=\"redirect('teilnehmer_detail.php?immatrikulation=" . $next_immatrikulation . "', 15000)\">";
 $renderedHTML = <<<EOT
 	<div class=big_col_block>
 EOT;

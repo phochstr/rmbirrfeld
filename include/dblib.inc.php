@@ -3,6 +3,7 @@ require_once ('inc.php');
 require_once ('functions.php');
 
 global $db_link;
+$dblib_debug = false; // set to true for debug output on test sites
 
 function initSession($id, $login, $pass) {
 	global $debug, $debug_msg;
@@ -11,12 +12,12 @@ function initSession($id, $login, $pass) {
 	$_SESSION ['passwort'] = $pass;
 	$_SESSION ['logged_in'] = true;
 
-	if ($debug) {
+	if ($debug && $dblib_debug) {
 	    $debug_msg .= '<br />$_SESSION = ' . print_r($_SESSION, true);
 	}
 }
 function connectToDB() {
-	global $rm_server, $rm_user, $rm_password, $rm_db, $db_link, $debug, $debug_msg;
+    global $rm_server, $rm_user, $rm_password, $rm_db, $db_link, $debug, $debug_msg, $dblib_debug;
 
 	if (! isset ( $db_link )) {
 		$db_link = mysqli_connect ( $rm_server, $rm_user, $rm_password, $rm_db );
@@ -26,21 +27,21 @@ function connectToDB() {
 		mysqli_set_charset ( $db_link, "utf8mb4" );
 		mysqli_select_db ( $db_link, $rm_db ) or die ( "Konnte DB " . $rm_db . " nicht &ouml;ffnen: " . mysqli_error ( $db_link ) );
 		mysqli_query ( $db_link, "SET NAMES 'utf8mb4'" );
-		if ($debug) {
+		if ($debug && $dblib_debug) {
 		    $debug_msg .= "<br />connectToDB(): Link = " . print_r($db_link, true);
 		}
 	}
 	return (isset ( $db_link ));
 }
 function DBQuery($query) {
-	global $db_link, $debug, $debug_msg;
+    global $db_link, $debug, $debug_msg, $dblib_debug;
 	connectToDB ();
-	if ($debug) {
+	if ($debug && $dblib_debug) {
 	    $debug_msg .= "<br />DBQuery: Link = " . print_r($db_link, true);
 	}
 
 	$retval = mysqli_query ( $db_link, $query );
-	if ($debug) {
+	if ($debug && $dblib_debug) {
 	    $debug_msg .= "<br />DBQuery({$query}) = " . print_r($retval, true);
 	}
 	return $retval;
@@ -67,8 +68,8 @@ function DBAffectedRows() {
 	return mysqli_affected_rows ( $db_link );
 }
 function checkPassword($login, $passwort) {
-	global $db_link, $rm_tbl_teilnehmer, $debug, $debug_msg;
-	if ($debug) {
+    global $db_link, $rm_tbl_teilnehmer, $debug, $debug_msg, $dblib_debug;
+	if ($debug && $dblib_debug) {
 		$debug_msg .= "<br /><h3>checkPassword('{$login}', '{$passwort}')</h3>" ;
 	}
 	$ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and passwort='{$passwort}'" );
