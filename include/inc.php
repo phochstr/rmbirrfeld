@@ -536,7 +536,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
             function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
         </script>
     
-    EOT;
+EOT;
     if ($with_hs) {
         $pageStart .= <<<EOT
         <script type="text/javascript"
@@ -548,26 +548,26 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
         	hs.wrapperClassName = 'borderless';
         </script>
         
-        EOT;
+EOT;
     }
     switch ($pageType) {
         case 'hnav':
             $pageStart .= <<<EOT
             	<base target="page">
             
-            EOT;
+EOT;
             break;
         case 'page':
             $pageStart .= <<<EOT
             	<base target="_self">
                 
-            EOT;
+EOT;
             break;
         case 'vnav':
             $pageStart .= <<<EOT
             	<base target="frameset">
                 
-            EOT;
+EOT;
             break;
         default:
             echo 'unknown page type in rm_displayPage';
@@ -577,7 +577,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     $pageStart .= <<<EOT
     </head>
     
-    EOT;
+EOT;
 
     if (empty($bodyStart)) {
         switch ($pageType) {
@@ -586,7 +586,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
                     $pageStart .= <<<EOT
                     <body>
                         <div class=hnav>
-                    EOT;
+EOT;
                     break;
                 }
             case 'page':
@@ -594,7 +594,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
                     $pageStart .= <<<EOT
                     <body>
                         <div class=main_block>
-                    EOT;
+EOT;
                     break;
                 }
             case 'vnav':
@@ -602,7 +602,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
                     $pageStart .= <<<EOT
                     <body>
                         <div class=vnav>
-                    EOT;
+EOT;
                     break;
                 }
         }
@@ -622,7 +622,7 @@ EOT;
     	</div>    	
     </body>
     </html>
-    EOT;
+EOT;
 
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
@@ -636,7 +636,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     global $rm_web_offset, $rm_root;
     $renderedHTML .= <<<EOT
         <div class=rm_end>
-    EOT;
+EOT;
     $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
     $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
@@ -662,7 +662,7 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
     	</head>
         {$frameset}
     </html>
-    EOT;
+EOT;
 
     header('Content-Type: text/html; charset=UTF-8');
     echo $renderedPage;

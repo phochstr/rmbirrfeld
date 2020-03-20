@@ -61,22 +61,20 @@ switch ($action) {
         break;
 }
 
-$bodyStart = <<<EOT
-	<body onLoad="redirect('teilnehmer_check.php', 30000)">
-		<div class="main_block">
-EOT;
-
 $renderedHTML = <<<EOT
-			<div class="rm_h1">Check In</div>
+			<div class="rm_h1">Admin Check - Check In</div>
 			<div class="big_col_block">
 EOT;
 
 $tot_betrag = 0;
 $tot_camping = 0;
 $tot_rueckholen = 0;
+$tot_barzuschlag = 0;
 $summe_betrag = 0;
 $summe_rueckholen = 0;
 $summe_nenngeld = 0;
+$summe_barzuschlag = 0;
+
 foreach ($class_key as $class) {
     if ($class != 0) {
         
@@ -90,85 +88,89 @@ foreach ($class_key as $class) {
 									<col width="80">
 									<col width="80">
 									<col width="80">
-									<col width="60">
-									<col width="40">
-									<col width="60">
-									<col width="60">
-									<col width="50">
-									<col width="50">
+									<col width="80">
+									<col width="80">
+									<col width="80">
+									<col width="80">
 								</colgroup>
 								<tr><th colspan=11>$class_name[$class]</th></tr>
 								<tr>
 									<th class=th_1>SM/RM</th>
 									<th class=th_1_c>WK</th>
 									<th class=th_1>Teilnehmer</th>
-									<th class=th_1_c>Betrag</th>
+									<th class=th_1_c>Total</th>
+									<th class=th_1_c>Bar Zusch.</th>
 									<th class=th_1_c>Bezahlt</th>
 									<th class=th_1_c>Sportlizenz</th>
-									<th class=th_1_c>Nenngeld</th>
-									<th class=th_1_c colspan=2>R&uuml;ckholen</th>
-									<th class=th_1_c colspan=2>Camping</th>
+									<th class=th_1_c>R&uuml;ckholen</th>
+									<th class=th_1_c>Camping</th>
 									<th class=th_1_c>Junior</th>
-									
-<!--   Falls keine T-Shirts abgegeben werden, so muss die nächste Zeil das colspan="2" gelöscht werden, d.h. der Titel wird von zweispaltig auf einspaltig gewechselt!
-       SIEHE AUCH AB ZEILE 130 - 175!!!  -->      
-									<th class=th_1_c >Shirt</th>									
+									<th class=th_1_c >Shirt</th>
 								</tr>
 EOT;
         
         $teilnehmerList->load_class_by_wk($class);
-        $cnt = 0;
 		foreach ($teilnehmerList->list as $teilnehmer) 
 		{
 			$camping = 0;
 			$rueckholen = 0;
-			if ($teilnehmer['rmaktiv'] == 'nein')		continue;
+			$barzuschlag = 0;
+			$sm_participant = $rm_RMSM ? ((preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) ? false : true) : false;
+			
 			if ($teilnehmer['camping'] == 'ja')			$tot_camping++;
 			if ($teilnehmer['rueckholen'] == 'ja')		$tot_rueckholen++;
+			if ($teilnehmer['bezahlt'] != "" && $teilnehmer['bezahlt'] != '0000-00-00') {
+			    $barzuschlag = 0;
+			} else {
+			    $barzuschlag = $sm_participant ? $sm_barzuschlag : $rm_barzuschlag;
+			}
 			
-			if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) {
+			if ($sm_participant) {
 				if ($teilnehmer['junior'] == 'ja') {
-					$nenngeld = 80;
-					if ($teilnehmer['camping'] == 'ja')			$camping = 25;
-					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 50;
+					$nenngeld = $rm_nenngeld_junior;
+					if ($teilnehmer['camping'] == 'ja')			$camping = $rm_camping_junior;
+					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = $rm_rueckholen_junior;
 				} else {
-					$nenngeld = 150;
-					if ($teilnehmer['camping'] == 'ja')			$camping = 50;
-					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 100;
+				    $nenngeld = $rm_nenngeld_senior;
+				    if ($teilnehmer['camping'] == 'ja')			$camping = $rm_camping_senior;
+				    if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = $rm_rueckholen_senior;
 				}
 			} else {
 				if ($teilnehmer['junior']== 'ja') {
-					$nenngeld = 125;
-					if ($teilnehmer['camping'] == 'ja')			$camping = 50;
-					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 100;
+				    $nenngeld = $sm_nenngeld_junior;
+				    if ($teilnehmer['camping'] == 'ja')			$camping = $sm_camping_junior;
+					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = $sm_rueckholen_senior;
 				}
 				else {
-					$nenngeld = 250;
-					if ($teilnehmer['camping'] == 'ja')			$camping = 100;
-					if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = 200;
+				    $nenngeld = $sm_nenngeld_senior;
+				    if ($teilnehmer['camping'] == 'ja')			$camping = $sm_camping_senior;
+				    if ($teilnehmer['rueckholen'] == 'ja')		$rueckholen = $sm_rueckholen_senior;
 				}
 			}
-			$nenngeld_str 		 = strtochf($nenngeld);
-			$camping_str		 = strtochf($camping);
-			$rueckholen_str		 = strtochf($rueckholen);
-			$betrag				 = $nenngeld + $camping + $rueckholen;
+            // Total fuer Teilnehmer
+			$betrag				 = $nenngeld + $camping + $rueckholen + $barzuschlag;
+			
+			// Summen fuer Totalzeile   
 			$summe_nenngeld		+= $nenngeld;
 			$summe_rueckholen	+= $rueckholen;
 			$summe_camping		+= $camping;
+			$summe_barzuschlag  += $barzuschlag;
 			$summe_betrag 		+= $betrag;
-			$betrag_str = strtochf($betrag);
+			
+			// CHF Strings fuer Teilnehmerzeile
+			$nenngeld_str 		 = strtochf($nenngeld);
+			$camping_str		 = strtochf($camping);
+			$rueckholen_str		 = strtochf($rueckholen);
+			$barzuschlag_str     = strtochf($barzuschlag);
+			$betrag_str          = strtochf($betrag);
 			$tmp_name = $teilnehmer['name'].' '.$teilnehmer['vorname'];
 
-			if ($rm_RMSM) {
-			    if (preg_match('/nur rm/', strtolower($teilnehmer['angaben']))) {
-    				$tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
-			    } else {
-    				$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
-			    }
+			if ($sm_participant) {
+   				$tmp_image = '<img src='.$rm_icon_url.'/ch.png width="18">';
 			} else{
 			    $tmp_image = '<img src='.$rm_icon_url.'/ag.png width="18">';
 			}
-            $commontext = "&login={$teilnehmer['login']}\" onclick=\"return confirm('Hat {$teilnehmer['vorname']} {$teilnehmer['name']} wirklich ";
+            $commontext = "&login={$teilnehmer['login']}\" onclick=\"return confirm('Hat {$tmp_name} wirklich ";
             $renderedHTML .= <<<EOT
 
 								<tr>
@@ -177,7 +179,7 @@ EOT;
 									<td class=td_1>{$tmp_name}</td>
 									<td class=td_1_c>{$betrag_str}</td>
 EOT;
-            if ($teilnehmer['bezahlt'] != "" && $teilnehmer['bezahlt'] != '0000-00-00') {
+            if ($barzuschlag == 0) {
                 $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=notpayed{$commontext}NICHT bezahlt?')"> {$teilnehmer['bezahlt']}</a></td>
@@ -189,7 +191,7 @@ EOT;
 EOT;
             }
             
-            if ($teilnehmer['ausweise'] != "nein") {
+            if ($teilnehmer['ausweise'] != 'nein') {
                 $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=ausweisenotok{$commontext}KEINE g&uuml;ltigen Papiere?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
@@ -205,15 +207,15 @@ EOT;
 									<td class=td_1_c>{$rueckholen_str}</td>
 EOT;
             
-            if ($teilnehmer['rueckholen'] != "nein") {
+            if ($teilnehmer['rueckholen'] != 'nein') {
                 $renderedHTML .= <<<EOT
 
-									<td class=td_1_c><a href="teilnehmer_check.php?action=notrueckholen{$commontext}den R&uuml;ckholservice abbestellt?')"><img src="{$rm_icon_url}/car_compact_green.png" width="16"></a></td>
+									<td class=td_1_c><a href="teilnehmer_check.php?action=notrueckholen{$commontext}den R&uuml;ckholservice abbestellt?')"><img src="{$rm_icon_url}/car_compact_red.png" width="16"></a></td>
 EOT;
             } else {
                 $renderedHTML .= <<<EOT
 
-									<td class=td_1_c><a href="teilnehmer_check.php?action=rueckholen{$commontext}den R&uuml;ckholservice gebucht?')">&nbsp;</a></td>
+									<td class=td_1_c><a href="teilnehmer_check.php?action=rueckholen{$commontext}den R&uuml;ckholservice gebucht?')"><img src="{$rm_icon_url}/car_compact_green.png" width="16"></a></td>
 EOT;
             }
              $renderedHTML .= <<<EOT
@@ -223,23 +225,23 @@ EOT;
             if ($teilnehmer['camping'] != "nein") {
                 $renderedHTML .= <<<EOT
 
-									<td class=td_1_c><a href="teilnehmer_check.php?action=keincamping{$commontext}keine Campingabsicht?')"><img src="{$rm_icon_url}/zelt.png" width="30"></a></td>
+									<td class=td_1_c><a href="teilnehmer_check.php?action=keincamping{$commontext}keine Campingabsicht?')"><img src="{$rm_icon_url}/zelt.png" width="30">&nbsp;</a></td>
 EOT;
             } else {
                 $renderedHTML .= <<<EOT
 
-									<td class=td_1_c><a href="teilnehmer_check.php?action=camping{$commontext}Campingabsicht?')">&nbsp;</a></td>
+									<td class=td_1_c><a href="teilnehmer_check.php?action=camping{$commontext}Campingabsicht?')"></a></td>
 EOT;
             }
             
 			if ($teilnehmer['junior'] != "nein") {
 				$renderedHTML .= <<<EOT
-				<td class=td_1_c><a href="teilnehmer_check.php?action=keinjunior{$commontext}keinen Junior Status?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
+				<td class=td_1_c><a href="teilnehmer_check.php?action=keinjunior{$commontext}keinen Junior Status?')"><img src="{$rm_icon_url}/check.png" width="16">&nbsp;</a></td>
 EOT;
             }
             else {
 				$renderedHTML .= <<<EOT
-				<td class=td_1_c><a href="teilnehmer_check.php?action=junior{$commontext}Jonior Status?')">&nbsp;</a></td>
+				<td class=td_1_c><a href="teilnehmer_check.php?action=junior{$commontext}Junior Status?')"></a></td>
 EOT;
              }
 			
@@ -279,7 +281,7 @@ EOT;
       
              // BEGINN KAFFEETASSE ODER GEGENSTAND AUSSER T-SHIRT
              
-			if ($teilnehmer['gotgift'] != "nein") {
+			if ($teilnehmer['gotgift'] != 'nein') {
 				$renderedHTML .= <<<EOT
 				<td class=td_1_c><a href="teilnehmer_check.php?action=notgotgift{$commontext}das Mitnahmegeschenk noch nicht bezogen?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
 EOT;
@@ -295,7 +297,8 @@ EOT;
             
             // ------------------------------------------------------------------------------------------------------------
             
-            $cnt ++;
+            if ($teilnehmer[''])
+             
             $renderedHTML .= <<<EOT
 
 								</tr>
@@ -312,7 +315,8 @@ EOT;
 	$summe_nenngeld_str 	= strtochf($summe_nenngeld);
 	$summe_camping_str 		= strtochf($summe_camping);
 	$summe_rueckholen_str	= strtochf($summe_rueckholen);
- 	$tot_betrag 			= $summe_nenngeld + $summe_camping + $summe_rueckholen;
+	$summe_barzuschlag_str  = strtochf($summe_barzuschlag);
+	$tot_betrag 			= $summe_nenngeld + $summe_camping + $summe_rueckholen + $summe_barzuschlag;
 	$tot_betrag_str 		= strtochf($tot_betrag);
 
     $renderedHTML .= <<<EOT
@@ -344,7 +348,7 @@ EOT;
 						<th class=th_1_c></th>
 						<th class=th_1_c>{$summe_camping_str}</th>
 						<th class=th_1_c></th>
-						<th class=th_1_c></th>
+						<th class=th_1_c>{$summe_barzuschlag_str}</th>
 						<th class=th_1_c></th>
 					</tr>
 				</table>
@@ -355,6 +359,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('KL - Teilnehmer-Check', 'page', $renderedHTML, $bodyStart);
+rm_displayPageAndSponsors('KL - Teilnehmer-Check', 'page', $renderedHTML);
 
 ?>
