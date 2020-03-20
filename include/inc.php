@@ -69,7 +69,7 @@ $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
 
 $rm_ausrichter = "AFG";
 // $rm_ausrichter = "SFB";
-// $rm_ausrichter = "Lenzburg";
+// $rm_ausrichter = "SGL";
 
 $msgSelect = "Bitte w&auml;hle aus...";
 // Klassen name und keys -- Hier bestimmst Du die Klassennamen, und nirgends sonst -- in der DB wird nur eine Zahl abgelegt.
@@ -212,7 +212,7 @@ switch ($rm_ausrichter) {
         
         break;
 
-    case "Lenzburg":
+    case "SGL":
         // SGL - Mailers
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
         $mailto_list = 'rihaechler@bluewin.ch';

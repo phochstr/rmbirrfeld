@@ -93,7 +93,7 @@ switch ($rm_ausrichter) {
 			</div>
 EOT;
         break;
-    case "Lenzburg":
+    case "SGL":
         $renderedHTML .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<table>
