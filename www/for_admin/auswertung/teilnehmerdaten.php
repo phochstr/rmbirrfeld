@@ -36,28 +36,28 @@ foreach ($class_key as $class) {
 		$renderedHTML .= <<<EOT
 			<table bgcolor={$class_bgcolor[$class]} border=0>
 				<colgroup>
-					<col width="65px">
-					<col width="150px">
-					<col width="60px">
+					<col width="80px">
+					<col width="180px">
+					<col width="70px">
 					<col width="80px">
 					<col width="40px">
-					<col width="65px">
-					<col width="65px">
-					<col width="65px">
+					<col width="80px">
+					<col width="80px">
+					<col width="80px">
 					<col width="60px">                    
 				</colgroup>
                 <thead>
     				<tr><th colspan=9 text-align="left">$class_name[$class]</th></tr>
     				<tr>
-    					<th class=th_1>FSB</td>
-    					<th class=th_1>Teilnehmer</td>
-    					<th class=th_1>Immatr.</td>
-    					<th class=th_1>Flz</td>
-    					<th class=th_1>WK</td>
-    					<th class=th_1>Logger</td>
-    					<th class=th_1>Flarm</td>
-    					<th class=th_1>Index</td>
-    					<th class=th_1>&nbsp;</td>
+    					<th class=th_1_c>FSB</td>
+    					<th class=th_1_c>Teilnehmer</td>
+    					<th class=th_1_c>Immatr.</td>
+    					<th class=th_1_c>Flz</td>
+    					<th class=th_1_c>WK</td>
+    					<th class=th_1_c>Logger</td>
+    					<th class=th_1_c>Flarm</td>
+    					<th class=th_1_c>Index</td>
+    					<th class=th_1_c>&nbsp;</td>
     				</tr>
                 </thead>
                 <tbody>
