@@ -81,11 +81,12 @@ foreach ($class_key as $class) {
         $renderedHTML .= <<<EOT
 							<table bgcolor={$class_bgcolor[$class]} border=0">
 								<colgroup>
-									<col width="40">
-									<col width="40">
+									<col width="30">
+									<col width="30">
 									<col width="180">
-									<col width="80">
-									<col width="80">
+									<col width="60">
+									<col width="60">
+									<col width="60">
 									<col width="80">
 									<col width="80">
 									<col width="80">
@@ -95,17 +96,18 @@ foreach ($class_key as $class) {
 								</colgroup>
 								<tr><th colspan=11>$class_name[$class]</th></tr>
 								<tr>
-									<th class=th_1>SM/RM</th>
+									<th class=th_1_c>SM/RM</th>
 									<th class=th_1_c>WK</th>
-									<th class=th_1>Teilnehmer</th>
-									<th class=th_1_c>Total</th>
-									<th class=th_1_c>Bar Zusch.</th>
-									<th class=th_1_c>Bezahlt</th>
+									<th class=th_1  >Teilnehmer</th>
 									<th class=th_1_c>Sportlizenz</th>
+									<th class=th_1_c>Shirtgr]ouml;sse</th>
+									<th class=th_1_c>Junior</th>
+									<th class=th_1_c>Bezahlt</th>
+									<th class=th_1_c>Total</th>
+									<th class=th_1_c>Nenngeld</th>
 									<th class=th_1_c>R&uuml;ckholen</th>
 									<th class=th_1_c>Camping</th>
-									<th class=th_1_c>Junior</th>
-									<th class=th_1_c >Shirt</th>
+									<th class=th_1_c>Barzuschlag</th>
 								</tr>
 EOT;
         
@@ -215,14 +217,14 @@ EOT;
             } else {
                 $renderedHTML .= <<<EOT
 
-									<td class=td_1_c><a href="teilnehmer_check.php?action=rueckholen{$commontext}den R&uuml;ckholservice gebucht?')"><img src="{$rm_icon_url}/car_compact_green.png" width="16"></a></td>
+									<td class=td_1_c><a href="teilnehmer_check.php?action=rueckholen{$commontext}den R&uuml;ckholservice gebucht?')">&nbsp;</a></td>
 EOT;
             }
              $renderedHTML .= <<<EOT
 									<td class=td_1_c>{$camping_str}</td>
 EOT;
            
-            if ($teilnehmer['camping'] != "nein") {
+             if ($teilnehmer['camping'] != 'nein') {
                 $renderedHTML .= <<<EOT
 
 									<td class=td_1_c><a href="teilnehmer_check.php?action=keincamping{$commontext}keine Campingabsicht?')"><img src="{$rm_icon_url}/zelt.png" width="30">&nbsp;</a></td>
@@ -234,7 +236,7 @@ EOT;
 EOT;
             }
             
-			if ($teilnehmer['junior'] != "nein") {
+            if ($teilnehmer['junior'] != 'nein') {
 				$renderedHTML .= <<<EOT
 				<td class=td_1_c><a href="teilnehmer_check.php?action=keinjunior{$commontext}keinen Junior Status?')"><img src="{$rm_icon_url}/check.png" width="16">&nbsp;</a></td>
 EOT;
