@@ -507,7 +507,7 @@ rm_entry_check {
 .rm_sponsor {
 	width: 98%;
 	height: 90px;
-	background-image: url(../resources/graphics/sponsoren/logo_red.png);
+	background-image: url(/www/resources/graphics/sponsoren/logo_red.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }

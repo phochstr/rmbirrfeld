@@ -501,71 +501,71 @@ spl_autoload_register(function ($class_name) {
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
 	global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
     $pageStart = <<<EOT
-    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-    <html>
-    <head>
-    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <meta name="page-type" content="{$pageType}">
-        <title>{$pageTitle}</title>
-    	<style type="text/css">
-    	<!--
-    	@import url({$rm_web_offset}/css/rm.css);
-    	-->
-    	</style>
-        <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
-        <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
-        <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
-        <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
-        <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
-        <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
-        <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
-        <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
-        <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
-        <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
-        <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
-        <meta name="msapplication-TileColor" content="#ffffff">
-        <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
-        <meta name="theme-color" content="#ffffff">
-        
-        <script type="text/javascript">
-            function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
-            function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
-        </script>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="page-type" content="{$pageType}">
+    <title>{$pageTitle}</title>
+	<style type="text/css">
+	<!--
+	@import url({$rm_web_offset}/css/rm.css);
+	-->
+	</style>
+    <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
+    <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
+    <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
     
+    <script type="text/javascript">
+        function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
+        function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
+    </script>
+
 EOT;
     if ($with_hs) {
         $pageStart .= <<<EOT
-        <script type="text/javascript"
-        	src="/include/highslide/highslide.js"></script>
-        <link rel="stylesheet" type="text/css"
-        	href="/include/highslide/highslide.css" />
-        <script type="text/javascript">
-        	hs.graphicsDir = '/include/highslide/graphics/';
-        	hs.wrapperClassName = 'borderless';
-        </script>
+    <script type="text/javascript"
+    	src="/include/highslide/highslide.js"></script>
+    <link rel="stylesheet" type="text/css"
+    	href="/include/highslide/highslide.css" />
+    <script type="text/javascript">
+    	hs.graphicsDir = '/include/highslide/graphics/';
+    	hs.wrapperClassName = 'borderless';
+    </script>
         
 EOT;
     }
     switch ($pageType) {
         case 'hnav':
             $pageStart .= <<<EOT
-            	<base target="page">
+    <base target="page">
             
 EOT;
             break;
         case 'page':
             $pageStart .= <<<EOT
-            	<base target="_self">
+    <base target="_self">
                 
 EOT;
             break;
         case 'vnav':
             $pageStart .= <<<EOT
-            	<base target="frameset">
+    <base target="frameset">
                 
 EOT;
             break;
@@ -575,8 +575,8 @@ EOT;
     }
 
     $pageStart .= <<<EOT
-    </head>
-    
+</head>
+<body>    
 EOT;
 
     if (empty($bodyStart)) {
@@ -584,24 +584,21 @@ EOT;
             case 'hnav':
                 {
                     $pageStart .= <<<EOT
-                    <body>
-                        <div class=hnav>
+    <div class=hnav>
 EOT;
                     break;
                 }
             case 'page':
                 {
                     $pageStart .= <<<EOT
-                    <body>
-                        <div class=main_block>
+    <div class=main_block>
 EOT;
                     break;
                 }
             case 'vnav':
                 {
                     $pageStart .= <<<EOT
-                    <body>
-                        <div class=vnav>
+    <div class=vnav>
 EOT;
                     break;
                 }
@@ -609,19 +606,20 @@ EOT;
     } else {
         $pageStart .= $bodyStart;
     }
-
+    // for runtime (error) messages
     $renderedHTML .= <<<EOT
-        <div>{$rm_msg}</div>
-EOT;  
+        <div class="">{$rm_msg}</div>
+EOT;
+    // for runtime debug messages
     if ($debug && ($debug_msg != '')) {
 	    $renderedHTML .= <<<EOT
 		<div>{$debug_msg}</div>
 EOT;  
     }
     $renderedHTML .= <<<EOT
-    	</div>    	
-    </body>
-    </html>
+	</div>    	
+</body>
+</html>
 EOT;
 
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
@@ -649,19 +647,19 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     $renderedPage = <<<EOT
-    <!DOCTYPE HTML>
-    <html>
-    	<head>
-    	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <title>{$pageTitle}</title>
-    	<style type="text/css">
-    	<!--
-    	@import url({$rm_web_offset}/css/rm.css);
-    	-->
-    	</style>
-    	</head>
-        {$frameset}
-    </html>
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>{$pageTitle}</title>
+	<style type="text/css">
+	<!--
+	@import url({$rm_web_offset}/css/rm.css);
+	-->
+	</style>
+	</head>
+    {$frameset}
+</html>
 EOT;
 
     header('Content-Type: text/html; charset=UTF-8');
