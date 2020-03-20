@@ -625,7 +625,7 @@ EOT;
 }
 
 function rm_displayFrameset(string $pageTitle, string $frameset) {
-    global $rm_web_offset;
+    global $rm_web_offset, $rm_favicon_url;
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     $renderedPage = <<<EOT
