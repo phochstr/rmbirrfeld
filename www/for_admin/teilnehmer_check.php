@@ -143,7 +143,7 @@ foreach ($class_key as $class) {
         } else {
             $nenngeld = ($sm_participant) ? $sm_nenngeld_senior : $rm_nenngeld_senior;
             $camping = ($camping) ? ($sm_participant ? $sm_camping_senior : $rm_camping_senior) : 0;
-            $rückholen = ($rueckholen) ? ($sm_participant ? $sm_rueckholen_senior : $rm_rueckholen_senior) : 0;
+            $rueckholen = ($rueckholen) ? ($sm_participant ? $sm_rueckholen_senior : $rm_rueckholen_senior) : 0;
         }
 
         // Total fuer Teilnehmer
@@ -183,7 +183,7 @@ foreach ($class_key as $class) {
         if ($teilnehmer['ausweise'] == 'ja') {
             $renderedHTML .= <<<EOT
                         
-                <td class=td_1_c><a href="teilnehmer_check.php?action=ausweisenotok{$commontext}KEINE g&uuml;ltigen Papiere?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=ausweisenotok{$commontext}KEINE g&uuml;ltigen Papiere?')"><img src="{$rm_icon_url}/check.png" width="16">&nbsp;</a></td>
             EOT;
         } else {
             $renderedHTML .= <<<EOT
@@ -198,11 +198,11 @@ foreach ($class_key as $class) {
         EOT;
         if ($teilnehmer['gotgift'] == 'ja') {
             $renderedHTML .= <<<EOT
-                <td class=td_1_c><a href="teilnehmer_check.php?action=notgotgift{$commontext}das Mitnahmegeschenk noch nicht bezogen?')"><img src="{$rm_icon_url}/check.png" width="16"></a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=notgotgift{$commontext}das Mitnahmegeschenk noch nicht bezogen?')"><img src="{$rm_icon_url}/check.png" width="16">&nbsp;</a></td>
             EOT;
         } else {
             $renderedHTML .= <<<EOT
-                <td class=td_1_c><a href="teilnehmer_check.php?action=gotgift{$commontext}das Mitnahmegeschenk bezogen?')"><img src="{$rm_icon_url}/nav_plain_red.png" width="16"></a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=gotgift{$commontext}das Mitnahmegeschenk bezogen?')"><img src="{$rm_icon_url}/nav_plain_red.png" width="16">&nbsp;</a></td>
             EOT;
         }
         
@@ -213,7 +213,7 @@ foreach ($class_key as $class) {
             EOT;
         } else {
             $renderedHTML .= <<<EOT
-                <td class=td_1_c><a href="teilnehmer_check.php?action=junior{$commontext}Junior Status?')"></a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=junior{$commontext}Junior Status?')">&nbsp;</a></td>
             EOT;
         }      
         
@@ -221,12 +221,12 @@ foreach ($class_key as $class) {
         if ($barzuschlag == 0) {
             $renderedHTML .= <<<EOT
             
-                <td class=td_1_c><a href="teilnehmer_check.php?action=notpaid{$commontext}NICHT bezahlt?')"> {$teilnehmer['bezahlt']}</a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=notpaid{$commontext}NICHT bezahlt?')"> {$teilnehmer['bezahlt']}&nbsp;</a></td>
             EOT;
         } else {
             $renderedHTML .= <<<EOT
             
-                <td class=td_1_c><a href="teilnehmer_check.php?action=paid{$commontext}bezahlt?')"><img src="{$rm_icon_url}/nav_plain_red.png" width="16"></a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=paid{$commontext}bezahlt?')"><img src="{$rm_icon_url}/nav_plain_red.png" width="16">&nbsp;</a></td>
             EOT;
         }
         // Total Betrag, Nengeld
@@ -239,7 +239,7 @@ foreach ($class_key as $class) {
         if ($teilnehmer['rueckholen'] == 'ja') {
             $renderedHTML .= <<<EOT
             
-                <td class=td_1_c><a href="teilnehmer_check.php?action=notrueckholen{$commontext}den R&uuml;ckholservice abbestellt?')"><img src="{$rm_icon_url}/car_compact_red.png" width="16"></a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=notrueckholen{$commontext}den R&uuml;ckholservice abbestellt?')"><img src="{$rm_icon_url}/car_compact_red.png" width="16">&nbsp;</a></td>
             EOT;
         } else {
             $renderedHTML .= <<<EOT
@@ -261,7 +261,7 @@ foreach ($class_key as $class) {
         } else {
             $renderedHTML .= <<<EOT
             
-                <td class=td_1_c><a href="teilnehmer_check.php?action=camping{$commontext}Campingabsicht?')"></a></td>
+                <td class=td_1_c><a href="teilnehmer_check.php?action=camping{$commontext}Campingabsicht?')">&nbsp;</a></td>
             EOT;
         }
 
@@ -281,40 +281,44 @@ $summe_nenngeld_str = strtochf($summe_nenngeld);
 $summe_camping_str = strtochf($summe_camping);
 $summe_rueckholen_str = strtochf($summe_rueckholen);
 $summe_barzuschlag_str = strtochf($summe_barzuschlag);
-$tot_betrag = $summe_nenngeld + $summe_camping + $summe_rueckholen + $summe_barzuschlag;
-$tot_betrag_str = strtochf($tot_betrag);
+$summe_betrag = $summe_nenngeld + $summe_camping + $summe_rueckholen + $summe_barzuschlag;
+$summe_betrag_str = strtochf($summe_betrag);
 
 $renderedHTML .= <<<EOT
         <table border=0>
-            <colgroup>
-                <col width="40">
-                <col width="40">
+             <colgroup>
+                <col width="30">
+                <col width="30">
                 <col width="180">
-                <col width="80">
-                <col width="80">
-                <col width="80">
-                <col width="80">
-                <col width="60">
-                <col width="40">
-                <col width="60">
                 <col width="60">
                 <col width="50">
-                <col width="50">
+                <col width="30">
+                <col width="60">
+                <col width="80">
+                <col width="60">
+                <col width="60">
+                <col width="60">
+                <col width="60">
+                <col width="60">
+                <col width="60">
+                <col width="60">
             </colgroup>
             <tr>
                 <th class=th_1></th>
                 <th class=th_1></th>
                 <th class=th_1>Total</th>
-                <th class=th_1_c>{$tot_betrag_str}</th>
                 <th class=th_1_c></th>
                 <th class=th_1_c></th>
+                <th class=th_1_c></th>
+                <th class=th_1_c></th>
+                <th class=th_1_c></th>
+                <th class=th_1_c>{$summe_betrag_str}</th>
                 <th class=th_1_c>{$summe_nenngeld_str}</th>
+                <th class=th_1_c>{$tot_rueckholen_str}</th>
                 <th class=th_1_c>{$summe_rueckholen_str}</th>
-                <th class=th_1_c></th>
                 <th class=th_1_c>{$summe_camping_str}</th>
-                <th class=th_1_c></th>
+                <th class=th_1_c>{$summe_camping_str}</th>
                 <th class=th_1_c>{$summe_barzuschlag_str}</th>
-                <th class=th_1_c></th>
             </tr>
         </table>
     </div>
