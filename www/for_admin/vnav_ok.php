@@ -34,6 +34,10 @@ $evalhnav = 'auswertung/igc_download_hnav.php';
 $evalpage = "auswertung/igc_download.php?date={$competitionDate}";
 $trackinghnav = 'auswertung/tracking_hnav.php';
 
+$pageStart .= <<<EOT
+    <base target="hnav">
+    
+EOT;
 
 // --- prepare for news ---
 
@@ -99,6 +103,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Admin vNav', 'vnav', $renderedHTML);
+rm_displayPage('Admin vNav', 'vnav', $renderedHTML, $pageStart);
 
 ?>
