@@ -75,30 +75,36 @@ $summe_rueckholen = 0;
 $summe_nenngeld = 0;
 $summe_barzuschlag = 0;
 
-foreach ($class_key as $class) {
-    if ($class == 0)
-        continue;
+$tableStart = <<<EOT
 
-    $renderedHTML .= <<<EOT
-            <table bgcolor={$class_bgcolor[$class]} border=0">
                 <colgroup>
                     <col width="30">
                     <col width="30">
                     <col width="180">
                     <col width="60">
+                    <col width="40">
+                    <col width="20">
                     <col width="50">
-                    <col width="30">
-                    <col width="60">
                     <col width="80">
                     <col width="60">
                     <col width="60">
+                    <col width="20">
                     <col width="60">
-                    <col width="60">
-                    <col width="60">
+                    <col width="20">
                     <col width="60">
                     <col width="60">
                 </colgroup>
-                <tr><th colspan=11>$class_name[$class]</th></tr>
+
+EOT;
+
+foreach ($class_key as $class) {
+    if ($class == 0)
+        continue;
+
+    $renderedHTML .= <<<EOT
+             <table bgcolor={$class_bgcolor[$class]} border=0">
+             {$tableStart}
+                <tr><th colspan=15>$class_name[$class]</th></tr>
                 <tr>
                     <th class=th_1_c>SM/RM</th>
                     <th class=th_1_c>WK</th>
@@ -285,24 +291,8 @@ $summe_betrag = $summe_nenngeld + $summe_camping + $summe_rueckholen + $summe_ba
 $summe_betrag_str = strtochf($summe_betrag);
 
 $renderedHTML .= <<<EOT
-        <table border=0>
-             <colgroup>
-                <col width="30">
-                <col width="30">
-                <col width="180">
-                <col width="60">
-                <col width="50">
-                <col width="30">
-                <col width="60">
-                <col width="80">
-                <col width="60">
-                <col width="60">
-                <col width="60">
-                <col width="60">
-                <col width="60">
-                <col width="60">
-                <col width="60">
-            </colgroup>
+            <table bgcolor="lightgrey" border=0">
+            {$tableStart}
             <tr>
                 <th class=th_1></th>
                 <th class=th_1></th>
