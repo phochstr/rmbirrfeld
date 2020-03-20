@@ -3,7 +3,7 @@ require_once ('inc.php');
 require_once ('functions.php');
 
 global $db_link;
-$dblib_debug = false;
+$dblib_debug = false; // set to true for debug output on test sites
 
 function initSession($id, $login, $pass) {
 	global $debug, $debug_msg;
