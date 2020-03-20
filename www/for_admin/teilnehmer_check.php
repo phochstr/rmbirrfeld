@@ -83,15 +83,15 @@ $tableStart = <<<EOT
                     <col width="180">
                     <col width="60">
                     <col width="40">
-                    <col width="20">
+                    <col width="30">
                     <col width="50">
                     <col width="80">
                     <col width="60">
                     <col width="60">
-                    <col width="20">
-                    <col width="60">
-                    <col width="20">
-                    <col width="60">
+                    <col width="30">
+                    <col width="50">
+                    <col width="30">
+                    <col width="50">
                     <col width="60">
                 </colgroup>
 
@@ -304,9 +304,9 @@ $renderedHTML .= <<<EOT
                 <th class=th_1_c></th>
                 <th class=th_1_c>{$summe_betrag_str}</th>
                 <th class=th_1_c>{$summe_nenngeld_str}</th>
-                <th class=th_1_c>{$tot_rueckholen_str}</th>
+                <th class=th_1_c>{$tot_rueckholen}</th>
                 <th class=th_1_c>{$summe_rueckholen_str}</th>
-                <th class=th_1_c>{$summe_camping_str}</th>
+                <th class=th_1_c>{$tot_camping}</th>
                 <th class=th_1_c>{$summe_camping_str}</th>
                 <th class=th_1_c>{$summe_barzuschlag_str}</th>
             </tr>
