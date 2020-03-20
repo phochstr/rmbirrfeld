@@ -353,7 +353,7 @@ EOT;
             $errorMsg .= <<<EOT
             <div class="td_e">
 				<b>Unbekanntes Bildformat!</b><br />Bitte w&auml;hle ein JPEG, GIF oder PNG Bild.</p>
-			</div>"
+			</div>
 EOT;
         }
     }
