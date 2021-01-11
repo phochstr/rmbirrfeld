@@ -1,4 +1,5 @@
 <?php
+require_once 'inc.php';
 
 // setlocale(LC_CTYPE, 'de_CH.utf8');
 function encodeToUtf8($string) {
