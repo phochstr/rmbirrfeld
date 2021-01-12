@@ -13,14 +13,14 @@ $rm_year = date('Y');
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String
-$rm_datum = '29.Mai - 1. Juni ' . $rm_year;
+$rm_datum = '21. - 24. Mai ' . $rm_year;
 
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
 $rm_dates = array(
-    $rm_year . '-05-29',
-    $rm_year . '-05-30',
-    $rm_year . '-05-31',
-    $rm_year . '-06-01'
+    $rm_year . '-05-21',
+    $rm_year . '-05-22',
+    $rm_year . '-05-23',
+    $rm_year . '-05-24'
 );
 
 // wird der Rückholservice angeboten?
