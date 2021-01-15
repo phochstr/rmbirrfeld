@@ -16,6 +16,7 @@ $rm_new_year = $rm_year . '-01-01';
 $rm_datum = '21. - 24. Mai ' . $rm_year;
 
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
+// ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
 $rm_dates = array(
     $rm_year . '-05-21',
     $rm_year . '-05-22',
@@ -28,7 +29,7 @@ $rm_angebot_rueckholer = FALSE;
 
 // RM Preise
 $rm_nenngeld_senior = 120;
-$rm_nenngeld_junior = 120;
+$rm_nenngeld_junior = 80;
 $rm_rueckholen_senior = 200;
 $rm_rueckholen_junior = 200;
 $rm_camping_senior = 50;
