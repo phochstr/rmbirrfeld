@@ -42,15 +42,15 @@ EOT;
 switch ($rm_ausrichter) {
     case "AFG" :
         $renderedHTML .= okEntry( 'Pr&auml;sident',     'Pascal', 'Pascal Schneider', 'p_schneider_2.jpg', 'p_schneider_2.jpg');
-        $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael<br />Michi', 'Raphael Zimmermann<br />Michi Geissh&uuml;sler', 'rz.jpg', 'michi_geisshuesler_88.jpg');
-        $renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Faist', 'o_faist.jpg', 'o_faist.jpg');
+        $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael', 'Raphael Zimmermann', 'rz.jpg', 'rz.jpg');
+        $renderedHTML .= okEntry( 'Meteo',              '--', 'Vakant', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'c_dornes.jpg', 'c_dornes.jpg');
         $renderedHTML .= nextRow();
         
         $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'p_schneider_2.jpg', 'p_schneider_2.jpg');
-        $renderedHTML .= okEntry( 'Luftraumchef',       'Roger', 'Roger Walt', 'r_walt.jpg', 'r_walt.jpg');
+        $renderedHTML .= okEntry( 'Luftraumchef',       '--', 'vakant', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'b_guidi_small.jpg', 'b_guidi.jpg');
-        $renderedHTML .= okEntry( 'Startchef',          'Du?', 'Vakant', 'nopic.jpg', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Startchef',          'Alex', 'Alex Zwahlen', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= nextRow();
         
         $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');

@@ -34,8 +34,8 @@ if ($rm_angebot_rueckholer) {
     		<div class=rm_h2>R&uuml;ckholservice</div>
     		<div class=rm_text>
     			Wir bieten einen R&uuml;ckholservice an. Autoschl&uuml;ssel beim Infocorner abgeben und bei Bedarf anrufen.<br />
-    			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus (siehe unten). Es fallen keine weiteren Kosten an.<br />
-    			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, werden CHF 100.-- zur&uuml;ckerstattet.<br />
+    			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus. Es fallen keine weiteren Kosten an.<br />
+    			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, wird der halbe Preis zur&uuml;ckerstattet.<br />
     			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug stellt Ihr. Es muss in einwandfreiem Zustand sein.<br />
     			Die Versicherung ist Eure Sache. Wir lehnen jede Haftung f&uuml;r Sch&auml;den im Zusammenhang mit dem Service ab.
     		</div>
