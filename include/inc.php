@@ -154,16 +154,16 @@ switch ($rm_ausrichter) {
     case "AFG":
         // AFG - Mailers
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-        $mailto_list = 'peter.hochstrasser@gmx.net, ziraphae@gmail.com,';
+        $mailto_list = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com,';
 
         // members of organisation comittee.
         $mailto_list_ok = 'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
-        $mailto_list_ok .= ', ' . 'pascal.schneider@hotmail.com'; // Pascal Schneider
+        $mailto_list_ok .= ', ' . 'pascal_schneider@hotmail.com'; // Pascal Schneider
         $mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
-        $mailto_list_ok .= ', ' . 'michael.geisshuesler@gmail.com'; // Michael Geisshüsler
-        $mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
+        // $mailto_list_ok .= ', ' . 'michael.geisshuesler@gmail.com'; // Michael Geisshüsler
+        // $mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
         $mailto_list_ok .= ', ' . 'christian.dornes@gmail.com'; // Christian Dornes
-        $mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
+        // $mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
         $mailto_list_ok .= ', ' . 'alexander.zwahlen@hotmail.com'; // Alex Zwahlen
         $mailto_list_ok .= ', ' . 'rtfm89@gmail.com'; //
       // $mailto_list_ok .= ', ' . ''; //
@@ -180,7 +180,7 @@ switch ($rm_ausrichter) {
          * $mailto_list_ok .= ', ' . ''; //
          */
         // recipient list of test news etc.
-        $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
+        $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com';
         $rm_ausrichter_lang = 'Akademische Fluggruppe Zürich';
 
         break;
