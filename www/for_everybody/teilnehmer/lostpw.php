@@ -3,29 +3,47 @@ session_start();
 error_reporting(E_ALL);
 // var_dump($_SESSION);
 require_once ('dblib.inc.php');
-$email = "";
-$nachricht = "";
+$email = '';
+$msg = '';
 $subject = "Passwort zu www.rmbirrfeld.ch $rm_name_lang";
 
-if (isset($_POST['aktion']) && ($_POST['aktion'] == "sendMail")) {
+if (isset($_POST['aktion']) && ($_POST['aktion'] == 'sendMail')) {
 	$email = strtolower(trim($_POST['email']));
 	
-	if (! holeDS($rm_tbl_teilnehmer, "email", $email)) {
-		$nachricht .= "Diese Email-Adresse ist nicht in der Datenbank eingetragen. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
+	if (! holeDS($rm_tbl_teilnehmer, 'email', $email)) {
+		$msg .= 'Unbekannte Mailadresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n';
 	}
 	if (empty($email)) {
-		$nachricht .= "Du musst Deine Email-Adresse eingeben! Andernfalls bitte neu anmelden.<br />\n";
+		$msg .= 'Du musst Deine Email-Adresse eingeben! Andernfalls bitte neu anmelden.<br />\n';
 	}
-	if ($nachricht == "") { // keine Fehler
-		$ergebnis = DBQuery("SELECT vorname, login, passwort FROM $rm_tbl_teilnehmer WHERE email ='$email'");
-		$geheim = DBFetchAssoc($ergebnis);
-		// var_dump($geheim);
+	if ($msg == '') { // keine Fehler
+		$result = DBQuery("SELECT vorname, login, passwort FROM $rm_tbl_teilnehmer WHERE email ='$email'");
+		$login = DBFetchAssoc($result);
 		// var_dump($_POST);
 		$mailto = $email;
-		$renderedHTML = "Hallo " . $geheim['vorname'] . "!\n\n" . "Dein Login ist: \"" . $geheim['login'] . "\" \n" . "Dein Passwort: \"" . $geheim['passwort'] . "\" (ohne Anf&uuml;hrungsstriche)\n\n" . "Bewahre Dein Passwort an einem sicheren Ort auf!\n\n" . "Freundliche Gr&uuml;sse \nwww.rmbirrfeld.ch\n" . "Administrator\n\n" . "--------------------------------------------------------\n" . "HINWEIS:\nDiese Email wurde automatisch erstellt.\n" . "Sollten Sie nicht nach dem Passwort gefragt haben,\n" . "hat jemand anders versucht, an Ihr Passwort zu gelangen.\n" . "Keine Angst! Ihre Daten wurden nur an Sie versandt.\n" . "--------------------------------------------------------";
+		$renderedHTML = <<<EOT
+		Hallo {$login['vorname']}!
+
+Dein Login ist: "{$login['login']}" 
+Dein Passwort: "{$login['passwort']}" (ohne Anf&uuml;hrungsstriche)
+
+Bewahre Dein Passwort an einem sicheren Ort auf!
+
+Freundliche Gr&uuml;sse 
+www.rmbirrfeld.ch
+Administrator
+
+--------------------------------------------------------------
+HINWEIS:
+Diese Email wurde automatisch erstellt.
+Solltest Du nicht nach dem Passwort gefragt haben,
+hat jemand anders versucht, an Dein Passwort zu gelangen.
+
+Keine Angst! Deine Daten wurden nur an diese Adresse versandt.
+--------------------------------------------------------------
+EOT;
 		mail($mailto, $subject, html_entity_decode($renderedHTML), 'From: info@rmbirrfeld.ch');
-		$nachricht .= "<span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span>";
-		// $nachricht = "<span style=color:red>" . print_r($geheim, true) . "</span>";
+		$msg .= "<span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt Dein e-Mail Postfach!</span>";
 		$form['email'] = '';
 	}
 }
@@ -48,7 +66,7 @@ $renderedHTML = <<<EOT
 					anmelden oder mir eine <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a>
 					schicken.</div>
 					<br />
-					<b class=\"nachricht\">$nachricht</b>
+					<b class=\"nachricht\">$msg</b>
 					<form method="POST" name="lostpw" action="{$_SERVER['SCRIPT_NAME']}">
 						<input type="hidden" name="aktion" value="sendMail">
 						<input type="hidden" name="{session_name()}" value="{session_id()}">

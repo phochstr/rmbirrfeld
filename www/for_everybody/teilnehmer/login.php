@@ -5,14 +5,14 @@ error_reporting(E_ALL);
 require_once ('inc.php');
 require_once ('dblib.inc.php');
 
-$msgHTML = "";
+$msgHTML = '';
 $login = '';
 $passwort = '';
 
 if ($debug) {
-    $debug_output = '';
-// $debug_output .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
-// $debug_output .= '<br />$_POST = ' . print_r($_POST, TRUE);
+    $debugmsg = '';
+    $debugmsg .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
+    $debugmsg .= '<br />$_POST = ' . print_r($_POST, TRUE);
 }
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {

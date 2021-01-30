@@ -207,7 +207,7 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
     $login = '';
 }
 
-if (isset($_POST['aktion']) && ($_POST['aktion'] == "login")) {
+if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
     $_POST['form']['login'] = trim($_POST['form']['login']);
     $_POST['form']['passwort'] = trim($_POST['form']['passwort']);
     if (empty($_POST['form']['login']) || empty($_POST['form']['passwort'])) {
