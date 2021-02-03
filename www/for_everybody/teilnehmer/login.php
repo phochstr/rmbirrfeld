@@ -1,7 +1,7 @@
 <?php
 session_start();
 error_reporting(E_ALL);
-// var_dump($_SESSION);
+
 require_once ('inc.php');
 require_once ('dblib.inc.php');
 
@@ -11,8 +11,6 @@ $passwort = '';
 
 if ($debug) {
     $debug_output = '';
-// $debug_output .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
-// $debug_output .= '<br />$_POST = ' . print_r($_POST, TRUE);
 }
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
@@ -40,7 +38,7 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
     }
 }
 $msgHTML = "";
-if ($$msgHTML != "") {
+if ($msgHTML != "") {
     $msgHTML = "			<b class=\"nachricht\">$$msgHTML</b>";
 }
 if ($debug && ($debugmsg != "")) {
@@ -76,7 +74,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td>&nbsp;</td>
-						<td class="td_1_l"><input type="submit" value="Login">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Passwort vergessen?&nbsp;<input type="button" name="Verweis" value="Passwort zusenden" onClick="self.location.href='lostpw.php'"></td>
+						<td class="td_1_l"><input type="submit" value="Login">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Passwort vergessen?&nbsp;<input type="button" name="Verweis" value="Passwort neu setzen" onClick="self.location.href='lostpw.php'"></td>
 					</tr>
 				</table>
 			</form>

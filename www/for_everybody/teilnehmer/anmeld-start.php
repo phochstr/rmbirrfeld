@@ -1,13 +1,13 @@
 <?php
 $loginOK = session_start();
-error_reporting(E_ALL);
 
 require_once ('inc.php');
 require_once ('dblib.inc.php');
 require_once ('functions.php');
 
-
 global $nachricht;
+
+error_reporting(E_ALL);
 
 /**
  * Personennamen in Dateinamen (ohne Typ/Endung) umwandeln.
@@ -94,8 +94,7 @@ function photoLabel($pilotNr, $filename, $setfile, $userDaten)
     return $html;
 }
 
-function checkSetFoto($login)
-{
+function checkSetFoto($login) {
     for ($i = 1; $i <= 5; $i ++) {
         $fn = getRequestOrInit("setfoto{$i}", '');
         if ($fn != '') {
@@ -110,8 +109,7 @@ function checkSetFoto($login)
 }
 
 // this function generates a table with all already stored photos for all pilots of an entry.
-function generatedPhotoDivision($folder, $userDaten)
-{
+function generatedPhotoDivision($folder, $userDaten) {
     global $rm_tn_photos_url, $rm_TeamClassIndex;
 
     // find the photo(s) of this pilot or team
@@ -174,7 +172,7 @@ EOT;
 					<td>{$pilotnameInput}</td>
 					<td colspan=3>
 						<input class="rm_entry" name="userfile" type="file" style="width: 100%;"></br>
-						<input type=submit value="Datei &uuml;bertragen">
+						<input type=submit value="Datei hochladen">
 					</td>
 					</form>
 				</tr>
@@ -188,6 +186,9 @@ EOT;
 
 $id = 0;
 $errorMsg = '';
+$action = 'aktion';
+$pwdidx = 'passwort';
+$action_login = 'login';
 
 if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
 
@@ -207,10 +208,10 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
     $login = '';
 }
 
-if (isset($_POST['aktion']) && ($_POST['aktion'] == "login")) {
+if (isset($_POST[$action]) && ($_POST[$action] == $action_login)) {
     $_POST['form']['login'] = trim($_POST['form']['login']);
-    $_POST['form']['passwort'] = trim($_POST['form']['passwort']);
-    if (empty($_POST['form']['login']) || empty($_POST['form']['passwort'])) {
+    $_POST['form'][$pwdidx] = trim($_POST['form'][$pwdidx]);
+    if (empty($_POST['form']['login']) || empty($_POST['form'][$pwdidx])) {
         $nachricht .= "Du musst alle Felder ausf&uuml;llen.<br />\n";
     }
     if ($nachricht == '') {
@@ -288,7 +289,7 @@ EOT;
     			</tr>
     			<tr>
     				<td class="td_1_r"><strong>KL Meldungen</strong></td>
-    				<td class="td_1_l"><a href="{$rm_whatsapp_url}" target="_blank" title="firefox geht nicht">WhatsApp beitreten</a></td>
+    				<td class="td_1_l"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp beitreten</a></td>
     				<td class="td_1_l">Die Konkurrenzleitung versendet Meldungen per WhatsApp oder e-Mail</td>
     			</tr>
     			<tr>
