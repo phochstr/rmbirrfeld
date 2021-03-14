@@ -96,6 +96,7 @@ function setPasswordReset($email, $token) {
         $debug_msg .= "<br /><h3>setPasswordReset('{$email}', '{$token}')</h3>" ;
     }    
     return DBQuery ( "INSERT INTO {$rm_tbl_pwreset}(email, token) VALUES ('{$email}', '{$token}')" );
+
 }
 
 
