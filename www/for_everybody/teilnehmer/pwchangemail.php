@@ -23,7 +23,6 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$result = setPasswordReset($email, $token);
 		print_r($result);
 //		   die("Kann keinen Passwortreset aufsetzen!");
-		}
 		
 		$renderedHTML = <<<EOT
 Hallo {$userdata['vorname']}!
