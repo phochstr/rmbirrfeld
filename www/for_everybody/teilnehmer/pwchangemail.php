@@ -29,7 +29,7 @@ Hallo {$userdata['vorname']}!
 
 
 Dein Login ist: "{$userdata['login']}". 
-Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_protocol}{$rm_web_url}/{$rm_web_offset}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a>
+Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a>
 
 
 
@@ -48,8 +48,13 @@ Keine Angst! Deine Daten wurden nur an Dich versandt.
 ---------------------------------------------------------		
 EOT;
 
-		mail($email, $subject, html_entity_decode($renderedHTML), 'From: info@rmbirrfeld.ch');
-		$message .= "<span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span>";
+		
+		$headers = 'From: info@rmbirrfeld.ch' . "\r\n" .
+		  		'Reply-To: webmaster@rmbirrfeld.ch' . "\r\n" .
+		  		'X-Mailer: PHP/' . phpversion();
+		$result = mail($email, $subject, html_entity_decode($renderedHTML), $headers);
+		$message .= '</p>result: ' . print_r($result);
+		$message .= "</p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span></p>";
 		$email = '';
 	}
 
