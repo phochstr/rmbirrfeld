@@ -7,7 +7,7 @@ $email = "";
 $message = "";
 $subject = "Passwort zu https://www.rmbirrfeld.ch $rm_name_lang";
 
-if (isset($_POST['aktion']) && ($_POST['aktion'] == 'sendMail')) {
+if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 	$email = strtolower(trim($_POST['email']));
 	
 	if (empty($email)) {
@@ -76,8 +76,8 @@ EOT;
 						
 						<table border="0" cellspacing="0" cellpadding="0">
 							<tr>
-								<td width="20%"><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;eMail-Adresse:</td>
-								<td width="30%"><input type="text" name="email" value="{$email}">
+								<td width="300px"><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;eMail-Adresse:</td>
+								<td width="300px"><input type="text" name="email" value="{$email}">
 								</td>
 							</tr>
 							<tr>
