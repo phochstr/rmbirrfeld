@@ -18,11 +18,12 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 	}
 	else
 		$result = DBQuery("SELECT vorname, login FROM $rm_tbl_teilnehmer WHERE email ='$email'");
+		$message .= 'DBQuery:' . print_r($result);
+		
 		$userdata = DBFetchAssoc($result);
 		$token = bin2hex(random_bytes(50));
 		$result = setPasswordReset($email, $token);
-		print_r($result);
-//		   die("Kann keinen Passwortreset aufsetzen!");
+		$message .= 'setPasswordReset:' . print_r($result);
 		
 		$renderedHTML = <<<EOT
 Hallo {$userdata['vorname']}!

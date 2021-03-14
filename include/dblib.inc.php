@@ -83,8 +83,12 @@ function checkPassword($login, $passwort) {
     $ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and passwort='{$pwd}'" );
     if (! $ergebnis)
         die ( "Fehler bei der Passwortkontrolle: " . DBError () );
-        if (mysqli_num_rows ( $ergebnis )) {
+    elseif (mysqli_num_rows ( $ergebnis )) {
             $retval = DBFetchArray ( $ergebnis );
+            if ($debug && $dblib_debug) {
+                $debug_msg .= "<br />'checkPassword({$login}', '{$passwort}') = " . print_r($retval, true);
+            }
+            
             return $retval;
         }
         return false;
