@@ -47,9 +47,10 @@ hat jemand anders versucht, an Dein Passwort zu gelangen.
 Keine Angst! Deine Daten wurden nur an Dich versandt.
 ---------------------------------------------------------		
 EOT;
+
 		mail($email, $subject, html_entity_decode($renderedHTML), 'From: info@rmbirrfeld.ch');
 		$message .= "<span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span>";
-		$form['email'] = '';
+		$email = '';
 	}
 
     $renderedHTML = <<<EOT
@@ -77,7 +78,7 @@ EOT;
 						<table border="0" cellspacing="0" cellpadding="0">
 							<tr>
 								<td width="300px"><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;eMail-Adresse:</td>
-								<td width="300px"><input type="text" name="email" value="{$email}">
+								<td ><input type="text" width="300px" name="email" value="{$email}">
 								</td>
 							</tr>
 							<tr>
