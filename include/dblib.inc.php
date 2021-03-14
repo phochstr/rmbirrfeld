@@ -96,7 +96,7 @@ function setPasswordReset($email, $token) {
         $debug_msg .= "<br /><h3>setPasswordReset('{$email}', '{$token}')</h3>" ;
     }
     
-    $result = DBQuery ( "INSERT INTO password_reset(email, token) VALUES ('{$email}', '{$token}')" );
+    $result = DBQuery ( "INSERT INTO passwordreset(email, token) VALUES ('{$email}', '{$token}')" );
     if (! $result)
         die ( "Fehler beim Erstellen des Passwort-Resets: " . DBError () );
         if (mysqli_num_rows ( $result )) {
