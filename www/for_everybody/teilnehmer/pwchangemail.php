@@ -29,7 +29,7 @@ Hallo {$userdata['vorname']}!
 
 
 Dein Login ist: "{$userdata['login']}". 
-Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_web_url}/{$rm_web_offset}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a>
+Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_protocol}{$rm_web_url}/{$rm_web_offset}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a>
 
 
 
@@ -77,8 +77,8 @@ EOT;
 						
 						<table border="0" cellspacing="0" cellpadding="0">
 							<tr>
-								<td width="170px"><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;eMail-Adresse:</td>
-								<td><input type="text" name="email" value="{$email}">
+								<td width="20%"><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;eMail-Adresse:</td>
+								<td width="30%"><input type="text" name="email" value="{$email}">
 								</td>
 							</tr>
 							<tr>
