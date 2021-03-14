@@ -66,8 +66,7 @@ EOT;
 					Du damals bei Deiner Anmeldung eingegeben hast.<br />
 					Wir senden Dir dann per Mail einen Link um Dein Passwort zu ändern!<br />
 					<br />
-					Falls diese Adresse nicht mehr stimmt, musst Du Dich komplett neu
-					anmelden oder mir eine <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a>
+					Falls diese Adresse nicht mehr stimmt, musst Du dem Webmaster eine <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a>
 					schicken.</div>
 					<br />
 					<b class="nachricht">$message</b>
