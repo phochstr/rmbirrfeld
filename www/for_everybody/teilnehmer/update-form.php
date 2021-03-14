@@ -36,7 +36,7 @@ function getMemberData()
 	global $rm_TeamClass;
     global $rm_TeamClassName;
     
-    $userDaten = holeMemberDaten($_SESSION['id']);
+    $userDaten = getParticipantById($_SESSION['id']);
     
     // manage special cases:
     $userDaten['wk'] = strtoupper($userDaten['wk']);

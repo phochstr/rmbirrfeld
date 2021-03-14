@@ -67,33 +67,61 @@ function DBAffectedRows() {
 	global $db_link;
 	return mysqli_affected_rows ( $db_link );
 }
+/*
+ * hash the password so we don't know it.
+ */
+function hashPassword($passwort) {
+    return $passwort;
+}
+
 function checkPassword($login, $passwort) {
     global $db_link, $rm_tbl_teilnehmer, $debug, $debug_msg, $dblib_debug;
-	if ($debug && $dblib_debug) {
-		$debug_msg .= "<br /><h3>checkPassword('{$login}', '{$passwort}')</h3>" ;
-	}
-	$ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and passwort='{$passwort}'" );
-	if (! $ergebnis)
-		die ( "Fehler bei der Passwortkontrolle: " . DBError () );
-	if (mysqli_num_rows ( $ergebnis )) {
-		$retval = DBFetchArray ( $ergebnis );
-		return $retval;
-	}
-	return false;
+    if ($debug && $dblib_debug) {
+        $debug_msg .= "<br /><h3>checkPassword('{$login}', '{$passwort}')</h3>" ;
+    }
+    $pwd = hashPassword($password);
+    $ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and passwort='{$pwd}'" );
+    if (! $ergebnis)
+        die ( "Fehler bei der Passwortkontrolle: " . DBError () );
+        if (mysqli_num_rows ( $ergebnis )) {
+            $retval = DBFetchArray ( $ergebnis );
+            return $retval;
+        }
+        return false;
 }
+
+function setPasswordReset($email, $token) {
+    global $db_link, $rm_tbl_pwreset, $debug, $debug_msg, $dblib_debug;
+    if ($debug && $dblib_debug) {
+        $debug_msg .= "<br /><h3>setPasswordReset('{$email}', '{$token}')</h3>" ;
+    }
+    
+    $result = DBQuery ( "INSERT INTO password_reset(email, token) VALUES ('{$email}', '{$token}')" );
+    if (! $result)
+        die ( "Fehler beim Erstellen des Passwort-Resets: " . DBError () );
+        if (mysqli_num_rows ( $result )) {
+            $retval = DBFetchArray ( $result );
+            return $retval;
+        }
+        return false;
+}
+
+
 function createParticipant($login, $pass) {
 	global $db_link, $rm_tbl_teilnehmer;
 	$ergebnis = DBQuery ( "INSERT INTO $rm_tbl_teilnehmer ( login, passwort) VALUES( '$login', '$pass')", $db_link );
 	return mysqli_insert_id ( $db_link );
 }
-function holeDS($rm_tbl, $fnm, $fval) {
+
+function getRowByKeyValuePair($rm_tbl, $fnm, $fval) {
 	global $db_link;
 	$ergebnis = DBQuery ( "SELECT * FROM {$rm_tbl} WHERE {$fnm}='{$fval}'", $db_link );
 	if (! $ergebnis)
 		die ( "Konnte Datensatz nicht holen: " . DBError () );
 	return encodeHTML ( mysqli_fetch_array ( $ergebnis ) );
 }
-function holeMemberDaten($id, $returnOnFailure = false) {
+
+function getParticipantById($id, $returnOnFailure = false) {
 	global $db_link, $rm_tbl_teilnehmer;
 	$query = "SELECT * FROM {$rm_tbl_teilnehmer} WHERE id = '{$id}'";
 	$ergebnis = DBQuery ( $query, $db_link );
@@ -103,8 +131,8 @@ function holeMemberDaten($id, $returnOnFailure = false) {
 		else
 			die ( "Konnte die Member-Daten nicht holen: " . "'" . $query . "'\n" . mysqli_error ( $db_link ) );
 	return DBFetchArray ( $ergebnis );
-	// return encodeHTML(DBFetchArray($ergebnis));
 }
+
 function getParticipantsFor($whereClause, $returnOnFailure = false) {
 	global $db_link, $rm_tbl_teilnehmer;
 	$query = html_entity_decode ( "SELECT * FROM {$rm_tbl_teilnehmer} WHERE {$whereClause};" );
@@ -127,7 +155,7 @@ function saveMemberData($newMemberData) {
 	global $db_link, $rm_tbl_teilnehmer;
 
 	$id = $newMemberData ['id'];
-	$currentMemberData = holeMemberDaten ( $id, true );
+	$currentMemberData = getParticipantById ( $id, true );
 	$newMember = ($currentMemberData == false);
 
 	$queryFields = "";

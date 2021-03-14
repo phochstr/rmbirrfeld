@@ -5,13 +5,10 @@ error_reporting(E_ALL);
 require_once ('inc.php');
 require_once ('dblib.inc.php');
 
-$msgHTML = "";
+$msgHTML = '';
 $login = '';
 $passwort = '';
-
-if ($debug) {
-    $debug_output = '';
-}
+$debugmsg = '';
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
     $$msgHTML = 'Du bist bereits eingeloggt!';
@@ -27,10 +24,10 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
         $teilnehmer = checkPassword($login, $passwort);
         
         if (! $teilnehmer) {
-            $$msgHTML = 'Falsches Login/Passwort. Versuche es nochmal!<br />';
+            $$msgHTML = 'Falsches Login/Passwort. Versuche es nochmals!<br />';
         }
         
-        if ($$msgHTML == "") { // keine Fehler
+        if ($$msgHTML == '') { // keine Fehler
             initSession($teilnehmer['id'], $login, $passwort);
             header("Location: anmeld-start.php");
             exit();
@@ -41,15 +38,13 @@ $msgHTML = "";
 if ($msgHTML != "") {
     $msgHTML = "			<b class=\"nachricht\">$$msgHTML</b>";
 }
-if ($debug && ($debugmsg != "")) {
+if ($debug && ($debugmsg != '')) {
     $msgHTML .= <<<EOT
             <br />
 			<b class="nachricht">DEBUG: $debugmsg</b>";
 EOT;
     
 }
-
-// header('Content-Type: text/html; charset=UTF-8');
 
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Login zum Update der Pilotendaten {$rm_name_lang}</div>
@@ -74,7 +69,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td>&nbsp;</td>
-						<td class="td_1_l"><input type="submit" value="Login">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Passwort vergessen?&nbsp;<input type="button" name="Verweis" value="Passwort neu setzen" onClick="self.location.href='lostpw.php'"></td>
+						<td class="td_1_l"><input type="submit" value="Login">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Passwort vergessen?&nbsp;<input type="button" value="Passwort neu setzen" onClick="self.location.href='pwchangemail.php'"></td>
 					</tr>
 				</table>
 			</form>
@@ -85,7 +80,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Anmeldung - Start', 'page', $renderedHTML);
+rm_displayPageAndSponsors('Anmeldung', 'page', $renderedHTML);
 
 ?>
-

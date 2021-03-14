@@ -252,6 +252,7 @@ $rm_tbl_newsItem = 'newsline';
 $rm_tbl_helfer = 'helfer';
 $rm_tbl_einsaetze = 'einsaetze';
 $rm_tbl_ok = 'ok';
+$rm_tbl_pwreset = 'passwordreset';
 
 // sender address for mails from rmbirrfeld.ch
 $rm_mail_sender = "noreply@rmbirrfeld.ch";

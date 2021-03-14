@@ -193,7 +193,7 @@ $action_login = 'login';
 if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
 
     $id = $_SESSION['id'];
-    $userDaten = holeMemberDaten($id);
+    $userDaten = getParticipantById($id);
 
     $vorname = $userDaten['vorname'];
     $name = $userDaten['name'];
@@ -217,7 +217,7 @@ if (isset($_POST[$action]) && ($_POST[$action] == $action_login)) {
     if ($nachricht == '') {
         $id = checkPassword($_POST['form']['login'], $_POST['form']['passwort']);
         initSession($id['id'], $_POST['form']['login'], $_POST['form']['passwort']);
-        header("Location: join.php");
+        header('Location: join.php');
         exit();
     }
 }
@@ -254,8 +254,8 @@ if (! isset($_SESSION['logged_in'])) {
     			</tr>
     			<tr>
     				<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Passwort zusenden" onClick="self.location.href='lostpw.php'"></td>
-    				<td class="td_1_l">e-mail auch gewechselt? Mail an den Webmaster!</td>
+    				<td class="td_1_l"><input type="button" name="Verweis" value="Passwort ändern" onClick="self.location.href='pwchangemail.php'"></td>
+    				<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
     			</tr>
     		</table>
     	</div>
@@ -284,7 +284,7 @@ EOT;
             </colgroup>
     			<tr>
     				<td class="td_1_r"><strong>&Auml;ndern</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Daten anpassen" onClick="self.location.href='update-form.php'"></td>
+    				<td class="td_1_l"><input type="button" value="Daten anpassen" onClick="self.location.href='update-form.php'"></td>
     				<td class="td_1_l">Hier kannst Du Deine Daten erfassen oder anpassen.</td>
     			</tr>
     			<tr>
@@ -294,7 +294,7 @@ EOT;
     			</tr>
     			<tr>
     				<td class="td_1_r"><strong>Ausloggen</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Ausloggen" onClick="self.location.href='logout.php'"></td>
+    				<td class="td_1_l"><input type="button" value="Ausloggen" onClick="self.location.href='logout.php'"></td>
     				<td class="td_1_l">Wenn Du alles korrekt erfasst hast...</td>
     			</tr>
     			<tr>

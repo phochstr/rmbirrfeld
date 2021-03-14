@@ -21,15 +21,15 @@ if (isset($_POST['aktion']) && $_POST['aktion'] == 'join') {
     $pass2 = trim($_POST['pass2']);
     
     if (empty($login))
-        $nachricht .= "F&uuml;lle login aus!<br />\n";
+        $nachricht .= "F&uuml;lle Login aus!<br />\n";
     if (empty($passwort))
-        $nachricht .= "F&uuml;lle passwort aus<br />\n";
+        $nachricht .= "F&uuml;lle Passwort aus<br />\n";
     if (empty($pass2))
-        $nachricht .= "F&uuml;lle passwort best&auml;tigen aus!<br />\n";
+        $nachricht .= "F&uuml;lle Passwort best&auml;tigen aus!<br />\n";
     if ($passwort != $pass2)
         $nachricht .= "Die beiden Passworteingaben waren nicht identisch. Bitte wiederholen.<br />\n";
     
-    if (holeDS($rm_tbl_teilnehmer, "login", $login)) {
+    if (getRowByKeyValuePair($rm_tbl_teilnehmer, "login", $login)) {
         $nachricht .= "Login <span style=color:red>" . $login . "</span> ist leider schon vergeben. Versuche bitte ein anderes.<br />\n";
     }
     if ($nachricht == "") { // keine Fehler. create user, init session, and go to userdata mask
@@ -44,13 +44,9 @@ $renderedHTML = <<<EOT
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">
 			<td>
-
-
 				<table border="0" cellspacing="0" cellpadding="0">
-
 					<tr>
 						<td>
-
 							<div class=rm_h1>Registrierung / Anmeldung <?php print $rm_name_lang; ?>&nbsp;&nbsp;&nbsp;&nbsp;<small>(Schritt
 									2 von 3)</small>
 							</div> <br />
@@ -61,7 +57,6 @@ $renderedHTML = <<<EOT
 							W&auml;hle ein eigenes Passwort aus. Notiere Dir <b>Login + Passwort</b>. Es wird Dir <b>nicht</b> zugeschickt!<p />
 							
 							Sp&auml;ter kannst Du mit diesem Login/Passwort Deine Angaben jederzeit &auml;ndern.
-
 EOT;
 if ($nachricht != '') {
     $renderedHTML .= <<<EOT
