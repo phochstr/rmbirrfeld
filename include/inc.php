@@ -389,7 +389,8 @@ $rm_name_kurz = "RM " . $rm_year;
 $rm_name_lang = "RM Birrfeld " . $rm_year;
 
 $rm_root = $base . $rm_web_offset;
-$rm_root_url = $rm_protocol . $rm_web_url . $rm_web_offset;
+$rm_url = $rm_protocol . $rm_web_url;
+$rm_root_url = $rm_url . $rm_web_offset;
 
 $link = null;
 

@@ -28,7 +28,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$renderedHTML = <<<EOT
 Hallo {$userdata['vorname']}!<p/>
 <p/>
-Dein Login f&uuml;r <a href="{$rm_root_url}">{$rm_name_lang}</a> ist: "{$userdata['login']}".<p/> 
+Dein Login f&uuml;r <a href="{$rm_url}">{$rm_name_lang}</a> ist: "{$userdata['login']}".<p/> 
 Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a><p/>
 <p/>
 <p/>
@@ -53,13 +53,12 @@ EOT;
 		  		'X-Mailer: PHP/' . phpversion();
 		$result = mail($email, $subject, html_entity_decode($renderedHTML), $headers);
 		if ($debug) {
-		    $message .= '<p/>to: ' . print_r($email);
-		    $message .= '<p/>subject: ' . print_r($subject);
-		    $message .= '<p/>body: ' . print_r(html_entity_decode($renderedHTML));
-		  $message .= '<p/>result: ' . print_r($result);
-		  
+		    $debug_message .= '<p>to: ' . print_r($email);
+		    $debug_message .= '<p>subject: ' . print_r($subject);
+		    $debug_message .= '<p>body: ' . print_r(html_entity_decode($renderedHTML));
+		    $debug_message .= '<p>result: ' . print_r($result);  
 		}
-		$message .= "<p/><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p/>";
+		$message .= "<p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>";
 		$email = '';
 	}
 
