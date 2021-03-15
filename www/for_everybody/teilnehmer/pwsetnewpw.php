@@ -20,7 +20,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         $sql = "SELECT email FROM password_reset WHERE token='$token'";
         $results = mysqli_query($db, $sql);
         if ($debug) {
-            $debug_msg .= print_r($results)
+            $debug_msg .= print_r($results);
         }
         $email = mysqli_fetch_assoc($results)['email'];
         
