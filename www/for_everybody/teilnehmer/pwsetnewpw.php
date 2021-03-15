@@ -6,9 +6,10 @@ require_once ('dblib.inc.php');
 $email = "";
 
 // ENTER A NEW PASSWORD
-if (isset($_POST['new_password'])) {
+if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = mysqli_real_escape_string($db, $_POST['new_pass']);
     $new_pass_c = mysqli_real_escape_string($db, $_POST['new_pass_c']);
+    
     
     // Grab to token that came from the email link
     $token = $_SESSION['token'];
@@ -16,8 +17,11 @@ if (isset($_POST['new_password'])) {
     if ($new_pass !== $new_pass_c) array_push($errors, "Passworte stimmen nicht überein");
     if (count($errors) == 0) {
         // select email address of user from the password_reset table
-        $sql = "SELECT email FROM password_reset WHERE token='$token' LIMIT 1";
+        $sql = "SELECT email FROM password_reset WHERE token='$token'";
         $results = mysqli_query($db, $sql);
+        if ($debug) {
+            $debug_msg .= print_r($results)
+        }
         $email = mysqli_fetch_assoc($results)['email'];
         
         if ($email) {
