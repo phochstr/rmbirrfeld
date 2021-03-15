@@ -53,10 +53,10 @@ EOT;
 		  		'X-Mailer: PHP/' . phpversion();
 		$result = mail($email, $subject, html_entity_decode($renderedHTML), $headers);
 		if ($debug) {
-		    $debug_message .= '<p>to: ' . print_r($email);
-		    $debug_message .= '<p>subject: ' . print_r($subject);
-		    $debug_message .= '<p>body: ' . print_r(html_entity_decode($renderedHTML));
-		    $debug_message .= '<p>result: ' . print_r($result);  
+		    $debug_msg .= '<p>to: ' . print_r($email);
+		    $debug_msg .= '<p>subject: ' . print_r($subject);
+		    $debug_msg .= '<p>body: ' . print_r(html_entity_decode($renderedHTML));
+		    $debug_msg .= '<p>result: ' . print_r($result);  
 		}
 		$message .= "<p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>";
 		$email = '';
