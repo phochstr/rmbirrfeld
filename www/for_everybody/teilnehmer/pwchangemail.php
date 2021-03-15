@@ -26,27 +26,25 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$message .= 'setPasswordReset:' . print_r($result);
 		
 		$renderedHTML = <<<EOT
-Hallo {$userdata['vorname']}!
-
-
-Dein Login ist: "{$userdata['login']}". 
-Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a>
-
-
-
-Freundliche Gr&uuml;sse
-www.rmbirrfeld.ch
-Administrator
-
----------------------------------------------------------
-HINWEIS:
-Diese Email wurde automatisch erstellt.
-
-Solltest Du nicht nach dem Passwort gefragt haben,
-hat jemand anders versucht, an Dein Passwort zu gelangen.
-
-Keine Angst! Deine Daten wurden nur an Dich versandt.
----------------------------------------------------------		
+Hallo {$userdata['vorname']}!<p/>
+<p/>
+Dein Login f&uuml;r <a href="{$rm_root_url}">{$rm_name_lang}</a> ist: "{$userdata['login']}".<p/> 
+Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a><p/>
+<p/>
+<p/>
+Freundliche Gr&uuml;sse<p/>
+www.rmbirrfeld.ch<p/>
+Administrator<p/>
+<p/>
+---------------------------------------------------------<p/>
+HINWEIS:<p/>
+Diese Email wurde automatisch erstellt.<p/>
+<p/>
+Solltest Du nicht nach dem Passwort gefragt haben,<p/>
+hat jemand anders versucht, an Dein Passwort zu gelangen.<p/>
+<p/>
+Keine Angst! Deine Daten wurden nur an Dich versandt.<p/>
+---------------------------------------------------------<p/>	
 EOT;
 
 		
@@ -54,8 +52,14 @@ EOT;
 		  		'Reply-To: webmaster@rmbirrfeld.ch' . "\r\n" .
 		  		'X-Mailer: PHP/' . phpversion();
 		$result = mail($email, $subject, html_entity_decode($renderedHTML), $headers);
-		$message .= '</p>result: ' . print_r($result);
-		$message .= "</p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span></p>";
+		if ($debug) {
+		    $message .= '<p/>to: ' . print_r($email);
+		    $message .= '<p/>subject: ' . print_r($subject);
+		    $message .= '<p/>body: ' . print_r(html_entity_decode($renderedHTML));
+		  $message .= '<p/>result: ' . print_r($result);
+		  
+		}
+		$message .= "<p/><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p/>";
 		$email = '';
 	}
 
@@ -66,10 +70,10 @@ EOT;
 			<table border="0" cellspacing="0" cellpadding="0">
 				<tr>
 					<td>
-					<div class=rm_h1>Passwort vergessen? Hier wirst Du geholfen!</div>
+					<div class=rm_h1>Passwort vergessen?</div>
 					<br />
 					<br />
-					<div class=rm_text>Gib hier Deine <b>E-Mail-Adresse</b> ein, welche
+					<div class=rm_text>Gib hier <b>Deine Email-Adresse</b> ein, welche
 					Du damals bei Deiner Anmeldung eingegeben hast.<br />
 					Wir senden Dir dann per Mail einen Link um Dein Passwort zu ändern!<br />
 					<br />
@@ -83,9 +87,8 @@ EOT;
 						
 						<table border="0" cellspacing="0" cellpadding="0">
 							<tr>
-								<td width="300px"><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;eMail-Adresse:</td>
-								<td ><input type="text" width="300px" name="email" value="{$email}">
-								</td>
+								<td><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;Deine&nbsp;eMail-Adresse:</td>
+								<td><input type="text" size="100" name="email" value="{$email}"></td>
 							</tr>
 							<tr>
 								<td>&nbsp;</td>
