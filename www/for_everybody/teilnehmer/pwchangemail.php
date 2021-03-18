@@ -5,6 +5,7 @@ error_reporting(E_ALL);
 require_once ('dblib.inc.php');
 $email = '';
 $subject = "Passwort zu https://www.rmbirrfeld.ch $rm_name_lang";
+$message = '';
 
 if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 	$email = strtolower(trim($_POST['email']));
@@ -17,7 +18,6 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 	}
 	else
 		$result = DBQuery("SELECT vorname, login FROM $rm_tbl_teilnehmer WHERE email ='$email'");
-		$debug_msg .= '<p />DBQuery:' . print_r($result);
 		
 		$userdata = DBFetchAssoc($result);
 		$token = bin2hex(random_bytes(50));
