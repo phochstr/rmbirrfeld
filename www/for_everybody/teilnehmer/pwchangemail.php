@@ -28,7 +28,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 Hallo {$userdata['vorname']}!<p/>
 <p/>
 Dein Login f&uuml;r <a href="{$rm_url}">{$rm_name_lang}</a> ist: "{$userdata['login']}".<p/> 
-Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=$token>Link</a><p/>
+Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=$token">Link</a><p/>
 <p/>
 <p/>
 Freundliche Gr&uuml;sse<p/>
