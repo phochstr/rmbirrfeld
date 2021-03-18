@@ -69,19 +69,22 @@ function DBAffectedRows() {
 }
 function escapeString($str) {
     global $db_link;
+    if (!$db_link) {
+        connectToDB();
+    }
     return mysqli_real_escape_string( $db_link, $str );
 }
 /*
  * hash the password so we don't know it.
  */
-function hashPassword($passwort) {
-    return $passwort;
+function hashPassword($password) {
+    return $password;
 }
 
-function checkPassword($login, $passwort) {
+function checkPassword($login, $password) {
     global $db_link, $rm_tbl_teilnehmer, $debug, $debug_msg, $dblib_debug;
     if ($debug && $dblib_debug) {
-        $debug_msg .= "<br /><h3>checkPassword('{$login}', '{$passwort}')</h3>" ;
+        $debug_msg .= "<br /><h3>checkPassword('{$login}', '{$password}')</h3>" ;
     }
     $pwd = hashPassword($password);
     $ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and passwort='{$pwd}'" );
@@ -90,7 +93,7 @@ function checkPassword($login, $passwort) {
     elseif (mysqli_num_rows ( $ergebnis )) {
             $retval = DBFetchArray ( $ergebnis );
             if ($debug && $dblib_debug) {
-                $debug_msg .= "<br />'checkPassword({$login}', '{$passwort}') = " . print_r($retval, true);
+                $debug_msg .= "<br />'checkPassword({$login}', '{$password}') = " . print_r($retval, true);
             }
             
             return $retval;
@@ -161,7 +164,6 @@ function saveMemberData($newMemberData) {
 
 	$queryFields = "";
 	foreach ( $newMemberData as $key => $newValue ) {
-		// $newValue = htmlentities($newValue);
 		if ($newMember || ($currentMemberData [$key] != $newValue)) {
 			$queryFields .= "$key = '$newValue', ";
 		}

@@ -20,14 +20,10 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     if ($new_pass !== $new_pass_c) {
         array_push($message, 'Passworte stimmen nicht überein!');
     }
-    if (count($errors) == 0) {
+    if (count($message) == 0) {
         // select email address of user from the password_reset table
-        $sql = "SELECT email FROM password_reset WHERE token='$token'";
-        $results = mysqli_query($db, $sql);
-        if ($debug) {
-            $debug_msg .= print_r($results);
-        }
-        $email = mysqli_fetch_assoc($results)['email'];
+        $results = DBQuery("SELECT email FROM password_reset WHERE token='$token'");
+        $email = DBFetchAssoc($results)['email'];
         
         if ($email) {
             $new_pass = md5($new_pass);
