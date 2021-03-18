@@ -3,33 +3,32 @@ session_start();
 error_reporting(E_ALL);
 // var_dump($_SESSION);
 require_once ('dblib.inc.php');
-$email = "";
-$message = "";
+$email = '';
 $subject = "Passwort zu https://www.rmbirrfeld.ch $rm_name_lang";
 
 if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 	$email = strtolower(trim($_POST['email']));
 	
 	if (empty($email)) {
-	    $message .= "Du musst Deine Email-Adresse eingeben.<br />\n";
+	    $rm_msg .= "Du musst Deine Email-Adresse eingeben.<br />\n";
 	}
 	elseif (! getRowByKeyValuePair($rm_tbl_teilnehmer, 'email', $email)) {
-		$message .= "Unbekannte Email-Adresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
+		$rm_msg .= "Unbekannte Email-Adresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
 	}
 	else
 		$result = DBQuery("SELECT vorname, login FROM $rm_tbl_teilnehmer WHERE email ='$email'");
-		$message .= 'DBQuery:' . print_r($result);
+		$debug_msg .= '<p />DBQuery:' . print_r($result);
 		
 		$userdata = DBFetchAssoc($result);
 		$token = bin2hex(random_bytes(50));
 		$result = setPasswordReset($email, $token);
-		$message .= 'setPasswordReset:' . print_r($result);
+		$debug_msg .= '<p />setPasswordReset:' . print_r($result);
 		
 		$renderedHTML = <<<EOT
 Hallo {$userdata['vorname']}!<p/>
 <p/>
 Dein Login f&uuml;r <a href="{$rm_url}">{$rm_name_lang}</a> ist: "{$userdata['login']}".<p/> 
-Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=" . $token . "\">Link</a><p/>
+Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=$token>Link</a><p/>
 <p/>
 <p/>
 Freundliche Gr&uuml;sse<p/>

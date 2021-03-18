@@ -3,18 +3,23 @@ session_start();
 error_reporting(E_ALL);
 // var_dump($_SESSION);
 require_once ('dblib.inc.php');
-$email = "";
+$email = '';
+$message = '';
 
 // ENTER A NEW PASSWORD
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
-    $new_pass = mysqli_real_escape_string($db, $_POST['new_pass']);
-    $new_pass_c = mysqli_real_escape_string($db, $_POST['new_pass_c']);
+    $new_pass = escapeString( $_POST['new_pass']);
+    $new_pass_c = escapeString($_POST['new_pass_c']);
     
     
     // Grab to token that came from the email link
     $token = $_SESSION['token'];
-    if (empty($new_pass) || empty($new_pass_c)) array_push($errors, "Passwort leer");
-    if ($new_pass !== $new_pass_c) array_push($errors, "Passworte stimmen nicht überein");
+    if (empty($new_pass) || empty($new_pass_c)) {
+        array_push($message, 'Passwort leer!');
+    }
+    if ($new_pass !== $new_pass_c) {
+        array_push($message, 'Passworte stimmen nicht überein!');
+    }
     if (count($errors) == 0) {
         // select email address of user from the password_reset table
         $sql = "SELECT email FROM password_reset WHERE token='$token'";
@@ -43,7 +48,7 @@ $renderedHTML = <<<EOT
 					<div class=rm_h1>Setze ein neues Passwort</div>
 					<br />
 					<br />
-					<b class=\"nachricht\">$nachricht</b>
+					<b class=\"nachricht\">$message</b>
 					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
 						<input type="hidden" name="action" value="resetpw">
 						<input type="hidden" name="{session_name()}" value="{session_id()}">

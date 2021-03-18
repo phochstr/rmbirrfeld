@@ -67,6 +67,10 @@ function DBAffectedRows() {
 	global $db_link;
 	return mysqli_affected_rows ( $db_link );
 }
+function escapeString($str) {
+    global $db_link;
+    return mysqli_real_escape_string( $db_link, $str );
+}
 /*
  * hash the password so we don't know it.
  */

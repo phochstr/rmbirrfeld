@@ -499,9 +499,9 @@ spl_autoload_register(function ($class_name) {
  *            page: a "normal" web page, targets itself ("_self")
  * @param string $renderedHTML
  * @param string $bodyStart
- * @param boolean $with_hs
+ * @param boolean $with_highslide
  */
-function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false) {
 	global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
     $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -540,7 +540,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     </script>
 
 EOT;
-    if ($with_hs) {
+    if ($with_highslide) {
         $pageStart .= <<<EOT
     <script type="text/javascript"
     	src="/include/highslide/highslide.js"></script>
