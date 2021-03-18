@@ -22,7 +22,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$userdata = DBFetchAssoc($result);
 		$token = bin2hex(random_bytes(50));
 		$result = setPasswordReset($email, $token);
-		$debug_msg .= '<p />setPasswordReset:' . print_r($result);
+		$debug_msg .= '<p /><pre>setPasswordReset:' . print_r($result) . '</pre>';
 		
 		$renderedHTML = <<<EOT
 Hallo {$userdata['vorname']}!<p/>
@@ -52,10 +52,13 @@ EOT;
 		  		'X-Mailer: PHP/' . phpversion();
 		$result = mail($email, $subject, $renderedHTML, $headers);
 		if ($debug) {
-		    $debug_msg .= '<p>to: ' . print_r($email);
-		    $debug_msg .= '<p>subject: ' . print_r($subject);
-		    $debug_msg .= '<p>body: ' . print_r($renderedHTML);
-		    $debug_msg .= '<p>result: ' . print_r($result);  
+		    $debug_msg .= <<<EOT
+		    <p>to: {$$email}
+		    <p>subject: {$subject}
+            <p>body: {$renderedHTML}
+            <p>result: 
+EOT;
+		    $debug_msg .= '<pre>' . print_r($result) . '</pre>';  
 		}
 		$message .= "<p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>";
 		$email = '';

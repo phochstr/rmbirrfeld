@@ -32,7 +32,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         }
     }
 }
-$msgs = print_r($message, true);
+$msgs = '<pre>' . print_r($message, true) . '</pre>';
 $renderedHTML = <<<EOT
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">

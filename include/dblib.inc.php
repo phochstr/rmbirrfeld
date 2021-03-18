@@ -37,12 +37,12 @@ function DBQuery($query) {
     global $db_link, $debug, $debug_msg, $dblib_debug;
 	connectToDB ();
 	if ($debug && $dblib_debug) {
-	    $debug_msg .= "<br />DBQuery: Link = " . print_r($db_link, true);
+	    $debug_msg .= "<br /><pre>DBQuery: Link = " . print_r($db_link, true) . '</pre>';
 	}
 
 	$retval = mysqli_query ( $db_link, $query );
 	if ($debug && $dblib_debug) {
-	    $debug_msg .= "<br />DBQuery({$query}) = " . print_r($retval, true);
+	    $debug_msg .= "<br /><pre>DBQuery({$query}) = " . print_r($retval, true) . '</pre>';
 	}
 	return $retval;
 }
