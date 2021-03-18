@@ -9,10 +9,10 @@ $message = array();
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
-    var_dump($_SESSION);
+    var_dump($_GET);
     
     // Grab to token that came from the email link
-    $token = $_SESSION['token'];
+    $token = $_GET['token'];
     if (empty($new_pass) || empty($new_pass_c)) {
         array_push($message, 'Passwort leer!');
     }
