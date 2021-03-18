@@ -1,17 +1,16 @@
 <?php
 session_start();
 error_reporting(E_ALL);
-// var_dump($_SESSION);
 require_once ('dblib.inc.php');
 $email = '';
-$message = '';
+$message = array();
 
 // ENTER A NEW PASSWORD
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
+    var_dump($_SESSION);
     
-    $debug_msg = print_r($_SESSION, true);
     // Grab to token that came from the email link
     $token = $_SESSION['token'];
     if (empty($new_pass) || empty($new_pass_c)) {
