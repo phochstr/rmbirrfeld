@@ -32,7 +32,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         }
     }
 }
-
+$msgs = print_r($message, true);
 $renderedHTML = <<<EOT
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">
@@ -43,7 +43,7 @@ $renderedHTML = <<<EOT
 					<div class=rm_h1>Setze ein neues Passwort</div>
 					<br />
 					<br />
-					<b class=\"nachricht\">$message</b>
+					<b class=\"nachricht\">{$msgs}</b>
 					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
 						<input type="hidden" name="action" value="resetpw">
 						<input type="hidden" name="{session_name()}" value="{session_id()}">
