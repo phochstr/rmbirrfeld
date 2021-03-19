@@ -78,7 +78,7 @@ function escapeString($str) {
  * hash the password so we don't know it.
  */
 function hashPassword($password) {
-    return $password;
+    return '$h$' . md5($password);
 }
 
 function checkPassword($login, $password) {
@@ -87,7 +87,7 @@ function checkPassword($login, $password) {
         $debug_msg .= "<br /><h3>checkPassword('{$login}', '{$password}')</h3>" ;
     }
     $pwd = hashPassword($password);
-    $ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and passwort='{$pwd}'" );
+    $ergebnis = DBQuery ( "SELECT id, login, passwort FROM $rm_tbl_teilnehmer WHERE login ='{$login}' and (passwort in ('{$pwd}','{$password}')" );
     if (! $ergebnis)
         die ( "Fehler bei der Passwortkontrolle: " . DBError () );
     elseif (mysqli_num_rows ( $ergebnis )) {

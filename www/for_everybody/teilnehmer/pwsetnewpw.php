@@ -26,17 +26,28 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
             $email = DBFetchAssoc($results)['email'];
             
             if ($email) {
-                $new_pass = md5($new_pass);
-                $sql = "UPDATE users SET password='$new_pass' WHERE email='$email'";
-                $results = mysqli_query($db, $sql);
-                header('location: index.php');
+                $new_pass = hashPassword($new_pass);
+                // save the new password hash
+                $results = DBQUery("UPDATE users SET password='$new_pass' WHERE email='$email'");
+                // if successully updated, delete the token entry in password_reset table
+                $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
+                // jump to login page
+                header('location: login.php');
             }
         }
     } else {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
     }
 }
-$msgs = '<pre>' . print_r($message, true) . '</pre>';
+if (count($message) > 0) {
+    $msgs = '';
+    foreach ($message as $msg) {
+        $msgs .= $msg . '<br />';
+    }
+    $msgs = substr($msgs,0,strlen($msgs)-6);
+} else {
+    $msgs = '';
+}
 $renderedHTML = <<<EOT
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">
@@ -47,7 +58,7 @@ $renderedHTML = <<<EOT
 					<div class=rm_h1>Setze ein neues Passwort</div>
 					<br />
 					<br />
-					<b class=\"nachricht\">{$msgs}</b>
+					<b class="nachricht">{$msgs}</b>
 					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
 						<input type="hidden" name="action" value="resetpw">
 						<input type="hidden" name="{session_name()}" value="{session_id()}">
@@ -55,13 +66,11 @@ $renderedHTML = <<<EOT
 						<table border="0" cellspacing="0" cellpadding="0">
 							<tr>
 								<td width="170px"><img src="{$rm_icon_url}/key1.png" width="15" height="11" border="0" alt=""> &nbsp;Neues Passwort:</td>
-								<td><input type="password" name="new_pass" value="">
-								</td>
+								<td><input type="password" name="new_pass" value=""></td>
 							</tr>
 							<tr>
 								<td width="170px"><img src="{$rm_icon_url}/key1.png" width="15" height="11" border="0" alt=""> &nbsp;Wiederholung:</td>
-								<td><input type="password" name="new_pass_c" value="">
-								</td>
+								<td><input type="password" name="new_pass_c" value=""></td>
 							</tr>
 							<tr>
 								<td>&nbsp;</td>
