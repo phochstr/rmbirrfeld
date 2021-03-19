@@ -263,6 +263,7 @@ $rm_mail_sender = "noreply@rmbirrfeld.ch";
 // this way, debug is not running in PRD environment.
 // -----------------------
 $debug = false;
+$dblib_debug = false;
 $debug_msg = '';
 
 /*
