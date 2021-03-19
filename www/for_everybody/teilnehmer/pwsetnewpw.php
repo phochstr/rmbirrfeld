@@ -4,14 +4,16 @@ error_reporting(E_ALL);
 require_once ('dblib.inc.php');
 $email = '';
 $message = array();
+$token = '';
 
 // ENTER A NEW PASSWORD
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
 
-    // grab the token from the email link
+    // grab the token from the email link (from the URL)
     getRequestOrInit($token);
+    // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '') {
         $token = $_POST['token'];
     }
