@@ -12,6 +12,9 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
 
     // grab the token from the email link
     getRequestOrInit($token);
+    if (isset($_POST['token']) && $_POST['token'] != '') {
+        $token = $_POST['token'];
+    }
     if ($token != '') {
         
         if (empty($new_pass) || empty($new_pass_c)) {
@@ -61,6 +64,7 @@ $renderedHTML = <<<EOT
 					<b class="nachricht">{$msgs}</b>
 					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
 						<input type="hidden" name="action" value="resetpw">
+                        <input type="hidden" name="token" value="{$token}">
 						<input type="hidden" name="{session_name()}" value="{session_id()}">
 						
 						<table border="0" cellspacing="0" cellpadding="0">
