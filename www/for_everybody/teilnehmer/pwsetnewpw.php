@@ -13,9 +13,11 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
 
     // grab the token from the email link (from the URL)
     getRequestOrInit($token);
+    $debug_msg = $token;
     // grab the token from the form post
-    if (isset($_POST['token']) && $_POST['token'] != '') {
+    if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
+        $debug_msg .= '<br />$_POST[token]: ' . "$token";
     }
     if ($token != '') {
         

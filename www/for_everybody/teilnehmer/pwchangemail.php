@@ -53,7 +53,7 @@ EOT;
 		$result = mail($email, $subject, $renderedHTML, $headers);
 		if ($debug) {
 		    $debug_msg .= <<<EOT
-		    <p>to: {$$email}
+		    <p>to: {$email}
 		    <p>subject: {$subject}
             <p>body: {$renderedHTML}
             <p>result: 
