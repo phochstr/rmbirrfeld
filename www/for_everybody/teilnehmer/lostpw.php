@@ -25,7 +25,6 @@ if (isset($_POST['aktion']) && ($_POST['aktion'] == 'sendMail')) {
 		$renderedHTML = "Hallo " . $userdata['vorname'] . "!\n\n" . "Dein Login ist: \"" . $userdata['login'] . "\" \n" . "Dein Passwort: \"" . $userdata['passwort'] . "\" (ohne Anf&uuml;hrungsstriche)\n\n" . "Bewahre Dein Passwort an einem sicheren Ort auf!\n\n" . "Freundliche Gr&uuml;sse \nwww.rmbirrfeld.ch\n" . "Administrator\n\n" . "--------------------------------------------------------\n" . "HINWEIS:\nDiese Email wurde automatisch erstellt.\n" . "Sollten Sie nicht nach dem Passwort gefragt haben,\n" . "hat jemand anders versucht, an Ihr Passwort zu gelangen.\n" . "Keine Angst! Ihre Daten wurden nur an Sie versandt.\n" . "--------------------------------------------------------";
 		mail($mailto, $subject, html_entity_decode($renderedHTML), 'From: info@rmbirrfeld.ch');
 		$nachricht .= "<span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span>";
-		// $nachricht = "<span style=color:red>" . print_r($geheim, true) . "</span>";
 		$form['email'] = '';
 	}
 }

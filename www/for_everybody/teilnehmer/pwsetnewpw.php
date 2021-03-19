@@ -9,27 +9,31 @@ $message = array();
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
-    var_dump($_GET);
-    
-    // Grab to token that came from the email link
-    $token = $_GET['token'];
-    if (empty($new_pass) || empty($new_pass_c)) {
-        array_push($message, 'Passwort leer!');
-    }
-    if ($new_pass !== $new_pass_c) {
-        array_push($message, 'Passworte stimmen nicht überein!');
-    }
-    if (count($message) == 0) {
-        // select email address of user from the password_reset table
-        $results = DBQuery("SELECT email FROM password_reset WHERE token='$token'");
-        $email = DBFetchAssoc($results)['email'];
+
+    // grab the token from the email link
+    getRequestOrInit($token);
+    if ($token != '') {
         
-        if ($email) {
-            $new_pass = md5($new_pass);
-            $sql = "UPDATE users SET password='$new_pass' WHERE email='$email'";
-            $results = mysqli_query($db, $sql);
-            header('location: index.php');
+        if (empty($new_pass) || empty($new_pass_c)) {
+            array_push($message, 'Passwort leer!');
         }
+        if ($new_pass !== $new_pass_c) {
+            array_push($message, 'Passworte stimmen nicht überein!');
+        }
+        if (count($message) == 0) {
+            // select email address of user from the password_reset table
+            $results = DBQuery("SELECT email FROM password_reset WHERE token='$token'");
+            $email = DBFetchAssoc($results)['email'];
+            
+            if ($email) {
+                $new_pass = md5($new_pass);
+                $sql = "UPDATE users SET password='$new_pass' WHERE email='$email'";
+                $results = mysqli_query($db, $sql);
+                header('location: index.php');
+            }
+        }
+    } else {
+        array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
     }
 }
 $msgs = '<pre>' . print_r($message, true) . '</pre>';

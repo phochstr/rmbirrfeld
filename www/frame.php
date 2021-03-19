@@ -1,7 +1,7 @@
 <?php
 require_once ('inc.php');
 
-// TODO unify column framsets into one with session attribute control
+// TODO unify column framesets into one with session attribute control
 
 $frameset = <<<EOT
 <frameset cols="125,*" framespacing="2" frameborder="0">
