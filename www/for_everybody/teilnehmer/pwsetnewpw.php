@@ -6,14 +6,14 @@ $email = '';
 $message = array();
 $token = '';
 
-// ENTER A NEW PASSWORD
+getRequestOrInit($token);
+$debug_msg = $token;
+
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
 
     // grab the token from the email link (from the URL)
-    getRequestOrInit($token);
-    $debug_msg = $token;
     // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
