@@ -7,7 +7,7 @@ $email = '';
 $message = array();
 $token = '';
 
-getRequestOrInit($token, '');
+$token = getRequestOrInit('token', '');
 $debug_msg = '$token: ' . $token;
 
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
