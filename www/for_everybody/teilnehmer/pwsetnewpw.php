@@ -2,12 +2,13 @@
 session_start();
 error_reporting(E_ALL);
 require_once ('dblib.inc.php');
+
 $email = '';
 $message = array();
 $token = '';
 
-getRequestOrInit($token);
-$debug_msg = $token;
+getRequestOrInit($token, '');
+$debug_msg = '$token: ' . $token;
 
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
