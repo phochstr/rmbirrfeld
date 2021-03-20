@@ -5,20 +5,26 @@ require_once ('functions.php');
 
 // --- prepare for news ---
 
+
+$hnav_news = 'news_admin/news_admin_hnav.php';
+$hnav = getRequestOrInit('hnav', $hnav_news);
 $datum = getRequestOrInit('datum', $datum);
-$hnav = getRequestOrInit('hnav', 'news_admin/news_admin_hnav.php');
 $page = getRequestOrInit('page', "news_admin/news.php?datum={$datum}");
 
-$newsItem = new NewsItems();
-$lastNewsDate = $newsItem->getLastNewsEntryDate();
-if ($lastNewsDate) {
-    if ($lastNewsDate < $rm_dates[0]) {
-        $lastNewsDate = $rm_new_year;
-    }
-    $newspage = "news.php?datum=" . $lastNewsDate;
-} else {
-    $newspage = "news.php?datum=" . $rm_new_year;
+// avoid most of the calculations if not in news module.
+if ($hnav == $hnav_news) {
+	$newsItem = new NewsItems();
+	$lastNewsDate = $newsItem->getLastNewsEntryDate();
+	if ($lastNewsDate) {
+	    if ($lastNewsDate < $rm_dates[0]) {
+	        $lastNewsDate = $rm_new_year;
+	    }
+	    $newspage = "news.php?datum=" . $lastNewsDate;
+	} else {
+	    $newspage = "news.php?datum=" . $rm_new_year;
+	}
 }
+
 
 $frameset = <<<EOT
 <frameset cols="125,*" framespacing="2" frameborder="0">
