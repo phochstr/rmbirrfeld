@@ -9,20 +9,19 @@ $message = array('');
 $token = '';
 $debug_msg = '';
 
-$debug_msg .= '<pre>top level</pre>';
+$token = getRequestOrInit('token', '');
+
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
-    $debug_msg .= '<pre>got new password</pre>';
+    $debug_msg .= "new passwords:<br />{$new_pass}<br />{$new_pass_c}<br />";
 
     // grab the token from the email link (from the URL)
     // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
-    } else {
-        $token = getRequestOrInit('token', '');
     }
-    $debug_msg .= '<pre>got token</pre>';
+    $debug_msg .= "got token: {$token}<br />";
     
     if ($token != '') {
         $debug_msg .= "token = '{$token}'";
