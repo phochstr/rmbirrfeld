@@ -22,7 +22,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$userdata = DBFetchAssoc($result);
 		$token = bin2hex(random_bytes(50));
 		$result = setPasswordReset($email, $token);
-		$debug_msg .= '<p /><pre>setPasswordReset:' . print_r($result) . '</pre>';
+		$debug_msg .= '<p /><pre>setPasswordReset:' . print_r($result, true) . '</pre>';
 		
 		$renderedHTML = <<<EOT
 Hallo {$userdata['vorname']}!<p/>
@@ -58,7 +58,7 @@ EOT;
             <p>body: {$renderedHTML}
             <p>result: 
 EOT;
-		    $debug_msg .= '<pre>' . print_r($result) . '</pre>';  
+		    $debug_msg .= '<pre>' . print_r($result, true) . '</pre>';  
 		}
 		$message .= "<p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>";
 		$email = '';

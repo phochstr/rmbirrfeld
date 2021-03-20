@@ -31,6 +31,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         if (count($message) == 0) {
             // select email address of user from the password_reset table
             $results = DBQuery("SELECT email FROM password_reset WHERE token='$token'");
+            $debug_msg .= print_r($results, true);
             $email = DBFetchAssoc($results)['email'];
             
             if ($email) {
@@ -47,7 +48,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
     }
 }
-if (count($message) > 0) {
+if (isset($message) && (count($message) > 0)) {
     $msgs = '';
     foreach ($message as $msg) {
         $msgs .= $msg . '<br />';

@@ -1,10 +1,10 @@
 <?php
 session_start();
 error_reporting(E_ALL);
-// print_r($_SESSION);
-// print_r($_POST);
+
 require_once ('inc.php');
 require_once ('dblib.inc.php');
+
 $nachricht = "";
 $login = "";
 $passwort = "";
