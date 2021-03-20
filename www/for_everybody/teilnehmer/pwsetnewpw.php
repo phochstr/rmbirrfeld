@@ -37,7 +37,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                 $new_pass = hashPassword($new_pass);
                 $debug_msg .= "<br />password hash = '$new_pass'";
                 // save the new password hash
-                $results = DBQuery("UPDATE {$rm_tbl_teilnehmer} SET password='$new_pass' WHERE email='$email'");
+                $results = DBQuery("UPDATE {$rm_tbl_teilnehmer} SET passwort='$new_pass' WHERE email='$email'");
                 if (! $results) {
                     $message = array_merge( $message, DBErrList());
                 } else {
