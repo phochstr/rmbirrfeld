@@ -4,7 +4,7 @@ error_reporting(E_ALL);
 // var_dump($_SESSION);
 require_once ('dblib.inc.php');
 $email = '';
-$subject = "Passwort zu https://www.rmbirrfeld.ch $rm_name_lang";
+$subject = "Passwort zu {$rm_url} $rm_name_lang";
 $message = '';
 
 if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
@@ -21,9 +21,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		
 		$userdata = DBFetchAssoc($result);
 		$token = bin2hex(random_bytes(50));
-		$result = setPasswordReset($email, $token);
-		$debug_msg .= '<p /><pre>setPasswordReset:' . print_r($result, true) . '</pre>';
-		
+		$result = setPasswordReset($email, $token);		
 		$renderedHTML = <<<EOT
 <table>
     <tr>
