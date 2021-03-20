@@ -49,6 +49,7 @@ EOT;
 		
 		$headers = 'From: info@rmbirrfeld.ch' . "\r\n" .
 		  		'Reply-To: webmaster@rmbirrfeld.ch' . "\r\n" .
+		  		'Content-Type: text/html; charset=UTF-8\r\n' .
 		  		'X-Mailer: PHP/' . phpversion();
 		$result = mail($email, $subject, $renderedHTML, $headers);
 		if ($debug) {
@@ -89,7 +90,7 @@ EOT;
 						<table border="0" cellspacing="0" cellpadding="0">
 							<tr>
 								<td><img src="{$rm_icon_url}/mail2.gif" width="15" height="11" border="0" alt=""> &nbsp;Deine&nbsp;eMail-Adresse:</td>
-								<td><input type="text" size="100" name="email" value="{$email}"></td>
+								<td><input type="text" size="50" name="email" value="{$email}"></td>
 							</tr>
 							<tr>
 								<td>&nbsp;</td>
