@@ -27,7 +27,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         if ($new_pass !== $new_pass_c) {
             array_push($message, 'Passworte stimmen nicht überein!');
         }
-        if (count($message) == 0) {
+        if ($message[0] == '') {
             // select email address of user from the password_reset table
             $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
             $email = DBFetchAssoc($results)['email'];
