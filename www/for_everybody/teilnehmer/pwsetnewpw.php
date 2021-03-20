@@ -48,9 +48,10 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                     if (! $results) {
                         $message = array_merge( $message, DBErrList());
                     } else {
-                        
-                        // jump to login page
-                        header("refresh:5; url={$rm_url}");
+                        $debug_msg .= "<br />password_reset entry deleted";
+                        if (!debug) {
+                            header("refresh:1; url={$rm_url}");
+                        }
                     }
                 }
             }
