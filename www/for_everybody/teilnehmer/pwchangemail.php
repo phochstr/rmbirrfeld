@@ -35,15 +35,15 @@ Freundliche Gr&uuml;sse<p/>
 www.rmbirrfeld.ch<p/>
 Administrator<p/>
 <p/>
----------------------------------------------------------<p/>
+<hr><p/>
 HINWEIS:<p/>
 Diese Email wurde automatisch erstellt.<p/>
 <p/>
-Solltest Du nicht nach dem Passwort gefragt haben,<p/>
-hat jemand anders versucht, an Dein Passwort zu gelangen.<p/>
+Solltest Du nicht nach dem Passwort gefragt haben,<br />
+hat jemand anders versucht, an Dein Passwort zu gelangen.<br />
 <p/>
 Keine Angst! Deine Daten wurden nur an Dich versandt.<p/>
----------------------------------------------------------<p/>	
+<hr><p/>	
 EOT;
 
 		

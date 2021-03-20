@@ -72,6 +72,7 @@ $renderedHTML = <<<EOT
 						<input type="hidden" name="action" value="resetpw">
                         <input type="hidden" name="token" value="{$token}">
 						<input type="hidden" name="{session_name()}" value="{session_id()}">
+
 						
 						<table border="0" cellspacing="0" cellpadding="0">
 							<tr>
@@ -87,18 +88,10 @@ $renderedHTML = <<<EOT
 								<td><input type="submit" value="Speichern"></td>
 							</tr>
 						</table>
-						<hr />
-						
-						<table border="0" cellspacing="0" cellpadding="0">
-							<tr>
-								<td width="170px">&nbsp;</td>
-								<td align=center><br />
-								<br />
-								<input type="button" name="goback" value="zur&uuml;ck zur Auswahl"
-									onClick="self.location.href='anmeld-start.php'"></td>
-							</tr>
-						</table>
-						
+    					<br />
+						<hr />						
+    					<br />
+    					<br />
 					</form>
 					</td>
 				</tr>
