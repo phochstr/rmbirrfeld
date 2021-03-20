@@ -54,6 +54,10 @@ function DBFetchAssoc($dbobject) {
 function DBFetchRow($dbobject) {
     return mysqli_fetch_row ($dbobject );
 }
+function DBErrList() {
+    global $db_link;
+    return mysqli_error_list ( $db_link );
+}
 function DBErrNo() {
 	global $db_link;
 	return encodeHTML ( mysqli_errno ( $db_link ) );

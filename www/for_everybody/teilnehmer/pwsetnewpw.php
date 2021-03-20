@@ -36,12 +36,19 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
             if ($email) {
                 $new_pass = hashPassword($new_pass);
                 // save the new password hash
-                $results = DBQUery("UPDATE users SET password='$new_pass' WHERE email='$email'");
-                // if successully updated, delete the token entry in password_reset table
-                $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
-                
-                // jump to login page
-                header("refresh:15; url={$rm_url}");
+                $results = DBQuery("UPDATE users SET password='$new_pass' WHERE email='$email'");
+                if (! $results) {
+                    $message = array_merge( $message, DBErrList());
+                } else {
+                    // if successully updated, delete the token entry in password_reset table
+                    $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
+                    if (! $results) {
+                        $message = array_merge( $message, DBErrList());
+                    } else {
+                        // jump to login page
+                        header("refresh:5; url={$rm_url}");
+                    }
+                }
             }
         }
     } else {
