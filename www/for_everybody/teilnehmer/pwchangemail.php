@@ -28,7 +28,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 <table>
     <tr>
         <td width="100px">
-            <img url="https://rm.hochstrasser.net/www/resources/graphics/organisation/RM_2021_Logo.png">
+            <img src="https://rm.hochstrasser.net/www/resources/graphics/organisation/RM_2021_Logo.png" width="80px">
         </td>
         <td>
             Hallo {$userdata['vorname']}!<p />

@@ -39,8 +39,9 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                 $results = DBQUery("UPDATE users SET password='$new_pass' WHERE email='$email'");
                 // if successully updated, delete the token entry in password_reset table
                 $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
+                
                 // jump to login page
-                header("location: {$rm_url}");
+                header("refresh:10; url={$rm_url}");
             }
         }
     } else {
