@@ -4,7 +4,7 @@ error_reporting(E_ALL);
 require_once ('dblib.inc.php');
 
 $email = '';
-$message = array([0] => '');
+$message = array('');
 $token = '';
 
 $token = getRequestOrInit('token', '');
