@@ -86,7 +86,7 @@ $renderedHTML = <<<EOT
     						
     						<table border="0" cellspacing="0" cellpadding="0">
                                 <tr>
-                                    <td><b class="nachricht">{$msgs}</b></td>
+                                    <td><b>{$msgs}&nbsp;</b></td>
                                 </tr>
     							<tr>
     								<td width="170px"><img src="{$rm_icon_url}/key1.png" width="15" height="11" border="0" alt=""> &nbsp;Neues Passwort:</td>
