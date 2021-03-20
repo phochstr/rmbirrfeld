@@ -19,6 +19,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         $token = $_POST['token'];
     }
     if ($token != '') {
+        $debug_msg .= "token = '{$token}'";
         
         if (empty($new_pass) || empty($new_pass_c)) {
             array_push($message, 'Passwort leer!');
@@ -53,6 +54,8 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                     }
                 }
             }
+        } else {
+            $debug_msg .= '<p>errors found <pre>' . print_r($message, true) .'</pre>';
         }
     } else {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
