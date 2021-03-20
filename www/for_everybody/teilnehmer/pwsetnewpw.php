@@ -29,22 +29,25 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         if (count($message) == 0) {
             // select email address of user from the password_reset table
             $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
-            $debug_msg .= '<pre>email = ' . print_r($results, true) . '</pre>';
             $email = DBFetchAssoc($results)['email'];
-            $debug_msg .= "email = $email";
+            $debug_msg .= "<br />email = '$email'";
             
             if ($email) {
                 $new_pass = hashPassword($new_pass);
+                $debug_msg .= "<br />password hash = '$new_pass'";
                 // save the new password hash
                 $results = DBQuery("UPDATE users SET password='$new_pass' WHERE email='$email'");
                 if (! $results) {
                     $message = array_merge( $message, DBErrList());
                 } else {
+                    $debug_msg .= "<br />password hash = '$new_pass'";
+                    
                     // if successully updated, delete the token entry in password_reset table
                     $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
                     if (! $results) {
                         $message = array_merge( $message, DBErrList());
                     } else {
+                        
                         // jump to login page
                         header("refresh:5; url={$rm_url}");
                     }

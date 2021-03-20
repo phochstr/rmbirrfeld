@@ -16,13 +16,14 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 	elseif (! getRowByKeyValuePair($rm_tbl_teilnehmer, 'email', $email)) {
 		$rm_msg .= "Unbekannte Email-Adresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
 	}
-	else
+	else {
 		$result = DBQuery("SELECT vorname, login FROM $rm_tbl_teilnehmer WHERE email ='$email'");
 		
 		$userdata = DBFetchAssoc($result);
 		$token = bin2hex(random_bytes(50));
 		$result = setPasswordReset($email, $token);		
-		$renderedHTML = <<<EOT
+		if ($result) {
+		    $renderedHTML = <<<EOT
 <table>
     <tr style="vertical-align: top">
         <td width="100px">
@@ -54,27 +55,28 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
     </tr>
 </table>
 EOT;
+    		
+    		$headers = 'From: info@rmbirrfeld.ch' . "\r\n" .
+    		  		'Reply-To: webmaster@rmbirrfeld.ch' . "\r\n" .
+    		  		'Content-Type: text/html; charset=UTF-8\r\n' .
+    		  		'X-Mailer: PHP/' . phpversion();
+    		$result = mail($email, $subject, $renderedHTML, $headers);
 
-		
-		$headers = 'From: info@rmbirrfeld.ch' . "\r\n" .
-		  		'Reply-To: webmaster@rmbirrfeld.ch' . "\r\n" .
-		  		'Content-Type: text/html; charset=UTF-8\r\n' .
-		  		'X-Mailer: PHP/' . phpversion();
-		$result = mail($email, $subject, $renderedHTML, $headers);
-		if ($debug) {
-		    $debug_msg .= <<<EOT
-		    <p>to: {$email}
-		    <p>subject: {$subject}
-            <p>body: {$renderedHTML}
-            <p>result: 
+    		if ($debug) {
+    		    $debug_msg .= <<<EOT
+    		    <p>to: {$email}
+    		    <p>subject: {$subject}
+                <p>body: {$renderedHTML}
+                <p>result: 
 EOT;
-		    $debug_msg .= '<pre>' . print_r($result, true) . '</pre>';  
-		}
-		$message .= "<p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>";
-		$email = '';
+    		    $debug_msg .= '<pre>' . print_r($result, true) . '</pre>';  
+    		}
+    		$message .= "<p><span style=color:red>Dein Login/Passwort wurde Dir soeben zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>";
+    		$email = '';
+    	}
 	}
-
-    $renderedHTML = <<<EOT
+}
+$renderedHTML = <<<EOT
 	<table class="body" cellspacing="0" cellpadding="0">
 		<tr valign="middle" align="center">
 			<td>
@@ -127,6 +129,8 @@ EOT;
 		</tr>
 	</table>
 EOT;
+
+
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
