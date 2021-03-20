@@ -27,7 +27,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$renderedHTML = <<<EOT
 <table>
     <tr>
-        <td>
+        <td width="100px">
             <img url="https://rm.hochstrasser.net/www/resources/graphics/organisation/RM_2021_Logo.png">
         </td>
         <td>
