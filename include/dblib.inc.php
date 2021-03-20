@@ -104,7 +104,9 @@ function setPasswordReset($email, $token) {
     global $db_link, $rm_tbl_pwreset, $debug, $debug_msg, $dblib_debug;
     if ($debug && $dblib_debug) {
         $debug_msg .= "<br /><h3>setPasswordReset('{$email}', '{$token}')</h3>" ;
-    }    
+    }
+    // make sure we have only 1 record using this email.
+    $result = DBQuery ( "DELETE FROM {$rm_tbl_pwreset} WHERE email = '{$email}'" );
     return DBQuery ( "INSERT INTO {$rm_tbl_pwreset}(email, token) VALUES ('{$email}', '{$token}')" );
 
 }
