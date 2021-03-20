@@ -1,6 +1,7 @@
 <?php
 session_start();
 error_reporting(E_ALL);
+require_once ('inc.php');
 require_once ('dblib.inc.php');
 
 $email = '';
