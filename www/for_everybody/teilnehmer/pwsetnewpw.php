@@ -4,7 +4,7 @@ error_reporting(E_ALL);
 require_once ('dblib.inc.php');
 
 $email = '';
-$message = array();
+$message = array([0] => '');
 $token = '';
 
 $token = getRequestOrInit('token', '');
@@ -58,7 +58,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
     }
 }
-if (isset($message) && (count($message) > 0)) {
+if (count($message) > 0) {
     $msgs = '<p><span style=color:red>';
     foreach ($message as $msg) {
         $msgs .= $msg . '<br />';
