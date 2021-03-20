@@ -79,7 +79,8 @@ $renderedHTML = <<<EOT
 			<table border="0" cellspacing="0" cellpadding="0">
 				<tr>
 					<td>
-					<div class=rm_h1>Setze ein neues Passwort</div>					
+					<div class=rm_h1>Setze ein neues Passwort</div>	
+$msgs				
     					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
     						<input type="hidden" name="action" value="resetpw">
                             <input type="hidden" name="token" value="{$token}">
