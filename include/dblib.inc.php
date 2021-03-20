@@ -27,7 +27,7 @@ function connectToDB() {
 		mysqli_select_db ( $db_link, $rm_db ) or die ( "Konnte DB " . $rm_db . " nicht &ouml;ffnen: " . mysqli_error ( $db_link ) );
 		mysqli_query ( $db_link, "SET NAMES 'utf8mb4'" );
 		if ($debug && $dblib_debug) {
-		    $debug_msg .= "<br />connectToDB(): Link = " . print_r($db_link, true);
+		    $debug_msg .= "<br /><pre>connectToDB(): Link = " . print_r($db_link, true) . '</pre>';
 		}
 	}
 	return (isset ( $db_link ));
@@ -41,7 +41,7 @@ function DBQuery($query) {
 
 	$retval = mysqli_query ( $db_link, $query );
 	if ($debug && $dblib_debug) {
-	    $debug_msg .= "<br /><pre>DBQuery({$query}) = " . print_r($retval, true) . '</pre>';
+	    $debug_msg .= "<br /><pre>DBQuery({$query}) = \r\n" . print_r($retval, true) . '</pre>';
 	}
 	return $retval;
 }
@@ -77,6 +77,7 @@ function escapeString($str) {
  * hash the password so we don't know it.
  */
 function hashPassword($password) {
+    global $debug, $debug_msg, $dblib_debug;
     $pwdHash = '$h$' . md5($password);
     if ($debug && $dblib_debug) {
         $debug_msg .= "<br /><h3>hashPassword('{$password}') = '{$pwdHash}</h3>" ;
@@ -111,7 +112,6 @@ function setPasswordReset($email, $token) {
     // make sure we have only 1 record using this email.
     $result = DBQuery ( "DELETE FROM {$rm_tbl_pwreset} WHERE email = '{$email}'" );
     return DBQuery ( "INSERT INTO {$rm_tbl_pwreset}(email, token) VALUES ('{$email}', '{$token}')" );
-
 }
 
 

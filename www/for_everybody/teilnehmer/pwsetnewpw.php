@@ -31,7 +31,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         if (count($message) == 0) {
             // select email address of user from the password_reset table
             $results = DBQuery("SELECT email FROM password_reset WHERE token='$token'");
-            $debug_msg .= print_r($results, true);
+            $debug_msg .= 'email = ' . print_r($results, true);
             $email = DBFetchAssoc($results)['email'];
             
             if ($email) {
