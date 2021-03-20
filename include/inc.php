@@ -607,13 +607,14 @@ EOT;
                     break;
                 }
         }
+        // for runtime (error) messages
+        $renderedHTML .= <<<EOT
+        <div class="">{$rm_msg}</div>
+EOT;
+        
     } else {
         $pageStart .= $bodyStart;
     }
-    // for runtime (error) messages
-    $renderedHTML .= <<<EOT
-        <div class="">{$rm_msg}</div>
-EOT;
     // for runtime debug messages
     if ($debug && ($debug_msg != '')) {
 	    $renderedHTML .= <<<EOT
@@ -637,6 +638,7 @@ EOT;
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_web_offset, $rm_root;
     $renderedHTML .= <<<EOT
+            <div class="">{$rm_msg}</div>
         <div class=rm_end>
         <div id="sponsors" class=rm_sponsors>
     
@@ -645,7 +647,7 @@ EOT;
     $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
     $renderedHTML .= <<<EOT
-          {$sponsors}
+           {$sponsors}
         </div>
 EOT;
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);

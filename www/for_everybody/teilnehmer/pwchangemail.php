@@ -11,10 +11,10 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 	$email = strtolower(trim($_POST['email']));
 	
 	if (empty($email)) {
-	    $rm_msg .= "Du musst Deine Email-Adresse eingeben.<br />\n";
+	    $message .= "Du musst Deine Email-Adresse eingeben.<br />\n";
 	}
 	elseif (! getRowByKeyValuePair($rm_tbl_teilnehmer, 'email', $email)) {
-		$rm_msg .= "Unbekannte Email-Adresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
+	    $message .= "Unbekannte Email-Adresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
 	}
 	else {
 		$result = DBQuery("SELECT vorname, login FROM $rm_tbl_teilnehmer WHERE email ='$email'");
