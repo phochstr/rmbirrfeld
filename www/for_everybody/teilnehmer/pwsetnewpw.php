@@ -42,14 +42,16 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                 // save the new password hash
                 $results = DBQuery("UPDATE {$rm_tbl_teilnehmer} SET passwort='$new_pass' WHERE email='$email'");
                 if (! $results) {
-                    $message = array_merge( $message, DBErrList());
+                    $dberr = DBErrList();
+                    $message = array_merge( $message, $dberr );
                 } else {
                     $debug_msg .= "<br />password saved";
                     
                     // if successully updated, delete the token entry in password_reset table
                     $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
                     if (! $results) {
-                        $message = array_merge( $message, DBErrList());
+                        $dberr = DBErrList();
+                        $message = array_merge( $message, $dberr );
                     } else {
                         $debug_msg .= "<br />password_reset entry deleted";
                         array_push ($message, 'Passwort erfolgreich gesetzt');
