@@ -231,8 +231,7 @@ a.non:hover {
 }
 
 .td_1_s {
-	padding-top: 20px;
-	padding-bottom: 20px;
+	padding: 20px 5px 20px 5px;
 }
 
 .td_ok {

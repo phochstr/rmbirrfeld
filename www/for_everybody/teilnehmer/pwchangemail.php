@@ -25,27 +25,36 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$debug_msg .= '<p /><pre>setPasswordReset:' . print_r($result, true) . '</pre>';
 		
 		$renderedHTML = <<<EOT
-Hallo {$userdata['vorname']}!<p />
-<p />
-Dein Login f&uuml;r <a href="{$rm_url}">{$rm_name_lang}</a> ist: "{$userdata['login']}".<p /> 
-Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=$token">Link</a><p />
-<p />
-<p />
-Freundliche Gr&uuml;sse<p />
-www.rmbirrfeld.ch<p />
-Administrator<p />
-<p />
-<hr><p />
-HINWEIS:<p />
-Diese Email wurde automatisch erstellt.<p />
-<p />
-Solltest Du nicht nach dem Passwort gefragt haben,<br />
-hat jemand anders versucht, an Dein Passwort zu gelangen.<br />
-<p />
-Keine Angst! Deine Daten wurden nur an Dich versandt.<p />
-<p>
-<hr><p />
-<br />
+<table>
+    <tr>
+        <td>
+            <img url="https://rm.hochstrasser.net/www/resources/graphics/organisation/RM_2021_Logo.png">
+        </td>
+        <td>
+            Hallo {$userdata['vorname']}!<p />
+            <p />
+            Dein Login f&uuml;r <a href="{$rm_url}">{$rm_name_lang}</a> ist: "{$userdata['login']}".<p /> 
+            Um Dein Passwort zu setzen, klicke auf diesen <a href="{$rm_root_url}/for_everybody/teilnehmer/pwsetnewpw.php?token=$token">Link</a><p />
+            <p />
+            <p />
+            Freundliche Gr&uuml;sse<p />
+            www.rmbirrfeld.ch<p />
+            Administrator<p />
+            <p />
+            <hr><p />
+            HINWEIS:<p />
+            Diese Email wurde automatisch erstellt.<p />
+            <p />
+            Solltest Du nicht nach dem Passwort gefragt haben,<br />
+            hat jemand anders versucht, an Dein Passwort zu gelangen.<br />
+            <p />
+            Keine Angst! Deine Daten wurden nur an Dich versandt.<p />
+            <p>
+            <hr><p />
+            <br />
+        </td>
+    </tr>
+</table>
 EOT;
 
 		
