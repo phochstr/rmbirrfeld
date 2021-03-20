@@ -24,7 +24,7 @@ if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
 		$result = setPasswordReset($email, $token);		
 		$renderedHTML = <<<EOT
 <table>
-    <tr>
+    <tr style="vertical-align: top">
         <td width="100px">
             <img src="https://rm.hochstrasser.net/www/resources/graphics/organisation/RM_2021_Logo.png" width="80px">
         </td>
