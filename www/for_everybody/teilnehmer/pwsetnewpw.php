@@ -7,8 +7,6 @@ $email = '';
 $message = array('');
 $token = '';
 
-$token = getRequestOrInit('token', '');
-
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
@@ -17,6 +15,8 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
+    } else {
+        $token = getRequestOrInit('token', '');
     }
     if ($token != '') {
         $debug_msg .= "token = '{$token}'";
@@ -50,7 +50,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                     } else {
                         $debug_msg .= "<br />password_reset entry deleted";
                         if (!debug) {
-                            header("refresh:1; url={$rm_url}");
+                            header("location: {$rm_url}");
                         }
                     }
                 }
