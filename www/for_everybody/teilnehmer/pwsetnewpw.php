@@ -14,22 +14,20 @@ $token = getRequestOrInit('token', '');
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
-    $debug_msg .= "new passwords:<br />{$new_pass}<br />{$new_pass_c}<br />";
+    $debug_msg .= "new passwords:<br />'{$new_pass}'<br />'{$new_pass_c}'<br />";
 
     // grab the token from the email link (from the URL)
     // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
-    }
-    $debug_msg .= "got token: {$token}<br />";
-    
+    }    
     if ($token != '') {
         $debug_msg .= "token = '{$token}'";
         
         if (empty($new_pass) || empty($new_pass_c)) {
             array_push($message, 'Passwort leer!');
         }
-        if ($new_pass !== $new_pass_c) {
+        if ($new_pass != $new_pass_c) {
             array_push($message, 'Passworte stimmen nicht überein!');
         }
         if ($message[0] == '') {
