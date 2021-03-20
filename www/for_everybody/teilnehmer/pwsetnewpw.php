@@ -41,7 +41,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                 // if successully updated, delete the token entry in password_reset table
                 $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
                 // jump to login page
-                header('location: login.php');
+                header("location: {$rm_url}");
             }
         }
     } else {
