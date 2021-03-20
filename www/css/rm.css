@@ -149,12 +149,7 @@ a.non:hover {
 .non {
 	background-color: #ffffff;
 	display:;
-	border-top-width: 0px;
-	border-top-style: solid;
-	border-top-color: #000077;
-	border-bottom-width: 20px;
-	border-bottom-style: solid;
-	border-bottom-color: #000077;
+	border-style: none;
 }
 
 .main_block {
@@ -233,6 +228,11 @@ a.non:hover {
 .td_1_r {
 	background-color: #f1f1f1;
 	text-align: right;
+}
+
+.td_1_s {
+	padding-top: 20px;
+	padding-bottom: 20px;
 }
 
 .td_ok {
