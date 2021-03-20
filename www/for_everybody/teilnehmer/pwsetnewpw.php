@@ -48,7 +48,8 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                     $debug_msg .= "<br />password saved";
                     
                     // if successully updated, delete the token entry in password_reset table
-                    $results = DBQuery("DELETE FROM password_reset WHERE token='$token'");
+                    $results = DBQuery("DELETE FROM password_reset WHERE email='$email'");
+                    $debug_msg = '<pre>' . print_r($results, true) . '</pre>';
                     if (! $results) {
                         $dberr = DBErrList();
                         $message = array_merge( $message, $dberr );
