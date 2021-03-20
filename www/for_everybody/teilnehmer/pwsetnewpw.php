@@ -61,10 +61,10 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
     }
 }
-if (count($message) > 0) {
+if ($message[0] != '') {
     $msgs = '<p><span style=color:red>';
-    foreach ($message as $msg) {
-        $msgs .= $msg . '<br />';
+    foreach ($message as $m) {
+        $msgs .= $m . '<br />';
     }
     $msgs .= '</span><p>';
 } else {
