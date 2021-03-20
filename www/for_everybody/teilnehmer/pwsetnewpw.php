@@ -8,7 +8,6 @@ $message = array();
 $token = '';
 
 $token = getRequestOrInit('token', '');
-$debug_msg = '$token: ' . $token;
 
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
@@ -18,7 +17,6 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
-        $debug_msg .= '<br />$_POST[token]: ' . "$token";
     }
     if ($token != '') {
         
@@ -31,8 +29,9 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
         if (count($message) == 0) {
             // select email address of user from the password_reset table
             $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
-            $debug_msg .= 'email = ' . print_r($results, true);
+            $debug_msg .= '<pre>email = ' . print_r($results, true) . '</pre>';
             $email = DBFetchAssoc($results)['email'];
+            $debug_msg .= 'email = $email';
             
             if ($email) {
                 $new_pass = hashPassword($new_pass);
@@ -49,11 +48,11 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     }
 }
 if (isset($message) && (count($message) > 0)) {
-    $msgs = '';
+    $msgs = '<p><span style=color:red>';
     foreach ($message as $msg) {
         $msgs .= $msg . '<br />';
     }
-    $msgs = substr($msgs,0,strlen($msgs)-6);
+    $msgs .= '</span><p>';
 } else {
     $msgs = '';
 }
