@@ -1,5 +1,5 @@
 <div>
-	<table>
+	<table id="sponsors">
 		<tr>
 			<td class="td_1_c_e"><a class="non" href="https://www.vtec.ch/avionik" target="_blank"><img src="../../resources/graphics/sponsoren/vtec-avionics.png" height="60" title="Vtec Avionics"></a></td>
 			<td class="td_1_c_e"><a class="non" href="https://www.milvus.aero/" target="_blank"><img src="../../resources/graphics/sponsoren/MILVUS_Logo_Horizontal_Claim_Blue_RGB.png" height="35" border="0" title="MILVUS - Segelflugbekleidung"></a></td>

@@ -152,7 +152,7 @@ a.non:hover {
 	border-top-width: 0px;
 	border-top-style: solid;
 	border-top-color: #000077;
-	border-bottom-width: 0px;
+	border-bottom-width: 20px;
 	border-bottom-style: solid;
 	border-bottom-color: #000077;
 }
@@ -187,22 +187,6 @@ a.non:hover {
 	color: #000077;
 	line-height: 18px;
 	text-align: center;
-}
-
-.sponsor_body {
-	background-color: white;
-}
-
-.sponsor {
-	padding-top: 2px;
-	padding-bottom: 2px;
-	text-align: center;
-	font-size: 18px;
-	line-height: 32px;
-}
-
-.sponsor a {
-	border-width: 0px;
 }
 
 .cb {
