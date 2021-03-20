@@ -50,6 +50,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
                         $message = array_merge( $message, DBErrList());
                     } else {
                         $debug_msg .= "<br />password_reset entry deleted";
+                        array_push ($message, 'Passwort erfolgreich gesetzt');
                         if (!debug) {
                             header("location: {$rm_url}");
                         }
@@ -80,7 +81,7 @@ $renderedHTML = <<<EOT
 				<tr>
 					<td>
 					<div class=rm_h1>Setze ein neues Passwort</div>	
-$msgs				
+{$msgs}				
     					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
     						<input type="hidden" name="action" value="resetpw">
                             <input type="hidden" name="token" value="{$token}">
