@@ -6,6 +6,7 @@ require_once ('dblib.inc.php');
 $email = '';
 $message = array('');
 $token = '';
+$debug_msg = '';
 
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
