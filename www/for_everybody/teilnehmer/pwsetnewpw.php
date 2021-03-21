@@ -1,5 +1,5 @@
 <?php
-session_start();
+// session_start();
 error_reporting(E_ALL);
 require_once ('dblib.inc.php');
 
@@ -21,10 +21,9 @@ if ($token != '') {
     $email = DBFetchAssoc($results)['email'];
     $debug_msg .= "<br />email = '$email'";
 } else {
-    // session should be set up.
-    $token = getSessionOrInit('token');
+    $token = getPostOrInit('token');
     if ($token != '') {
-        $email = getSessionOrInit('email');
+        $email = getPostOrInit('email');
     } else {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
         $abort = true;
@@ -91,8 +90,9 @@ $renderedHTML = <<<EOT
 		<input type="hidden" name="action" value="resetpw">
         <input type="hidden" name="token" value="{$token}">
         <input type="hidden" name="email" value="{$email}">
+<!--
 		<input type="hidden" name="{session_name()}" value="{session_id()}">
-		
+-->		
 		<table border="0" cellspacing="0" cellpadding="0">
             <tr>
                 <td><b>{$msgs}&nbsp;</b></td>
