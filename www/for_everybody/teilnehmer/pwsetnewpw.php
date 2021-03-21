@@ -49,16 +49,16 @@ if (isset($email)) {
             $results = DBQuery("UPDATE {$rm_tbl_teilnehmer} SET passwort='$new_pass' WHERE email='$email'");
             if (! $results) {
                 $dberr = DBErrList();
-                $message = array_merge( $message, $dberr );
+                $debug_msg .= '<br />cannot save password: <pre>' . print_r($dberr, true) . '</pre>';
+                array_push ($message, 'Kann Passwort nicht speichern');
             } else {
-                $debug_msg .= "<br />password saved";
-                
+                $debug_msg .= "<br />password saved";                
                 // if successully updated, delete the token entry in password_reset table
                 $results = DBQuery("DELETE FROM password_reset WHERE email='$email'");
                 $debug_msg = '<pre>' . print_r($results, true) . '</pre>';
                 if (! $results) {
                     $dberr = DBErrList();
-                    $message = array_merge( $message, $dberr );
+                    $debug_msg .= '<br />cannot delete password_reset entry: <pre>' . print_r($dberr, true) . '</pre>';
                 } else {
                     $debug_msg .= "<br />password_reset entry deleted";
                     array_push ($message, 'Passwort erfolgreich gesetzt');
