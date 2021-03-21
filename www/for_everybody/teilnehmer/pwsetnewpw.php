@@ -34,7 +34,7 @@ if (isset($email)) {
     if ($action == 'resetpw') {    
         $new_pass = escapeString( $_POST['new_pass']);
         $new_pass_c = escapeString($_POST['new_pass_c']);
-        $debug_msg .= "new passwords:<br />'{$new_pass}'<br />'{$new_pass_c}'<br />";
+        $debug_msg .= "<br />new passwords: '{$new_pass}' '{$new_pass_c}'";
             
         if (empty($new_pass) || empty($new_pass_c)) {
             array_push($message, 'Passwort leer!');
@@ -42,7 +42,7 @@ if (isset($email)) {
         if ($new_pass != $new_pass_c) {
             array_push($message, 'Passworte stimmen nicht überein!');
         }
-        if ($message[0] == '') {
+        if (count($message) < 2) {
             $new_pass = hashPassword($new_pass);
             $debug_msg .= "<br />password hash = '$new_pass'";
             // save the new password hash
@@ -68,7 +68,7 @@ if (isset($email)) {
                 }
             }
         } else {
-            $debug_msg .= '<p>errors found <pre>' . print_r($message, true) .'</pre>';
+            $debug_msg .= '<br />errors found <pre>' . print_r($message, true) .'</pre>';
         }
     }
 }
