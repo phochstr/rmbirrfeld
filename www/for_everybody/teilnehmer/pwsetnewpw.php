@@ -6,8 +6,6 @@ require_once ('dblib.inc.php');
 $message = array(' ');
 $msgs = '';
 $debug_msg = '';
-$debug = true;
-$dblib_debug = true;
 $redirect = false;
 
 // grab the token from the email link (from the URL)
