@@ -117,7 +117,8 @@ EOT;
 
 rm_displayPageAndSponsors('Passwort setzen', 'page', $renderedHTML);
 if ($redirect) {
-    header( "refresh: 5; url='$rm_url'");
+    sleep(5);
+    header( "location: $rm_url");
 }
 
 ?>
