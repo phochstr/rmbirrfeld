@@ -110,15 +110,14 @@ $renderedHTML = <<<EOT
 	</form>
 </div>
 EOT;
-
+if ($redirect) {
+    header( "refresh: 5; url='$rm_url'");
+}
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
 rm_displayPageAndSponsors('Passwort setzen', 'page', $renderedHTML);
-if ($redirect) {
-    sleep(5);
-    header( "location: $rm_url");
-}
+
 
 ?>
