@@ -35,9 +35,6 @@ function connectToDB() {
 function DBQuery($query) {
     global $db_link, $debug, $debug_msg, $dblib_debug;
 	connectToDB ();
-	if ($debug && $dblib_debug) {
-	    $debug_msg .= "<br /><pre>DBQuery: Link = " . print_r($db_link, true) . '</pre>';
-	}
 
 	$retval = mysqli_query ( $db_link, $query );
 	if ($debug && $dblib_debug) {
