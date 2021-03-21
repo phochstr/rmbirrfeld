@@ -31,6 +31,7 @@ if ($token != '') {
         $email = getSessionOrInit('email');
     }
 }
+$debug_msg .= "<br />token = '$token'<br />email = '$email'";
 
 // we have token and email at this time.
 
