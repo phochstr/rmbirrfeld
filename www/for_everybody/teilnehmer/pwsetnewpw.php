@@ -11,8 +11,11 @@ $debug_msg = '';
 $debug = true;
 
 $token = getRequestOrInit('token', '');
+$debug_msg .= '$_REQUEST[\'token\'] = ' . "'{$token}'";
 
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
+    $debug_msg .= '<br />$_POST[\'action\'] = resetpw';
+
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
     $debug_msg .= "new passwords:<br />'{$new_pass}'<br />'{$new_pass_c}'<br />";
@@ -21,6 +24,7 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
+        $debug_msg .= '$_POST[\'token\'] = ' . "'{$token}'";
     }    
     if ($token != '') {
         $debug_msg .= "token = '{$token}'";
@@ -69,8 +73,6 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     } else {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
     }
-} else {
-    $debug_msg .= '<br />$_POST[\'action\'] nicht gesetzt';
 }
 if ($message[0] != '') {
     $msgs = '<p><span style=color:red>';
