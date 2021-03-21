@@ -1,7 +1,6 @@
 <?php
 session_start();
 error_reporting(E_ALL);
-require_once ('inc.php');
 require_once ('dblib.inc.php');
 
 $email = '';
@@ -10,8 +9,20 @@ $token = '';
 $debug_msg = '';
 $debug = true;
 
+// grab the token from the email link (from the URL)
 $token = getRequestOrInit('token', '');
 $debug_msg .= '$_REQUEST[\'token\'] = ' . "'{$token}'";
+
+if ($token != '') {
+    $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
+    if (!$results) {
+        array_push($message, 'Keinen passenden Passwort-Änderungsantrag gefunden!');
+        header( "refresh: 5; url='$rm_url'");
+        
+    }
+    $email = DBFetchAssoc($results)['email'];
+    $debug_msg .= "<br />email = '$email'";
+}
 
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $debug_msg .= '<br />$_POST[\'action\'] = resetpw';
@@ -20,7 +31,6 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass_c = escapeString($_POST['new_pass_c']);
     $debug_msg .= "new passwords:<br />'{$new_pass}'<br />'{$new_pass_c}'<br />";
 
-    // grab the token from the email link (from the URL)
     // grab the token from the form post
     if (isset($_POST['token']) && $_POST['token'] != '')  {
         $token = $_POST['token'];
