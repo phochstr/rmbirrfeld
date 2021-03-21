@@ -1,13 +1,12 @@
 <?php
 session_start();
 error_reporting(E_ALL);
-// var_dump($_SESSION);
 require_once ('dblib.inc.php');
 $email = '';
 $subject = "Passwort zu {$rm_url} $rm_name_lang";
 $message = '';
 
-$action = getPostOrInit('aktion');
+$action = getPostOrInit('action');
 
 if ($action == 'updatepw') {
 	$email = strtolower(trim($_POST['email']));

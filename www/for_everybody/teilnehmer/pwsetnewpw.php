@@ -20,11 +20,6 @@ if ($token != '') {
     }
     $email = DBFetchAssoc($results)['email'];
     $debug_msg .= "<br />email = '$email'";
-
-    // save email and token in session data.    
-    $_SESSION['email'] = $email;
-    $_SESSION['token'] = $token;
-    header("Location: pwsetnewpw.php");   
 } else {
     // session should be set up.
     $token = getSessionOrInit('token');
@@ -100,6 +95,7 @@ $renderedHTML = <<<EOT
     					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
     						<input type="hidden" name="action" value="resetpw">
                             <input type="hidden" name="token" value="{$token}">
+                            <input type="hidden" name="email" value="{$email}">
     						<input type="hidden" name="{session_name()}" value="{session_id()}">
     						
     						<table border="0" cellspacing="0" cellpadding="0">
