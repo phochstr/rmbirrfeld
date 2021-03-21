@@ -358,7 +358,7 @@ function getWeekdayDateString($curDate) {
 
 // holen oder initialisieren einer $_REQUEST Variablen
 function getRequestOrInit($var, $initialValue = '') {
-    global $debug, $dbug_msg;
+    global $debug, $debug_msg;
     if (isset($_REQUEST[$var])) {
         $val = $_REQUEST[$var];
     } else {
@@ -372,7 +372,7 @@ function getRequestOrInit($var, $initialValue = '') {
 }
 
 function getRequestOrInitHTML($var, $initialValue = '') {
-    global $debug, $dbug_msg;
+    global $debug, $debug_msg;
     if (isset($_REQUEST[$var])) {
         $val = $_REQUEST[$var];
     } else {
@@ -386,7 +386,7 @@ function getRequestOrInitHTML($var, $initialValue = '') {
 }
 
 function getSessionOrInit($var, $initialValue = '') {
-    global $debug, $dbug_msg;
+    global $debug, $debug_msg;
     if (isset($_SESSION[$var])) {
         $val = $_SESSION[$var];
     } else {
