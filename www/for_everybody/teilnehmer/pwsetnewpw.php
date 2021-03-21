@@ -15,12 +15,12 @@ $token = getRequestOrInit('token');
 
 // first round: get the token from the URL parameter
 if ($token != '') {
-    $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
-    if (!$results) {
+    $result = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
+    if (!$result) {
         array_push($message, 'Keinen passenden Passwort-Änderungsantrag gefunden!');        
         $redirect = true;
     } else {
-        $email = DBFetchAssoc($results)['email'];
+        $email = DBFetchAssoc($result)['email'];
         $debug_msg .= "<br />email = '$email'";
     }
 } else {
@@ -62,6 +62,7 @@ if (isset($email)) {
                 } else {
                     $debug_msg .= "<br />password_reset entry deleted";
                     array_push ($message, 'Passwort erfolgreich gesetzt');
+                    header( "refresh: 5; url='$rm_url'");
                     $redirect = true;
                 }
             }
