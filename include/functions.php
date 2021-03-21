@@ -357,6 +357,19 @@ function getWeekdayDateString($curDate) {
 }
 
 // holen oder initialisieren einer $_REQUEST Variablen
+function getPostOrInit($var, $initialValue = '') {
+    global $debug, $debug_msg;
+    if (isset($_POST[$var])) {
+        $val = $_POST[$var];
+    } else {
+        $val = $initialValue;
+    }
+    $val = html_entity_decode($val);
+    if ($debug) {
+        $debug_msg .= '<br />$_POST[' . "'{$var}'] = '{$val}'";
+    }
+    return $val;
+}
 function getRequestOrInit($var, $initialValue = '') {
     global $debug, $debug_msg;
     if (isset($_REQUEST[$var])) {

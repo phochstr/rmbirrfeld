@@ -21,6 +21,7 @@ if ($token != '') {
     $_SESSION['email'] = $email;
     $_SESSION['token'] = $token;
 } else {
+    // we either get it from the session, or something is wrong.
     $token = getSessionOrInit('token');
     if ($token != '') {
         $email = getSessionOrInit('email');
@@ -31,10 +32,9 @@ if ($token != '') {
 }
 if (isset($email)) {
     $debug_msg .= "<br />token = '$token'<br />email = '$email'";
+    $action = getPostOrInit('action');
     
-    if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
-        $debug_msg .= '<br />$_POST[\'action\'] = resetpw';
-    
+    if ($action == 'resetpw') {    
         $new_pass = escapeString( $_POST['new_pass']);
         $new_pass_c = escapeString($_POST['new_pass_c']);
         $debug_msg .= "new passwords:<br />'{$new_pass}'<br />'{$new_pass_c}'<br />";

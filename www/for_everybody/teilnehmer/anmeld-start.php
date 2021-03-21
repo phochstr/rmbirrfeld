@@ -186,13 +186,17 @@ EOT;
 
 $id = 0;
 $errorMsg = '';
-$action = 'aktion';
 $pwdidx = 'passwort';
 $action_login = 'login';
+$renderedHTML = '';
+$login = '';
 
-if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
+$action = getPostOrInit('aktion');
+$logged_in = getSessionOrInit('logged_in', false);
 
-    $id = $_SESSION['id'];
+if ($logged_in) {
+
+    $id = getSessionOrInit('id');
     $userDaten = getParticipantById($id);
 
     $vorname = $userDaten['vorname'];
@@ -203,67 +207,8 @@ if (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
     $pilot3 = $userDaten['pilot3'];
     $pilot4 = $userDaten['pilot4'];
     $pilot5 = $userDaten['pilot5'];
-    $nachricht = "Du bist eingeloggt als " . $pilot1 . " <small>(ID = " . $_SESSION['id'] . ")</small>";
-} else {
-    $login = '';
-}
-
-if (isset($_POST[$action]) && ($_POST[$action] == $action_login)) {
-    $_POST['form']['login'] = trim($_POST['form']['login']);
-    $_POST['form'][$pwdidx] = trim($_POST['form'][$pwdidx]);
-    if (empty($_POST['form']['login']) || empty($_POST['form'][$pwdidx])) {
-        $nachricht .= "Du musst alle Felder ausf&uuml;llen.<br />\n";
-    }
-    if ($nachricht == '') {
-        $id = checkPassword($_POST['form']['login'], $_POST['form']['passwort']);
-        initSession($id['id'], $_POST['form']['login'], $_POST['form']['passwort']);
-        header('Location: join.php');
-        exit();
-    }
-}
-
-checkSetFoto($login);
-
-$renderedHTML = '';
-
-// <div class=rm_h3>Mit der Anmeldung best&auml;tige ich, dass ich die
-// Seiten Einleitung, Sicherheit, Start, Landung und Luftraum gelesen habe!
-// </div>
-
-// ----- noch nicht eingeloggt
-if (! isset($_SESSION['logged_in'])) {
-    $renderedHTML .= <<<EOT
-        <div class=rm_h1>Registrierung / Anmeldung / Anpassen</div>
-        <div class=big_col_block>
-    	<div class=rm_text>
-    		<table class="rm_no_borders">
-    			<colgroup>
-    				<col width="20%">
-    				<col width="20%">
-    				<col width="60%">
-    			</colgroup>
-    			<tr>
-    				<td class="td_1_r"><strong>Noch nicht registriert?</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Registrieren" onClick="self.location.href='join.php'"></td>
-    				<td class="td_1_l">Um dich anmelden zu k&ouml;nnen, musst Du Dich <b>einmalig</b> registrieren.</td>
-    			</tr>
-    			<tr>
-    				<td class="td_1_r"><strong>Einloggen</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Einloggen" onClick="self.location.href='login.php'"></td>
-    				<td class="td_1_l">Danach kannst Du jederzeit einloggen und Deine Daten anpassen!</td>
-    			</tr>
-    			<tr>
-    				<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Passwort ändern" onClick="self.location.href='pwchangemail.php'"></td>
-    				<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
-    			</tr>
-    		</table>
-    	</div>
-EOT;
-}
-
-// ---- eingeloggt
-elseif (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
+    $nachricht = "Du bist eingeloggt als " . $pilot1 . " <small>(ID = $id)</small>";
+    checkSetFoto($login);
     // display error messages if present
     if ($nachricht != "") {
         $renderedHTML .= <<<EOT
@@ -303,16 +248,16 @@ EOT;
     				<td>&nbsp;</td>
     			</tr>
 EOT;
-
+    
     $folder = $rm_tn_photos . '/';
-
+    
     if (isset($_FILES['userfile'])) { // ok, the user has pressed the upload button.
-
+        
         // new naming scheme: photo = <firstname(1)>_<lastname>_<id>.jpg
-                                      // id included for uniqueness, so we can have two or more Hans Meier.
-
+        // id included for uniqueness, so we can have two or more Hans Meier.
+        
         $originalFilename = $_FILES['userfile'];
-
+        
         // upload of the photo specified in field "userfile" using german messages
         $handle = new rm_upload($originalFilename, 'de_DE');
         if ($handle->file_is_image) {
@@ -320,7 +265,7 @@ EOT;
                 $pilotname = $_REQUEST['pilotname'];
                 $photoFilename = makePhotoFilename($pilotname, $id);
                 $handle->generate_image_set($folder, $photoFilename);
-
+                
                 // assign to correct pilot
                 $nr = 0;
                 $teilnehmerListe = new Teilnehmer();
@@ -358,17 +303,60 @@ EOT;
 EOT;
         }
     }
-
+    
     $folder = $rm_tn_photos;
     $generatedPhotoDivision = generatedPhotoDivision($folder, $userDaten);
     $errorMsg = (! isset($errorMsg)) ? "" : $errorMsg;
     $errorMsgBlock = ($errorMsg != '') ? encodeToUtf8("<div class=\"td_e\">{$errorMsg}</div>") : ('');
-
+    
     $renderedHTML .= <<<EOT
 			{$generatedPhotoDivision}
     		</table>
     	</div>
 	{$errorMsgBlock}
+EOT;
+	
+} else {
+    if ($action == $action_login) {
+        $_POST['form']['login'] = trim($_POST['form']['login']);
+        $_POST['form'][$pwdidx] = trim($_POST['form'][$pwdidx]);
+        if (empty($_POST['form']['login']) || empty($_POST['form'][$pwdidx])) {
+            $nachricht .= "Du musst alle Felder ausf&uuml;llen.<br />\n";
+        }
+        if ($nachricht == '') {
+            $id = checkPassword($_POST['form']['login'], $_POST['form']['passwort']);
+            initSession($id['id'], $_POST['form']['login'], $_POST['form']['passwort']);
+            header('Location: join.php');
+            exit();
+        }
+    }
+    $renderedHTML .= <<<EOT
+        <div class=rm_h1>Registrierung / Anmeldung / Anpassen</div>
+        <div class=big_col_block>
+    	<div class=rm_text>
+    		<table class="rm_no_borders">
+    			<colgroup>
+    				<col width="20%">
+    				<col width="20%">
+    				<col width="60%">
+    			</colgroup>
+    			<tr>
+    				<td class="td_1_r"><strong>Noch nicht registriert?</strong></td>
+    				<td class="td_1_l"><input type="button" name="Verweis" value="Registrieren" onClick="self.location.href='join.php'"></td>
+    				<td class="td_1_l">Um dich anmelden zu k&ouml;nnen, musst Du Dich <b>einmalig</b> registrieren.</td>
+    			</tr>
+    			<tr>
+    				<td class="td_1_r"><strong>Einloggen</strong></td>
+    				<td class="td_1_l"><input type="button" name="Verweis" value="Einloggen" onClick="self.location.href='login.php'"></td>
+    				<td class="td_1_l">Danach kannst Du jederzeit einloggen und Deine Daten anpassen!</td>
+    			</tr>
+    			<tr>
+    				<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
+    				<td class="td_1_l"><input type="button" name="Verweis" value="Passwort ändern" onClick="self.location.href='pwchangemail.php'"></td>
+    				<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
+    			</tr>
+    		</table>
+    	</div>
 EOT;
 }
 

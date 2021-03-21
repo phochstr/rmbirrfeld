@@ -14,8 +14,9 @@ if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
     $nachricht = "Du bist bereits eingeloggt!";
     header("Location: anmeld-start.php");
 }
+$action = getPostOrInit('aktion');
 
-if (isset($_POST['aktion']) && $_POST['aktion'] == 'join') {
+if ($action == 'join') {
     $login = trim($_POST['login']);
     $passwort = trim($_POST['passwort']);
     $pass2 = trim($_POST['pass2']);

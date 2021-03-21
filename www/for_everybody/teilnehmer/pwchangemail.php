@@ -7,7 +7,9 @@ $email = '';
 $subject = "Passwort zu {$rm_url} $rm_name_lang";
 $message = '';
 
-if (isset($_POST['action']) && ($_POST['action'] == 'updatepw')) {
+$action = getPostOrInit('aktion');
+
+if ($action == 'updatepw') {
 	$email = strtolower(trim($_POST['email']));
 	
 	if (empty($email)) {

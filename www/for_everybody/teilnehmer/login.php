@@ -14,7 +14,8 @@ if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
     $$msgHTML = 'Du bist bereits eingeloggt!';
 }
 
-if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
+$action = getPostOrInit('aktion');
+if ($action == 'login') {
     $login = trim($_POST['login']);
     $passwort = trim($_POST['passwort']);
     

@@ -7,7 +7,9 @@ $email = "";
 $nachricht = "";
 $subject = "Passwort zu https://www.rmbirrfeld.ch $rm_name_lang";
 
-if (isset($_POST['aktion']) && ($_POST['aktion'] == 'sendMail')) {
+$action = getPostOrInit('aktion');
+
+if ($action == 'sendMail') {
 	$email = strtolower(trim($_POST['email']));
 	
 	if (empty($email)) {
