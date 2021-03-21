@@ -4,6 +4,7 @@ error_reporting(E_ALL);
 require_once ('dblib.inc.php');
 
 $message = array('');
+$msgs = '';
 $debug_msg = '';
 $debug = true;
 $abort = false;
@@ -17,9 +18,10 @@ if ($token != '') {
     if (!$results) {
         array_push($message, 'Keinen passenden Passwort-Änderungsantrag gefunden!');        
         $abort = true;
+    } else {
+        $email = DBFetchAssoc($results)['email'];
+        $debug_msg .= "<br />email = '$email'";
     }
-    $email = DBFetchAssoc($results)['email'];
-    $debug_msg .= "<br />email = '$email'";
 } else {
     $token = getPostOrInit('token');
     if ($token != '') {
@@ -74,14 +76,12 @@ if (isset($email)) {
         }
     }
 }
-if ($message[0] != '') {
+if (count($message) > 1) {
     $msgs = '<p><span style=color:red>';
     foreach ($message as $m) {
         $msgs .= $m . '<br />';
     }
     $msgs .= '</span><p>';
-} else {
-    $msgs = '';
 }
 $renderedHTML = <<<EOT
 <div class=body>
