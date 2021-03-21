@@ -10,6 +10,8 @@ $abort = false;
 
 // grab the token from the email link (from the URL)
 $token = getRequestOrInit('token');
+
+// first round: get the token from the URL parameter
 if ($token != '') {
     $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
     if (!$results) {
@@ -18,10 +20,13 @@ if ($token != '') {
     }
     $email = DBFetchAssoc($results)['email'];
     $debug_msg .= "<br />email = '$email'";
+
+    // save email and token in session data.    
     $_SESSION['email'] = $email;
     $_SESSION['token'] = $token;
+    header("Location: pwsetnewpw.php");   
 } else {
-    // we either get it from the session, or something is wrong.
+    // session should be set up.
     $token = getSessionOrInit('token');
     if ($token != '') {
         $email = getSessionOrInit('email');
@@ -91,8 +96,7 @@ $renderedHTML = <<<EOT
 			<table border="0" cellspacing="0" cellpadding="0">
 				<tr>
 					<td>
-					<div class=rm_h1>Setze ein neues Passwort</div>	
-{$msgs}				
+					<div class=rm_h1>Setze ein neues Passwort f&uuml;r {$email}</div>				
     					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
     						<input type="hidden" name="action" value="resetpw">
                             <input type="hidden" name="token" value="{$token}">
