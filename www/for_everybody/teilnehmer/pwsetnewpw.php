@@ -8,7 +8,7 @@ $msgs = '';
 $debug_msg = '';
 $debug = true;
 $dblib_debug = true;
-$abort = false;
+$redirect = false;
 
 // grab the token from the email link (from the URL)
 $token = getRequestOrInit('token');
@@ -18,14 +18,14 @@ if ($token != '') {
     $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
     if (!$results) {
         array_push($message, 'Keinen passenden Passwort-Änderungsantrag gefunden!');        
-        $abort = true;
+        $redirect = true;
     } else {
         $email = DBFetchAssoc($results)['email'];
         $debug_msg .= "<br />email = '$email'";
     }
 } else {
     array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
-    $abort = true;
+    $redirect = true;
 }
 if (isset($email)) {
     $debug_msg .= "<br />token = '$token'<br />email = '$email'";
@@ -62,9 +62,7 @@ if (isset($email)) {
                 } else {
                     $debug_msg .= "<br />password_reset entry deleted";
                     array_push ($message, 'Passwort erfolgreich gesetzt');
-                    if (!$debug) {
-                        header("location: {$rm_url}");
-                    }
+                    $redirect = true;
                 }
             }
         } else {
@@ -119,7 +117,7 @@ EOT;
 // ------------------------------------------------------------------------------------------------
 
 rm_displayPageAndSponsors('Passwort setzen', 'page', $renderedHTML);
-if ($abort) {
+if ($redirect) {
     header( "refresh: 5; url='$rm_url'");
 }
 
