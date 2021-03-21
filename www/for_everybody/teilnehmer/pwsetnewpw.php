@@ -54,11 +54,11 @@ if (isset($email)) {
             } else {
                 $debug_msg .= "<br />password saved";                
                 // if successully updated, delete the token entry in password_reset table
-                $results = DBQuery("DELETE FROM password_reset WHERE email='$email'");
+                $results = DBQuery("DELETE FROM {$rm_tbl_pwreset} WHERE email='$email'");
                 $debug_msg = '<pre>' . print_r($results, true) . '</pre>';
                 if (! $results) {
                     $dberr = DBErrList();
-                    $debug_msg .= '<br />cannot delete password_reset entry: <pre>' . print_r($dberr, true) . '</pre>';
+                    $debug_msg .= "<br />cannot delete {$rm_tbl_pwreset} entry: <pre>" . print_r($dberr, true) . '</pre>';
                 } else {
                     $debug_msg .= "<br />password_reset entry deleted";
                     array_push ($message, 'Passwort erfolgreich gesetzt');
