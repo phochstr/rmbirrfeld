@@ -85,48 +85,37 @@ if ($message[0] != '') {
     $msgs = '';
 }
 $renderedHTML = <<<EOT
-	<table class="body" cellspacing="0" cellpadding="0">
-		<tr valign="middle" align="center">
-			<td>
-			<table border="0" cellspacing="0" cellpadding="0">
-				<tr>
-					<td>
-					<div class=rm_h1>Setze ein neues Passwort f&uuml;r {$email}</div>				
-    					<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
-    						<input type="hidden" name="action" value="resetpw">
-                            <input type="hidden" name="token" value="{$token}">
-                            <input type="hidden" name="email" value="{$email}">
-    						<input type="hidden" name="{session_name()}" value="{session_id()}">
-    						
-    						<table border="0" cellspacing="0" cellpadding="0">
-                                <tr>
-                                    <td><b>{$msgs}&nbsp;</b></td>
-                                </tr>
-    							<tr>
-    								<td width="170px"><img src="{$rm_icon_url}/key1.png" width="15" height="11" border="0" alt=""> &nbsp;Neues Passwort:</td>
-    								<td><input type="password" name="new_pass" value=""></td>
-    							</tr>
-    							<tr>
-    								<td width="170px"><img src="{$rm_icon_url}/key1.png" width="15" height="11" border="0" alt=""> &nbsp;Wiederholung:</td>
-    								<td><input type="password" name="new_pass_c" value=""></td>
-    							</tr>
-    							<tr>
-    								<td>&nbsp;</td>
-    								<td><input type="submit" value="Speichern"></td>
-    							</tr>
-    						</table>
-        					<br />
-    						<hr />						
-        					<br />
-        					<br />
-    					</form>
-					</td>
-				</tr>
-			</table>
-			
-			</td>
-		</tr>
-	</table>
+<div class=body>
+	<div class=rm_h1>Setze ein neues Passwort f&uuml;r {$email}</div>				
+	<form method="POST" name="newpw" action="{$_SERVER['SCRIPT_NAME']}">
+		<input type="hidden" name="action" value="resetpw">
+        <input type="hidden" name="token" value="{$token}">
+        <input type="hidden" name="email" value="{$email}">
+		<input type="hidden" name="{session_name()}" value="{session_id()}">
+		
+		<table border="0" cellspacing="0" cellpadding="0">
+            <tr>
+                <td><b>{$msgs}&nbsp;</b></td>
+            </tr>
+			<tr>
+				<td width="170px"><img src="{$rm_icon_url}/key1.png" width="15" height="11" border="0" alt=""> &nbsp;Neues Passwort:</td>
+				<td><input type="password" name="new_pass" value=""></td>
+			</tr>
+			<tr>
+				<td width="170px"><img src="{$rm_icon_url}/key1.png" width="15" height="11" border="0" alt=""> &nbsp;Wiederholung:</td>
+				<td><input type="password" name="new_pass_c" value=""></td>
+			</tr>
+			<tr>
+				<td>&nbsp;</td>
+				<td><input type="submit" value="Speichern"></td>
+			</tr>
+		</table>
+		<br />
+		<hr />						
+		<br />
+		<br />
+	</form>
+</div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
