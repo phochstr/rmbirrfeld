@@ -363,7 +363,11 @@ function getRequestOrInit($var, $initialValue = '') {
     } else {
         $val = $initialValue;
     }
-    return encodeToUtf8(html_entity_decode($val));
+    $val = encodeToUtf8(html_entity_decode($val));
+    if ($debug) {
+        $debug_msg .= '<br />$_REQUEST[' . "'{$var}'] = '{$val}'";
+    }
+    return $val;
 }
 
 function getRequestOrInitHTML($var, $initialValue = '') {
@@ -372,9 +376,24 @@ function getRequestOrInitHTML($var, $initialValue = '') {
     } else {
         $val = $initialValue;
     }
-    return encodeToUtf8($val);
+    $val = encodeToUtf8($val);
+    if ($debug) {
+        $debug_msg .= '<br />$_REQUEST[' . "'{$var}'] = '{$val}'";
+    }
+    return $val;
 }
 
+function getSessionOrInit($var, $initialValue = '') {
+    if (isset($_SESSION[$var])) {
+        $val = $_SESSION[$var];
+    } else {
+        $val = $initialValue;
+    }
+    if ($debug) {
+        $debug_msg .= '<br />$_SESSION[' . "'{$var}'] = '{$val}'";
+    }
+    return $val;
+}
 function isLoggerIdString($loggerIdString) {
     $loggerIds = explode(',', $loggerIdString);
     foreach ($loggerIds as $loggerId) {

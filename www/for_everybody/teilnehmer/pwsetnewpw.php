@@ -10,9 +10,7 @@ $debug_msg = '';
 $debug = true;
 
 // grab the token from the email link (from the URL)
-$token = getRequestOrInit('token', '');
-$debug_msg .= '$_REQUEST[\'token\'] = ' . "'{$token}'";
-
+$token = getRequestOrInit('token');
 if ($token != '') {
     $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
     if (!$results) {
@@ -22,7 +20,19 @@ if ($token != '') {
     }
     $email = DBFetchAssoc($results)['email'];
     $debug_msg .= "<br />email = '$email'";
+    $_SESSION['email'] = $email;
+    $_SESSION['token'] = $token;
+} else {
+    $token = getSessionOrInit('token');
+    if ($token == '') {
+        array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
+        header( "refresh: 5; url='$rm_url'");
+    } else {
+        $email = getSessionOrInit('email');
+    }
 }
+
+// we have token and email at this time.
 
 if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $debug_msg .= '<br />$_POST[\'action\'] = resetpw';
@@ -30,58 +40,40 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     $new_pass = escapeString( $_POST['new_pass']);
     $new_pass_c = escapeString($_POST['new_pass_c']);
     $debug_msg .= "new passwords:<br />'{$new_pass}'<br />'{$new_pass_c}'<br />";
-
-    // grab the token from the form post
-    if (isset($_POST['token']) && $_POST['token'] != '')  {
-        $token = $_POST['token'];
-        $debug_msg .= '$_POST[\'token\'] = ' . "'{$token}'";
-    }    
-    if ($token != '') {
-        $debug_msg .= "token = '{$token}'";
         
-        if (empty($new_pass) || empty($new_pass_c)) {
-            array_push($message, 'Passwort leer!');
-        }
-        if ($new_pass != $new_pass_c) {
-            array_push($message, 'Passworte stimmen nicht überein!');
-        }
-        if ($message[0] == '') {
-            // select email address of user from the password_reset table
-            $results = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
-            $email = DBFetchAssoc($results)['email'];
-            $debug_msg .= "<br />email = '$email'";
+    if (empty($new_pass) || empty($new_pass_c)) {
+        array_push($message, 'Passwort leer!');
+    }
+    if ($new_pass != $new_pass_c) {
+        array_push($message, 'Passworte stimmen nicht überein!');
+    }
+    if ($message[0] == '') {
+        $new_pass = hashPassword($new_pass);
+        $debug_msg .= "<br />password hash = '$new_pass'";
+        // save the new password hash
+        $results = DBQuery("UPDATE {$rm_tbl_teilnehmer} SET passwort='$new_pass' WHERE email='$email'");
+        if (! $results) {
+            $dberr = DBErrList();
+            $message = array_merge( $message, $dberr );
+        } else {
+            $debug_msg .= "<br />password saved";
             
-            if ($email) {
-                $new_pass = hashPassword($new_pass);
-                $debug_msg .= "<br />password hash = '$new_pass'";
-                // save the new password hash
-                $results = DBQuery("UPDATE {$rm_tbl_teilnehmer} SET passwort='$new_pass' WHERE email='$email'");
-                if (! $results) {
-                    $dberr = DBErrList();
-                    $message = array_merge( $message, $dberr );
-                } else {
-                    $debug_msg .= "<br />password saved";
-                    
-                    // if successully updated, delete the token entry in password_reset table
-                    $results = DBQuery("DELETE FROM password_reset WHERE email='$email'");
-                    $debug_msg = '<pre>' . print_r($results, true) . '</pre>';
-                    if (! $results) {
-                        $dberr = DBErrList();
-                        $message = array_merge( $message, $dberr );
-                    } else {
-                        $debug_msg .= "<br />password_reset entry deleted";
-                        array_push ($message, 'Passwort erfolgreich gesetzt');
-                        if (!debug) {
-                            header("location: {$rm_url}");
-                        }
-                    }
+            // if successully updated, delete the token entry in password_reset table
+            $results = DBQuery("DELETE FROM password_reset WHERE email='$email'");
+            $debug_msg = '<pre>' . print_r($results, true) . '</pre>';
+            if (! $results) {
+                $dberr = DBErrList();
+                $message = array_merge( $message, $dberr );
+            } else {
+                $debug_msg .= "<br />password_reset entry deleted";
+                array_push ($message, 'Passwort erfolgreich gesetzt');
+                if (!debug) {
+                    header("location: {$rm_url}");
                 }
             }
-        } else {
-            $debug_msg .= '<p>errors found <pre>' . print_r($message, true) .'</pre>';
         }
     } else {
-        array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
+        $debug_msg .= '<p>errors found <pre>' . print_r($message, true) .'</pre>';
     }
 }
 if ($message[0] != '') {
