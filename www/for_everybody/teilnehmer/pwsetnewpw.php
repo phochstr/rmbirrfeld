@@ -8,6 +8,7 @@ $email = '';
 $message = array('');
 $token = '';
 $debug_msg = '';
+$debug = true;
 
 $token = getRequestOrInit('token', '');
 
@@ -68,6 +69,8 @@ if (isset($_POST['action']) && $_POST['action'] = 'resetpw') {
     } else {
         array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
     }
+} else {
+    $debug_msg .= '<br />$_POST[\'action\'] nicht gesetzt';
 }
 if ($message[0] != '') {
     $msgs = '<p><span style=color:red>';
