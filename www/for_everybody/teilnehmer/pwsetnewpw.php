@@ -73,11 +73,11 @@ if (isset($email)) {
     }
 }
 if (count($message) > 1) {
-    $msgs = '<p><span style=color:red>';
+    $msgs = '<br /><span style=color:red>';
     foreach ($message as $m) {
         $msgs .= $m . '<br />';
     }
-    $msgs .= '</span><p>';
+    $msgs .= '</span>';
 }
 $renderedHTML = <<<EOT
 <div class=body>
