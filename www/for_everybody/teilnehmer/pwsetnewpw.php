@@ -62,7 +62,7 @@ if (isset($email)) {
                 } else {
                     $debug_msg .= "<br />password_reset entry deleted";
                     array_push ($message, 'Passwort erfolgreich gesetzt');
-                    if (!debug) {
+                    if (!$debug) {
                         header("location: {$rm_url}");
                     }
                 }
