@@ -3,7 +3,7 @@
 error_reporting(E_ALL);
 require_once ('dblib.inc.php');
 
-$message = array('');
+$message = array(' ');
 $msgs = '';
 $debug_msg = '';
 $debug = true;
