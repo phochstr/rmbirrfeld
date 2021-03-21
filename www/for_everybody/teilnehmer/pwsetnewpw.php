@@ -7,6 +7,7 @@ $message = array(' ');
 $msgs = '';
 $debug_msg = '';
 $debug = true;
+$dblib_debug = true;
 $abort = false;
 
 // grab the token from the email link (from the URL)
@@ -23,13 +24,8 @@ if ($token != '') {
         $debug_msg .= "<br />email = '$email'";
     }
 } else {
-    $token = getPostOrInit('token');
-    if ($token != '') {
-        $email = getPostOrInit('email');
-    } else {
-        array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
-        $abort = true;
-    }
+    array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
+    $abort = true;
 }
 if (isset($email)) {
     $debug_msg .= "<br />token = '$token'<br />email = '$email'";
