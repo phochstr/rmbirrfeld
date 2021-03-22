@@ -28,14 +28,22 @@ $renderedHTML = <<<EOT
     			Der Segelflugbereich kann nur noch via westliche Seite des Platzes erreicht werden.<br />
 				Der Weg s&uuml;dlich des Platzes ist die einzige Verbindung zu Pistenkopf 26.
     		</div>
+EOT;
+if ($rm_angebot_rueckholer) {    
+    $renderedHTML .= <<<EOT
     		<div class=rm_h2>R&uuml;ckholservice</div>
     		<div class=rm_text>
     			Wir bieten einen R&uuml;ckholservice an. Autoschl&uuml;ssel beim Infocorner abgeben und bei Bedarf anrufen.<br />
-    			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus (siehe unten). Es fallen keine weiteren Kosten an.<br />
-    			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, werden CHF 100.-- zur&uuml;ckerstattet.<br />
+    			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus. Es fallen keine weiteren Kosten an.<br />
+    			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, wird der halbe Preis zur&uuml;ckerstattet.<br />
     			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug stellt Ihr. Es muss in einwandfreiem Zustand sein.<br />
     			Die Versicherung ist Eure Sache. Wir lehnen jede Haftung f&uuml;r Sch&auml;den im Zusammenhang mit dem Service ab.
     		</div>
+EOT;
+}
+
+
+$renderedHTML .= <<<EOT
     		<div class=rm_h2>Pl&auml;ne und Karten</div>
     		<div class="sidebarlink"><b><a href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></b></div>
 EOT;

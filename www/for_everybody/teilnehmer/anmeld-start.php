@@ -207,8 +207,72 @@ if ($logged_in) {
     $pilot3 = $userDaten['pilot3'];
     $pilot4 = $userDaten['pilot4'];
     $pilot5 = $userDaten['pilot5'];
+<<<<<<< HEAD
     $nachricht = "Du bist eingeloggt als " . $pilot1 . " <small>(ID = $id)</small>";
     checkSetFoto($login);
+=======
+    $nachricht = "Du bist eingeloggt als " . $pilot1 . " <small>(ID = " . $_SESSION['id'] . ")</small>";
+} else {
+    $login = '';
+}
+
+if (isset($_POST['aktion']) && ($_POST['aktion'] == 'login')) {
+    $_POST['form']['login'] = trim($_POST['form']['login']);
+    $_POST['form']['passwort'] = trim($_POST['form']['passwort']);
+    if (empty($_POST['form']['login']) || empty($_POST['form']['passwort'])) {
+        $nachricht .= "Du musst alle Felder ausf&uuml;llen.<br />\n";
+    }
+    if ($nachricht == '') {
+        $id = checkPassword($_POST['form']['login'], $_POST['form']['passwort']);
+        initSession($id['id'], $_POST['form']['login'], $_POST['form']['passwort']);
+        header("Location: join.php");
+        exit();
+    }
+}
+
+checkSetFoto($login);
+
+$renderedHTML = '';
+
+// <div class=rm_h3>Mit der Anmeldung best&auml;tige ich, dass ich die
+// Seiten Einleitung, Sicherheit, Start, Landung und Luftraum gelesen habe!
+// </div>
+
+// ----- noch nicht eingeloggt
+if (! isset($_SESSION['logged_in'])) {
+    $renderedHTML .= <<<EOT
+        <div class=rm_h1>Registrierung / Anmeldung / Anpassen</div>
+        <div class=big_col_block>
+    	<div class=rm_text>
+    		<table class="rm_no_borders">
+    			<colgroup>
+    				<col width="20%">
+    				<col width="20%">
+    				<col width="60%">
+    			</colgroup>
+    			<tr>
+    				<td class="td_1_r"><strong>Noch nicht registriert?</strong></td>
+    				<td class="td_1_l"><input type="button" name="Verweis" value="Registrieren" onClick="self.location.href='join.php'"></td>
+    				<td class="td_1_l">Um dich anmelden zu k&ouml;nnen, musst Du Dich <b>einmalig</b> registrieren.</td>
+    			</tr>
+    			<tr>
+    				<td class="td_1_r"><strong>Einloggen</strong></td>
+    				<td class="td_1_l"><input type="button" name="Verweis" value="Einloggen" onClick="self.location.href='login.php'"></td>
+    				<td class="td_1_l">Danach kannst Du jederzeit einloggen und Deine Daten anpassen!</td>
+    			</tr>
+    			<tr>
+    				<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
+    				<td class="td_1_l"><input type="button" name="Verweis" value="Passwort zusenden" onClick="self.location.href='lostpw.php'"></td>
+    				<td class="td_1_l">e-mail auch gewechselt? Mail an den Webmaster!</td>
+    			</tr>
+    		</table>
+    	</div>
+EOT;
+}
+
+// ---- eingeloggt
+elseif (isset($_SESSION['logged_in']) && $_SESSION['logged_in']) {
+>>>>>>> refs/heads/master
     // display error messages if present
     if ($nachricht != "") {
         $renderedHTML .= <<<EOT
@@ -299,7 +363,7 @@ EOT;
             $errorMsg .= <<<EOT
             <div class="td_e">
 				<b>Unbekanntes Bildformat!</b><br />Bitte w&auml;hle ein JPEG, GIF oder PNG Bild.</p>
-			</div>"
+			</div>
 EOT;
         }
     }

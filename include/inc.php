@@ -13,14 +13,15 @@ $rm_year = date('Y');
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String
-$rm_datum = '29.Mai - 1. Juni ' . $rm_year;
+$rm_datum = '21. - 24. Mai ' . $rm_year;
 
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
+// ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
 $rm_dates = array(
-    $rm_year . '-05-29',
-    $rm_year . '-05-30',
-    $rm_year . '-05-31',
-    $rm_year . '-06-01'
+    $rm_year . '-05-21',
+    $rm_year . '-05-22',
+    $rm_year . '-05-23',
+    $rm_year . '-05-24'
 );
 
 // wird der Rückholservice angeboten?
@@ -28,7 +29,7 @@ $rm_angebot_rueckholer = FALSE;
 
 // RM Preise
 $rm_nenngeld_senior = 120;
-$rm_nenngeld_junior = 120;
+$rm_nenngeld_junior = 80;
 $rm_rueckholen_senior = 200;
 $rm_rueckholen_junior = 200;
 $rm_camping_senior = 50;
@@ -69,7 +70,7 @@ $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
 
 $rm_ausrichter = "AFG";
 // $rm_ausrichter = "SFB";
-// $rm_ausrichter = "Lenzburg";
+// $rm_ausrichter = "SGL";
 
 $msgSelect = "Bitte w&auml;hle aus...";
 // Klassen name und keys -- Hier bestimmst Du die Klassennamen, und nirgends sonst -- in der DB wird nur eine Zahl abgelegt.
@@ -153,16 +154,16 @@ switch ($rm_ausrichter) {
     case "AFG":
         // AFG - Mailers
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-        $mailto_list = 'peter.hochstrasser@gmx.net, ziraphae@gmail.com,';
+        $mailto_list = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com,';
 
         // members of organisation comittee.
         $mailto_list_ok = 'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
-        $mailto_list_ok .= ', ' . 'pascal.schneider@hotmail.com'; // Pascal Schneider
+        $mailto_list_ok .= ', ' . 'pascal_schneider@hotmail.com'; // Pascal Schneider
         $mailto_list_ok .= ', ' . 'ziraphae@gmail.com'; // Raphael Zimmermann
-        $mailto_list_ok .= ', ' . 'michael.geisshuesler@gmail.com'; // Michael Geisshüsler
-        $mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
+        // $mailto_list_ok .= ', ' . 'michael.geisshuesler@gmail.com'; // Michael Geisshüsler
+        // $mailto_list_ok .= ', ' . 'ofaist@live.com'; // Olivier Faist
         $mailto_list_ok .= ', ' . 'christian.dornes@gmail.com'; // Christian Dornes
-        $mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
+        // $mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
         $mailto_list_ok .= ', ' . 'alexander.zwahlen@hotmail.com'; // Alex Zwahlen
         $mailto_list_ok .= ', ' . 'rtfm89@gmail.com'; //
       // $mailto_list_ok .= ', ' . ''; //
@@ -179,7 +180,7 @@ switch ($rm_ausrichter) {
          * $mailto_list_ok .= ', ' . ''; //
          */
         // recipient list of test news etc.
-        $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal.schneider@hotmail.com';
+        $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com';
         $rm_ausrichter_lang = 'Akademische Fluggruppe Zürich';
 
         break;
@@ -212,7 +213,7 @@ switch ($rm_ausrichter) {
         
         break;
 
-    case "Lenzburg":
+    case "SGL":
         // SGL - Mailers
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
         $mailto_list = 'rihaechler@bluewin.ch';
@@ -516,24 +517,6 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
-    <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
-    <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
-    <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
     
     <script type="text/javascript">
         function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
@@ -654,7 +637,7 @@ EOT;
 }
 
 function rm_displayFrameset(string $pageTitle, string $frameset) {
-    global $rm_web_offset;
+    global $rm_web_offset, $rm_favicon_url;
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     $renderedPage = <<<EOT
@@ -668,6 +651,27 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
 	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
+
+    <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
+    <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
+    <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+
 	</head>
     {$frameset}
 </html>

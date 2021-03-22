@@ -1,4 +1,5 @@
 <?php
+require_once 'inc.php';
 
 // setlocale(LC_CTYPE, 'de_CH.utf8');
 function encodeToUtf8($string) {
@@ -197,14 +198,7 @@ function qsort_multiarray($array, $num = 0, $order = "ASC", $left = 0, $right = 
 }
 
 function auswahlVereine() {
-    /*
-     * return array("Bitte w&auml;hle aus...", "AFG Z&uuml;rich", "CSV Muottas", "FG Chestenberg", "FG Team", "GVV Bex les Martinets", "GVV Courtelary", "GVV Fribourg", "GVV Genevois de Montricher", "GVV Gruyères", "GVV Leventina", "GVV Montagnes Neuchâteloises", "GVV Neuchâtel",
-     * "GVV Sud Alpin", "GVV Ticino", "GVV Vaudois de Montricher", "GVV Yverdon", "OCS Schänis", "Oldtimer Segelflug-Vereinigung CH", "SF Birrfeld", "SG Alpin", "SG Bad Ragaz", "SG Basel Fricktal", "SG Bern", "SG Biel", "SG Chestenberg", "SG Cumulus", "SG Dittingen",
-     * "SG Friedberg-Amlikon", "SG Glarnerland", "SG Knonaueramt", "SG Lägern", "SG Lenzburg", "SG Möve", "SG Nidwalden", "SG Oberaargau", "SG Oberwallis", "SG Obwalden", "SG Olten", "SG Pilatus-Luzern", "SG PowerGliders", "SG Randen", "SG Roche", "SG Säntis", "SG Schänis",
-     * "SG Schaffhausen", "SG Skylark", "SG Solothurn", "SG Swissair", "SG Thermik", "SG Thun", "SG Winterthur", "SG Zweisimmen", "SG Zürich", "SG Zürcher Oberland", "SMG Grenchen", "SV Lenticularis", "Verein Schweizer Segelfliegerinnen", "VVC Valais", "France", "Deutschland",
-     * "Oesterreich", "Italia", "other");
-     */
-    return array(
+       return array(
         "w&auml;hle aus...",
         "AFG Z&uuml;rich",
         "Birrfeld",

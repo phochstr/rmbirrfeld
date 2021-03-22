@@ -8,7 +8,16 @@ require_once ('dblib.inc.php');
 $msgHTML = '';
 $login = '';
 $passwort = '';
+<<<<<<< HEAD
 $debugmsg = '';
+=======
+
+if ($debug) {
+    $debugmsg = '';
+    $debugmsg .= '<br />$_SESSION = ' . print_r( $_SESSION, TRUE);
+    $debugmsg .= '<br />$_POST = ' . print_r($_POST, TRUE);
+}
+>>>>>>> refs/heads/master
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
     $$msgHTML = 'Du bist bereits eingeloggt!';

@@ -33,9 +33,6 @@ $frameset = <<<EOT
     	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
     	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
     </frameset>
-<!--
-	<frame name="frameset" src="frame.php?hnav=news_admin/news_admin_hnav.php&page=news_admin/{$newspage}" marginwidth="2" marginheight="2" scrolling="auto" />
--->
 </frameset>
 EOT;
 

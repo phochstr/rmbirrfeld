@@ -12,12 +12,12 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Er&ouml;ffnungsbriefing</th>
-						<td class=td_1>Freitag, 29. Mai {$rm_year}</td>
+						<td class=td_1>Freitag, 21. Mai {$rm_year}</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
 						<th class=th_1>T&auml;gliches Briefing</th>
-						<td class=td_1>ab 30. Mai {$rm_year}</td>
+						<td class=td_1>ab 22. Mai {$rm_year}</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
 					<tr>
@@ -27,7 +27,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>1. Juni {$rm_year}</td>
+						<td class=td_1>24. Mai {$rm_year}</td>
 						<td class=td_1_r>ca. 20:00</td>
 					</tr>
 				</table>
@@ -93,7 +93,7 @@ switch ($rm_ausrichter) {
 			</div>
 EOT;
         break;
-    case "Lenzburg":
+    case "SGL":
         $renderedHTML .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<table>

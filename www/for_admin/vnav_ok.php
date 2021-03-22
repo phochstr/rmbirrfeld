@@ -34,6 +34,10 @@ $evalhnav = 'auswertung/igc_download_hnav.php';
 $evalpage = "auswertung/igc_download.php?date={$competitionDate}";
 $trackinghnav = 'auswertung/tracking_hnav.php';
 
+$pageStart .= <<<EOT
+    <base target="hnav">
+    
+EOT;
 
 // --- prepare for news ---
 
@@ -66,7 +70,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=auswertung/teilnehmerdaten.php">ID Check</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_pdf.php" target=_blank>Teilnehmer-PDF</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_csv.php" target=_blank>Teilnehmer-CSV</a></div>
-	<div class="sidebarlink"><a href="nichtteilnehmerdaten.php">Ehemalige</a></div>
+	<div class="sidebarlink"><a href="nichtteilnehmerdaten.php" target=_blank>Ehemalige</a></div>
 
 	<div class="sidebar">Auswertung</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page={$evalpage}">IGC Download</a></div>
@@ -99,6 +103,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Admin vNav', 'vnav', $renderedHTML);
+rm_displayPage('Admin vNav', 'vnav', $renderedHTML, $pageStart);
 
 ?>
