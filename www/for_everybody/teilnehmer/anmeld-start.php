@@ -184,6 +184,7 @@ EOT;
 // begin of code body.
 // -------------------------------------------------------------------------------------
 
+
 $id = 0;
 $errorMsg = '';
 $pwdidx = 'passwort';
@@ -192,7 +193,7 @@ $renderedHTML = '';
 $login = '';
 
 $action = getPostOrInit('aktion');
-$logged_in = getSessionOrInit('logged_in', false);
+$logged_in = getSessionOrInit('logged_in', false); 
 
 if ($logged_in) {
     
