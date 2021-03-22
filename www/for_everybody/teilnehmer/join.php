@@ -84,7 +84,7 @@ $renderedHTML .= <<<EOT
 										<td><input type="password" name="pass2" value=""></td>
 									</tr>
 									<tr>
-										<td colspan="2"><br /> <input type="submit" value="Registieren"></td>
+										<td colspan="2"><br /> <input type="submit" value="Registrieren"></td>
 									</tr>
 								</table>
 							</form>
