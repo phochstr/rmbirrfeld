@@ -16,7 +16,7 @@ foreach ($class_key as $class) {
 
 	$filename = $class_tracking_name[$class] . '.csv';
 
-	$file = $rm_tracking_dir . '/' . $filename;
+	$file = 'file://' . $rm_tracking_dir . '/' . $filename;
 	$handle = fopen($file, 'w');
 	$line = 'ID,CALL,CN,TYPE,NAME';
 	fwrite($handle, $line . '\n');

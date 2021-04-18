@@ -10,4 +10,5 @@ $authheader = 'Authorization: http://api.soaringspot.com/v1/hmac/v1 ClientID="' 
 
 print_r($authheader);
 
+
 ?>
