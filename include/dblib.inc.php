@@ -26,10 +26,6 @@ function connectToDB() {
         mysqli_set_charset ( $db_link, "utf8mb4" );
         mysqli_select_db ( $db_link, $rm_db ) or die ( "Konnte DB " . $rm_db . " nicht &ouml;ffnen: " . mysqli_error ( $db_link ) );
         mysqli_query ( $db_link, "SET NAMES 'utf8mb4'" );
-        /*		if ($debug && $dblib_debug) {
-         $debug_msg .= "<br /><pre>connectToDB(): Link = " . print_r($db_link, true) . '</pre>';
-         }
-         */
     }
     return (isset ( $db_link ));
 }
