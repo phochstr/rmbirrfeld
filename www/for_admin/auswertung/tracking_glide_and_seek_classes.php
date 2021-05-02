@@ -80,7 +80,7 @@ if ($ResultPointer) {
     // $renderedHTML .= "glider db: <pre>" . print_r($gliderdb, true) . "</pre><p />";
 }
 // $renderedHTML .= "aircraft data: <pre>" . print_r($aircraftdata, true) . "</pre><p />";
-$renderedHTML = json_encode($aircraftdata, JSON_PRETTY_PRINT);
+$renderedHTML = json_encode($aircraftdata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
