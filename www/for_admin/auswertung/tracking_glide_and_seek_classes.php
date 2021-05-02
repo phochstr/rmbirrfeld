@@ -56,7 +56,7 @@ $gliderquery = <<<EOT
     ORDER BY wk ASC;
 EOT;
 $res = DBQuery($gliderquery);
-$gliderdb = DBFetchArray($res);
+$gliderdb = DBFetchAllAssoc($res);
 
 $aircraftdata = array();
 
