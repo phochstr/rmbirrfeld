@@ -75,8 +75,8 @@ $aircraftdata = array();
 //         'landout' => null
 //     );
 // }
-
-$renderedHTML = "<pre>" . print_r($gliderdb) . "</pre>";
+$renderedHTML = "<pre>" . print_r($res) . "</pre>";
+$renderedHTML .= "<pre>" . print_r($gliderdb) . "</pre>";
 //$renderedHTML .= "<pre>" . print_r($aircraftdata) . "</pre>";
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
