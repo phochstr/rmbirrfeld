@@ -44,7 +44,9 @@ require_once ('dblib.inc.php');
 ]
  */
 
-
+// initialize aircraft data array
+$aircraftdata = array();
+$renderedHTML = '';
 $gliderquery = <<<EOT
    SELECT
         klasse as comp
@@ -55,29 +57,32 @@ $gliderquery = <<<EOT
     FROM $rm_tbl_teilnehmer WHERE rmactiv = 'ja'
     ORDER BY wk ASC;
 EOT;
-$res = DBQuery($gliderquery);
-$gliderdb = DBFetchAllAssoc($res);
+$ResultPointer = DBQuery($gliderquery);
+$renderedHTML .= "<pre>" . print_r($ResultPointer) . "</pre>";
 
-$aircraftdata = array();
-
-// foreach($gliderdb as $glider) {
-//     $aircraftdata += array (
-//         'comp' => $glider['comp'],
-//         'name' => $glider['name'],
-//         'cn' => $glider['cn'],
-//         'glider' => $glider['glider'],
-//         'hc' => true,
-//         'flarm' => $glider['flarm'],
-//         'status' => null,
-//         'launch' => null,
-//         'start' => null,
-//         'finish' => null,
-//         'landout' => null
-//     );
-// }
-$renderedHTML = "<pre>" . print_r($res) . "</pre>";
-$renderedHTML .= "<pre>" . print_r($gliderdb) . "</pre>";
-//$renderedHTML .= "<pre>" . print_r($aircraftdata) . "</pre>";
+// if we got results, then construct the aircraft data array.
+if ($ResultPointer) {
+    
+    $gliderdb = DBFetchAllAssoc($ResultPointer);
+    
+    for ($i = 0; $i < count($gliderdb); $i ++) {
+        $aircraftdata += array (
+            'comp' => $gliderdb[$i]['comp'],
+            'name' => $gliderdb[$i]['name'],
+            'cn' => $gliderdb[$i]['cn'],
+            'glider' => $gliderdb[$i]['glider'],
+            'hc' => true,
+            'flarm' => array($gliderdb[$i]['flarm']),
+            'status' => null,
+            'launch' => null,
+            'start' => null,
+            'finish' => null,
+            'landout' => null
+        );
+    }
+    $renderedHTML .= "<pre>" . print_r($gliderdb) . "</pre>";
+}
+$renderedHTML .= "<pre>" . print_r($aircraftdata) . "</pre>";
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
