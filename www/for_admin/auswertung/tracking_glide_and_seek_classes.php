@@ -58,7 +58,7 @@ $gliderquery = <<<EOT
     ORDER BY wk ASC;
 EOT;
 $ResultPointer = DBQuery($gliderquery);
-$renderedHTML .= "<pre>" . print_r($ResultPointer) . "</pre>";
+$renderedHTML .= "query result: <pre>" . print_r($ResultPointer) . "</pre><p />";
 
 // if we got results, then construct the aircraft data array.
 if ($ResultPointer) {
@@ -80,9 +80,9 @@ if ($ResultPointer) {
             'landout' => null
         );
     }
-    $renderedHTML .= "<pre>" . print_r($gliderdb) . "</pre>";
+    $renderedHTML .= "glider db: <pre>" . print_r($gliderdb) . "</pre><p />";
 }
-$renderedHTML .= "<pre>" . print_r($aircraftdata) . "</pre>";
+$renderedHTML .= "aircraft data: <pre>" . print_r($aircraftdata) . "</pre><p />";
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
