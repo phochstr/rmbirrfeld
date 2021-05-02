@@ -76,8 +76,8 @@ $aircraftdata = array();
 //     );
 // }
 
-$renderedHTML = "<pre>" . print_a($gliderdb) . "</pre>";
-//$renderedHTML .= "<pre>" . print_a($aircraftdata) . "</pre>";
+$renderedHTML = "<pre>" . print_r($gliderdb) . "</pre>";
+//$renderedHTML .= "<pre>" . print_r($aircraftdata) . "</pre>";
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
