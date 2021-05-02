@@ -39,6 +39,9 @@ function DBQuery($query) {
     }
     return $retval;
 }
+function DBFetchAllArray($dbobject) {
+    return mysqli_fetch_all ( $dbobject, MYSQLI_NUM );
+}
 function DBFetchAllAssoc($dbobject) {
     return mysqli_fetch_all ( $dbobject, MYSQLI_ASSOC );
 }
