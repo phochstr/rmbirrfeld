@@ -43,25 +43,43 @@ require_once ('dblib.inc.php');
     }
 ]
  */
+
+
 $gliderquery = <<<EOT
-   SELECT 
-        klasse
-        , vorname
-        , name
-        , wk
-        , flugzeug
-        , flarmid
-    FROM $rm_tbl_teilnehmer WHERE rmactiv = 'ja' 
+   SELECT
+        klasse as comp
+        , CONCAT( vorname, ' ', name) as name
+        , wk as cn
+        , flugzeug as glider
+        , flarmid as flarm
+    FROM $rm_tbl_teilnehmer WHERE rmactiv = 'ja'
     ORDER BY wk ASC;
 EOT;
-
-
 $res = DBQuery($gliderquery);
-
 $gliderdb = DBFetchArray($res);
 
-$renderedHTML = "<pre>" + print_a($gliderdb) + "</pre>";
+$aircraftdata = array();
+$i = 0;
 
+foreach($gliderdb as $glider) {
+    $aircraftdata[$i] = array (
+        'comp' => $glider['comp'],
+        'name' => $glider['name'],
+        'cn' => $glider['cn'],
+        'glider' => $glider['glider'],
+        'hc' => $true,
+        'flarm' => $glider['flarm'],
+        'status' => $null,
+        'launch' => $null,
+        'start' => $null,
+        'finish' => $null,
+        'landout' => $null
+    );
+    $i += 1;
+    
+}
+
+$renderedHTML = "<pre>" . print_a($gliderdb) . "</pre>" . "<pre>" . print_a($aircraftdata) . "</pre>";
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
