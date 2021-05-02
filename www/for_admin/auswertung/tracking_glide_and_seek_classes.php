@@ -59,27 +59,25 @@ $res = DBQuery($gliderquery);
 $gliderdb = DBFetchArray($res);
 
 $aircraftdata = array();
-$i = 0;
 
 foreach($gliderdb as $glider) {
-    $aircraftdata[$i] = array (
-        'comp' => $glider['comp'],
-        'name' => $glider['name'],
-        'cn' => $glider['cn'],
-        'glider' => $glider['glider'],
-        'hc' => $true,
-        'flarm' => $glider['flarm'],
-        'status' => $null,
-        'launch' => $null,
-        'start' => $null,
-        'finish' => $null,
-        'landout' => $null
+    $aircraftdata += array (
+        comp => $glider['comp'],
+        name => $glider['name'],
+        cn => $glider['cn'],
+        glider => $glider['glider'],
+        hc => true,
+        flarm => $glider['flarm'],
+        status => null,
+        launch => null,
+        start => null,
+        finish => null,
+        landout => null
     );
-    $i += 1;
-    
 }
 
-$renderedHTML = "<pre>" . print_a($gliderdb) . "</pre>" . "<pre>" . print_a($aircraftdata) . "</pre>";
+$renderedHTML = "<pre>" . print_a($gliderdb) . "</pre>";
+$renderedHTML .= "<pre>" . print_a($aircraftdata) . "</pre>";
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
