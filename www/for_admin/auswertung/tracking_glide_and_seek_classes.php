@@ -64,21 +64,18 @@ $renderedHTML .= "query result: <pre>" . print_r($ResultPointer, true) . "</pre>
 if ($ResultPointer) {
     
     $gliderdb = DBFetchAllAssoc($ResultPointer);
+    $rows = count($gliderdb);
     
-    for ($i = 0; $i < count($gliderdb); $i ++) {
-        $aircraftdata += array (
+    for ($i = 0; $i < $rows; $i ++) {
+        $aircraft = array (
             'comp' => $gliderdb[$i]['comp'],
             'name' => $gliderdb[$i]['name'],
             'cn' => $gliderdb[$i]['cn'],
             'glider' => $gliderdb[$i]['glider'],
-            'hc' => true,
             'flarm' => array($gliderdb[$i]['flarm']),
-            'status' => null,
-            'launch' => null,
-            'start' => null,
-            'finish' => null,
-            'landout' => null
+            'status' => null
         );
+        $aircraftdata[] = $aircraft;
     }
     $renderedHTML .= "glider db: <pre>" . print_r($gliderdb, true) . "</pre><p />";
 }
