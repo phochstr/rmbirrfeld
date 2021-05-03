@@ -20,23 +20,23 @@ $renderedHTML = <<<EOT
     		</div>
     		<div class=rm_h2>Fahrzeuge im Flugplatzbereich</div>
     		<div class=rm_text>
-    			Stellt <b>nie</b> Fahrzeuge dass im unmittelbaren Bereich s&uuml;dlich Hangar 1,2,3 ab!<br />
-            	Lasst Eure Fahrzeuge auf dem Parkplatz s&uuml;dlich Pistenkopf 08 stehen und kommt zu Fuss zum Briefing.
+    			Stellt <b>nie</b> Fahrzeuge im unmittelbaren Bereich s&uuml;dlich Hangar 1,2,3 ab!<br />
+            	Lasst Eure Fahrzeuge auf dem Parkplatz s&uuml;dlich Pistenkopf 08 stehen.
     		</div>
     		<div class=rm_h2>Zufahrt zum Segelflugbereich</div>
     		<div class=rm_text>
-    			Der Segelflugbereich kann nur noch via westliche Seite des Platzes erreicht werden.<br />
+    			Der Segelflugbereich kann nur noch via westliche Seite des Platzes und Pistenkopf 08 erreicht werden.<br />
 				Der Weg s&uuml;dlich des Platzes ist die einzige Verbindung zu Pistenkopf 26.
     		</div>
 EOT;
-if ($rm_angebot_rueckholer) {    
+if ($rm_angebot_rueckholer) {
     $renderedHTML .= <<<EOT
     		<div class=rm_h2>R&uuml;ckholservice</div>
     		<div class=rm_text>
     			Wir bieten einen R&uuml;ckholservice an. Autoschl&uuml;ssel beim Infocorner abgeben und bei Bedarf anrufen.<br />
     			Wer diesen Dienst beanspruchen m&ouml;chte, bezahlt pauschal und im Voraus. Es fallen keine weiteren Kosten an.<br />
     			Wurde der Dienst w&auml;hrend der RM/SM nie	ben&ouml;tigt, wird der halbe Preis zur&uuml;ckerstattet.<br />
-    			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug stellt Ihr. Es muss in einwandfreiem Zustand sein.<br />
+    			Wir vermitteln nur den R&uuml;ckholer. Das Fahrzeug stellt Ihr. Es muss in einwandfreiem Zustand sein und genügend Energievorrat haben.<br />
     			Die Versicherung ist Eure Sache. Wir lehnen jede Haftung f&uuml;r Sch&auml;den im Zusammenhang mit dem Service ab.
     		</div>
 EOT;

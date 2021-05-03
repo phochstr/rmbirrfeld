@@ -12,23 +12,23 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td class=td_1>Schlepp und Absaufen (LSZF/M)</td>
-						<td class=td_1_c>123.550</td>
+						<td class=td_1_c>123.555</td>
 					</tr>
 					<tr>
 						<td class=td_1>Campo & Omega Birrfeld (LSZF/S)</td>
-						<td class=td_1_c>119.825</td>
+						<td class=td_1_c>119.830</td>
 					</tr>
 					<tr>
 						<td class=td_1>Luft-Luft Nord</td>
-						<td class=td_1_c>123.575</td>
+						<td class=td_1_c>123.580</td>
 					</tr>
 					<tr>
 						<td class=td_1>Luft-Luft West</td>
-						<td class=td_1_c>125.025</td>
+						<td class=td_1_c>125.030</td>
 					</tr>
 					<tr>
 						<td class=td_1>Luft-Luft Alpen</td>
-						<td class=td_1_c>123.675</td>
+						<td class=td_1_c>123.680</td>
 					</tr>
 				</table>
 			</div>
@@ -41,11 +41,11 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td class=td_1>ATIS</td>
-						<td class=td_1_c>120.875</td>
+						<td class=td_1_c>120.880</td>
 					</tr>
 					<tr>
 						<td class=td_1>H&ouml;rbereitschaft</td>
-						<td class=td_1_c>122.300</td>
+						<td class=td_1_c>122.305</td>
 					</tr>
 				</table>
 			</div>
@@ -58,7 +58,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td class=td_1>ATIS</td>
-						<td class=td_1_c>124.750</td>
+						<td class=td_1_c>124.775</td>
 					</tr>
 					<tr>
 						<td class=td_1>Aktivierung (Geneva Delta)</td>
@@ -66,7 +66,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td class=td_1>H&ouml;rbereitschaft</td>
-						<td class=td_1_c>125.025</td>
+						<td class=td_1_c>125.030</td>
 					</tr>
 				</table>
 			</div>
@@ -91,49 +91,49 @@ $renderedHTML = <<<EOT
 					</tr>
 				</table>
 			</div>
-
-
+			
+			
 			<div class=rm_h2>Start / Schlepp</div>
 			<div class=rm_text>
-				Nicht vergessen den Logger einzuschalten. W&auml;hrend des Schlepps muss die Schlepp-Frequenz (123.550) gerastet sein. 
+				Nicht vergessen den Logger einzuschalten. W&auml;hrend des Schlepps muss die Schlepp-Frequenz gerastet sein.
 				Nach dem Klinken auf Platz-Frequenz wechseln.
 			</div>
 		</div>
 		<div class=lst_col_block>
-
+		
 			<div class=rm_h2>Landungen w&auml;hrend der Startphase</div>
 			<div class=rm_text>
-				Rastet die Schlepp-Frequenz (123.550). Fr&uuml;hzeitig &uuml;ber Funk melden.
-				Ohne andere Anweisungen: Landet ist auf dem n&ouml;rdlichen Teil des Segelflugbereichs lang. 
+				Rastet die Schlepp-Frequenz. Fr&uuml;hzeitig &uuml;ber Funk melden.
+				Ohne andere Anweisungen: Landet ist auf dem n&ouml;rdlichen Teil des Segelflugbereichs lang.
 				Der R&uuml;cktransport zum Startplatz muss mit dem Flugdienstleiter koordiniert werden.
 			</div>
 			
-
+			
 			<div class=rm_h2>Schleppvolten</div>
 			<div class=rm_text>
 				F&uuml;r jeden Klinkraum sind Schleppvolten definiert. Diese m&uuml;ssen eingehalten werden.
 				Teilnehmende mit eigenstartf&auml;higen Flugzeugen melden sich beim	Schleppchef.
 			</div>
-
-
+			
+			
 			<div class=rm_h2>Klinkr&auml;ume</div>
 			<div class=rm_text>
 				In der Regel wird an den Chestenberg geschleppt. In Ausnahmef&auml;llen wird an die Gisliflue geschleppt.
 				Klinkh&ouml;he gem&auml;ss Aufgabenblatt.
 			</div>
-
+			
 			<div class=rm_h2>Alternative Klinkr&auml;ume</div>
 			<div class=rm_text>
-				Wenn im Birrfeld keine fliegbaren Bedingungen vorliegen, k&ouml;nnen eine oder mehrere Klassen in einen alternativen Klinkraum geschleppt werden. 
+				Wenn im Birrfeld keine fliegbaren Bedingungen vorliegen, k&ouml;nnen eine oder mehrere Klassen in einen alternativen Klinkraum geschleppt werden.
 				Sollte das der Fall sein, werden wir am Briefing die notwendigen Informationen abgeben.
 			</div>
-
-
+			
+			
 			<div class=rm_h2>Abflug</div>
 			<div class=rm_text>
-				Die Abflugfreigabe erfolgt auf der Platz-Frequenz (119.825).
+				Die Abflugfreigabe erfolgt auf der Platz-Frequenz.
 			</div>
-
+			
 		</div>
 EOT;
 
