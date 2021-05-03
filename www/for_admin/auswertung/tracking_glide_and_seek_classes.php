@@ -58,7 +58,6 @@ $gliderquery = <<<EOT
     ORDER BY wk ASC;
 EOT;
 $ResultPointer = DBQuery($gliderquery);
-// $renderedHTML .= "query result: <pre>" . print_r($ResultPointer, true) . "</pre><p />";
 
 // if we got results, then construct the aircraft data array.
 if ($ResultPointer) {
@@ -77,16 +76,62 @@ if ($ResultPointer) {
         );
         $aircraftdata[] = $aircraft;
     }
-    // $renderedHTML .= "glider db: <pre>" . print_r($gliderdb, true) . "</pre><p />";
 }
-// $renderedHTML .= "aircraft data: <pre>" . print_r($aircraftdata, true) . "</pre><p />";
-$renderedHTML = json_encode($aircraftdata, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+// finally, write aircraft data json in file www/trk/aircraft.json
+file_put_contents("$rm_tracking_dir/aircraft.json", json_encode($aircraftdata, JSON_UNESCAPED_UNICODE));
+
+/*
+ * aircraft are done, now we need to generate the competition data file, according to the spec:
+ *  
+ * {
+ *   "comps": [
+ *       {
+ *           "id": "<class id>",
+ *           "name": "<class name> - <rm name lang>",
+ *           "short": "<clas name>",
+ *           "task": "<SoaringSpot Day's competition URL>",
+ *           "colour": "#ff0000" // optional
+ *       }
+ *   ],
+ *   "gliders": "Url to an endpoint following the aircraft-data-interface with optional additional attributes defined below"
+ * }
+ * where asoaringspot url to a task is structured as follows:
+ * https://www.soaringspot.com/de/rm-birrfeld-2017/tasks/offene/task-1-on-2017-05-13
+ * < site & language             ><comp name      >     <class ><tasknr. ><compdate>
+ * - site & language: fixed
+ * - comp name: defined in soaringspot admin settings, edit competition, Competition, edit, permalink
+ * - class: defined in soaringspot admin settings, edit competition, Classes, edit, class permalink. Use the $class_tracking_name names from inc.php in Soaringspot.
+ * - tasknr.: "task-<n>-on-" more or less fixed.
+ * - compdate: yyyy-mm-dd. needs to be today's date.
+ */
+
+
+$competitions = '{"comps":[';
+
+foreach ($class_key as $class) {
+    if ($class != 0) {
+        $competitions .= <<<EOT
+    {            
+        "id": "$class",
+            "name": "${class_name[$class]} - $rm_name_lang",
+            "short": "${class_tracking_name[$class]} - $rm_name_kurz",
+            "task": "$soaringspot_task_url",
+            "colour": "${class_tracking_color[$class]}"
+    },
+EOT;
+    }
+}
+
+// now, we have a superfluous "," after the last comp data block - remove it
+$competitions = substr($competitions, 0, strlen($competitions) - 1) . "/r/n],/r/n\"gliders\": \"${$rm_tracking_dir_url}/aircraft.json\"";
+
+
+
+
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
-
 rm_displayPageAndSponsors('glideandseek - gliders', 'page', $renderedHTML);
-
 
 
 ?>

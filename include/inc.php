@@ -59,8 +59,10 @@ $rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jp
 $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
-// $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
-$rm_soaringspot_url = 'https://www.soaringspot.com/de/rm-birrfeld-birrfeld-2020';
+$soaringspot_url = 'https://www.soaringspot.com/de';
+$soaringspot_competition_url = 'vrm-birrfeld-2021';
+
+$rm_soaringspot_url = $soaringspot_url . '/' . $soaringspot_competition_url . '/';
 
 // Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
@@ -125,6 +127,19 @@ $class_bgcolor = array(
     "10" => "yellow"
 );
 
+$class_tracking_color = array(
+    "0" => "0",
+    "1" => "#ff0000",  // red
+    "2" => "#ff0000",  // red
+    "3" => "#ffff00",  // yellow
+    "4" => "#ff0099",  // pink
+    "5" => "#00ff00",  // green
+    "6" => "#00ff00",  // green
+    "7" => "#0000ff",  // blue
+    "8" => "#00ffff",  // cyan
+    "9" => "#ffcc00",  // orange
+    "10" => "#ff00ff"  // violet
+);
 $class_tracking_name = array(
     "0" => $msgSelect,
     "1" => "offene",
@@ -270,10 +285,15 @@ $debug_msg = '';
 /*
  * Web site structure constants:
  * site structure is:
- * www/ = $rm_root (where the main index.php is located)
- * include/ = this directory (__DIR__)
- * security/ = contains all the security definitions of the site.
- * ok/ = contains the index.php that fowards to the admin UI of the site.
+ * . the website top directory
+ * ./www/ = $rm_root (where the main code is located, below the actual web site top directory)
+ * ./www/for_admin = administration code
+ * ./www/for_everybody = public code
+ * ./www/resources = resources (data, photos, graphics etc.)
+ * ./www/trk = location for all tracking data, like aircraft data for glide and seek, various csv's for other tracking sites, etc.
+ * ./include/ = this directory (__DIR__)
+ * ./security/ = contains all the security definitions of the site.
+ * ./ok/ = contains the index.php that fowards to the admin UI of the site.
  * So, admin users (OK, Auswertung, Webmaster) just open
  * https://rmbirrfeld.ch/ok
  * to open the admin pages and log in.
