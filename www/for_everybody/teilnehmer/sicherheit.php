@@ -29,8 +29,12 @@ $renderedHTML = <<<EOT
 			
 			<div class=rm_h2>Spuren hinterlassen</div>
 			<div class=rm_text>
-				Im Falle eines Falles kann es wichtig sein, dass man euch schnell findet. Dabei helfen eingeschaltete Handies
-				oder z.B. ein SPOT.
+				Im Falle eines Falles kann es wichtig sein, dass man euch schnell findet. Dabei helfen eingeschaltete Handies, ein SPOT 
+                und vor allem <a href="http://wiki.glidernet.org/ddb" target="_blank">Eure Registrierung in der Device Database von glidernet.org</a>.<br />
+                Wir empfehlen auch, Eure FLARM ID <ul>
+                  <li>auf Eure ICAO Aircraft ID zu setzen</li>
+                  <li>Eure FLARM ID <a href="https://www.flarmnet.org/flarmnet/" target="_blank">in der Flarmnet Datenbank zu registrieren</a></li>
+                  <li>Euren Rechner mit der tagesaktuellen Flarmnet Datenbank auszurüsten</li>
 			</div>
 		</div>
 		<div class=lst_col_block>
