@@ -120,7 +120,7 @@ foreach ($class_key as $class) {
         "id": "$class",
             "name": "${class_name[$class]} - $rm_name_lang",
             "short": "${class_tracking_name[$class]} - $rm_name_kurz",
-            "task": "$rm_soaringspot_url/tasks/${class_tracking_name[$class]}/task-${current_competition}-${today}",
+            "task": "$rm_soaringspot_url/tasks/${class_tracking_name[$class]}/task-${current_competition}-on-${today}",
             "colour": "${class_tracking_color[$class]}"
     },
 EOT;
