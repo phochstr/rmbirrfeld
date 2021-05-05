@@ -106,6 +106,10 @@ file_put_contents("$rm_tracking_dir/aircraft.json", json_encode($aircraftdata, J
  * - compdate: yyyy-mm-dd. needs to be today's date.
  */
 
+// preliminaries
+// tasks/offene/task-1-on-2017-05-13
+$today = date('Y-m-d');
+$current_competition = '1';
 
 $competitions = '{"comps":[';
 
@@ -116,7 +120,7 @@ foreach ($class_key as $class) {
         "id": "$class",
             "name": "${class_name[$class]} - $rm_name_lang",
             "short": "${class_tracking_name[$class]} - $rm_name_kurz",
-            "task": "$soaringspot_task_url",
+            "task": "$rm_soaringspot_url/tasks/${class_tracking_name[$class]}/task-${current_competition}-${today}",
             "colour": "${class_tracking_color[$class]}"
     },
 EOT;
