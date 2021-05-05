@@ -124,7 +124,7 @@ EOT;
 }
 
 // now, we have a superfluous "," after the last comp data block - remove it
-$competitions = substr($competitions, 0, strlen($competitions) - 1) . "/r/n],/r/n\"gliders\": \"${$rm_tracking_dir_url}/aircraft.json\"";
+$competitions = substr($competitions, 0, strlen($competitions) - 1) . "/r/n],/r/n\"gliders\": \"${rm_tracking_dir_url}/aircraft.json\"";
 
 $renderedHTML = $competitions;
 
