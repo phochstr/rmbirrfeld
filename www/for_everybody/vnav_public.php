@@ -8,7 +8,9 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="frame.php?hnav=empty_hnav.php&page=sponsoren/sponsoren.php">Sponsoren</a></div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=organisation/kontakte.php">Das OK</a></div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=woistwas/uebersicht.php">Lageplan</a></div>
-	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=restaurant/einleitung.php">Restaurant</a></div>
+<!-- 
+    <div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=restaurant/einleitung.php">Restaurant</a></div> 
+-->
 	<div class="sidebarlink"><a class="external_link" href="http://piwigo.rmbirrfeld.ch" target="_blank">Fotos</a></div>  
 	<div class="sidebar">Anmelden</div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=teilnehmer/anmeld-start.php">Piloten</a></div>
