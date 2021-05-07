@@ -11,7 +11,7 @@
   	  		<td class="td_1_s"><a class="non" href="https://www.avionitec.ch" target="_blank"><img src="../../resources/graphics/sponsoren/avionitec.png" height="60" title="Avionitec"></a></td>
 			<td class="td_1_s"><a class="non" href="https://www.segelfliegen-magazin.de/" target="_blank"><img src="../../resources/graphics/sponsoren/Segelfliegen-magazin-neu.png" height="55" border="0" title="Segelfliegen - Magazin"></a></td>
 			<td class="td_1_s"><a class="non" href="https://www.hbl.ch" target="_blank"><img src="../../resources/graphics/sponsoren/HBL.jpg" height="40" title="Hypothkarbank Lenzburg"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.nab.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/NAB-Logo-klein.PNG" height="65" title="NEUE AARGAUER BANK AG"></a></td>
+			<td class="td_1_s"><a class="non" href="https://www.credit-suisse.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/credit_suisse_sp_rgb_fo_100mm.png" height="65" title="Credit Suisse AG"></a></td>
 		</tr>
 		<tr>
 			<td class="td_1_s"><a class="non" href="https://www.birrfeld.ch" target="_blank"><img src="../../resources/graphics/sponsoren/logo_red.png" height="60" title="Aero Club Sektion Aargau"></a></td>
