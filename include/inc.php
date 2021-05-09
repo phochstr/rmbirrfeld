@@ -518,7 +518,12 @@ spl_autoload_register(function ($class_name) {
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
 	<style type="text/css">
-	   @import url({$rm_web_offset}/css/rm.css);
+
+EOT;
+        $css = file_get_contents("{$rm_root}/www/css/rm.css");        
+        $pageStart .= <<<EOT
+        {$css}
+
 	</style>
 	
     <script type="text/javascript">
