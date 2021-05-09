@@ -624,7 +624,6 @@ EOT;
         global $rm_web_offset, $rm_root, $rm_msg;
         $renderedHTML .= <<<EOT
             <div class="rm_msg">{$rm_msg}</div>
-        <div class=rm_end>        
 EOT;
         $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
         $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
