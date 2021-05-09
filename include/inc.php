@@ -505,7 +505,7 @@ spl_autoload_register(function ($class_name) {
      * @param string $bodyStart
      * @param boolean $with_highslide
      */
-    function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false) {
+    function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
         global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
         $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -603,8 +603,15 @@ EOT;
 		<div>{$debug_msg}</div>
 EOT;
         }
+        $renderedHTML .=<<<EOT
+    </div>
+EOT;
+        if (! empty($bodyEnd)) {
+            $renderedHTML .= <<<EOT
+     {$bodyEnd}
+EOT;
+        }
         $renderedHTML .= <<<EOT
-	</div>
 </body>
 </html>
 EOT;
@@ -621,18 +628,14 @@ EOT;
     
     function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
         global $rm_web_offset, $rm_root, $rm_msg;
-        
 
         $renderedHTML .= <<<EOT
             <div class="rm_msg">{$rm_msg}</div>
 EOT;
-        $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
+        $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
         $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
-        
-        $renderedHTML .= <<<EOT
-    {$sponsors}
-EOT;
-           return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
+
+        return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
     }
     
     

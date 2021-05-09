@@ -70,9 +70,9 @@ if ($isVorbereitung) {
 	}
 
 
-	if 		($total < 1)	$msgHTML = "Es sind noch keine Teilnehmer angemeldet";
-	elseif	($total < 2)	$msgHTML = "Es ist ein Teilnehmer angemeldet";
-	else					$msgHTML = "Es sind {$total} Teilnehmer angemeldet";
+	if 		($total < 1)	$msgTN = "Es sind noch keine Teilnehmer angemeldet";
+	elseif	($total < 2)	$msgTN = "Es ist ein Teilnehmer angemeldet";
+	else					$msgTN = "Es sind {$total} Teilnehmer angemeldet";
 
 	$errMsg = '';
 	if ($rm_use_helfer) 
@@ -81,14 +81,14 @@ if ($isVorbereitung) {
 	    $row = DBFetchRow($result);
 	    $total_meldungen = $row[0];
 	    $left = $total_einsaetze - $total_meldungen;
-	    if 		($left < 1)			$miss = "| Es sind alle Helfereins&auml;tze besetzt! Danke!";
-		elseif 	($left < 2)			$miss = "| Es ist noch 1 Helfereinsatz offen.";
-		else						$miss = "| Es sind noch {$left} Helfereins&auml;tze offen.";
+	    if 		($left < 1)			$msgHLPR = "| Es sind alle Helfereins&auml;tze besetzt! Danke!";
+		elseif 	($left < 2)			$msgHLPR = "| Es ist noch 1 Helfereinsatz offen.";
+		else						$msgHLPR = "| Es sind noch {$left} Helfereins&auml;tze offen.";
 	} else {
-		$miss = '';
+		$msgHLPR = '';
 	}
 	$renderedHTML .= <<<EOT
- 		<div class="rm_h1">Noch $rest Tage | $msgHTML $miss</div>	   		
+ 		<div class="rm_h1">Noch $rest Tage | $msgTN $msgHLPR</div>	   		
 		<div class=big_col_block>
 EOT;
 } else {
@@ -116,11 +116,11 @@ EOT;
     if ($isVorbereitung){
         if ($more) {
             $renderedHTML .= <<<EOT
-		  <div class=rm_h2><a href=news.php?more=0&datum={$datum}>mehr ...</a></div>
+		      <div class=rm_h2><a href=news.php?more=0&datum={$datum}>mehr ...</a></div>
 EOT;        
         } else {
             $renderedHTML .= <<<EOT
-		  <div class=rm_h2><a href=news.php?more=0&datum={$datum}>weniger ...</a></div>
+		      <div class=rm_h2><a href=news.php?more=0&datum={$datum}>weniger ...</a></div>
 EOT;            
         }
 	}
