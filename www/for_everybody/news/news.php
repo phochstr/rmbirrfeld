@@ -9,7 +9,6 @@ if ($rm_use_helfer) {
 
 // Datumsrechnung - wieviele Tage dauert's noch, bis die RM losgeht
 $datum = getRequestOrInit('datum', $rm_dates[0]);
-$more = getRequestOrInit('more', false);
 if ($datum < $rm_dates[0]) 
 {
     $datum = $rm_new_year;
@@ -35,10 +34,8 @@ if ($rest < 0) $rest += 365;
 $newsDates = new NewsDates();
 $titel = '';
 $newsDatePublished = false;
-foreach ($newsDates->list as $newsDate) 
-{
-    if ($newsDate['datum'] != $datum) 
-	{ 
+foreach ($newsDates->list as $newsDate) {
+    if ($newsDate['datum'] != $datum) { 
         continue;
     }
     $titel = $newsDate['titel'];
@@ -48,35 +45,30 @@ foreach ($newsDates->list as $newsDate)
 
 // Birrfeld Roundshot Kamera Einbindung
 $renderedHTML = <<<EOT
-		<table>
-			<tr>
-				<td align="center">
-					<script src="https://backend.roundshot.com/js/roundshot_animated_thumbnail.js" type="text/javascript"></script>
-					<script type="text/javascript"> roundshot.animate({ picture: "https://backend.roundshot.com/cams/341/thumbnail", link: "https://birrfeld.roundshot.com/", angle: 360, width: 1000, height: 120, bounce: false, open_in_new_tab: true }); </script>
-				</td>
-			</tr>
-		</table>
+    <table>
+    	<tr>
+    		<td align="center">
+    			<script src="https://backend.roundshot.com/js/roundshot_animated_thumbnail.js" type="text/javascript"></script>
+    			<script type="text/javascript"> roundshot.animate({ picture: "https://backend.roundshot.com/cams/341/thumbnail", link: "https://birrfeld.roundshot.com/", angle: 360, width: 1000, height: 120, bounce: false, open_in_new_tab: true }); </script>
+    		</td>
+    	</tr>
+    </table>
 EOT;
-	
-if ($isVorbereitung) {
-	$teilnehmer_list = new Teilnehmer();
-	$total = 0;
-	foreach ($teilnehmer_list->list as $teilnehmer) 
-	{
-		if ($teilnehmer['rmactiv'] == 'ja') 
-		{
-			$total ++;
-		}
-	}
 
+$newsMsg = "";
+
+if ($isVorbereitung) {
+    $result = DBQuery("SELECT COUNT(*) FROM {$rm_tbl_teilnehmer} WHERE rmactiv = 'ja'");
+    $row = DBFetchRow($result);
+    $total = $row[0];
 
 	if 		($total < 1)	$msgTN = "Es sind noch keine Teilnehmer angemeldet";
 	elseif	($total < 2)	$msgTN = "Es ist ein Teilnehmer angemeldet";
 	else					$msgTN = "Es sind {$total} Teilnehmer angemeldet";
 
 	$errMsg = '';
-	if ($rm_use_helfer) 
-	{
+	
+	if ($rm_use_helfer) {
 	    $result = DBQuery("SELECT count(*) FROM {$rm_tbl_einsaetze} where deleted is NULL");
 	    $row = DBFetchRow($result);
 	    $total_meldungen = $row[0];
@@ -87,16 +79,15 @@ if ($isVorbereitung) {
 	} else {
 		$msgHLPR = '';
 	}
-	$renderedHTML .= <<<EOT
- 		<div class="rm_h1">Noch $rest Tage | $msgTN $msgHLPR</div>	   		
-		<div class=big_col_block>
-EOT;
+	$newsMsg = "Noch $rest Tage | $msgTN $msgHLPR";
 } else {
-	$renderedHTML .= <<<EOT
- 		<div class="rm_h1">News am {$newsDate['titel']}</div>	   		
+    $newsMsg = ">News am {$newsDate['titel']}";
+}
+$renderedHTML .= <<<EOT
+ 		<div class="rm_h1">$newsMsg</div>
 		<div class=big_col_block>
 EOT;
-}
+
 
 if ($newsDatePublished) {
 	$count = 0;
@@ -113,17 +104,6 @@ if ($newsDatePublished) {
 
 EOT;
     }
-    if ($isVorbereitung){
-        if ($more) {
-            $renderedHTML .= <<<EOT
-		      <div class=rm_h2><a href=news.php?more=0&datum={$datum}>mehr ...</a></div>
-EOT;        
-        } else {
-            $renderedHTML .= <<<EOT
-		      <div class=rm_h2><a href=news.php?more=0&datum={$datum}>weniger ...</a></div>
-EOT;            
-        }
-	}
 	// close big_col_block div
 	$renderedHTML .= <<<EOT
 		</div>
