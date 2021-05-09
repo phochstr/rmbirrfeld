@@ -509,6 +509,7 @@ spl_autoload_register(function ($class_name) {
      */
     function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
         global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
+        $divName = '';
         $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
@@ -541,20 +542,24 @@ EOT;
     
 EOT;
         }
+        
         switch ($pageType) {
-            case 'hnav':
+            case 'hnav': 
+                $divName ='hnav';
                 $pageStart .= <<<EOT
     <base target="page">
     
 EOT;
                 break;
             case 'page':
+                $divName ='main_block';
                 $pageStart .= <<<EOT
     <base target="_self">
     
 EOT;
                 break;
             case 'vnav':
+                $divName ='vnav';              
                 $pageStart .= <<<EOT
     <base target="frameset">
     
@@ -571,53 +576,27 @@ EOT;
 
 EOT;
         if (empty($bodyStart)) {
-            switch ($pageType) {
-                case 'hnav':
-                    {
-                        $pageStart .= <<<EOT
-    <div class=hnav>
-
-EOT;
-                        break;
-                    }
-                case 'page':
-                    {
-                        $pageStart .= <<<EOT
-    <div class=main_block>
-
-EOT;
-                        break;
-                    }
-                case 'vnav':
-                    {
-                        $pageStart .= <<<EOT
-    <div class=vnav>
-
-EOT;
-                        break;
-                    }
-            }
-            
+            $pageStart .= <<<EOT
+    <div class={$divName}>
+    
+EOT;            
         } else {
             $pageStart .= $bodyStart;
         }
-
         
-        $renderedHTML .= <<<EOT
-
-            <div class="rm_msg">{$rm_msg}</div>
-
-EOT;
-        // for runtime debug messages
-        if ($debug && ($debug_msg != '')) {
+        if ($pageType == 'page') {
+            // add general messaging blocks to page content
+            
             $renderedHTML .= <<<EOT
-		<div>{$debug_msg}</div>
+    
+        <div class="rm_msg">{$rm_msg}</div>
+		<div class="rm_debug">{$debug_msg}</div>
 
 EOT;
         }
         
         $renderedHTML .=<<<EOT
-    </div>
+    </div> <!-- {$divName} -->
 
 EOT;
         if (! empty($bodyEnd)) {
