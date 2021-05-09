@@ -154,6 +154,7 @@ a.non:hover {
 
 .main_block {
 	width: 1036px;
+	display: flex;
 }
 
 .main_block	div {
