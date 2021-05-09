@@ -45,14 +45,10 @@ foreach ($newsDates->list as $newsDate) {
 
 // Birrfeld Roundshot Kamera Einbindung
 $renderedHTML = <<<EOT
-    <table>
-    	<tr>
-    		<td align="center">
-    			<script src="https://backend.roundshot.com/js/roundshot_animated_thumbnail.js" type="text/javascript"></script>
-    			<script type="text/javascript"> roundshot.animate({ picture: "https://backend.roundshot.com/cams/341/thumbnail", link: "https://birrfeld.roundshot.com/", angle: 360, width: 1000, height: 120, bounce: false, open_in_new_tab: true }); </script>
-    		</td>
-    	</tr>
-    </table>
+    <div class="roundshot">
+		<script src="https://backend.roundshot.com/js/roundshot_animated_thumbnail.js" type="text/javascript"></script>
+		<script type="text/javascript"> roundshot.animate({ picture: "https://backend.roundshot.com/cams/341/thumbnail", link: "https://birrfeld.roundshot.com/", angle: 360, width: 1000, height: 120, bounce: false, open_in_new_tab: true }); </script>
+    </div>
 EOT;
 
 $newsMsg = "";

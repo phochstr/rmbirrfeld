@@ -739,3 +739,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	max-width: 250px;
 }
 
+.roundshot {
+	flex: none;
+	padding: 0 10 0 10;
+}
