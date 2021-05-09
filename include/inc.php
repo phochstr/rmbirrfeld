@@ -623,17 +623,14 @@ EOT;
     function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
         global $rm_web_offset, $rm_root, $rm_msg;
         $renderedHTML .= <<<EOT
-            <div class="">{$rm_msg}</div>
-        <div class=rm_end>
-        <div id="sponsors" class=rm_sponsors>
-        
+            <div class="rm_msg">{$rm_msg}</div>
+        <div class=rm_end>        
 EOT;
         $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
         $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
         
         $renderedHTML .= <<<EOT
            {$sponsors}
-        </div>
 EOT;
            return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
     }
