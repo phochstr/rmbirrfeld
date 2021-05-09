@@ -520,7 +520,7 @@ spl_autoload_register(function ($class_name) {
 	<style type="text/css">
 
 EOT;
-        $css = file_get_contents("{$rm_root}/www/css/rm.css");        
+        $css = file_get_contents("{$rm_root}/css/rm.css");        
         $pageStart .= <<<EOT
         
         {$css}
