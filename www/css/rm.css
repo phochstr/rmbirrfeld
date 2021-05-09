@@ -30,7 +30,7 @@ table .rm_no_border {
 table .rm_todo {
 	border-width: 0;
 	background-color: #cccccc;
-	width=400px;
+	width: 400px;
 }
 
 input {
@@ -487,14 +487,6 @@ rm_entry_check {
 	padding-bottom: 6px;
 }
 
-.rm_sponsor {
-	width: 98%;
-	height: 90px;
-	background-image: url(/www/resources/graphics/sponsoren/logo_red.png);
-	background-repeat: no-repeat;
-	background-position: center;
-}
-
 .rm_h2 {
 	width: 98%;
 	font-size: 14px;
@@ -715,3 +707,20 @@ a.pfbc-link:hover, a.pfbc-link:active {
 .tooltip {
 	width: 500px;
 }
+
+/* sponsor styles */
+.sponsor_container {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-between;
+  max-width: 95%;
+}
+.sponsor {
+  flex: none;
+  padding: 10px;
+}
+.sponsor a img {
+  height: 60px;
+}
+

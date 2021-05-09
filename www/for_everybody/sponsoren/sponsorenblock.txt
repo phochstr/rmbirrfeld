@@ -1,29 +1,19 @@
 <div>
-	<table class="sponsors">
-		<tr>
-			<td class="td_1_s"><a class="non" href="https://www.vtec.ch/avionik" target="_blank"><img src="../../resources/graphics/sponsoren/vtec-avionics.png" height="60" title="Vtec Avionics"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.milvus.aero/" target="_blank"><img src="../../resources/graphics/sponsoren/MILVUS_Logo_Horizontal_Claim_Blue_RGB.png" height="35" border="0" title="MILVUS - Segelflugbekleidung"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.schilling-ag-birr.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Schilling.jpg" height="70" border="0" title="Schilling AG Birr | Gipser Maler Trockenbau Fassaden Sanierung"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.graf-haustechnik.ch" target="_blank"><img src="../../resources/graphics/sponsoren/graf-haustechnik.png" height="60" title="Graf Haustechnik AG"></a></td>
-		</tr>
-		<tr>
-      		<td class="td_1_s"><a class="non" href="https://www.flarm.com" target="_blank"><img src="../../resources/graphics/sponsoren/FLARM LOGO RGB.svg" height="60" title="FLARM"></a></td>
-  	  		<td class="td_1_s"><a class="non" href="https://www.avionitec.ch" target="_blank"><img src="../../resources/graphics/sponsoren/avionitec.png" height="60" title="Avionitec"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.segelfliegen-magazin.de/" target="_blank"><img src="../../resources/graphics/sponsoren/Segelfliegen-magazin-neu.png" height="55" border="0" title="Segelfliegen - Magazin"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.hbl.ch" target="_blank"><img src="../../resources/graphics/sponsoren/HBL.jpg" height="40" title="Hypothkarbank Lenzburg"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.credit-suisse.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/credit_suisse_sp_rgb_fo_100mm.png" height="65" title="Credit Suisse AG"></a></td>
-		</tr>
-		<tr>
-			<td class="td_1_s"><a class="non" href="https://www.birrfeld.ch" target="_blank"><img src="../../resources/graphics/sponsoren/logo_red.png" height="60" title="Aero Club Sektion Aargau"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.segelfliegen.ch" target="_blank"><img src="../../resources/graphics/sponsoren/sfvs.gif" height="50" title="Segelflug Verband Schweiz"></a></td>
-			<td class="td_1_s"><a class="non" href="https://igcrankings.fai.org/" target="_blank"><img src="../../resources/graphics/sponsoren/FAI_Gliding145.png" height="60" border="0" title="Pilot World Ranking"></a></td>
-			<td class="td_1_s"><a class="non" href="https://www.skyguide.ch" target="_blank"><img src="../../resources/graphics/sponsoren/skyguide.png" height="28" title="Skyguide"></a></td>
-		</tr>
-	</table>
-
-
-
-
+    <div class="sponsor_container">
+    			<div class="sponsor"><a href="http://shop.vtec.ch/webshop/Products.aspx" target="_blank"><img src="../../resources/graphics/sponsoren/vtec-avionics.png" title="Vtec Avionics"></a></div>
+    			<div class="sponsor"><a href="https://igcrankings.fai.org/" target="_blank"><img src="../../resources/graphics/sponsoren/FAI_Gliding145.png" border="0" title="Pilot World Ranking"></a></div>
+    			<div class="sponsor"><a href="https://www.schilling-ag-birr.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Schilling.jpg" border="0" title="Schilling AG Birr | Gipser Maler Trockenbau Fassaden Sanierung"></a></div>
+  	  		<div class="sponsor"><a href="https://www.avionitec.ch" target="_blank"><img src="../../resources/graphics/sponsoren/avionitec.png" title="Avionitec"></a></div>
+          <div class="sponsor"><a href="https://www.flarm.com" target="_blank"><img src="../../resources/graphics/sponsoren/FLARM LOGO RGB.svg" title="FLARM"></a></div>
+    		  <div class="sponsor"><a href="https://www.graf-haustechnik.ch" target="_blank"><img src="../../resources/graphics/sponsoren/graf-haustechnik.png" title="Graf Haustechnik AG"></a></div>
+    			<div class="sponsor"><a href="https://www.segelfliegen-magazin.de/" target="_blank"><img src="../../resources/graphics/sponsoren/Segelfliegen-magazin-neu.png" title="Segelfliegen - Magazin"></a></div>
+    			<div class="sponsor"><a href="https://www.hbl.ch" target="_blank"><img src="../../resources/graphics/sponsoren/HBL.jpg" title="Hypothkarbank Lenzburg"></a></div>
+    			<div class="sponsor"><a href="https://www.credit-suisse.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/credit_suisse_sp_rgb_fo_100mm.png" title="CreditSuisse AG"></a></div>
+    			<div class="sponsor"><a href="https://www.milvus.aero/" target="_blank"><img src="../../resources/graphics/sponsoren/MILVUS_Logo_Horizontal_Claim_Blue_RGB.png" title="MILVUS - Segelflugbekleidung"></a></div>
+          <div class="sponsor"><a href="https://www.skyguide.ch" target="_blank"><img src="../../resources/graphics/sponsoren/skyguide.png" title="Skyguide"></a></div>
+          <div class="sponsor"><a href="https://www.segelfliegen.ch" target="_blank"><img src="../../resources/graphics/sponsoren/sfvs.gif" title="Segelflug Verband Schweiz"></a></div>
+    			<div class="sponsor"><a href="https://www.birrfeld.ch" target="_blank"><img src="../../resources/graphics/sponsoren/logo_red.png" title="Aero Club Sektion Aargau"></a></div>
+    </div>
 
 <!--
 	<td class="td_1_s"><a class="non" href="https://www.ag.ch/de/bks/sport_ausserschulische_jugendfoerderung/sportfonds/sportfonds.jsp" target="_blank"><img src="../../resources/graphics/sponsoren/swisslos.jpg" height="65" title="Swisslos Sportfonds Aargau"></a></td>
