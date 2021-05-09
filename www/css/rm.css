@@ -735,6 +735,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	border-bottom-style: none;
 }
 .sponsor a img {
-  height: 60px;
+  	max-height: 60px;
+  	max-width: 250px;
 }
 
