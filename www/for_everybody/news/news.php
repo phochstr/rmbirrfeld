@@ -58,8 +58,7 @@ $renderedHTML = <<<EOT
 		</table>
 EOT;
 	
-if ($isVorbereitung)
-{
+if ($isVorbereitung) {
 	$teilnehmer_list = new Teilnehmer();
 	$total = 0;
 	foreach ($teilnehmer_list->list as $teilnehmer) 
@@ -92,18 +91,14 @@ if ($isVorbereitung)
  		<div class="rm_h1">Noch $rest Tage | $msgHTML $miss</div>	   		
 		<div class=big_col_block>
 EOT;
-}
-else
-{
+} else {
 	$renderedHTML .= <<<EOT
  		<div class="rm_h1">News am {$newsDate['titel']}</div>	   		
 		<div class=big_col_block>
 EOT;
 }
 
-
-if ($newsDatePublished) 
-{
+if ($newsDatePublished) {
 	$count = 0;
     // freigegebene News-Items für selektiertes Datum holen    
     $newsItems = new NewsItems($datum);
@@ -118,18 +113,22 @@ if ($newsDatePublished)
 
 EOT;
     }
-	if ($isVorbereitung && !$more)
-	{
-		$renderedHTML .= <<<EOT
-		<div class=rm_h2><a href=news.php?more=1&datum={$datum}>mehr ...</a></div>
-EOT;
+    if ($isVorbereitung){
+        if ($more) {
+            $renderedHTML .= <<<EOT
+		  <div class=rm_h2><a href=news.php?more=0&datum={$datum}>mehr ...</a></div>
+EOT;        
+        } else {
+            $renderedHTML .= <<<EOT
+		  <div class=rm_h2><a href=news.php?more=0&datum={$datum}>weniger ...</a></div>
+EOT;            
+        }
 	}
-	if ($isVorbereitung && $more)
-	{
-		$renderedHTML .= <<<EOT
-		<div class=rm_h2><a href=news.php?more=0&datum={$datum}>weniger ...</a></div>
+	// close big_col_block div
+	$renderedHTML .= <<<EOT
+		</div>
 EOT;
-	}
+	
 }
 
 // ------------------------------------------------------------------------------------------------

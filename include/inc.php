@@ -526,6 +526,7 @@ spl_autoload_register(function ($class_name) {
     </script>
     
 EOT;
+        // add highslide scripts if required
         if ($with_highslide) {
             $pageStart .= <<<EOT
     <script type="text/javascript"
@@ -592,10 +593,6 @@ EOT;
                         break;
                     }
             }
-            // for runtime (error) messages
-            $renderedHTML .= <<<EOT
-        <div class="">{$rm_msg}</div>
-EOT;
             
         } else {
             $pageStart .= $bodyStart;
@@ -620,8 +617,12 @@ EOT;
         return;
     }
     
+    
+    
     function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
         global $rm_web_offset, $rm_root, $rm_msg;
+        
+
         $renderedHTML .= <<<EOT
             <div class="rm_msg">{$rm_msg}</div>
 EOT;
@@ -629,10 +630,12 @@ EOT;
         $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
         
         $renderedHTML .= <<<EOT
-           {$sponsors}
+    {$sponsors}
 EOT;
            return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
     }
+    
+    
     
     function rm_displayFrameset(string $pageTitle, string $frameset) {
         global $rm_web_offset, $rm_favicon_url;
@@ -680,4 +683,4 @@ EOT;
     return;
     }
     
-    ?>
+?>
