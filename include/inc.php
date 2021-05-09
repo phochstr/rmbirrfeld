@@ -508,7 +508,7 @@ spl_autoload_register(function ($class_name) {
      *            - usually reserved for the sponsors block.
      */
     function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
-        global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
+        global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset, $rm_root;
         $divName = '';
         $pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
@@ -520,7 +520,6 @@ spl_autoload_register(function ($class_name) {
 	<style type="text/css">
 
 EOT;
-        print_r( $rm_root);
         $css = file_get_contents("{$rm_root}/css/rm.css");        
         $pageStart .= <<<EOT
         
