@@ -517,16 +517,7 @@ spl_autoload_register(function ($class_name) {
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
-	<style type="text/css">
-
-EOT;
-        $css = file_get_contents("{$rm_root}/css/rm.css");        
-        $pageStart .= <<<EOT
-        
-        {$css}
-
-	</style>
-	
+    <link rel="stylesheet" href="/www/css/rm.css">
     <script type="text/javascript">
         function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
         function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
