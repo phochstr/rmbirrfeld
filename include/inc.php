@@ -503,7 +503,9 @@ spl_autoload_register(function ($class_name) {
      *            page: a "normal" web page, targets itself ("_self")
      * @param string $renderedHTML
      * @param string $bodyStart
-     * @param boolean $with_highslide
+     * @param bool   $with_highslide
+     * @param string $bodyEnd
+     *            - usually reserved for the sponsors block.
      */
     function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
         global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset;
@@ -515,9 +517,7 @@ spl_autoload_register(function ($class_name) {
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
 	<style type="text/css">
-	<!--
-	@import url({$rm_web_offset}/css/rm.css);
-	-->
+	   @import url({$rm_web_offset}/css/rm.css);
 	</style>
 	
     <script type="text/javascript">
@@ -526,6 +526,7 @@ spl_autoload_register(function ($class_name) {
     </script>
     
 EOT;
+        
         // add highslide scripts if required
         if ($with_highslide) {
             $pageStart .= <<<EOT
@@ -567,14 +568,15 @@ EOT;
         $pageStart .= <<<EOT
 </head>
 <body>
+
 EOT;
-        
         if (empty($bodyStart)) {
             switch ($pageType) {
                 case 'hnav':
                     {
                         $pageStart .= <<<EOT
     <div class=hnav>
+
 EOT;
                         break;
                     }
@@ -582,6 +584,7 @@ EOT;
                     {
                         $pageStart .= <<<EOT
     <div class=main_block>
+
 EOT;
                         break;
                     }
@@ -589,6 +592,7 @@ EOT;
                     {
                         $pageStart .= <<<EOT
     <div class=vnav>
+
 EOT;
                         break;
                     }
@@ -597,14 +601,24 @@ EOT;
         } else {
             $pageStart .= $bodyStart;
         }
+
+        
+        $renderedHTML .= <<<EOT
+
+            <div class="rm_msg">{$rm_msg}</div>
+
+EOT;
         // for runtime debug messages
         if ($debug && ($debug_msg != '')) {
             $renderedHTML .= <<<EOT
 		<div>{$debug_msg}</div>
+
 EOT;
         }
+        
         $renderedHTML .=<<<EOT
     </div>
+
 EOT;
         if (! empty($bodyEnd)) {
             $renderedHTML .= <<<EOT
@@ -614,6 +628,7 @@ EOT;
         $renderedHTML .= <<<EOT
 </body>
 </html>
+
 EOT;
         
         $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
@@ -629,9 +644,6 @@ EOT;
     function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
         global $rm_web_offset, $rm_root, $rm_msg;
 
-        $renderedHTML .= <<<EOT
-            <div class="rm_msg">{$rm_msg}</div>
-EOT;
         $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
         $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
@@ -650,12 +662,11 @@ EOT;
 	<head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>{$pageTitle}</title>
+<!--
 	<style type="text/css">
-	<!--
-	@import url({$rm_web_offset}/css/rm.css);
-	-->
+    	@import url({$rm_web_offset}/css/rm.css);
 	</style>
-	
+-->	
     <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
     <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
