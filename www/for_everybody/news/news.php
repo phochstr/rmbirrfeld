@@ -86,6 +86,7 @@ if ($isVorbereitung) {
 $renderedHTML .= <<<EOT
  		<div class="rm_h1">$newsMsg</div>
 		<div class=big_col_block>
+
 EOT;
 
 
@@ -99,14 +100,21 @@ if ($newsDatePublished) {
 		if ($newsItem['released'] == 'off')		continue;
         $tmp = (($isVorbereitung) ? "" : substr($newsItem['zeit'], 0, 5)." | ");
         $renderedHTML .= <<<EOT
-		  	<div class=rm_h2>{$tmp}{$newsItem['titel']}</div>
-			<div class=rm_text>{$newsItem['text']}</div>
+		  	<div class=rm_h2>
+                {$tmp}{$newsItem['titel']}
+            </div>
+			<div class=rm_text>
+                {$newsItem['text']}
+            </div>
 
 EOT;
     }
+
 	// close big_col_block div
 	$renderedHTML .= <<<EOT
-		</div>
+
+		</div> <!-- big_col_block -->
+
 EOT;
 	
 }
