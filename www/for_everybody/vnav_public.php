@@ -31,8 +31,10 @@ $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a	class="external_link" href="https://www.sia.aviation-civile.gouv.fr/schedules" target="_blank">Tieflugstrecken F</a></div>
 	
 	<div class="sidebar">Informationen</div>
-	<div class="sidebarlink"><a	href="frame.php?hnav=teilnehmer/teilnehmer_hnav.php&page=teilnehmer/einleitung.php">f&uuml;r Teilnehmer</a></div>
+	<div class="sidebarlink"><a	href="frame.php?hnav=teilnehmer/teilnehmer_hnav.php&page=teilnehmer/einleitung.php">f&uuml;r Teilnehmer</a></div<
+<!-- 
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=besucher/einleitung.php">f&uuml;r Besucher</a></div>
+-->
 	
 	<div class="sidebar">Wettbewerb</div>
 	<div class="sidebarlink"><a href="frame.php?hnav=teilnehmer/teilnehmerlist_hnav.php&page=teilnehmer/teilnehmerlist.php">Teilnehmer</a></div>
