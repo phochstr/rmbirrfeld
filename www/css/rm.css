@@ -722,6 +722,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
   flex-wrap: wrap;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
   max-width: 1036px;
 }
 .sponsor {
