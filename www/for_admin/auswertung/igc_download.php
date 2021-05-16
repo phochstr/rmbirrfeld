@@ -36,6 +36,11 @@ $competitionDate = getRequestOrInit('date', $rm_dates[1]);
 $formattedCompetitionDate = formattedDate($competitionDate);
 
 $folder = $rm_igc;
+if (!is_dir($folder)) {
+    if (!mkdir($folder, 0744, true)) {
+        die('Failed to create IGC folder');
+    }
+}
 $folderUrl = $rm_igc_url;
 
 $errorMsg = '';
