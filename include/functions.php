@@ -50,6 +50,7 @@ function decodeHTML($myVar) {
  * @return array
  */
 function filelist($haystack, $needle = '/./') {
+    global $debug_msg;
     $files = array();
     try {
         foreach (new DirectoryIterator($haystack) as $file) {

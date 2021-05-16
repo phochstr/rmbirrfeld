@@ -7,6 +7,7 @@ require_once ('functions.php');
 // set today's date as the tentative competition day.
 
 $compDateStr = getRequestOrInit('date', '');
+$competitionDate = '';
 
 // if we're still in morning (before 11:00), set yesterday as tentative competition day.
 if ($compDateStr == '') {
@@ -30,9 +31,6 @@ else {
         }
     }
 }
-$evalhnav = 'auswertung/igc_download_hnav.php';
-$evalpage = "auswertung/igc_download.php?date={$competitionDate}";
-$trackinghnav = 'auswertung/tracking_hnav.php';
 
 $pageStart .= <<<EOT
     <base target="hnav">
@@ -73,9 +71,9 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="nichtteilnehmerdaten.php" target=_blank>Ehemalige</a></div>
 
 	<div class="sidebar">Auswertung</div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav={$evalhnav}&page={$evalpage}">IGC Download</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=auswertung/igc_download_hnav.php&page=auswertung/igc_download.php?date={$competitionDate}">IGC Download</a></div>
 	<div class="sidebarlink"><a href="auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav={$trackinghnav}&page=auswertung/tracking_set_tasks.php">Tracking: Set Tasks</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=auswertung/tracking_hnav.php&page=auswertung/tracking_set_tasks.php">Tracking: Set Tasks</a></div>
 
 EOT;
 
