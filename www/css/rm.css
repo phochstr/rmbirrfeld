@@ -70,14 +70,9 @@ th {
 	line-height: 16px;
 }
 
-.a-non {
-
-}
-
 a {
 	color: #000077;
 	background-color: #c7c7c7;
-	display:;
 	border-top-width: 1px;
 	border-top-style: solid;
 	border-top-color: #000077;
@@ -95,10 +90,6 @@ a:hover {
 	background-color: #dcdcdc;
 }
 
-a:hover span {
-
-}
-
 a:link {
 	color: #000077;
 }
@@ -111,9 +102,6 @@ a.highslide {
 	background-color: white;
 	outline: none;
 	text-decoration:none;
-}
-a.non:hover {
-	display:;
 }
 
 .big_col_block {
@@ -148,7 +136,6 @@ a.non:hover {
 
 .non {
 	background-color: #ffffff;
-	display:;
 	border-style: none;
 }
 
@@ -346,18 +333,6 @@ a {
 	border-bottom-width: 1px;
 	border-bottom-style: solid;
 	border-bottom-color: #000077;
-}
-
-a:hover {
-	color: #000077;
-}
-
-a:link {
-	color: #000077;
-}
-
-a:link {
-	color: #000077;
 }
 
 .sidebarlink a {
