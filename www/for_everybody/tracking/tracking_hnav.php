@@ -2,12 +2,11 @@
 require_once ('inc.php');
 
 $renderedHTML = <<<EOT
-    	<table border="0">
-    		<tr>
-    			<td class="nav" width="100">Glide And Seek</td>
-                <td class=navlink width="100"><a href="http://www.glideandseek.com/?compData={$rm_tracking_url}/competitions.json" target="_blank">Alle Klassen</a></td>
+    	<div class="hnav_container">
+            <div class="hnav_item">Glide And Seek</div>
+            <div class="hnav_item"><a href="http://www.glideandseek.com/?compData={$rm_tracking_url}/competitions.json" target="_blank">Alle Klassen</a></div>
     		</tr>
-    	</table>
+    	</div> <!-- hnav container -->
 EOT;
 
 /*
