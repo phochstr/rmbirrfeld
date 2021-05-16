@@ -16,6 +16,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Auswertung - Tracking', 'hnav', $renderedHTML);
+rm_displayPage('Auswertung - Tracking Konfiguration', 'hnav', $renderedHTML);
 
 ?>
