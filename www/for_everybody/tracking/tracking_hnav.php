@@ -2,12 +2,9 @@
 require_once ('inc.php');
 
 $renderedHTML = <<<EOT
-    	<table border="0">
-    		<tr>
-    			<td class="nav" width="100">Glidertracker</td>
+    	<div class="hnav_container">
+                
 EOT;
-
-
 
 foreach ($class_key as $class) {
     if ($class == 0) {
@@ -16,14 +13,16 @@ foreach ($class_key as $class) {
     $filename = $class_tracking_name[$class];
     $class_filename = $class_name[$class];
     $renderedHTML .= <<<EOT
-    			<td class=navlink width="100"><a href="http://www.glidertracker.org/#lst={$rm_root_url}/{$filename}.csv&lat=47.5&lon=7.5&z=7&nowelcome&z=9&tsk={$rm_root_url}/{$filename}.tsk" target="_blank">{$class_filename}</a></td>
+    		<div class="hnav_item">
+    			<a href="https://glideandseek.com?compDataUrl="$rm_tracking_dir_url/competitions.json" target="_blank">GlideAndSeek.com</a>
+            </div>
+
 EOT;
 }
-        
 
 $renderedHTML .= <<<EOT
-    		</tr>
-    	</table>
+        </div> <!-- hnav_container -->
+
 EOT;
 
 // ------------------------------------------------------------------------------------------------

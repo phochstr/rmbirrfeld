@@ -114,6 +114,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Auswertung - Verwaltung Logger-Id und Index', 'page', $renderedHTML);
+rm_displayPageAndSponsors('Auswertung - Verwaltung FlarmId, LoggerId und Index', 'page', $renderedHTML);
 
 ?>

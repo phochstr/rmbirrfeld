@@ -316,11 +316,11 @@ EOT;
     $form->openFieldset("Flarm");
     $form->addSelect("Flarm eingebaut?", "flarm", $userDaten['flarm'], $auswahl_ja_nein, array(
         "required" => 1,
-        "tooltip" => "Flarm wird f&uuml;r die Suche vermisster Flugzeuge ben&ouml;tigt!"
+        "tooltip" => "Flarm wird f&uuml;r's live tracking genutzt."
     ));
     $form->addTextbox("Flarm Id:", "FlarmId", $userDaten['FlarmId'], array(
         "required" => 1,
-        "tooltip" => "Flarm Id wird f&uuml;r die Suche vermisster Flugzeuge ben&ouml;tigt!"
+        "tooltip" => "Die ICAO Aircraft Adress oder ein anderer 6-stelliger Hex Code (0-9 und A-F als Zeichen)"
     ));
     $form->closeFieldset();
     

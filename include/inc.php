@@ -261,14 +261,15 @@ switch ($rm_ausrichter) {
 }
 
 // Database Table Names
-$rm_tbl_teilnehmer = 'teilnehmer';
+$rm_table_config = 'config';
+$rm_tbl_einsaetze = 'einsaetze';
 $rm_tbl_emails = 'emails';
+$rm_tbl_helfer = 'helfer';
 $rm_tbl_newsDates = 'news';
 $rm_tbl_newsItem = 'newsline';
-$rm_tbl_helfer = 'helfer';
-$rm_tbl_einsaetze = 'einsaetze';
 $rm_tbl_ok = 'ok';
 $rm_tbl_pwreset = 'passwordreset';
+$rm_tbl_teilnehmer = 'teilnehmer';
 
 // sender address for mails from rmbirrfeld.ch
 $rm_mail_sender = "noreply@rmbirrfeld.ch";
@@ -364,7 +365,7 @@ switch ($rm_web_url) { // test domain
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
             $debug = true;
-            // $dblib_debug = true;
+            $dblib_debug = true;
 
             break;
         }
@@ -584,6 +585,7 @@ EOT;
     $pageStart .= <<<EOT
 </head>
 <body>    
+
 EOT;
 
     if (empty($bodyStart)) {
@@ -592,6 +594,7 @@ EOT;
                 {
                     $pageStart .= <<<EOT
     <div class=hnav>
+
 EOT;
                     break;
                 }
@@ -599,6 +602,7 @@ EOT;
                 {
                     $pageStart .= <<<EOT
     <div class=main_block>
+
 EOT;
                     break;
                 }
@@ -606,6 +610,7 @@ EOT;
                 {
                     $pageStart .= <<<EOT
     <div class=vnav>
+
 EOT;
                     break;
                 }
@@ -613,6 +618,7 @@ EOT;
         // for runtime (error) messages
         $renderedHTML .= <<<EOT
         <div class="">{$rm_msg}</div>
+
 EOT;
         
     } else {
@@ -628,6 +634,7 @@ EOT;
 	</div>    	
 </body>
 </html>
+
 EOT;
 
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
@@ -652,6 +659,7 @@ EOT;
     $renderedHTML .= <<<EOT
            {$sponsors}
         </div>
+
 EOT;
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs);
 }
@@ -695,6 +703,7 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
 	</head>
     {$frameset}
 </html>
+
 EOT;
 
     header('Content-Type: text/html; charset=UTF-8');

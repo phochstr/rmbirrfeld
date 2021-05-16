@@ -30,7 +30,7 @@ table .rm_no_border {
 table .rm_todo {
 	border-width: 0;
 	background-color: #cccccc;
-	width=400px;
+	width: 400px;
 }
 
 input {
@@ -714,4 +714,32 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 .tooltip {
 	width: 500px;
+}
+
+.hnav_container {
+	display:flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	max-width: 1036px;
+}
+
+.hnav_item {
+	flex: none;
+	padding: 10px;
+	font-weight: bold;
+	line-height: 20px;
+	font-size: 14px;
+}
+
+.hnav_item a {
+	background-color: #ffffff;
+	border-top-style: none;
+	border-bottom-style: none;
+	font-weight: bold;
+	color: #000077;
+	line-height: 18px;
+	text-align: center;
+	
 }

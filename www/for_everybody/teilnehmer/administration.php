@@ -11,12 +11,12 @@ $renderedHTML = <<<EOT
 						<td class=td_1 colspan=2><b>Am Er&ouml;ffnungsbriefing</b></td>
 					</tr>
 					<tr>
-						<th class=th_1>Er&ouml;ffnungsbriefing</th>
+						<th class=th_1>Er&ouml;ffnungsbriefing (virtuell)</th>
 						<td class=td_1>Freitag, 21. Mai {$rm_year}</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
-						<th class=th_1>T&auml;gliches Briefing</th>
+						<th class=th_1>T&auml;gliches Briefing (virtuell)</th>
 						<td class=td_1>ab 22. Mai {$rm_year}</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
@@ -26,7 +26,7 @@ $renderedHTML = <<<EOT
 						<td class=td_1_r></td>
 					</tr>
 					<tr>
-						<th class=th_1>Siegerehrung</th>
+						<th class=th_1>Siegerehrung (virtuell)</th>
 						<td class=td_1>24. Mai {$rm_year}</td>
 						<td class=td_1_r>ca. 20:00</td>
 					</tr>
@@ -110,7 +110,7 @@ EOT;
 					<td class=td_1>8307</td>
 				</tr>
 				<tr>
-					<th class=th_1>Swift-Coce</th>
+					<th class=th_1>Swift-Code</th>
 					<td class=td_1>HYPLCH22</td>
 				</tr>
 				<tr>

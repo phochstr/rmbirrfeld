@@ -179,6 +179,7 @@ function getParticipantsFor($whereClause, $returnOnFailure = false) {
 function saveMemberData($newMemberData) {
     global $db_link, $rm_tbl_teilnehmer;
     
+    $flarmIdChanged = false;
     $id = $newMemberData ['id'];
     $currentMemberData = getParticipantById ( $id, true );
     $newMember = ($currentMemberData == false);
@@ -187,6 +188,7 @@ function saveMemberData($newMemberData) {
     foreach ( $newMemberData as $key => $newValue ) {
         if ($newMember || ($currentMemberData [$key] != $newValue)) {
             $queryFields .= "$key = '$newValue', ";
+            $flarmIdChanged = (strtolower($key) == 'flarmid');
         }
     }
     if ($queryFields != "") {
@@ -199,6 +201,10 @@ function saveMemberData($newMemberData) {
         if (! DBQuery ( $query )) {
             die ( "Konnte die Mitglieder-Daten nicht speichern: " . mysqli_error ( $db_link ) );
         } else {
+            // if FlarmID has changed, update the aircraft file
+            if ($flarmIdChanged) {
+                gsTrackingWriteAircraftFile();     
+            }
             return true;
         }
     } else { // no fields updated - let's just do as if...
