@@ -5,7 +5,7 @@ $renderedHTML = <<<EOT
     	<table border="0">
     		<tr>
     			<td class="nav" width="100">Glide And Seek</td>
-                <td class=navlink width="100"><a href="http://www.glideandseek.com/?compData=https://rmbirrfeld.ch/www/trk/competitions.json" target="_blank">Glide And Seek</a></td>
+                <td class=navlink width="100"><a href="http://www.glideandseek.com/?compData={$rm_tracking_url}/competitions.json" target="_blank">Alle Klassen</a></td>
     		</tr>
     	</table>
 EOT;
