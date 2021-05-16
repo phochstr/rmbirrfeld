@@ -82,6 +82,11 @@ function gsTrackingWriteAircraftFile() {
             $aircraftdata[] = $aircraft;
         }
     }
+    if (!is_dir($rm_tracking_dir)) {
+        if (!mkdir($rm_tracking_dir, 0744, true)) {
+            die('Failed to create tracking folder');
+        }
+    }
     // finally, write aircraft data json in file www/trk/aircraft.json
     file_put_contents("$rm_tracking_dir/aircraft.json", json_encode($aircraftdata, JSON_UNESCAPED_UNICODE));
 }
@@ -123,7 +128,7 @@ function gsTrackingGenerateCompetitionsFile() {
     EOT;
     foreach ($class_key as $class) {
         if ($class != 0) {
-            $current_competition = getCurrentCompetitionNumber($class)
+            $current_competition = getCurrentCompetitionNumber($class);
             $competitions .= <<<EOT
             {            
                 "id": "$class",
@@ -143,6 +148,11 @@ function gsTrackingGenerateCompetitionsFile() {
     }
     EOT;
     
+    if (!is_dir($rm_tracking_dir)) {
+        if (!mkdir($rm_tracking_dir, 0744, true)) {
+            die('Failed to create tracking folder');
+        }
+    }
     // finally, write competitions data json in file www/trk/competitions.json
     file_put_contents("$rm_tracking_dir/competitions.json", $competitions);
 }
