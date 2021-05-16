@@ -201,15 +201,10 @@ a.highslide {
 	background-color: Brown;
 }
 
-.td_1_c_e a {
-}
-.td_1_c_e a:hover {
-}
-
 .td_1_c a {
 	display: block;
 	border-width: 0px;
-	align:center;
+	text-align: center;
 }
 
 .td_1_r {
@@ -309,7 +304,7 @@ a.highslide {
 
 .tn_tbl {
 	border: 2;
-	cellspacing: 1;
+	border-spacing: 1;
 }
 
 .sidebar {
@@ -627,6 +622,7 @@ rm_entry_check {
 }
 .pfbc-fieldset {
 	width: 100%;
+	border-radius: 6px;
 	-moz-border-radius: 6px;
 	-webkit-border-radius: 6px;
 }
@@ -708,13 +704,3 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	font-size: 14px;
 }
 
-.hnav_item a {
-	background-color: #ffffff;
-	border-top-style: none;
-	border-bottom-style: none;
-	font-weight: bold;
-	color: #000077;
-	line-height: 18px;
-	text-align: center;
-	
-}
