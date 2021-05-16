@@ -60,7 +60,7 @@ if ($ResultPointer) {
     
     header('Content-Type: text/csv; charset:Windows-1252');
     header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
-    header('Content-Disposition: attachment; filename=Teilnehmerliste-SeeYou-Competition-' . date('Y-m-d') . '.txt');
+    header('Content-Disposition: attachment; filename=Teilnehmerliste-SeeYou-Competition-' . date('Y-m-d') . '.csv');
     header('Pragma: no-cache');
     echo html_entity_decode($renderedHTML,ENT_XHTML) . '\r\n';
 }
