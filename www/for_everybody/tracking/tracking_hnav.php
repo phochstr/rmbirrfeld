@@ -1,10 +1,19 @@
 <?php
 require_once ('inc.php');
+require_once ('tracking_glide_and_seek.php');
+
+$compfilename = 'competitions.json';
+
+// create competitions file just in time.
+if (!file_exists("${rm_tracking_dir}/$compfilename")) {
+    gsTrackingGenerateCompetitionsFile();
+}
+
 
 $renderedHTML = <<<EOT
     	<div class="hnav_container">
             <div class="hnav_item">Glide And Seek</div>
-            <div class="hnav_item"><a href="http://www.glideandseek.com/?compData={$rm_tracking_url}/competitions.json" target="_blank">Alle Klassen</a></div>
+            <div class="hnav_item"><a href="http://www.glideandseek.com/?compData={$rm_tracking_url}/$compfilename" target="_blank">Alle Klassen</a></div>
     		</tr>
     	</div> <!-- hnav container -->
 EOT;

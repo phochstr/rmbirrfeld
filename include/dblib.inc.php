@@ -37,6 +37,9 @@ function DBQuery($query) {
     $retval = mysqli_query ( $db_link, $query );
     if ($debug && $dblib_debug) {
         $debug_msg .= "<br /><pre>DBQuery({$query}) = \r\n" . print_r($retval, true) . '</pre>';
+        if (!$retval) {
+            $debug_msg .= DBErrNo() . ' ' . DBError();
+        }
     }
     return $retval;
 }

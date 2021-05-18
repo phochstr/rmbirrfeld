@@ -1,57 +1,43 @@
 <?php
+
 require_once ('inc.php');
 require_once ('dblib.inc.php');
 
 /*
- * generates a competition data set for www.glideandseek.org; see 
- * https://glideandseek.com/about/interfaces/comp-data-interface.html#comp-data-interface:
- * {
- *   "comps": [
- *       {
- *           "id": "15m-2020",
- *           "name": "UK 15m National Championships 2020",
- *           "short": "15m Class",
- *           "task": "Url to an endpoint following the task-data-interface schema or a Soaringspot task url",
- *           "colour": "#ff0000" // optional
- *       }
- *   ],
- *   "gliders": "Url to an endpoint following the aircraft-data-interface with optional additional attributes defined below"
- * }
- * where 
- * - there is one entry per class as a "comp"
- * - there is a single list of all gliders in all classes delivered as a separate endpoint/URL
- * - the task URLs are built from the competition URL on SoaringSpot
+ * glide and seek data generation:
+ * creates aircraft and competition data files.
+ * aircraft is written after each change of Flarm ID,
+ * competition is written at least once a day and if not already present and tracking page is opened.
  */
 
 /*
  * generate the common aircraft data file according to the spec:
  * [
-    {
-        "comp": "<class id>",
-        "name": "<vorname> <name>",
-        "cn": "<wk>",
-        "glider": "<flugzeug>",
-        "hc": true,
-        "flarm": ["<FlarmId>"],
-        "status": null,
-        // following left away as it is optional
-        "launch": "", 
-        "start": "",
-        "finish": "",
-        "landout": {
-            "time": "",
-            "pos": [lat, lng],
-            "w3w": ""
-        }
-    }
-]
+ {
+ "comp": "<class id>",
+ "name": "<vorname> <name>",
+ "cn": "<wk>",
+ "glider": "<flugzeug>",
+ "hc": true,
+ "flarm": ["<FlarmId>"],
+ "status": null,
+ // following left away as it is optional
+ "launch": "",
+ "start": "",
+ "finish": "",
+ "landout": {
+ "time": "",
+ "pos": [lat, lng],
+ "w3w": ""
+ }
+ }
+ ]
  */
 
 function gsTrackingWriteAircraftFile() {
     global $rm_tbl_teilnehmer, $rm_tracking_dir;
     // initialize aircraft data array
     $aircraftdata = array();
-    $renderedHTML = '';
     $gliderquery = <<<EOT
        SELECT
             klasse as comp
@@ -61,7 +47,7 @@ function gsTrackingWriteAircraftFile() {
             , flarmid as flarm
         FROM $rm_tbl_teilnehmer WHERE rmactiv = 'ja'
         ORDER BY wk ASC;
-    EOT;
+EOT;
     $ResultPointer = DBQuery($gliderquery);
     
     // if we got results, then construct the aircraft data array.
@@ -89,11 +75,12 @@ function gsTrackingWriteAircraftFile() {
     }
     // finally, write aircraft data json in file www/trk/aircraft.json
     file_put_contents("$rm_tracking_dir/aircraft.json", json_encode($aircraftdata, JSON_UNESCAPED_UNICODE));
+    return true;
 }
 
 /*
  * generate the competition data file, according to the spec:
- *  
+ *
  * {
  *   "comps": [
  *       {
@@ -117,52 +104,68 @@ function gsTrackingWriteAircraftFile() {
  */
 
 function gsTrackingGenerateCompetitionsFile() {
-    global $class_key, $class_tracking_color, $class_tracking_name, $rm_name_kurz, $rm_name_lang, $rm_soaringspot_url, $rm_tracking_dir, $rm_tracking_dir_url;
-// preliminaries
-// tasks/offene/task-1-on-2017-05-13
-    $today = date('Y-m-d');
+    global $class_key, $class_tracking_color, $class_tracking_name, $rm_name_kurz, $rm_name_lang, $rm_soaringspot_url, $rm_tracking_dir, $rm_tracking_dir_url, $today;
+    // preliminaries
+    // tasks/offene/task-1-on-2017-05-13
+    $competitionFilename = "${rm_tracking_dir}/competitions-${today}.json";
     
-    $competitions = <<<EOT
+    // if the tracking directory does not exist, then we have no aircraft file. So, we have to create the directory, and the aircraft file.
+    if (!is_dir($rm_tracking_dir)) {
+        if (!mkdir($rm_tracking_dir, 0744, true)) {
+            die('Failed to create tracking folder');
+        } else {
+            gsTrackingWriteAircraftFile();
+        }
+    }
+    
+    if (!file_exists($competitionFilename)) {
+        
+        $competitions = <<<EOT
     {
         "comps":[';
-    EOT;
-    foreach ($class_key as $class) {
-        if ($class != 0) {
-            $current_competition = getCurrentCompetitionNumber($class);
-            $competitions .= <<<EOT
-            {            
+        
+EOT;
+        foreach ($class_key as $class) {
+            if ($class != 0) {
+                $current_competition = getCurrentCompetitionNumber($class);
+                $competitions .= <<<EOT
+            {
                 "id": "$class",
                     "name": "${class_name[$class]} - $rm_name_lang",
                     "short": "${class_tracking_name[$class]} - $rm_name_kurz",
                     "task": "$rm_soaringspot_url/tasks/${class_tracking_name[$class]}/task-${current_competition}-on-${today}",
                     "colour": "${class_tracking_color[$class]}"
             },
-    EOT;
+            
+EOT;
+            }
         }
-    }
-    
-    // now, we have a superfluous "," after the last comp data block - remove it
-    $competitions = substr($competitions, 0, strlen($competitions) - 1) . <<<EOT
+        
+        // now, we have a superfluous "," after the last comp data block - remove it
+        $competitions = substr($competitions, 0, strlen($competitions) - 1) . <<<EOT
         ],
         "gliders": "${rm_tracking_dir_url}/aircraft.json"
     }
-    EOT;
     
-    if (!is_dir($rm_tracking_dir)) {
-        if (!mkdir($rm_tracking_dir, 0744, true)) {
-            die('Failed to create tracking folder');
-        }
+    EOT;
+        
+        // finally, write competitions data json in file www/trk/competitions.json
+        file_put_contents("$competitionFilename", $competitions);
     }
-    // finally, write competitions data json in file www/trk/competitions.json
-    file_put_contents("$rm_tracking_dir/competitions.json", $competitions);
+}
+    
+function getCurrentCompetitionNumber(int $class) {
+    global $rm_tbl_config, $class_tracking_name, $debug_msg, $today;
+    // get current competition number of given class today from the configuration database table.
+   
+    $area = 'competition';
+    $name = "${class_tracking_name[$class]}|${today}";
+    $conf = new config('competition');
+    
+    $debug_msg .= 'pre>' . print_r($config, true) . '</pre>';
+    
+    return $conf->getConfig($area, $name);
 }
 
-function getCurrentCompetitionNumber(int $class) {
-    global $rm_tbl_config, $class_tracking_name;
-    // get current competition number of given class today from the configuration database table.
-    $today = date('Y-m-d');
-    
-    
-    return '1';
-}
 ?>
+

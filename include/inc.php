@@ -15,6 +15,9 @@ $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String
 $rm_datum = '21. - 24. Mai ' . $rm_year;
 
+// out of popular demand
+$today = date('Y-m-d');
+
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
 // ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
 $rm_dates = array(
