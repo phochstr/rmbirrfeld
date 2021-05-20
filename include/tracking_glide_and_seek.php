@@ -49,13 +49,13 @@ function gsTrackingWriteAircraftFile() {
         ORDER BY wk ASC;
 EOT;
     $ResultPointer = DBQuery($gliderquery);
-    
+
     // if we got results, then construct the aircraft data array.
     if ($ResultPointer) {
-        
+
         $gliderdb = DBFetchAllAssoc($ResultPointer);
         $rows = count($gliderdb);
-        
+
         for ($i = 0; $i < $rows; $i ++) {
             $aircraft = array (
                 'comp' => $gliderdb[$i]['comp'],
@@ -103,12 +103,12 @@ EOT;
  * - compdate: yyyy-mm-dd. needs to be today's date.
  */
 
-function gsTrackingGenerateCompetitionsFile() {
+function gsTrackingGenerateCompetitionsFile(bool $overwrite = false) {
     global $class_key, $class_tracking_color, $class_tracking_name, $rm_name_kurz, $rm_name_lang, $rm_soaringspot_url, $rm_tracking_dir, $rm_tracking_dir_url, $today;
     // preliminaries
     // tasks/offene/task-1-on-2017-05-13
-    $competitionFilename = "${rm_tracking_dir}/competitions-${today}.json";
-    
+    $competitionFilename = "${rm_tracking_dir}/" . getCurrentCompetitionFileName();
+
     // if the tracking directory does not exist, then we have no aircraft file. So, we have to create the directory, and the aircraft file.
     if (!is_dir($rm_tracking_dir)) {
         if (!mkdir($rm_tracking_dir, 0744, true)) {
@@ -117,13 +117,13 @@ function gsTrackingGenerateCompetitionsFile() {
             gsTrackingWriteAircraftFile();
         }
     }
-    
-    if (!file_exists($competitionFilename)) {
-        
+
+    if (!file_exists($competitionFilename) || $overwrite) {
+
         $competitions = <<<EOT
     {
         "comps":[';
-        
+
 EOT;
         foreach ($class_key as $class) {
             if ($class != 0) {
@@ -136,35 +136,40 @@ EOT;
                     "task": "$rm_soaringspot_url/tasks/${class_tracking_name[$class]}/task-${current_competition}-on-${today}",
                     "colour": "${class_tracking_color[$class]}"
             },
-            
+
 EOT;
             }
         }
-        
+
         // now, we have a superfluous "," after the last comp data block - remove it
         $competitions = substr($competitions, 0, strlen($competitions) - 1) . <<<EOT
         ],
         "gliders": "${rm_tracking_dir_url}/aircraft.json"
     }
-    
-    EOT;
-        
+
+EOT;
+
         // finally, write competitions data json in file www/trk/competitions.json
         file_put_contents("$competitionFilename", $competitions);
     }
 }
-    
+
 function getCurrentCompetitionNumber(int $class) {
     global $rm_tbl_config, $class_tracking_name, $debug_msg, $today;
     // get current competition number of given class today from the configuration database table.
-   
+
     $area = 'competition';
     $name = "${class_tracking_name[$class]}|${today}";
     $conf = new config('competition');
-    
+
     $debug_msg .= 'pre>' . print_r($config, true) . '</pre>';
-    
+
     return $conf->getConfig($area, $name);
+}
+
+function getCurrentCompetitionFileName() {
+    global $today;
+    return "competitions-$today.json";
 }
 
 ?>

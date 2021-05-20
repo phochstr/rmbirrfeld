@@ -2,12 +2,11 @@
 require_once ('inc.php');
 require_once ('tracking_glide_and_seek.php');
 
-$compfilename = 'competitions.json';
 
 // create competitions file just in time.
-if (!file_exists("${rm_tracking_dir}/$compfilename")) {
-    gsTrackingGenerateCompetitionsFile();
-}
+// sub takes care of directory, and checks if file exists already.
+gsTrackingGenerateCompetitionsFile(false);
+$compfilename = getCurrentCompetitionFileName();
 
 
 $renderedHTML = <<<EOT
@@ -37,7 +36,7 @@ foreach ($class_key as $class) {
     			<td class=navlink width="100"><a href="http://www.glidertracker.org/#lst={$rm_root_url}/{$filename}.csv&lat=47.5&lon=7.5&z=7&nowelcome&z=9&tsk={$rm_root_url}/{$filename}.tsk" target="_blank">{$class_filename}</a></td>
 EOT;
 }
-        
+
 
 $renderedHTML .= <<<EOT
     		</tr>

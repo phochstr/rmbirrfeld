@@ -65,7 +65,7 @@ $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 $soaringspot_url = 'https://www.soaringspot.com/de';
 $soaringspot_competition_url = 'vrm-birrfeld-2021';
 
-$rm_soaringspot_url = $soaringspot_url . '/' . $soaringspot_competition_url . '/';
+$rm_soaringspot_url = $soaringspot_url . '/' . $soaringspot_competition_url;
 
 // Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
@@ -228,7 +228,7 @@ switch ($rm_ausrichter) {
 
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
 
-        
+
         break;
 
     case "SGL":
@@ -259,7 +259,7 @@ switch ($rm_ausrichter) {
 
         $mailto_list_test = 'rihaechler@bluewin.ch';
         $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
-         
+
         break;
 }
 
@@ -541,7 +541,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
-    
+
     <script type="text/javascript">
         function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
         function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
@@ -558,26 +558,26 @@ EOT;
     	hs.graphicsDir = '/include/highslide/graphics/';
     	hs.wrapperClassName = 'borderless';
     </script>
-        
+
 EOT;
     }
     switch ($pageType) {
         case 'hnav':
             $pageStart .= <<<EOT
     <base target="page">
-            
+
 EOT;
             break;
         case 'page':
             $pageStart .= <<<EOT
     <base target="_self">
-                
+
 EOT;
             break;
         case 'vnav':
             $pageStart .= <<<EOT
     <base target="frameset">
-                
+
 EOT;
             break;
         default:
@@ -587,7 +587,7 @@ EOT;
 
     $pageStart .= <<<EOT
 </head>
-<body>    
+<body>
 
 EOT;
 
@@ -623,7 +623,7 @@ EOT;
         <div class="">{$rm_msg}</div>
 
 EOT;
-        
+
     } else {
         $pageStart .= $bodyStart;
     }
@@ -631,10 +631,10 @@ EOT;
     if ($debug && ($debug_msg != '')) {
 	    $renderedHTML .= <<<EOT
 		<div>{$debug_msg}</div>
-EOT;  
+EOT;
     }
     $renderedHTML .= <<<EOT
-	</div>    	
+	</div>
 </body>
 </html>
 
@@ -654,7 +654,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
             <div class="">{$rm_msg}</div>
         <div class=rm_end>
         <div id="sponsors" class=rm_sponsors>
-    
+
 EOT;
     $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
     $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
