@@ -12,7 +12,7 @@ $compfilename = getCurrentCompetitionFileName();
 $renderedHTML = <<<EOT
     	<div class="hnav_container">
             <div class="hnav_item">Glide And Seek</div>
-            <div class="hnav_item"><a href="http://www.glideandseek.com/?compData={$rm_tracking_dir_url}/$compfilename" target="_blank">Alle Klassen</a></div>
+            <div class="hnav_item"><a href="http://www.glideandseek.com/?compDataUrl={$rm_tracking_dir_url}/$compfilename" target="_blank">Alle Klassen</a></div>
     		</tr>
     	</div> <!-- hnav container -->
 EOT;
