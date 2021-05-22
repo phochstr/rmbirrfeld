@@ -64,29 +64,29 @@ if (count($files) != 0) {
         if ($newest_file < $timestamp) {
             $newest_file = $timestamp;
         }
-        $lines = file($folder . "/" . $file);
-        $line_count = count($lines);
-        $file_size = round(filesize($folder . "/" . $file) / 1000, 0);
-        $file = strtoupper($file);
-        $one = strtoupper(substr($file, 3, 4));
+//        $lines = file($folder . "/" . $file);
+//        $line_count = count($lines);
+//        $file_size = round(filesize($folder . "/" . $file) / 1000, 0);
+//        $file = strtoupper($file);
+//        $loggerid = strtoupper(substr($file, 3, 4));
 
-        $teilnehmer = $teilnehmerListe->item_by_loggerid($one);
+//        $teilnehmer = $teilnehmerListe->item_by_loggerid($loggerid);
 
-        if ($teilnehmer && $teilnehmer['klasse'] != '') {
-            $className = $class_name[$teilnehmer['klasse']];
-    	    $renderedHTML .= <<<EOT
-				<tr>
-					<td class=td_1>{$file}</td>
-					<td class=td_1>{$timestamp}</td>
-					<td class=td_1 align=right>{$line_count}</td>
-					<td class=td_1 align=right>{$file_size} kB</td>
-					<td class=td_1>{$one}</td>
-					<td class=td_1>{$teilnehmer['wk']}</td>
-					<td class=td_1>{$teilnehmer['vorname']} {$teilnehmer['name']}</td>
-					<td class=td_1>{$className}</td>
-				</tr>
-EOT;
-        }
+//        if ($teilnehmer && $teilnehmer['klasse'] != '') {
+//             $className = $class_name[$teilnehmer['klasse']];
+//     	    $renderedHTML .= <<<EOT
+// 				<tr>
+// 					<td class=td_1>{$file}</td>
+// 					<td class=td_1>{$timestamp}</td>
+// 					<td class=td_1 align=right>{$line_count}</td>
+// 					<td class=td_1_r>{$file_size} kB</td>
+// 					<td class=td_1>{$loggerid}</td>
+// 					<td class=td_1>{$teilnehmer['wk']}</td>
+// 					<td class=td_1>{$teilnehmer['vorname']} {$teilnehmer['name']}</td>
+// 					<td class=td_1>{$className}</td>
+// 				</tr>
+// EOT;
+//         }
     }
 }
 
