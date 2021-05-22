@@ -63,7 +63,11 @@ EOT;
                 'cn' => $gliderdb[$i]['cn'],
                 'glider' => $gliderdb[$i]['glider'],
                 'flarm' => array($gliderdb[$i]['flarm']),
-                'status' => null
+                'status' => '',
+            	'launch' => '',
+            	'start' => '',
+            	'finish' => '',
+            	'landout' => '{"time":"","pos":[],"w3w":""}'
             );
             $aircraftdata[] = $aircraft;
         }
