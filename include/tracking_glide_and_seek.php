@@ -69,7 +69,7 @@ EOT;
         }
     }
     if (!is_dir($rm_tracking_dir)) {
-        if (!mkdir($rm_tracking_dir, 0744, true)) {
+        if (!mkdir($rm_tracking_dir, 0755, true)) {
             die('Failed to create tracking folder');
         }
     }
@@ -111,7 +111,7 @@ function gsTrackingGenerateCompetitionsFile(bool $overwrite = false) {
 
     // if the tracking directory does not exist, then we have no aircraft file. So, we have to create the directory, and the aircraft file.
     if (!is_dir($rm_tracking_dir)) {
-        if (!mkdir($rm_tracking_dir, 0744, true)) {
+        if (!mkdir($rm_tracking_dir, 0755, true)) {
             die('Failed to create tracking folder');
         } else {
             gsTrackingWriteAircraftFile();
