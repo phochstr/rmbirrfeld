@@ -15,6 +15,9 @@ $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String
 $rm_datum = '21. - 24. Mai ' . $rm_year;
 
+// out of popular demand
+$today = date('Y-m-d');
+
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
 // ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
 $rm_dates = array(
@@ -59,10 +62,17 @@ $rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jp
 $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
+<<<<<<< HEAD
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
 $soaringspot_url = 'https://www.soaringspot.com/de/';
 $soaringspot_competition_link = 'vrm-birrfeld-2021/';
 $rm_soaringspot_url = $soaringspot_url . $soaringspot_competition_link;
+=======
+$soaringspot_url = 'https://www.soaringspot.com/de';
+$soaringspot_competition_url = 'vrm-birrfeld-2021';
+
+$rm_soaringspot_url = $soaringspot_url . '/' . $soaringspot_competition_url;
+>>>>>>> refs/heads/feature/tracking_glide_and_seek
 
 // Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
@@ -127,6 +137,19 @@ $class_bgcolor = array(
     "10" => "yellow"
 );
 
+$class_tracking_color = array(
+    "0" => "0",
+    "1" => "#ff0000",  // red
+    "2" => "#ff0000",  // red
+    "3" => "#ffff00",  // yellow
+    "4" => "#ff0099",  // pink
+    "5" => "#0000ff",  // green
+    "6" => "#0000ff",  // green
+    "7" => "#0000ff",  // blue
+    "8" => "#00ffff",  // cyan
+    "9" => "#ffcc00",  // orange
+    "10" => "#ff00ff"  // violet
+);
 $class_tracking_name = array(
     "0" => $msgSelect,
     "1" => "offene",
@@ -211,8 +234,13 @@ switch ($rm_ausrichter) {
         $mailto_list_test .= ', peter@hochstrasser.net';
         
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
+<<<<<<< HEAD
         
         
+=======
+
+
+>>>>>>> refs/heads/feature/tracking_glide_and_seek
         break;
         
     case "SGL":
@@ -243,19 +271,24 @@ switch ($rm_ausrichter) {
         
         $mailto_list_test = 'rihaechler@bluewin.ch';
         $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
+<<<<<<< HEAD
         
+=======
+
+>>>>>>> refs/heads/feature/tracking_glide_and_seek
         break;
 }
 
 // Database Table Names
-$rm_tbl_teilnehmer = 'teilnehmer';
+$rm_table_config = 'config';
+$rm_tbl_einsaetze = 'einsaetze';
 $rm_tbl_emails = 'emails';
+$rm_tbl_helfer = 'helfer';
 $rm_tbl_newsDates = 'news';
 $rm_tbl_newsItem = 'newsline';
-$rm_tbl_helfer = 'helfer';
-$rm_tbl_einsaetze = 'einsaetze';
 $rm_tbl_ok = 'ok';
 $rm_tbl_pwreset = 'passwordreset';
+$rm_tbl_teilnehmer = 'teilnehmer';
 
 // sender address for mails from rmbirrfeld.ch
 $rm_mail_sender = "noreply@rmbirrfeld.ch";
@@ -272,10 +305,15 @@ $debug_msg = '';
 /*
  * Web site structure constants:
  * site structure is:
- * www/ = $rm_root (where the main index.php is located)
- * include/ = this directory (__DIR__)
- * security/ = contains all the security definitions of the site.
- * ok/ = contains the index.php that fowards to the admin UI of the site.
+ * . the website top directory
+ * ./www/ = $rm_root (where the main code is located, below the actual web site top directory)
+ * ./www/for_admin = administration code
+ * ./www/for_everybody = public code
+ * ./www/resources = resources (data, photos, graphics etc.)
+ * ./www/trk = location for all tracking data, like aircraft data for glide and seek, various csv's for other tracking sites, etc.
+ * ./include/ = this directory (__DIR__)
+ * ./security/ = contains all the security definitions of the site.
+ * ./ok/ = contains the index.php that fowards to the admin UI of the site.
  * So, admin users (OK, Auswertung, Webmaster) just open
  * https://rmbirrfeld.ch/ok
  * to open the admin pages and log in.
@@ -346,8 +384,13 @@ switch ($rm_web_url) { // test domain
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
             $debug = true;
+<<<<<<< HEAD
             // $dblib_debug = true;
             
+=======
+            $dblib_debug = true;
+
+>>>>>>> refs/heads/feature/tracking_glide_and_seek
             break;
         }
         
@@ -517,7 +560,16 @@ spl_autoload_register(function ($class_name) {
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
+<<<<<<< HEAD
     <link rel="stylesheet" href="/www/css/rm.css">
+=======
+	<style type="text/css">
+	<!--
+	@import url({$rm_web_offset}/css/rm.css);
+	-->
+	</style>
+
+>>>>>>> refs/heads/feature/tracking_glide_and_seek
     <script type="text/javascript">
         function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
         function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
@@ -536,8 +588,109 @@ EOT;
     	hs.graphicsDir = '/include/highslide/graphics/';
     	hs.wrapperClassName = 'borderless';
     </script>
+<<<<<<< HEAD
     
+=======
+
 EOT;
+    }
+    switch ($pageType) {
+        case 'hnav':
+            $pageStart .= <<<EOT
+    <base target="page">
+
+EOT;
+            break;
+        case 'page':
+            $pageStart .= <<<EOT
+    <base target="_self">
+
+EOT;
+            break;
+        case 'vnav':
+            $pageStart .= <<<EOT
+    <base target="frameset">
+
+EOT;
+            break;
+        default:
+            echo 'unknown page type in rm_displayPage';
+            break;
+    }
+
+    $pageStart .= <<<EOT
+</head>
+<body>
+
+EOT;
+
+    if (empty($bodyStart)) {
+        switch ($pageType) {
+            case 'hnav':
+                {
+                    $pageStart .= <<<EOT
+    <div class=hnav>
+
+EOT;
+                    break;
+                }
+            case 'page':
+                {
+                    $pageStart .= <<<EOT
+    <div class=main_block>
+
+EOT;
+                    break;
+                }
+            case 'vnav':
+                {
+                    $pageStart .= <<<EOT
+    <div class=vnav>
+
+EOT;
+                    break;
+                }
+        }
+        // for runtime (error) messages
+        $renderedHTML .= <<<EOT
+        <div class="">{$rm_msg}</div>
+
+EOT;
+
+    } else {
+        $pageStart .= $bodyStart;
+    }
+    // for runtime debug messages
+    if ($debug && ($debug_msg != '')) {
+	    $renderedHTML .= <<<EOT
+		<div>{$debug_msg}</div>
+EOT;
+    }
+    $renderedHTML .= <<<EOT
+	</div>
+</body>
+</html>
+
+EOT;
+
+    $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+
+    header('Content-Type: text/html; charset=UTF-8');
+    echo $pageStart;
+    echo $renderedHTML;
+    return;
+}
+
+function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+    global $rm_web_offset, $rm_root, $rm_msg;
+    $renderedHTML .= <<<EOT
+            <div class="">{$rm_msg}</div>
+        <div class=rm_end>
+        <div id="sponsors" class=rm_sponsors>
+
+>>>>>>> refs/heads/feature/tracking_glide_and_seek
+EOT;
+<<<<<<< HEAD
         }
         
         switch ($pageType) {
@@ -546,6 +699,15 @@ EOT;
                 $pageStart .= <<<EOT
     <base target="page">
     
+=======
+    $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
+    $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
+
+    $renderedHTML .= <<<EOT
+           {$sponsors}
+        </div>
+
+>>>>>>> refs/heads/feature/tracking_glide_and_seek
 EOT;
                 break;
             case 'page':
@@ -666,6 +828,7 @@ EOT;
 	</head>
     {$frameset}
 </html>
+
 EOT;
     
     header('Content-Type: text/html; charset=UTF-8');

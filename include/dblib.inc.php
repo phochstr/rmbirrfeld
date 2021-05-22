@@ -1,6 +1,7 @@
 <?php
 require_once ('inc.php');
 require_once ('functions.php');
+require_once ('tracking_glide_and_seek.php');
 
 global $db_link;
 
@@ -36,8 +37,17 @@ function DBQuery($query) {
     $retval = mysqli_query ( $db_link, $query );
     if ($debug && $dblib_debug) {
         $debug_msg .= "<br /><pre>DBQuery({$query}) = \r\n" . print_r($retval, true) . '</pre>';
+        if (!$retval) {
+            $debug_msg .= DBErrNo() . ' ' . DBError();
+        }
     }
     return $retval;
+}
+function DBFetchAllArray($dbobject) {
+    return mysqli_fetch_all ( $dbobject, MYSQLI_NUM );
+}
+function DBFetchAllAssoc($dbobject) {
+    return mysqli_fetch_all ( $dbobject, MYSQLI_ASSOC );
 }
 function DBFetchArray($dbobject) {
     return mysqli_fetch_array ( $dbobject );
@@ -173,6 +183,7 @@ function getParticipantsFor($whereClause, $returnOnFailure = false) {
 function saveMemberData($newMemberData) {
     global $db_link, $rm_tbl_teilnehmer;
     
+    $flarmIdChanged = false;
     $id = $newMemberData ['id'];
     $currentMemberData = getParticipantById ( $id, true );
     $newMember = ($currentMemberData == false);
@@ -181,6 +192,7 @@ function saveMemberData($newMemberData) {
     foreach ( $newMemberData as $key => $newValue ) {
         if ($newMember || ($currentMemberData [$key] != $newValue)) {
             $queryFields .= "$key = '$newValue', ";
+            $flarmIdChanged = (strtolower($key) == 'flarmid');
         }
     }
     if ($queryFields != "") {
@@ -193,6 +205,10 @@ function saveMemberData($newMemberData) {
         if (! DBQuery ( $query )) {
             die ( "Konnte die Mitglieder-Daten nicht speichern: " . mysqli_error ( $db_link ) );
         } else {
+            // if FlarmID has changed, update the aircraft file
+            if ($flarmIdChanged) {
+                gsTrackingWriteAircraftFile();     
+            }
             return true;
         }
     } else { // no fields updated - let's just do as if...

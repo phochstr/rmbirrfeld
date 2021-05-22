@@ -92,6 +92,7 @@ EOT;
 // three files, same contents - prevent directory listing of those directories.
 $authfilecontents = <<<EOT
 Options -Indexes
+
 EOT;
 
 createHtaccess('../security', $rm_root, $authfilecontents);

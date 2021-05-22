@@ -36,6 +36,11 @@ $competitionDate = getRequestOrInit('date', $rm_dates[1]);
 $formattedCompetitionDate = formattedDate($competitionDate);
 
 $folder = $rm_igc;
+if (!is_dir($folder)) {
+    if (!mkdir($folder, 0744, true)) {
+        die('Failed to create IGC folder');
+    }
+}
 $folderUrl = $rm_igc_url;
 
 $errorMsg = '';
@@ -321,7 +326,7 @@ EOT;
 
 $errorMsgBlock = ($errorMsg != '') ? encodeToUtf8("<div class=\"td_e\">{$errorMsg}</div>") : ('');
 $bodyStart = <<<EOT
-	<body onload="redirect('igc_download.php', 30000)">
+	<body onload="redirect('igc_download.php?date={$competitionDate}', 30000)">
 {$errorMsgBlock}
 EOT;
 

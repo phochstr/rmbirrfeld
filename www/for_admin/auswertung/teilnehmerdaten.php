@@ -27,8 +27,8 @@ if ($login != '') {
 }
 
 $renderedHTML = <<<EOT
-			<div class=rm_h1>Verwaltung FSB-, Logger- und Flarm ID sowie Index</div>
-			<div class=big_col_block>
+		<div class=rm_h1>Verwaltung FSB-, Logger- und Flarm ID sowie Index</div>
+		<div class=big_col_block>
 EOT;
 
 foreach ($class_key as $class) {
@@ -104,16 +104,13 @@ EOT;
 	}
 }
 $renderedHTML .= <<<EOT
-						</td>
-					</tr>
-				</table>
-			</div>
+		</div> <!-- big_col_block -->
 EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Auswertung - Verwaltung Logger-Id und Index', 'page', $renderedHTML);
+rm_displayPageAndSponsors('Auswertung - Verwaltung FlarmId, LoggerId und Index', 'page', $renderedHTML);
 
 ?>

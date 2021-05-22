@@ -194,6 +194,11 @@ class Teilnehmer
         if (! DBQuery($query)) {
             print "<p /> error updating database: " . DBErrNo() . ": " . DBError();
         }
+        // after update, if the Flarm ID has changed, write the aircraft file for tracking.
+        if (strtolower($key) == 'flarmid') {
+            gsTrackingWriteAircraftFile();
+        }
+        
     }
 
     // $number = Pilotennummer (Teamklasse)
