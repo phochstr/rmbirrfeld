@@ -67,16 +67,14 @@ if (count($files) != 0) {
         $lines = file($folder . "/" . $file);
         $line_count = count($lines);
         $file_size = round(filesize($folder . "/" . $file) / 1000, 0);
+        $file = strtoupper($file);
         $one = strtoupper(substr($file, 3, 4));
 
         $teilnehmer = $teilnehmerListe->item_by_loggerid($one);
-        $file = strtoupper($file);
 
-        if ($teilnehmer['klasse'] != '') {
+        if ($teilnehmer && $teilnehmer['klasse'] != '') {
             $className = $class_name[$teilnehmer['klasse']];
-        }
-
-        $renderedHTML .= <<<EOT
+    	    $renderedHTML .= <<<EOT
 				<tr>
 					<td class=td_1>{$file}</td>
 					<td class=td_1>{$timestamp}</td>
@@ -88,6 +86,7 @@ if (count($files) != 0) {
 					<td class=td_1>{$className}</td>
 				</tr>
 EOT;
+        }
     }
 }
 
