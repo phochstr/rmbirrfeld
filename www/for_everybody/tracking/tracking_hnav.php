@@ -5,6 +5,7 @@ require_once ('tracking_glide_and_seek.php');
 
 // create competitions file just in time.
 // sub takes care of directory, and checks if file exists already.
+// attention: compDataUrl not compData...
 gsTrackingGenerateCompetitionsFile(false);
 $compfilename = getCurrentCompetitionFileName();
 
