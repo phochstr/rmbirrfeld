@@ -104,10 +104,10 @@ EOT;
  */
 
 function gsTrackingGenerateCompetitionsFile(bool $overwrite = false) {
-    global $class_key, $class_tracking_color, $class_tracking_name, $rm_name_kurz, $rm_name_lang, $rm_soaringspot_url, $rm_tracking_dir, $rm_tracking_dir_url, $today;
+    global $class_key, $class_name, $class_tracking_color, $class_tracking_name, $rm_name_kurz, $rm_name_lang, $rm_soaringspot_url, $rm_tracking_dir, $rm_tracking_dir_url, $today;
     // preliminaries
     // tasks/offene/task-1-on-2017-05-13
-    $competitionFilename = "${rm_tracking_dir}/" . getCurrentCompetitionFileName();
+    $competitionFilename = "{$rm_tracking_dir}/" . getCurrentCompetitionFileName();
 
     // if the tracking directory does not exist, then we have no aircraft file. So, we have to create the directory, and the aircraft file.
     if (!is_dir($rm_tracking_dir)) {
@@ -125,16 +125,18 @@ function gsTrackingGenerateCompetitionsFile(bool $overwrite = false) {
         "comps":[';
 
 EOT;
+//       $current_competition = getCurrentCompetitionNumber();
+        $current_competition = '1';
+
         foreach ($class_key as $class) {
             if ($class != 0) {
-                $current_competition = getCurrentCompetitionNumber($class);
                 $competitions .= <<<EOT
             {
-                "id": "$class",
-                    "name": "${class_name[$class]} - $rm_name_lang",
-                    "short": "${class_tracking_name[$class]} - $rm_name_kurz",
-                    "task": "$rm_soaringspot_url/tasks/${class_tracking_name[$class]}/task-${current_competition}-on-${today}",
-                    "colour": "${class_tracking_color[$class]}"
+                "id": "{$class}",
+                    "name": "{$class_name[$class]} - $rm_name_lang",
+                    "short": "{$class_tracking_name[$class]} - $rm_name_kurz",
+                    "task": "$rm_soaringspot_url/tasks/{$class_tracking_name[$class]}/task-{$current_competition}-on-{$today}",
+                    "colour": "{$class_tracking_color[$class]}"
             },
 
 EOT;
@@ -144,7 +146,7 @@ EOT;
         // now, we have a superfluous "," after the last comp data block - remove it
         $competitions = substr($competitions, 0, strlen($competitions) - 1) . <<<EOT
         ],
-        "gliders": "${rm_tracking_dir_url}/aircraft.json"
+        "gliders": "{$rm_tracking_dir_url}/aircraft.json"
     }
 
 EOT;
@@ -159,7 +161,7 @@ function getCurrentCompetitionNumber() {
     // get current competition number of given class today from the configuration database table.
 
     $area = 'compday';
-    $name = "${today}";
+    $name = "$today";
     $conf = new config('compday');
 
     $debug_msg .= 'Configuration Object:<p><pre>' . print_r($conf, true) . '</pre>';
