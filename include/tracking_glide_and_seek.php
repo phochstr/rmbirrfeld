@@ -122,8 +122,7 @@ function gsTrackingGenerateCompetitionsFile(bool $overwrite = false) {
 
         $competitions = <<<EOT
     {
-        "comps":[';
-
+        "comps":[
 EOT;
 //       $current_competition = getCurrentCompetitionNumber();
         $current_competition = '1';
@@ -131,6 +130,7 @@ EOT;
         foreach ($class_key as $class) {
             if ($class != 0) {
                 $competitions .= <<<EOT
+
             {
                 "id": "{$class}",
                     "name": "{$class_name[$class]} - $rm_name_lang",
@@ -138,13 +138,13 @@ EOT;
                     "task": "$rm_soaringspot_url/tasks/{$class_tracking_name[$class]}/task-{$current_competition}-on-{$today}",
                     "colour": "{$class_tracking_color[$class]}"
             },
-
 EOT;
             }
         }
 
         // now, we have a superfluous "," after the last comp data block - remove it
         $competitions = substr($competitions, 0, strlen($competitions) - 1) . <<<EOT
+
         ],
         "gliders": "{$rm_tracking_dir_url}/aircraft.json"
     }
