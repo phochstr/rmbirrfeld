@@ -30,7 +30,8 @@ require_once ('dblib.inc.php');
  "pos": [lat, lng],
  "w3w": ""
  }
- }
+ },
+ ...
  ]
  */
 
