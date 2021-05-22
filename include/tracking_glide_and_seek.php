@@ -66,8 +66,7 @@ EOT;
                 'status' => '',
             	'launch' => '',
             	'start' => '',
-            	'finish' => '',
-            	'landout' => '{"time":"","pos":[],"w3w":""}'
+            	'finish' => ''
             );
             $aircraftdata[] = $aircraft;
         }
