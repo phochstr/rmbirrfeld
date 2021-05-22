@@ -129,9 +129,10 @@ function gsTrackingGenerateCompetitionsFile(bool $overwrite = false) {
     if (!is_dir($rm_tracking_dir)) {
         if (!mkdir($rm_tracking_dir, 0755, true)) {
             die('Failed to create tracking folder');
-        } else {
-            gsTrackingWriteAircraftFile();
-        }
+         }
+    }
+    if (!file_exists("$rm_tracking_dir/aircraft.json")) {
+    	gsTrackingWriteAircraftFile();
     }
 
     if (!file_exists($competitionFilename) || $overwrite) {
