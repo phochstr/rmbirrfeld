@@ -64,7 +64,7 @@ EOT;
                 'cn' => $gliderdb[$i]['cn'],
                 'glider' => $gliderdb[$i]['glider'],
                 'flarm' => array($gliderdb[$i]['flarm']),
-            	'hc' => true,
+            	'hc' => false,
                 'status' => null,
             	'launch' => null,
             	'start' => null,
