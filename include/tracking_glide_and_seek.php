@@ -64,6 +64,7 @@ EOT;
                 'cn' => $gliderdb[$i]['cn'],
                 'glider' => $gliderdb[$i]['glider'],
                 'flarm' => array($gliderdb[$i]['flarm']),
+            	'hc' => true,
                 'status' => null,
             	'launch' => null,
             	'start' => null,
@@ -78,6 +79,8 @@ EOT;
         }
     }
     // finally, write aircraft data json in file www/trk/aircraft.json
+
+
     file_put_contents("$rm_tracking_dir/aircraft.json", json_encode($aircraftdata, JSON_UNESCAPED_UNICODE));
     return true;
 }
