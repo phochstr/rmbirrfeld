@@ -8,7 +8,7 @@ error_reporting(E_ALL);
 /**
  * from a date 'yyyy-mm-dd' generate an IGC Date String 'YMD'.
  *
- * @param string $day           
+ * @param string $day
  */
 function getIgcDateString($day)
 {
@@ -31,13 +31,14 @@ EOT;
 
 // get url commands
 $action = getRequestOrInit('action');
-$competitionDate = getRequestOrInit('date', $rm_dates[1]);
+// $competitionDate = getRequestOrInit('date', $rm_dates[1]);
+$competitionDate = $today;
 
 $formattedCompetitionDate = formattedDate($competitionDate);
 
 $folder = $rm_igc;
 if (!is_dir($folder)) {
-    if (!mkdir($folder, 0744, true)) {
+    if (!mkdir($folder, 0755, true)) {
         die('Failed to create IGC folder');
     }
 }
@@ -48,19 +49,19 @@ $errorMsg = '';
 // generate compressed archive (per competition day)
 
 if ($action == 'Dateien komprimieren') {
-    
+
     // logger files are in one directory per year
     // thus, get file list per competition day, and generate zip per competition day, if necessary.
     // necessary = there is at least one logger file of the day that has been modified after the day's archive has been created.
-    
+
     foreach ($rm_dates as $compDay) {
-        
+
         // get all logger files of specified day in directory
         $igcDateString = getIgcDateString($compDay);
-        
+
         // $files contains no paths!
         $files = filelist($folder, "/" . $igcDateString . ".*igc|" . $igcDateString . ".*lxn/i");
-        
+
         if (count($files) > 0) {
             $zipFilename = "flights-{$compDay}.zip";
             $zip = new rm_ZipArchive();
@@ -68,9 +69,9 @@ if ($action == 'Dateien komprimieren') {
             if ($tmp) {
                 sort($files);
                 reset($files);
-                
+
                 foreach ($files as $file) {
-                    
+
                     // pretty important to add the path here in the first parameter and ...
                     // to add the "local name" as the second parameter. Otherwise, the whole path gets saved in the ZIP!
                     $tmp = $zip->addFile($folder . "/" . $file, $file);
@@ -105,11 +106,11 @@ $newestFile = "01-01 00:00";
 // generate list of known loggers and their files
 foreach ($teilnehmerListe->list as $teilnehmer) {
     $id = strtoupper($teilnehmer['logger1id']);
-    
+
     // handle multiple loggers per participant:
     // generate array with one loggerid per array element. In most cases, the array has 1 element only.
     $ids = preg_split("/[,\.][ ]{0,1}/", $id);
-    
+
     $found = false;
     $fileid = "";
     foreach ($files as $file) {
@@ -147,10 +148,10 @@ foreach ($files as $file) {
     $found = false;
     foreach ($teilnehmerListe->list as $teilnehmer) {
         $id = strtoupper($teilnehmer['logger1id']);
-        
+
         // handle multiple loggers per participant
         $ids = preg_split("/[,\.][ ]{0,1}/", $id);
-        
+
         if (in_array($fileid, $ids)) {
             $found = true;
             break;
@@ -203,7 +204,7 @@ $files = filelist($folder, "/.zip/i");
 if (count($files) > 0) {
     sort($files);
     reset($files);
-    
+
     foreach ($files as $file) {
         $filepath = $folder . "/" . $file;
         $timestamp = date("m-d H:i", filemtime($filepath));
@@ -245,10 +246,10 @@ EOT;
 
 foreach ($list as $item) {
     if ($item['klasse'] == "") {
-        
+
         $fileName = htmlentities(strtolower($item['file']));
         $fileUrl = $rm_igc_url . "/" . $item['file'];
-        
+
         $inhalt = file($folder . "/" . $item['file']);
         $info_text = "<div class=tooltip><table width=100%>";
         $tmp_id = substr($inhalt[0], 1, 1) . substr($inhalt[0], 4, 3);
@@ -303,7 +304,7 @@ EOT;
             $fileName = strtolower($item['file']);
             $uploadTime = (($item['zeit'] == $newestFile) ? "<b>{$item['zeit']}</b>" : $item['zeit']);
             $loggerid = $item['id'];
-            
+
             if ($item['klasse'] != $class)
                 continue;
             $renderedHTML .= <<<EOT
@@ -316,7 +317,7 @@ EOT;
 				</tr>
 EOT;
         }
-        $renderedHTML .= finishTable();        
+        $renderedHTML .= finishTable();
         $cnt ++;
     }
 }
@@ -325,8 +326,9 @@ $renderedHTML .= <<<EOT
 EOT;
 
 $errorMsgBlock = ($errorMsg != '') ? encodeToUtf8("<div class=\"td_e\">{$errorMsg}</div>") : ('');
+// used to be 	<body onload="redirect('igc_download.php?date={$competitionDate}', 15000)">
 $bodyStart = <<<EOT
-	<body onload="redirect('igc_download.php?date={$competitionDate}', 30000)">
+	<body onload="setTimeout("location.reload(true);", 15000)">
 {$errorMsgBlock}
 EOT;
 

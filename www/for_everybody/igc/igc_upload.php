@@ -16,6 +16,12 @@ error_reporting(E_ALL);
  */
 
 $folder = $rm_igc;
+if (!is_dir($folder)) {
+	if (!mkdir($folder, 0755, true)) {
+		die('Failed to create IGC folder');
+	}
+}
+
 $renderedHTML = '';
 
 // all set - user pressed "Datei uebertragen".
