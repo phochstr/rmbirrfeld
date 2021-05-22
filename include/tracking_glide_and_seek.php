@@ -154,15 +154,16 @@ EOT;
     }
 }
 
-function getCurrentCompetitionNumber(int $class) {
-    global $rm_tbl_config, $class_tracking_name, $debug_msg, $today;
+function getCurrentCompetitionNumber() {
+    global $rm_tbl_config, $debug_msg, $today;
     // get current competition number of given class today from the configuration database table.
 
-    $area = 'competition';
-    $name = "${class_tracking_name[$class]}|${today}";
-    $conf = new config('competition');
+    $area = 'compday';
+    $name = "${today}";
+    $conf = new config('compday');
 
-    $debug_msg .= 'pre>' . print_r($config, true) . '</pre>';
+    $debug_msg .= 'Configuration Object:<p><pre>' . print_r($conf, true) . '</pre>';
+    $debug_msg .= 'Compday configurations:<p><pre>' . print_r($conf->getConfig($area, $name), true) . '</pre>';
 
     return $conf->getConfig($area, $name);
 }

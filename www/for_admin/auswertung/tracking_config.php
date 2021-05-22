@@ -2,58 +2,44 @@
 require_once ('inc.php');
 require_once ('functions.php');
 
-$class = getRequestOrInit('class');
-$task = getRequestOrInit('task');
-$url = getRequestOrInit('url');
+$class = getRequestOrInit('datum');
+$task = getRequestOrInit('wertung');
+
+// get all dates from news table
+
+$compconfig = new config('compday');
+
+$debug_msg .= '<pre>' . print_r($compconfig, true) . '</pre>';
+
+$rmcomps = $compconfig->getConfigArray();
+
+$debug_msg .= '<pre>' . print_r($rmcomps, true) . '</pre>';
 
 
-if ($class != '') {
-    if ($task != '') {
-        $teilnehmerListe->set_index_by_login($login, $index);
-    }
-    if ($url != '') {
-        $teilnehmerListe->set_index_by_login($login, $index);
-    }
-    
-}
 
 $renderedHTML = <<<EOT
-			<div class=rm_h1>Verwaltung FSB-, Logger- und Flarm ID sowie Index</div>
-			<div class=big_col_block>
+		<div class=rm_h1>Verwaltung Wettbewerbstage</div>
+		<div class=big_col_block>
 EOT;
 
-foreach ($class_key as $class) {
+foreach ($rmcomps[]) {
 	if ($class != 0) {
 		$renderedHTML .= <<<EOT
-			<table bgcolor={$class_bgcolor[$class]} border=0>
+			<table  border=0>
 				<colgroup>
-					<col width="80px">
-					<col width="180px">
-					<col width="70px">
-					<col width="80px">
-					<col width="40px">
-					<col width="80px">
-					<col width="80px">
-					<col width="80px">
-					<col width="60px">                    
+					<col width="100px">
+					<col width="100px">
 				</colgroup>
                 <thead>
     				<tr><th colspan=9 text-align="left">$class_name[$class]</th></tr>
     				<tr>
-    					<th class=th_1_c>FSB</td>
-    					<th class=th_1  >Teilnehmer</td>
-    					<th class=th_1_c>Immatr.</td>
-    					<th class=th_1_c>Flz</td>
-    					<th class=th_1_c>WK</td>
-    					<th class=th_1_c>Logger</td>
-    					<th class=th_1_c>Flarm</td>
-    					<th class=th_1_c>Index</td>
-    					<th class=th_1_c>&nbsp;</td>
+    					<th class=th_1_c>Datum</td>
+    					<th class=th_1_c>Wertung</td>
     				</tr>
                 </thead>
                 <tbody>
 EOT;
-		
+
 		$teilnehmerListe->load_class_by_wk($class);
 		foreach ($teilnehmerListe->list as $teilnehmer) {
 			$pilot 					= $teilnehmer['vorname'] . " " . $teilnehmer['name'];
@@ -67,10 +53,10 @@ EOT;
 			$loggerDisplayClass 	= (isLoggerIdString($loggerId)) 	? "td_1" : "td_e";
 			$flarmDisplayClass 		= (isFlarmIdString($flarmId)) 		? "td_1" : "td_e";
 			$fsbDisplayClass 		= ($fsb != '0') 					? "td_1" : "td_e";
-			
+
 			$renderedHTML .= <<<EOT
 					<tr>
-						<form method="POST" name="speichern" action="teilnehmerdaten.php">
+						<form method="POST" name="speichern" action="tracking_config.php">
 							<td class=""{$fsbDisplayClass}_c"><input type="text" name="fsb" size="8" value="{$teilnehmer['fsb']}"/></td>
 							<td class=td_1>{$pilot}</td>
 							<td class=td_1_c>{$immatrikulation}</td>
@@ -85,13 +71,13 @@ EOT;
 					</tr>
 EOT;
 		}
-		
+
 		$renderedHTML .= <<<EOT
                 </tbody>
 			</table>
 			<hr />
 EOT;
-		
+
 	}
 }
 $renderedHTML .= <<<EOT

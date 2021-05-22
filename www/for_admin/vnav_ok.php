@@ -34,7 +34,7 @@ else {
 
 $pageStart .= <<<EOT
     <base target="hnav">
-    
+
 EOT;
 
 // --- prepare for news ---
@@ -47,7 +47,7 @@ if ($lastNewsDate) {
     }
     $newspage = "news.php?datum=" . $lastNewsDate;
 } else {
-    $newspage = "news.php?datum=" . $rm_new_year;   
+    $newspage = "news.php?datum=" . $rm_new_year;
 }
 $newsadmpath = 'news_admin';
 $fotoadmpath = 'foto_upload';
@@ -58,7 +58,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=news_admin/news_admin_hnav.php&page=news_admin/{$newspage}">News</a></div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=../for_everybody/empty_hnav.php&page=teilnehmer_email.php">Mail --&gt; Piloten</a></div>
-	
+
 	<div class="sidebar">Social Media</div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp beitreten</a></div>
 
@@ -73,7 +73,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebar">Auswertung</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=auswertung/igc_download_hnav.php&page=auswertung/igc_download.php?date={$competitionDate}">IGC Download</a></div>
 	<div class="sidebarlink"><a href="auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav=auswertung/tracking_hnav.php&page=auswertung/tracking_set_tasks.php">Tracking: Set Tasks</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=auswertung/tracking_hnav.php&page=auswertung/tracking_config.php">Tracking Config</a></div>
 
 EOT;
 
@@ -84,7 +84,7 @@ if ($rm_use_startliste) {
 	<div class="sidebarlink"><a href="DB-transfer.php" title="nur f&uuml;r Daten&uuml;bernahme&#10;ins Startistenprogramm&#10;von Chregel">VIP-&Uuml;bernahme</a></div>
 
 EOT;
-} 
+}
 if ($rm_use_helfer) {
     $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a href="helfer_liste.php">Helferliste</a></div>
