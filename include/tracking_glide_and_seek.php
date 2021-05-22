@@ -78,10 +78,19 @@ EOT;
             die('Failed to create tracking folder');
         }
     }
+
+    try {
+    	$aircraft_json = json_encode($aircraftdata, JSON_UNESCAPED_UNICODE);
+
+    } catch (JsonException $e) {
+		echo 'caught exception ' . $e->getMessage();
+
+    }
+
     // finally, write aircraft data json in file www/trk/aircraft.json
 
 
-    file_put_contents("$rm_tracking_dir/aircraft.json", json_encode($aircraftdata, JSON_UNESCAPED_UNICODE));
+    file_put_contents("$rm_tracking_dir/aircraft.json", $aircraft_json);
     return true;
 }
 
