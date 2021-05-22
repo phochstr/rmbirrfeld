@@ -62,17 +62,11 @@ $rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jp
 $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
-<<<<<<< HEAD
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
-$soaringspot_url = 'https://www.soaringspot.com/de/';
-$soaringspot_competition_link = 'vrm-birrfeld-2021/';
-$rm_soaringspot_url = $soaringspot_url . $soaringspot_competition_link;
-=======
 $soaringspot_url = 'https://www.soaringspot.com/de';
 $soaringspot_competition_url = 'vrm-birrfeld-2021';
 
 $rm_soaringspot_url = $soaringspot_url . '/' . $soaringspot_competition_url;
->>>>>>> refs/heads/feature/tracking_glide_and_seek
 
 // Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
@@ -180,7 +174,7 @@ switch ($rm_ausrichter) {
         // AFG - Mailers
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
         $mailto_list = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com,';
-        
+
         // members of organisation comittee.
         $mailto_list_ok = 'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
         $mailto_list_ok .= ', ' . 'pascal_schneider@hotmail.com'; // Pascal Schneider
@@ -199,7 +193,7 @@ switch ($rm_ausrichter) {
         // $mailto_list_ok .= ', ' . 'max.humbel@hispeed.ch'; // Max Humbel
         // $mailto_list_ok .= ', ' . 'sfschlepp@swissonline.ch'; // Guido Pellicioli / Schleppchef
         // $mailto_list_ok .= ', ' . 'u_pzi@bluewin.ch'; // Urs Pestalozzi
-        
+
         /*
          * Template, for extending the list above
          * $mailto_list_ok .= ', ' . ''; //
@@ -207,13 +201,13 @@ switch ($rm_ausrichter) {
         // recipient list of test news etc.
         $mailto_list_test = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com';
         $rm_ausrichter_lang = 'Akademische Fluggruppe Zürich';
-        
+
         break;
-        
+
     case "SFB":
         // SFB - Mailers
         $mailto_list = '';
-        
+
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
         $mailto_list_ok = 'marcelsigner@hotmail.com';
         $mailto_list_ok .= ', andreas.hofer@psi.ch';
@@ -229,25 +223,18 @@ switch ($rm_ausrichter) {
         // $mailto_list_ok .= ', peter.keller.sgl@gmx.ch';
         $mailto_list_ok .= ', kneuss.e@bluewin.ch';
         $mailto_list_ok .= ', sfschlepp@swissonline.ch';
-        
+
         $mailto_list_test = 'marcelsigner@hotmail.com';
         $mailto_list_test .= ', peter@hochstrasser.net';
-        
+
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
-<<<<<<< HEAD
-        
-        
-=======
-
-
->>>>>>> refs/heads/feature/tracking_glide_and_seek
         break;
-        
+
     case "SGL":
         // SGL - Mailers
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
         $mailto_list = 'rihaechler@bluewin.ch';
-        
+
         $mailto_list_ok = ' thomas.schiesser@toschi-academy.ch';
         $mailto_list_ok .= ',rihaechler@bluewin.ch';
         $mailto_list_ok .= ',olivierliechtiauk@compuserve.com';
@@ -268,14 +255,9 @@ switch ($rm_ausrichter) {
         $mailto_list_ok .= ',kneuss.e@bluewin.ch';
         $mailto_list_ok .= ',kathrin.keller@aikq.org';
         $mailto_list_ok .= ',kaschafroth@bluewin.ch';
-        
+
         $mailto_list_test = 'rihaechler@bluewin.ch';
         $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
-<<<<<<< HEAD
-        
-=======
-
->>>>>>> refs/heads/feature/tracking_glide_and_seek
         break;
 }
 
@@ -343,15 +325,15 @@ switch ($rm_web_url) { // test domain
             $rm_db = 'rmbirrfeld_prod';
             $rm_user = 'rm_prg';
             $rm_password = 'fly4ls4';
-            
+
             $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
             $rm_webadmin_url = "https://rmbirrfeld.ch:8443";
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
-            
+
             break;
         }
-        
+
     case 'smbirrfeld.ch:443':
         {
             $rm_web_url = 'www.' . $rm_web_url; // for the shortcut fanatics...
@@ -363,52 +345,47 @@ switch ($rm_web_url) { // test domain
             $rm_db = 'smbirrfeld_prod';
             $rm_user = 'sm_prg';
             $rm_password = 'Fwfc59~0';
-            
+
             $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
             $rm_webadmin_url = "https://smbirrfeld.ch:8443";
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
-            
+
             break;
         }
-        
+
     case 'rm.hochstrasser.net:443':
         {
             $rm_server = 'localhost';
             $rm_db = 'rmbirrfeld_test';
             $rm_user = 'rm_prg_test';
             $rm_password = 'Yck9y4!5';
-            
+
             $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
             $rm_webadmin_url = "https://hochstrasser.net:8443";
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
             $debug = true;
-<<<<<<< HEAD
-            // $dblib_debug = true;
-            
-=======
             $dblib_debug = true;
 
->>>>>>> refs/heads/feature/tracking_glide_and_seek
             break;
         }
-        
+
     case 'sm.hochstrasser.net:443':
         {
             $rm_server = 'localhost';
             $rm_db = 'smbirrfeld_test';
             $rm_user = 'sm_prg_test';
             $rm_password = 'Yt4pf7$9';
-            
+
             $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
             $rm_webadmin_url = "https://hochstrasser.net:8443";
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
-            
+
             break;
         }
-        
+
     case 'rm':
     case 'rm.local':
     case '127.0.0.1':
@@ -419,12 +396,12 @@ switch ($rm_web_url) { // test domain
             $rm_db = 'rmbirrfeld_dev';
             $rm_user = 'rmbirrfeld_prg';
             $rm_password = 'fly4ls4';
-            
-            $mailto_list = 'peter@hochstrasser.net, webmaster@rmbirrfeld.ch'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
+
+			$mailto_list = 'peter@hochstrasser.net, webmaster@rmbirrfeld.ch'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
             $rm_webadmin_url = "http://127.0.0.1:10081/phpmyadmin";
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
-            
+
             break;
         }
     default:
@@ -495,91 +472,82 @@ $rm_msg = '';
  * allow for autoload of classes so we can reduce the number of require_once statements in the source files.
  */
 spl_autoload_register(function ($class_name) {
-    global $debug, $rm_msg;
-    switch ($class_name) {
-        case 'rm_upload':
-            if ($debug) {
-                $rm_msg = $rm_msg . "<br />autoloading upload from class.upload.php";
-            }
-            require_once('class.upload.php');
-            $class_filename = $class_name;
-            break;
-        case 'upload':
-            $class_filename = 'class.' . $class_name;
-            break;
-        case 'form':
-        case 'pfbc':
-            $class_filename = 'class.form';
-            break;
-        case 'emails':
-        case 'Helfer':
-        case 'IGCFileNameHandler':
-        case 'NewsDates':
-        case 'NewsItems':
-        case 'rm':
-        case 'Teilnehmer':
-            $class_filename = 'classes';
-            break;
-            
-        default:
-            $class_filename = $class_name;
-            break;
-    }
-    if ($debug) {
-        $rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_filename}.php";
-    }
-    require_once ($class_filename . '.php');
+	global $debug, $rm_msg;
+	switch ($class_name) {
+		case 'rm_upload':
+			if ($debug) {
+				$rm_msg = $rm_msg . "<br />autoloading upload from class.upload.php";
+			}
+			require_once('class.upload.php');
+			$class_filename = $class_name;
+			break;
+		case 'upload':
+			$class_filename = 'class.' . $class_name;
+			break;
+		case 'form':
+		case 'pfbc':
+			$class_filename = 'class.form';
+			break;
+		case 'emails':
+		case 'Helfer':
+		case 'IGCFileNameHandler':
+		case 'NewsDates':
+		case 'NewsItems':
+		case 'rm':
+		case 'Teilnehmer':
+			$class_filename = 'classes';
+			break;
+
+		default:
+			$class_filename = $class_name;
+			break;
+	}
+	if ($debug) {
+		$rm_msg = $rm_msg . "<br />autoloading {$class_name} from {$class_filename}.php";
+	}
+	require_once ($class_filename . '.php');
 });
-    
-    // ------------------------------------------------------------------------------------------------
-    // HTML Output for most pages - variants with and without Sponsor entries.
-    // ------------------------------------------------------------------------------------------------
-    
-    /**
-     *
-     * @param string $pageTitle
-     *            - the title in the head section
-     * @param string $pageType
-     *            - vnav, hnav or page
-     *            vnav: vertical navigation - menu to the left, targets the right-hand frame
-     *            hnav: horizontal navigation - menu at the top, targets the bottom frame
-     *            page: a "normal" web page, targets itself ("_self")
-     * @param string $renderedHTML
-     * @param string $bodyStart
-     * @param bool   $with_highslide
-     * @param string $bodyEnd
-     *            - usually reserved for the sponsors block.
-     */
-    function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
-        global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset, $rm_root;
-        $divName = '';
-        $pageStart = <<<EOT
+
+	// ------------------------------------------------------------------------------------------------
+	// HTML Output for most pages - variants with and without Sponsor entries.
+	// ------------------------------------------------------------------------------------------------
+
+	/**
+	 *
+	 * @param string $pageTitle
+	 *            - the title in the head section
+	 * @param string $pageType
+	 *            - vnav, hnav or page
+	 *            vnav: vertical navigation - menu to the left, targets the right-hand frame
+	 *            hnav: horizontal navigation - menu at the top, targets the bottom frame
+	 *            page: a "normal" web page, targets itself ("_self")
+	 * @param string $renderedHTML
+	 * @param string $bodyStart
+	 * @param bool   $with_highslide
+	 * @param string $bodyEnd
+	 *            - usually reserved for the sponsors block.
+	 */
+	function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
+		global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset, $rm_root;
+		$divName = '';
+		$pageStart = <<<EOT
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
-<<<<<<< HEAD
     <link rel="stylesheet" href="/www/css/rm.css">
-=======
-	<style type="text/css">
-	<!--
-	@import url({$rm_web_offset}/css/rm.css);
-	-->
-	</style>
-
->>>>>>> refs/heads/feature/tracking_glide_and_seek
     <script type="text/javascript">
         function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
         function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
     </script>
-    
+
 EOT;
-        
-        // add highslide scripts if required
-        if ($with_highslide) {
-            $pageStart .= <<<EOT
+
+		// add highslide scripts if required
+		if ($with_highslide) {
+			$pageStart .= <<<EOT
     <script type="text/javascript"
     	src="/include/highslide/highslide.js"></script>
     <link rel="stylesheet" type="text/css"
@@ -588,213 +556,103 @@ EOT;
     	hs.graphicsDir = '/include/highslide/graphics/';
     	hs.wrapperClassName = 'borderless';
     </script>
-<<<<<<< HEAD
-    
-=======
 
 EOT;
-    }
-    switch ($pageType) {
-        case 'hnav':
-            $pageStart .= <<<EOT
+		}
+
+		switch ($pageType) {
+			case 'hnav':
+				$divName ='hnav';
+				$pageStart .= <<<EOT
     <base target="page">
 
 EOT;
-            break;
-        case 'page':
-            $pageStart .= <<<EOT
+				break;
+			case 'page':
+				$divName ='main_block';
+				$pageStart .= <<<EOT
     <base target="_self">
 
 EOT;
-            break;
-        case 'vnav':
-            $pageStart .= <<<EOT
+				break;
+			case 'vnav':
+				$divName ='vnav';
+				$pageStart .= <<<EOT
     <base target="frameset">
 
 EOT;
-            break;
-        default:
-            echo 'unknown page type in rm_displayPage';
-            break;
-    }
+				break;
+			default:
+				echo 'unknown page type in rm_displayPage';
+				break;
+		}
 
-    $pageStart .= <<<EOT
+		$pageStart .= <<<EOT
 </head>
 <body>
 
 EOT;
-
-    if (empty($bodyStart)) {
-        switch ($pageType) {
-            case 'hnav':
-                {
-                    $pageStart .= <<<EOT
-    <div class=hnav>
-
-EOT;
-                    break;
-                }
-            case 'page':
-                {
-                    $pageStart .= <<<EOT
-    <div class=main_block>
-
-EOT;
-                    break;
-                }
-            case 'vnav':
-                {
-                    $pageStart .= <<<EOT
-    <div class=vnav>
-
-EOT;
-                    break;
-                }
-        }
-        // for runtime (error) messages
-        $renderedHTML .= <<<EOT
-        <div class="">{$rm_msg}</div>
-
-EOT;
-
-    } else {
-        $pageStart .= $bodyStart;
-    }
-    // for runtime debug messages
-    if ($debug && ($debug_msg != '')) {
-	    $renderedHTML .= <<<EOT
-		<div>{$debug_msg}</div>
-EOT;
-    }
-    $renderedHTML .= <<<EOT
-	</div>
-</body>
-</html>
-
-EOT;
-
-    $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-
-    header('Content-Type: text/html; charset=UTF-8');
-    echo $pageStart;
-    echo $renderedHTML;
-    return;
-}
-
-function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_root, $rm_msg;
-    $renderedHTML .= <<<EOT
-            <div class="">{$rm_msg}</div>
-        <div class=rm_end>
-        <div id="sponsors" class=rm_sponsors>
-
->>>>>>> refs/heads/feature/tracking_glide_and_seek
-EOT;
-<<<<<<< HEAD
-        }
-        
-        switch ($pageType) {
-            case 'hnav': 
-                $divName ='hnav';
-                $pageStart .= <<<EOT
-    <base target="page">
-    
-=======
-    $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
-    $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
-
-    $renderedHTML .= <<<EOT
-           {$sponsors}
-        </div>
-
->>>>>>> refs/heads/feature/tracking_glide_and_seek
-EOT;
-                break;
-            case 'page':
-                $divName ='main_block';
-                $pageStart .= <<<EOT
-    <base target="_self">
-    
-EOT;
-                break;
-            case 'vnav':
-                $divName ='vnav';              
-                $pageStart .= <<<EOT
-    <base target="frameset">
-    
-EOT;
-                break;
-            default:
-                echo 'unknown page type in rm_displayPage';
-                break;
-        }
-        
-        $pageStart .= <<<EOT
-</head>
-<body>
-
-EOT;
-        if (empty($bodyStart)) {
-            $pageStart .= <<<EOT
+		if (empty($bodyStart)) {
+			$pageStart .= <<<EOT
     <div class={$divName}>
-    
-EOT;            
-        } else {
-            $pageStart .= $bodyStart;
-        }
-        
-        if ($pageType == 'page') {
-            // add general messaging blocks to page content
-            
-            $renderedHTML .= <<<EOT
-    
+
+EOT;
+		} else {
+			$pageStart .= $bodyStart;
+		}
+
+		if ($pageType == 'page') {
+			// add general messaging blocks to page content
+
+			$renderedHTML .= <<<EOT
+
         <div class="rm_msg">{$rm_msg}</div>
 		<div class="rm_debug">{$debug_msg}</div>
 
 EOT;
-        }
-        
-        $renderedHTML .=<<<EOT
+		}
+
+		$renderedHTML .=<<<EOT
     </div> <!-- {$divName} -->
 
 EOT;
-        if (! empty($bodyEnd)) {
-            $renderedHTML .= <<<EOT
+		if (! empty($bodyEnd)) {
+			$renderedHTML .= <<<EOT
      {$bodyEnd}
 EOT;
-        }
-        $renderedHTML .= <<<EOT
+		}
+		$renderedHTML .= <<<EOT
 </body>
 </html>
 
 EOT;
-        
-        $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-        
-        header('Content-Type: text/html; charset=UTF-8');
-        echo $pageStart;
-        echo $renderedHTML;
-        return;
-    }
-    
-    
-    
-    function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-        global $rm_web_offset, $rm_root, $rm_msg;
 
-        $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
-        $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
+		$renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
-        return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
-    }
-    
-    
-    
-    function rm_displayFrameset(string $pageTitle, string $frameset) {
-        global $rm_web_offset, $rm_favicon_url;
-        $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-        
-        $renderedPage = <<<EOT
+		header('Content-Type: text/html; charset=UTF-8');
+		echo $pageStart;
+		echo $renderedHTML;
+		return;
+	}
+
+
+
+	function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+		global $rm_web_offset, $rm_root, $rm_msg;
+
+		$sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
+		$sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
+
+		return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
+	}
+
+
+
+	function rm_displayFrameset(string $pageTitle, string $frameset) {
+		global $rm_web_offset, $rm_favicon_url;
+		$frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+
+		$renderedPage = <<<EOT
 <!DOCTYPE HTML>
 <html>
 	<head>
@@ -804,7 +662,7 @@ EOT;
 	<style type="text/css">
     	@import url({$rm_web_offset}/css/rm.css);
 	</style>
--->	
+-->
     <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
     <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
     <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
@@ -823,17 +681,17 @@ EOT;
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
-    
-    
+
+
 	</head>
     {$frameset}
 </html>
-
 EOT;
-    
+
     header('Content-Type: text/html; charset=UTF-8');
     echo $renderedPage;
     return;
-    }
-    
+	}
+
+
 ?>
