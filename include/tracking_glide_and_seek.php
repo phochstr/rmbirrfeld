@@ -64,10 +64,10 @@ EOT;
                 'cn' => $gliderdb[$i]['cn'],
                 'glider' => $gliderdb[$i]['glider'],
                 'flarm' => array($gliderdb[$i]['flarm']),
-                'status' => '',
-            	'launch' => '',
-            	'start' => '',
-            	'finish' => ''
+                'status' => null,
+            	'launch' => null,
+            	'start' => null,
+            	'finish' => null
             );
             $aircraftdata[] = $aircraft;
         }
