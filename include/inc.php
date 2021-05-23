@@ -126,6 +126,20 @@ $class_bgcolor = array(
     "10" => "yellow"
 );
 
+$class_tracking_color = array(
+		"0" => "0",
+		"1" => "#ff0000",  // red
+		"2" => "#ff0000",  // red
+		"3" => "#ffff00",  // yellow
+		"4" => "#ff0099",  // pink
+		"5" => "#009999",  // blueish
+		"6" => "#009999",  // blueish
+		"7" => "#0000ff",  // blue
+		"8" => "#00ffff",  // cyan
+		"9" => "#ffcc00",  // orange
+		"10" => "#ff00ff"  // violet
+);
+
 $class_tracking_name = array(
     "0" => $msgSelect,
     "1" => "offene",
@@ -133,8 +147,8 @@ $class_tracking_name = array(
     "3" => "20m-ds",
     "4" => "18m",
     "5" => "15m",
-    "6" => "mix-15m",
-    "7" => "std",
+	"6" => "mix-15m",
+	"7" => "std",
     "8" => "team",
     "9" => "club",
     "10" => "jsm"
