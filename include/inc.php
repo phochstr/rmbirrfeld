@@ -4,6 +4,7 @@
  *
  * All helfer relevant parts have been moved to helfer_inc.php in the include directory.
  */
+$today = date('Y-m-d');
 
 // some more or less static texts:
 
