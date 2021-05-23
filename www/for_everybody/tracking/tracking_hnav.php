@@ -3,18 +3,28 @@ require_once ('inc.php');
 require_once ('tracking_glide_and_seek.php');
 
 
-// create competitions file just in time.
-// sub takes care of directory, and checks if file exists already.
-// attention: compDataUrl not compData...
+
+// create competitions files just in time.
+// sub takes care of directory, and checks if files already exist.
+
 gsTrackingWriteCompetitionFiles(false);
-$compfilename = getCurrentCompetitionFileName();
 
 
 $renderedHTML = <<<EOT
     	<div class="hnav_container">
             <div class="hnav_item">Glide And Seek</div>
-            <div class="hnav_item"><a href="http://www.glideandseek.com/?compDataUrl={$rm_tracking_dir_url}/$compfilename" target="_blank">Alle Klassen</a></div>
-    		</tr>
+
+EOT;
+
+foreach ($class_key as $class) {
+	$compfilename = getCurrentCompetitionFileName();
+	$compname = ($class == 0) ? 'Alle Klassen' : $class_name[$class];
+	$renderedHTML = <<<EOT
+            <div class="hnav_item"><a href="http://www.glideandseek.com/?compDataUrl={$rm_tracking_dir_url}/$compfilename" target="_blank">{$compname}</a></div>
+
+EOT;
+}
+$renderedHTML = <<<EOT
     	</div> <!-- hnav container -->
 EOT;
 
