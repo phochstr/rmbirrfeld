@@ -10,14 +10,14 @@ function initSession($id, $login, $pass) {
     $_SESSION ['login'] = $login;
     $_SESSION ['passwort'] = $pass;
     $_SESSION ['logged_in'] = true;
-    
+
     if ($debug && $dblib_debug) {
         $debug_msg .= '<br />$_SESSION = ' . print_r($_SESSION, true);
     }
 }
 function connectToDB() {
     global $rm_server, $rm_user, $rm_password, $rm_db, $db_link, $debug, $debug_msg, $dblib_debug;
-    
+
     if (! isset ( $db_link )) {
         $db_link = mysqli_connect ( $rm_server, $rm_user, $rm_password, $rm_db );
         if (! $db_link) {
@@ -36,15 +36,21 @@ function connectToDB() {
 function DBQuery($query) {
     global $db_link, $debug, $debug_msg, $dblib_debug;
     connectToDB ();
-    
+
     $retval = mysqli_query ( $db_link, $query );
     if ($debug && $dblib_debug) {
         $debug_msg .= "<br /><pre>DBQuery({$query}) = \r\n" . print_r($retval, true) . '</pre>';
     }
     return $retval;
 }
+function DBFetchAllArray($dbobject) {
+	return mysqli_fetch_array ( $dbobject, MYSQLI_NUM );
+}
+function DBFetchAllAssoc($dbobject) {
+	return mysqli_fetch_all ( $dbobject, MYSQLI_ASSOC );
+}
 function DBFetchArray($dbobject) {
-    return mysqli_fetch_array ( $dbobject );
+	return mysqli_fetch_array ( $dbobject );
 }
 function DBFetchAssoc($dbobject) {
     return mysqli_fetch_assoc ( $dbobject );
@@ -176,11 +182,11 @@ function getParticipantsFor($whereClause, $returnOnFailure = false) {
  */
 function saveMemberData($newMemberData) {
     global $db_link, $rm_tbl_teilnehmer;
-    
+
     $id = $newMemberData ['id'];
     $currentMemberData = getParticipantById ( $id, true );
     $newMember = ($currentMemberData == false);
-    
+
     $queryFields = "";
     foreach ( $newMemberData as $key => $newValue ) {
         if ($newMember || ($currentMemberData [$key] != $newValue)) {
@@ -191,9 +197,9 @@ function saveMemberData($newMemberData) {
         $query = "UPDATE $rm_tbl_teilnehmer SET "; // start of UPDATE query
         $query .= substr ( $queryFields, 0, strlen ( $queryFields ) - 2 ); // remove last ", " from fields
         $query .= " WHERE id = '$id'"; // add WHERE clause
-        
+
         // $query = html_entity_decode(htmlentities($query, ENT_COMPAT, "UTF-8")); // this is safe since we do not have the html entities outside of the data
-        
+
         if (! DBQuery ( $query )) {
             die ( "Konnte die Mitglieder-Daten nicht speichern: " . mysqli_error ( $db_link ) );
         } else {
