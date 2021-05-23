@@ -211,13 +211,13 @@ function getCurrentCompetitionNumber() {
 
 	// Notlösung - muss herausfinden können, den wievielten Wettbewerbstag wir haben.
 	switch ($today) {
-		case $rm_dates [2] :
+		case $rm_dates [1] :
 			return '1';
 			break;
-		case $rm_dates [3] :
+		case $rm_dates [2] :
 			return '2';
 			break;
-		case $rm_dates [4] :
+		case $rm_dates [3] :
 			return '3';
 			break;
 	}
