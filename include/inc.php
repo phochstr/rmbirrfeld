@@ -128,11 +128,11 @@ $class_bgcolor = array(
 $class_tracking_name = array(
     "0" => $msgSelect,
     "1" => "offene",
-    "2" => "mix_offen",
+    "2" => "mix-offen",
     "3" => "20m-ds",
     "4" => "18m",
     "5" => "15m",
-    "6" => "mix_15m",
+    "6" => "mix-15m",
     "7" => "std",
     "8" => "team",
     "9" => "club",
@@ -210,7 +210,7 @@ switch ($rm_ausrichter) {
 
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
 
-        
+
         break;
 
     case "SGL":
@@ -241,7 +241,7 @@ switch ($rm_ausrichter) {
 
         $mailto_list_test = 'rihaechler@bluewin.ch';
         $rm_ausrichter_lang = 'Segelfluggruppe Lenzburg';
-         
+
         break;
 }
 
@@ -517,7 +517,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 	@import url({$rm_web_offset}/css/rm.css);
 	-->
 	</style>
-    
+
     <script type="text/javascript">
         function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
         function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
@@ -534,26 +534,26 @@ EOT;
     	hs.graphicsDir = '/include/highslide/graphics/';
     	hs.wrapperClassName = 'borderless';
     </script>
-        
+
 EOT;
     }
     switch ($pageType) {
         case 'hnav':
             $pageStart .= <<<EOT
     <base target="page">
-            
+
 EOT;
             break;
         case 'page':
             $pageStart .= <<<EOT
     <base target="_self">
-                
+
 EOT;
             break;
         case 'vnav':
             $pageStart .= <<<EOT
     <base target="frameset">
-                
+
 EOT;
             break;
         default:
@@ -563,7 +563,7 @@ EOT;
 
     $pageStart .= <<<EOT
 </head>
-<body>    
+<body>
 EOT;
 
     if (empty($bodyStart)) {
@@ -594,7 +594,7 @@ EOT;
         $renderedHTML .= <<<EOT
         <div class="">{$rm_msg}</div>
 EOT;
-        
+
     } else {
         $pageStart .= $bodyStart;
     }
@@ -602,10 +602,10 @@ EOT;
     if ($debug && ($debug_msg != '')) {
 	    $renderedHTML .= <<<EOT
 		<div>{$debug_msg}</div>
-EOT;  
+EOT;
     }
     $renderedHTML .= <<<EOT
-	</div>    	
+	</div>
 </body>
 </html>
 EOT;
@@ -624,7 +624,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
             <div class="">{$rm_msg}</div>
         <div class=rm_end>
         <div id="sponsors" class=rm_sponsors>
-    
+
 EOT;
     $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.txt");
     $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
