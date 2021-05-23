@@ -8,10 +8,10 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="frame.php?hnav=empty_hnav.php&page=sponsoren/sponsoren.php">Sponsoren</a></div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=organisation/kontakte.php">Das OK</a></div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=woistwas/uebersicht.php">Lageplan</a></div>
-<!-- 
-    <div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=restaurant/einleitung.php">Restaurant</a></div> 
+<!--
+    <div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=restaurant/einleitung.php">Restaurant</a></div>
 -->
-	<div class="sidebarlink"><a class="external_link" href="http://piwigo.rmbirrfeld.ch" target="_blank">Fotos</a></div>  
+	<div class="sidebarlink"><a class="external_link" href="http://piwigo.rmbirrfeld.ch" target="_blank">Fotos</a></div>
 	<div class="sidebar">Anmelden</div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=teilnehmer/anmeld-start.php">Piloten</a></div>
 EOT;
@@ -29,17 +29,17 @@ $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a	class="external_link" href="http://notaminfo.com/germanymap" target="_blank">Notam D</a></div>
 	<div class="sidebarlink"><a	class="external_link" href="http://notaminfo.com/francemap" target="_blank">Notam F</a></div>
 	<div class="sidebarlink"><a	class="external_link" href="https://www.sia.aviation-civile.gouv.fr/schedules" target="_blank">Tieflugstrecken F</a></div>
-	
+
 	<div class="sidebar">Informationen</div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=teilnehmer/teilnehmer_hnav.php&page=teilnehmer/einleitung.php">f&uuml;r Teilnehmer</a></div>
-<!-- 
+<!--
 	<div class="sidebarlink"><a	href="frame.php?hnav=empty_hnav.php&page=besucher/einleitung.php">f&uuml;r Besucher</a></div>
 -->
-	
+
 	<div class="sidebar">Wettbewerb</div>
 	<div class="sidebarlink"><a href="frame.php?hnav=teilnehmer/teilnehmerlist_hnav.php&page=teilnehmer/teilnehmerlist.php">Teilnehmer</a></div>
 	<div class="sidebarlink"><a	class="external_link" href="{$rm_soaringspot_url}/results" target="_blank">Aufgaben Resultate</a></div>
-	
+
     <div class="sidebarlink"><a href="frame.php?hnav=tracking/tracking_hnav.php&page=sponsoren/sponsoren.php">Live Tracking</a></div>
 	<div class="sidebarlink"><a href="igc/igc_upload.php" target="_blank">IGC Upload</a></div>
 EOT;
