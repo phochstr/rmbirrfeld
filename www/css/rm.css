@@ -76,10 +76,6 @@ th {
 	line-height: 16px;
 }
 
-.a-non {
-
-}
-
 a {
 	color: #000077;
 	background-color: #c7c7c7;
@@ -98,10 +94,6 @@ a span {
 a:hover {
 	color: #3366CC;
 	background-color: #dcdcdc;
-}
-
-a:hover span {
-
 }
 
 a:link {
@@ -209,7 +201,6 @@ a.highslide {
 	text-align: center;
 	background-color: Brown;
 }
-
 
 .td_1_c a {
 	display: block;
@@ -479,6 +470,14 @@ rm_entry_check {
 	padding-bottom: 6px;
 }
 
+.rm_sponsor {
+	width: 98%;
+	height: 90px;
+	background-image: url(/www/resources/graphics/sponsoren/logo_red.png);
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
 .rm_h2 {
 	width: 98%;
 	font-size: 14px;
@@ -728,8 +727,6 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	flex: none;
 	padding: 0 10 0 10;
 }
-
-
 .hnav_container {
 	display:flex;
 	flex-wrap: wrap;
@@ -746,4 +743,3 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	line-height: 20px;
 	font-size: 14px;
 }
-
