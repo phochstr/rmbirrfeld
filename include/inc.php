@@ -61,7 +61,7 @@ $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
-$rm_soaringspot_url = 'https://www.soaringspot.com/de/rm-birrfeld-birrfeld-2020';
+$rm_soaringspot_url = 'https://www.soaringspot.com/de/vrm-birrfeld-2021';
 
 // Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
