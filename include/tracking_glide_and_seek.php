@@ -81,6 +81,7 @@ function gsTrackingWriteAircraftFileForClass(array $gliders, int $class, bool $o
 
 	return true;
 }
+
 function gsTrackingWriteAircraftFiles(bool $overwrite = false) {
 	global $rm_tbl_teilnehmer, $rm_tracking_dir;
 	// initialize aircraft data array
@@ -188,7 +189,6 @@ EOT;
 		file_put_contents ( $competitionFilename, $competitions );
 	}
 }
-
 function gsTrackingWriteCompetitionFiles(bool $overwrite = false) {
 	global $class_key, $class_name, $class_tracking_color, $class_tracking_name, $rm_name_kurz, $rm_name_lang, $rm_soaringspot_url, $rm_tracking_dir, $rm_tracking_dir_url, $today;
 
@@ -209,16 +209,6 @@ function getCurrentCompetitionNumber() {
 	global $rm_dates, $rm_tbl_config, $debug_msg, $today;
 	// get current competition number of given class today from the configuration database table.
 
-	/*
-	 * $area = 'compday';
-	 * $name = "$today";
-	 * $conf = new config('compday');
-	 *
-	 * $debug_msg .= 'Configuration Object:<p><pre>' . print_r($conf, true) . '</pre>';
-	 * $debug_msg .= 'Compday configurations:<p><pre>' . print_r($conf->getConfig($area, $name), true) . '</pre>';
-	 *
-	 * return $conf->getConfig($area, $name);
-	 */
 	// Notlösung - muss herausfinden können, den wievielten Wettbewerbstag wir haben.
 	switch ($today) {
 		case $rm_dates [2] :
@@ -232,6 +222,7 @@ function getCurrentCompetitionNumber() {
 			break;
 	}
 }
+
 
 function getGsCurrentAircraftFileName(int $class = 0) {
 	global $class_tracking_name;
@@ -249,14 +240,9 @@ function getGsCurrentCompetitionFileName(int $class = 0) {
 
 	if ($class == 0) {
 		$fileName .= 's';
-	} else
+	} else {
 		$fileName .= '-' . $class_tracking_name [$class];
 	}
 	return "$fileName-$today.json";
 }
-
-
-
-
 ?>
-
