@@ -83,7 +83,7 @@ function gsTrackingWriteAircraftFileForClass(array $gliders, int $class, bool $o
 }
 
 function gsTrackingWriteAircraftFiles(bool $overwrite = false) {
-	global $rm_tbl_teilnehmer, $rm_tracking_dir;
+	global $rm_tbl_teilnehmer, $rm_tracking_dir, $class_key;
 	// initialize aircraft data array
 	$aircraftdata = array ();
 	$gliderquery = <<<EOT

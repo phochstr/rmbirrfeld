@@ -15,7 +15,7 @@ $renderedHTML = <<<EOT
 EOT;
 
 foreach ($class_key as $class) {
-	$compfilename = getCurrentCompetitionFileName();
+	$compfilename = getGsCurrentCompetitionFileName();
 	$compname = ($class == 0) ? 'Alle Klassen' : $class_name[$class];
 	$renderedHTML = <<<EOT
             <div class="hnav_item"><a href="http://www.glideandseek.com/?compDataUrl={$rm_tracking_dir_url}/$compfilename" target="_blank">{$compname}</a></div>
