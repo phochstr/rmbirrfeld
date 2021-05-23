@@ -10,7 +10,7 @@ gsTrackingWriteCompetitionFiles(false);
 
 $renderedHTML = <<<EOT
     	<div class="hnav_container">
-            <div class="hnav_item">a href="https://glideandseek.com" target="_blank"><h2>Glide And Seek</h2></a></div>
+            <div class="hnav_item"><a href="https://glideandseek.com" target="_blank"><h2>Glide And Seek</h2></a></div>
 
 EOT;
 
