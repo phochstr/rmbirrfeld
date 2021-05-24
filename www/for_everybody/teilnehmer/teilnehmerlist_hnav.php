@@ -17,6 +17,7 @@ foreach ( $class_key as $class ) {
 EOT;
 	}
 }
+/*
 $renderedHTML .= <<<EOT
 		</div> <!-- hnav_container -->
 		<div class="hnav_container">
@@ -39,7 +40,7 @@ foreach ( $class_key as $class ) {
 EOT;
 	}
 }
-
+*/
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
