@@ -9,7 +9,7 @@ if ($rm_use_helfer) {
 
 // Datumsrechnung - wieviele Tage dauert's noch, bis die RM losgeht
 $datum = getRequestOrInit('datum', $rm_dates[0]);
-if ($datum < $rm_dates[0]) 
+if ($datum < $rm_dates[0])
 {
     $datum = $rm_new_year;
 }
@@ -35,7 +35,7 @@ $newsDates = new NewsDates();
 $titel = '';
 $newsDatePublished = false;
 foreach ($newsDates->list as $newsDate) {
-    if ($newsDate['datum'] != $datum) { 
+    if ($newsDate['datum'] != $datum) {
         continue;
     }
     $titel = $newsDate['titel'];
@@ -63,7 +63,7 @@ if ($isVorbereitung) {
 	else					$msgTN = "Es sind {$total} Teilnehmer angemeldet";
 
 	$errMsg = '';
-	
+
 	if ($rm_use_helfer) {
 	    $result = DBQuery("SELECT count(*) FROM {$rm_tbl_einsaetze} where deleted is NULL");
 	    $row = DBFetchRow($result);
@@ -77,7 +77,7 @@ if ($isVorbereitung) {
 	}
 	$newsMsg = "Noch $rest Tage | $msgTN $msgHLPR";
 } else {
-    $newsMsg = ">News am {$newsDate['titel']}";
+    $newsMsg = "News am {$newsDate['titel']}";
 }
 $renderedHTML .= <<<EOT
  		<div class="rm_h1">$newsMsg</div>
@@ -88,9 +88,9 @@ EOT;
 
 if ($newsDatePublished) {
 	$count = 0;
-    // freigegebene News-Items für selektiertes Datum holen    
+    // freigegebene News-Items für selektiertes Datum holen
     $newsItems = new NewsItems($datum);
-    foreach ($newsItems->list as $newsItem) 
+    foreach ($newsItems->list as $newsItem)
 	{
 		if ($isVorbereitung && $count++ > 3 && !$more) break;
 		if ($newsItem['released'] == 'off')		continue;
@@ -112,7 +112,7 @@ EOT;
 		</div> <!-- big_col_block -->
 
 EOT;
-	
+
 }
 
 // ------------------------------------------------------------------------------------------------
