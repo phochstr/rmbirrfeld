@@ -538,13 +538,18 @@ spl_autoload_register(function ($class_name) {
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
     <link rel="stylesheet" href="/www/css/rm.css">
+
+EOT;
+		// load javascript helper functions only for pages, not for navigation
+		if ($pageType == 'page') {
+		$pageStart .= <<<EOT
     <script type="text/javascript">
         function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
         function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
     </script>
 
 EOT;
-
+		}
 		// add highslide scripts if required
 		if ($with_highslide) {
 			$pageStart .= <<<EOT
@@ -565,6 +570,15 @@ EOT;
 				$divName ='hnav';
 				$pageStart .= <<<EOT
     <base target="page">
+
+EOT;
+				$bodyStart .= <<<EOT
+    <div class={$divName}>
+    	<div class="hnav_container">
+
+EOT;
+				$bodyEnd .= <<<EOT
+    	</div> <!-- hnav_container -->
 
 EOT;
 				break;

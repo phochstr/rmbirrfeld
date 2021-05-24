@@ -73,7 +73,6 @@ $renderedHTML = <<<EOT
 	<div class="sidebar">Auswertung</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=auswertung/igc_download_hnav.php&page=auswertung/igc_download.php?date={$competitionDate}">IGC Download</a></div>
 	<div class="sidebarlink"><a href="auswertung/CUC-csv.php" target=_blank>CUC Pilotenliste</a></div>
-	<div class="sidebarlink"><a href="frame_ok.php?hnav=auswertung/tracking_hnav.php&page=auswertung/tracking_config.php">Tracking Config</a></div>
 
 EOT;
 

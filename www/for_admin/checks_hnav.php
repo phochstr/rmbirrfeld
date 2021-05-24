@@ -2,14 +2,10 @@
 require_once ('inc.php');
 
 $renderedHTML = <<<EOT
-        <table>
-          <tr> 
-            <td class="nav">Checks und Administration</td>
-	        <td class="navlink"><a href="foto_upload/picture_list.php">Foto Verwaltung</a></td>
-            <td class="navlink"><a href="teilnehmer_check.php">Admin Check</a></td>
-            <td class="navlink"><a href="auswertung/teilnehmerdaten.php">ID Check</a></td>
-          </tr>
-        </table>
+			<div class="hnav_item"><h2>Checks und Administration</h2></div>
+	        <div class="hnav_item"><a href="foto_upload/picture_list.php">Foto Verwaltung</a></div>
+            <div class="hnav_item"><a href="teilnehmer_check.php">Admin Check</a></div>
+            <div class="hnav_item"><a href="auswertung/teilnehmerdaten.php">ID Check</a></div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------

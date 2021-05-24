@@ -2,22 +2,19 @@
 require_once ('inc.php');
 
 $renderedHTML = <<<EOT
-    <table border="0" width="1000">
-		<tr>
-			<td class="nav" width="175">Infos f&uuml;r Teilnehmer</td>
-			<td class="navlink"><a href="einleitung.php">Willkommen</a></td>
-			<td class="navlink"><a href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></td>
-			<td class="navlink"><a href="administration.php">Admin.</a></td>
-			<td class="navlink"><a href="sicherheit.php">Sicherheit</a></td>
-			<td class="navlink"><a href="aufbau.php">Aufbau</a></td>
-			<td class="navlink"><a href="start_abflug.php">Start</a></td>
-			<td class="navlink"><a href="ankunft_landung.php">Landung</a></td>
-			<td class="navlink"><a href="luftraeume.php">Luftraum</a></td>
-			<td class="navlink"><a href="wendeorte.php">Wendepunkte</a></td>
-			<td class="navlink"><a href="auswertung.php">Auswertung</a></td>
-			<td class="navlink"><a href="al_deutschland.php">Landungen in D</a></td>
-		</tr>
-	</table>
+			<div class="hnav_item"><h2>Infos f&uuml;r Teilnehmer</h2></div>
+			<div class="hnav_item"><a href="einleitung.php">Willkommen</a></div>
+			<div class="hnav_item"><a href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></div>
+			<div class="hnav_item"><a href="administration.php">Admin.</a></div>
+			<div class="hnav_item"><a href="sicherheit.php">Sicherheit</a></div>
+			<div class="hnav_item"><a href="aufbau.php">Aufbau</a></div>
+			<div class="hnav_item"><a href="start_abflug.php">Start</a></div>
+			<div class="hnav_item"><a href="ankunft_landung.php">Landung</a></div>
+			<div class="hnav_item"><a href="luftraeume.php">Luftraum</a></div>
+			<div class="hnav_item"><a href="wendeorte.php">Wendepunkte</a></div>
+			<div class="hnav_item"><a href="auswertung.php">Auswertung</a></div>
+			<div class="hnav_item"><a href="al_deutschland.php">Landungen in D</a></div>
+
 EOT;
 
 // ------------------------------------------------------------------------------------------------

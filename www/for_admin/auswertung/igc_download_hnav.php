@@ -5,16 +5,16 @@ require_once ('functions.php');
 $menuEntries = $rm_dates;
 
 $renderedHTML = <<<EOT
-        <table>
-            <tr>
-            <td class="nav" width="200">IGC Downloads</td>
+            <div class="hnav_item"><h2>IGC Downloads</h2></div>
+
 EOT;
 
 foreach ($menuEntries as $menuEntry) {
-    
+
     $formattedDate = formattedDate($menuEntry);
     $renderedHTML .= <<<EOT
-			<td class="navlink"><a href="igc_download.php?date={$menuEntry}">{$formattedDate}</a></td>
+			<div class="hnav_item"><a href="igc_download.php?date={$menuEntry}">{$formattedDate}</a></div>
+
 EOT;
 }
 
@@ -22,6 +22,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Auswertung - IGC Download', 'hnav', $renderedHTML);
+rm_displayPage('Auswertung - IGC Downloads', 'hnav', $renderedHTML);
 
 ?>

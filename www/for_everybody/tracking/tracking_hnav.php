@@ -9,7 +9,6 @@ gsTrackingWriteCompetitionFiles(false);
 
 
 $renderedHTML = <<<EOT
-    	<div class="hnav_container">
             <div class="hnav_item"><a href="https://glideandseek.com" target="_blank"><h2>Glide And Seek</h2></a></div>
 
 EOT;
@@ -22,9 +21,6 @@ foreach ($class_key as $class) {
 
 EOT;
 }
-$renderedHTML .= <<<EOT
-    	</div> <!-- hnav container -->
-EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output

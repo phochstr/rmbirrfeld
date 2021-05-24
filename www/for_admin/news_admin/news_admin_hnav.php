@@ -4,24 +4,16 @@ require_once ('functions.php');
 
 
 $newsDates = new NewsDates();
-$width = 150 + (count($newsDates->list) +1) * 100;
 $renderedHTML = <<<EOT
-        <table>
-            <tr>
-                <td class=nav width=150>Liveticker verwalten</td>
+			<div class="hnav_item"><h2>Liveticker verwalten</h2></div>
 EOT;
 foreach ($newsDates->list as $newDate)
 {
     $renderedHTML .= <<<EOT
-                <td class=navlink width=80>
-                    <a href=news.php?datum={$newDate['datum']}>{$newDate['titel']}</a>
-                </td>
+			<div class="hnav_item"><a href=news.php?datum={$newDate['datum']}>{$newDate['titel']}</a></div>
+
 EOT;
 }
-$renderedHTML .= <<<EOT
-            </tr>
-        </table>
-EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output

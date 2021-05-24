@@ -4,22 +4,22 @@ require_once ('functions.php');
 
 
 $renderedHTML = <<<EOT
-	<table border="0" width="1000">
-		<tr>
-			<td class="nav" width="100">Teilnehmer</td>
-			<td class="navlink" width="150"><a href=teilnehmerlist.php>alle&nbsp;Klassen</a></td>
+			<div class="hnav_item"><h2>Teilnehmer</h2></div>
+			<div class="hnav_item"><a href=teilnehmerlist.php>alle&nbsp;Klassen</a></div>
+
 EOT;
 
 foreach ( $class_key as $class ) {
 	if ($class != 0) {
 		$renderedHTML .= <<<EOT
-					<td class="navlink" width="150"><a href="teilnehmerlist_class.php?class=$class">{$class_name[$class]}</a></td>
+			<div class="hnav_item"><a href="teilnehmerlist_class.php?class=$class">{$class_name[$class]}</a></div>
+
 EOT;
 	}
 }
 $renderedHTML .= <<<EOT
-	<table>
-		<tr>
+			<div class="hnav_container inner_container">
+
 EOT;
 $teilnehmerList = new Teilnehmer ();
 
@@ -33,13 +33,14 @@ foreach ( $class_key as $class ) {
 		$immatrikulation = urlencode ( $teilnehmer ['immatrikulation'] );
 
 		$renderedHTML .= <<<EOT
-			<td class="navlink" width="15"><a href="teilnehmer_detail.php?immatrikulation=$immatrikulation">&nbsp;{$wk}&nbsp;</a></td>		
+			<div class="hnav_item"><a href="teilnehmer_detail.php?immatrikulation=$immatrikulation">&nbsp;{$wk}&nbsp;</a></div>
+
 EOT;
 	}
 }
 $renderedHTML .= <<<EOT
-		</tr>
-	</table>
+    	</div> <!-- hnav_container inner_container -->
+
 EOT;
 
 // ------------------------------------------------------------------------------------------------

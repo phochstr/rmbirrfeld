@@ -5,22 +5,17 @@ require_once ('functions.php');
 
 
 $newsDates = new NewsDates();
-$width = 100 + count($newsDates->list) * 80;
 $renderedHTML = <<<EOT
-		<table border="0" width="{$width}">
-			<tr>
-				<td class=nav>News</td>
+			<div class="hnav_item"><h2>News</h2></div>
 
 EOT;
 
 foreach ($newsDates->list as $newsDate) {
-    $renderedHTML .= "				<td class=navlink><a href=news.php?datum={$newsDate['datum']}>{$newsDate['titel']}</a></td>\n";
-}
+    $renderedHTML .= <<<EOT
+    		<div class="hnav_item"><a href=news.php?datum={$newsDate['datum']}>{$newsDate['titel']}</a></div>
 
-$renderedHTML .= <<<EOT
-			</tr>
-		</table>
 EOT;
+}
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output

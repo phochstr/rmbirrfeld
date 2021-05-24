@@ -5,12 +5,8 @@ require_once ('inc.php');
 $teilnehmer = $rm_root . "/resources/photos/teilnehmer/";
 
 $renderedHTML = <<<EOT
-        <table>
-            <tr>
-                <td class=nav width=150>Galerie</td>
-                <td class=navlink><a href=picture_list.php?folder={$teilnehmer}>Teilnehmer</a></d>
-            </tr>
-        </table>
+            <div class="hnav_item"><h2>Galerie</h2></div>
+            <div class="hnav_item"><a href=picture_list.php?folder={$teilnehmer}>Teilnehmer</a></div>
 
 EOT;
 
