@@ -5,8 +5,8 @@ require_once ('dblib.inc.php');
 /*
  * glide and seek data generation:
  * creates aircraft and competition data files.
- * aircraft is written after each change of Flarm ID,
- * competition is written at least once a day and if not already present and tracking page is opened.
+ * aircraft is written after each change of Flarm ID.
+ * competition is written once per event (RM/SM) because glide and seek looks up things in the results page.
  */
 
 /*
@@ -36,7 +36,7 @@ require_once ('dblib.inc.php');
 function gsTrackingWriteAircraftFileForClass(array $gliders, int $class, bool $overwrite) {
 	global $class_tracking_name, $rm_tracking_dir;
 
-	$fileName = $rm_tracking_dir . '/' . getGsCurrentAircraftFileName ( $class );
+	$fileName = $rm_tracking_dir . '/' . getGsClassAircraftFileName ( $class );
 
 	if ($overwrite) {
 		if (file_exists ( $filenName )) {
@@ -152,8 +152,8 @@ function gsTrackingWriteCompetitionFileForClass(int $classToBuild, bool $overwri
 {
     "comps":[
 EOT;
-		$currentCompetition = getCurrentCompetitionNumber ();
-		$currentAircraftFile = getGsCurrentAircraftFileName ( $classToBuild );
+//		$currentCompetition = getCurrentCompetitionNumber ();
+		$classAircraftFile = getGsClassAircraftFileName ( $classToBuild );
 
 		foreach ( $class_key as $class ) {
 			if ($class != 0) {
@@ -163,13 +163,14 @@ EOT;
 				if (($classToBuild != 0) && ($class != $classToBuild)) {
 					continue;
 				}
+				//	        "task": "$rm_soaringspot_url/tasks/{$class_tracking_name[$class]}/task-{$currentCompetition}-on-{$today}",
 				$competitions .= <<<EOT
 
 	    {
 	        "id": "{$class}",
 	        "name": "{$class_name[$class]} - $rm_name_lang",
 	        "short": "{$class_tracking_name[$class]} - $rm_name_kurz",
-	        "task": "$rm_soaringspot_url/tasks/{$class_tracking_name[$class]}/task-{$currentCompetition}-on-{$today}",
+	        "task": "$rm_soaringspot_url/results/{$class_tracking_name[$class]}",
 	        "colour": "{$class_tracking_color[$class]}"
 	    },
 EOT;
@@ -180,7 +181,7 @@ EOT;
 		$competitions = substr ( $competitions, 0, strlen ( $competitions ) - 1 ) . <<<EOT
 
     ],
-    "gliders": "{$rm_tracking_dir_url}/{$currentAircraftFile}"
+    "gliders": "{$rm_tracking_dir_url}/{$classAircraftFile}"
 }
 
 EOT;
@@ -203,7 +204,7 @@ function gsTrackingWriteCompetitionFiles(bool $overwrite = false) {
 		gsTrackingWriteCompetitionFileForClass ( $class, $overwrite );
 	}
 }
-
+/*
 
 function getCurrentCompetitionNumber() {
 	global $rm_dates, $rm_tbl_config, $debug_msg, $today;
@@ -222,9 +223,9 @@ function getCurrentCompetitionNumber() {
 			break;
 	}
 }
+*/
 
-
-function getGsCurrentAircraftFileName(int $class = 0) {
+function getGsClassAircraftFileName(int $class = 0) {
 	global $class_tracking_name;
 	$fileName = 'aircraft';
 
@@ -233,6 +234,7 @@ function getGsCurrentAircraftFileName(int $class = 0) {
 	}
 	return "{$fileName}.json";
 }
+
 
 function getGsCurrentCompetitionFileName(int $class = 0) {
 	global $class_tracking_name, $today;
@@ -243,6 +245,7 @@ function getGsCurrentCompetitionFileName(int $class = 0) {
 	} else {
 		$fileName .= '-' . $class_tracking_name [$class];
 	}
-	return "$fileName-$today.json";
+//	return "$fileName-$today.json";
+	return "$fileName.json";
 }
 ?>
