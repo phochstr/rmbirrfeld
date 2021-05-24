@@ -18,7 +18,8 @@ EOT;
 	}
 }
 $renderedHTML .= <<<EOT
-			<div class="hnav_container inner_container">
+		</div> <!-- hnav_container -->
+		<div class="hnav_container">
 
 EOT;
 $teilnehmerList = new Teilnehmer ();
@@ -38,10 +39,7 @@ foreach ( $class_key as $class ) {
 EOT;
 	}
 }
-$renderedHTML .= <<<EOT
-    	</div> <!-- hnav_container inner_container -->
 
-EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
