@@ -66,9 +66,9 @@ if ($isVorbereitung) {
 
 	if ($rm_use_helfer) {
 	    $result = DBQuery("SELECT count(*) FROM {$rm_tbl_einsaetze} where deleted is NULL");
-	    $row = DBFetchRow($result);
+		 $row = DBFetchRow($result);
 	    $total_meldungen = $row[0];
-	    $left = $total_einsaetze - $total_meldungen;
+		$left = $total_einsaetze - $total_meldungen;
 	    if 		($left < 1)			$msgHLPR = "| Es sind alle Helfereins&auml;tze besetzt! Danke!";
 		elseif 	($left < 2)			$msgHLPR = "| Es ist noch 1 Helfereinsatz offen.";
 		else						$msgHLPR = "| Es sind noch {$left} Helfereins&auml;tze offen.";
