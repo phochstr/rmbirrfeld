@@ -7,7 +7,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_text>
 				<table width=250>
 					<tr>
-						<td class=sidebarlink><a href="{$rm_soaringspot_url}downloads">Soaringspot Downloads {$rm_name_kurz}</a></td>
+						<td class=sidebarlink><a href="{$rm_soaringspot_url}/downloads">Soaringspot Downloads {$rm_name_kurz}</a></td>
 					</tr>
 				</table>
 			</div>

@@ -8,7 +8,7 @@ if ($rm_use_helfer) {
 }
 
 // Datumsrechnung - wieviele Tage dauert's noch, bis die RM losgeht
-$datum = getRequestOrInit('datum', $rm_dates[0]);
+$datum = getRequestOrInit('datum', $rm_new_year);
 if ($datum < $rm_dates[0])
 {
     $datum = $rm_new_year;
@@ -106,14 +106,14 @@ if ($newsDatePublished) {
 EOT;
     }
 
+
+}
 	// close big_col_block div
 	$renderedHTML .= <<<EOT
 
 		</div> <!-- big_col_block -->
 
 EOT;
-
-}
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output

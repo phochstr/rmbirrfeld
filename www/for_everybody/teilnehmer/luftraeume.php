@@ -1,14 +1,14 @@
 <?php
 require_once ('inc.php');
 $renderedHTML = <<<EOT
-		<div class=rm_h1>Luftraum</div>
 		<div class=col_block>
 		
+			<div class=rm_h1>Luftraum</div>
 			<div class=rm_h2>Wettbewerbsgebiet</div>
 			<div class=rm_text align="justify">
-				Das Wettbewerbsgebiet umfasst die Schweiz, sowie Teile des
-				&ouml;stlichen Frankreichs, des westlichen &Ouml;sterreichs und von
-				S&uuml;ddeutschland. Es wird vorausgesetzt, dass alle Teilnehmenden
+				Das Wettbewerbsgebiet umfasst die Schweiz, sowie Teile im
+				osten von Frankreich, im westen von &Ouml;sterreich und im Süden von
+				Deutschland. Es wird vorausgesetzt, dass alle Teilnehmenden
 				&uuml;ber eine aktuelle Version der folgenden Karten verf&uuml;gen:
 				<ul>
 					<li><a href="https://map.geo.admin.ch/?lang=de&topic=ech&bgLayer=ch.swisstopo.pixelkarte-farbe&layers=ch.swisstopo.zeitreihen,ch.bfs.gebaeude_wohnungs_register,ch.bav.haltestellen-oev,ch.swisstopo.swisstlm3d-wanderwege,ch.bazl.segelflugkarte,ch.bazl.luftfahrtkarten-icao&layers_opacity=1,1,1,0.8,1,1&layers_visibility=false,false,false,false,false,true&layers_timestamp=18641231,,,,,&E=2610835.92&N=1214963.70&zoom=2.244592224481682" target="_blank">ICAO Karte Schweiz</a></li>
@@ -41,22 +41,25 @@ $renderedHTML = <<<EOT
 			<div class=rm_h2>Basel</div>
 			<div class=rm_text align="justify">Die Chancengleichheit aller
 				Teilnehmenden muss gewahrt bleiben. Aus diesem Grund gelten TMA
-				Basel T1, T2 und T3 als aktiv und stehen f&uuml;r RM-Fl&uuml;ge
-				nicht zur Verf&uuml;gung! Maximale Flugh&ouml;he T1 und T3: 1750m
-				AMSL. , T2: 2600m STD. Die Segelflugr&auml;ume Dittingen Ost und
-				West stehen nicht zur Verf&uuml;gung.</div>
-				
-				
+				Basel T1, T2 und T3 als aktiv und stehen f&uuml;r JSM/RM-Fl&uuml;ge
+				nicht zur Verf&uuml;gung! <br>
+				Maximale Flugh&ouml;he: T1:1750m AMSL, T2: 2600m STD, T3: 1750m AMSL<br>
+				Die Segelflugr&auml;ume Dittingen Ost und West stehen nicht, bzw. nur zum Zwecke der Landung zur Verf&uuml;gung.<br>
+				Für Rückschlepps und jene Teile eines Fluges nach einer virtuellen Aussenlandung dürfen T1,T2 und T3 benutzt werden. 
+				Es wird ausdr&uuml;cklich darauf hingewiesen, dass die publizierten Verfahren einzuhalten sind.</div>
+			
+			<div class=rm_h2>Luftraumdaten</div>
+			<div class=rm_tex align="justify"t>
+				<div class=rm_h2><a href="{$rm_soaringspot_url}/downloads">Siehe Soaringspot Downloads {$rm_name_kurz}</a></div>
+			</div>
 		</div>
-		
+	
 		<!--   Beginn zweite Spalte -->
+
 		<div class=lst_col_block>
-		
-		
+			<div class=rm_h1>Spezielles</div>
 			<div class=rm_h2>
-				Segelflugr&auml;ume TMA Z&uuml;rich und Genf <a
-					href="https://www.segelflug.ch/wp-content/uploads/2020/10/23-Luftraum-d-2020.pdf" target="_blank">Siehe
-					SM-Reglement, Anhang 3</a>
+				Segelflugr&auml;ume TMA Z&uuml;rich und Genf 
 			</div>
 			<div class=rm_text align="justify">Die Benutzung aktiver
 				Segelflugr&auml;ume innerhalb der TMA Z&uuml;rich und der TMA Genf
@@ -65,26 +68,20 @@ $renderedHTML = <<<EOT
 				Es wird ausdr&uuml;cklich darauf hingewiesen, dass die publizierten
 				Verfahren einzuhalten sind.</div>
 				
-				
-				
-			<div class=rm_h2>
-				Milit&auml;rische TMA und CTR <a
-					href="https://www.segelflug.ch/wp-content/uploads/2020/10/23-Luftraum-d-2020.pdf" target="_blank">Siehe
-					SM-Reglement, Anhang 3</a>
-			</div>
+			<div class=rm_h2>TMA Z&uuml;rich</div>
+			<div class=rm_text align="justify">
+                Die TMA Zürich ist ein komplexer Luftraum. Je nach Tageszeit und Wochentag gelten andere Regeln, vor allem im Süden und Osten.
+				Wir werden die westlichen Gebiete anlässlich des ersten Briefing eingehend behandeln. Sollten Aufgaben in den Süden oder Osten der TMA Zürich führen, werden wir an den täglichen Briefing auf die aktuelle Situation eingehen.  
+            </div>
+			<div class=rm_h2>Milit&auml;rische TMA und CTR</div>
 			<div class=rm_text align="justify">Die Wettbewerbsleitung wird
 				Aufgaben durch milit&auml;rische TMA und CTR legen, falls diese
 				f&uuml;r den fraglichen Zeitraum freigegeben wurden. F&uuml;r den
 				Durchflug gelten jedoch trotzdem die publizierten Verfahren und
 				Bestimmungen. Sollte die Dienststelle wider Erwarten antworten, darf
 				ein Durchflug erfragt und durchgef&uuml;hrt werden. Rechtzeitige
-				Kontaktaufnahme wird empfohlen.</div>
-				
-				
-			<div class=rm_h2>Payerne TMA 7</div>
-			<div class=rm_text>Man beachte, dass Payerne TMA 7 als Luftraum E
-				klassiert ist.</div>
-				
+				Kontaktaufnahme wird empfohlen.</div>				
+								
 			<div class=rm_h2>Grenchen</div>
 			<div class=rm_text>Nur zum Zwecke der Landung. Man beachte die
 				Obergrenze von 1350m AMSL!</div>
@@ -94,10 +91,9 @@ $renderedHTML = <<<EOT
 			<div class=rm_text align="justify">Nur zum Zwecke der Landung. Man
 				beachte die Untergrenzen von Bern TMA1 (1050m AMSL) und TMA2 (1700m
 				AMSL).</div>
-				
+
 			<div class=rm_h2>
-				CTR Les Eplatures <a href="https://www.segelflug.ch/wp-content/uploads/2020/10/23-Luftraum-d-2020.pdf"
-					target="_blank">Siehe SM-Reglement, Anhang 3</a>
+				CTR Les Eplatures
 			</div>
 			<div class=rm_text align="justify">
 				Die CTR Les Eplatures darf beflogen werden. Die Teilnehmenden sind
@@ -107,18 +103,16 @@ $renderedHTML = <<<EOT
 				2000m AMSL!<br />
 			</div>
 			
-			
-		</div>
-		
-		<div class=big_col_block>
-			<div class=rm_h2>&Uuml;bersicht TMA Z&uuml;rich</div>
+			<div class=rm_h2>Mittagspause der Luftwaffe / Sektor Alpen</div>
 			<div class=rm_text align="justify">
-                Wir verweisen auf die <a href="https://www.segelflug.ch/safety-und-luftraum/luftraum-ii/" target="_blank">Luftraum-Informationen</a> und <a href="https://www.segelflug.ch/kategorie/luftraum/" target="_blank">-News</a> des schweizerischen Segelflugverbandes.
-                Diese Informationen sind kritisch zu hinterfragen; wir weisen darauf hin, dass z.B. neu der LS-R 15 im Gebiet Napf/Emmen eingerichtet worden ist, der auf der
-                <a href="https://map.geo.admin.ch/?lang=en&topic=ech&bgLayer=ch.swisstopo.pixelkarte-farbe&layers=ch.swisstopo.zeitreihen,ch.bfs.gebaeude_wohnungs_register,ch.bav.haltestellen-oev,ch.swisstopo.swisstlm3d-wanderwege,ch.bazl.segelflugkarte&layers_visibility=false,false,false,false,true&layers_timestamp=18641231,,,,&layers_opacity=1,1,1,0.8,1&E=2692230.47&N=1184342.29&zoom=1.9299999999999855"
-                target="_blank">aktuellen Segelflugkarte</a> ersichtlich ist.
-            </div>
+				An Tagen mit MIL ON steht der Luftraum zwischen FL130 und FL150 in den Alpen während der Mittagspause der Luftwaffe (12:05 - 13:15) nicht zur Verfügung.
+			</div>
+			<br>
+			<div class=rm_h2>
+				<a href="https://www.segelflug.ch/wp-content/uploads/2020/10/23-Luftraum-d-2020.pdf" target="_blank">Siehe auch SM-Reglement, Anhang 3</a>
+			</div>
 		</div>
+
 EOT;
 /* Karte mit Highslide Detaildarstellung
  * 			<a href="../../resources/graphics/luftraum/TMA_ZRH4.jpg"

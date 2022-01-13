@@ -9,7 +9,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_text align="justify">
 				Das Ziel ist als Kreis mit einem Radius von 3km definiert, wobei die n&ouml;dliche H&auml;lfte des Kreises aus Sicherheitsgr&uuml;nden nicht verwendet werden soll.
 				Die Minimalh&ouml;he betr&auml;gt 596 Meter Meer. Anfl&uuml;ge aus n&ouml;rdlicher Richtung, werden immer &uuml;ber den Kontrollpunkt Schinznach gef&uuml;hrt.
-				Bei Anfl&uuml;gen aus westlicher und s&uuml;dlichen Richtungen ist der Teilnehmer frei in der Routenwahl.  
+				Bei Anfl&uuml;gen aus westlicher und s&uuml;dlichen Richtungen sind die Teilnehmemenden frei in der Routenwahl.  
 				F&uuml;r die Zielankunft ist rechtzeitig auf die Platz-Frequenz zu wechseln. Direktlandungen bitte nur bei Piste 08 einplanen.
 				Die Teilnehmenden melden sich 10 und 5 km vor Erreichen und beim Einflug in den Kontrollpunkte bzw. den Zielkreis: <br />
 				Z.B: <b>Birrfeld 7L, 10 km bis Zielkreis</b> <br /> 

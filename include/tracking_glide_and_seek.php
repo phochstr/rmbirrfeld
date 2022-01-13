@@ -12,25 +12,25 @@ require_once ('dblib.inc.php');
 /*
  * generate the common aircraft data file according to the spec:
  * [
- * 	 {
- * 	   "comp": "<class id>",
- * 	   "name": "<vorname> <name>",
- * 	   "cn": "<wk>",
- * 	   "glider": "<flugzeug>",
- * 	   "hc": true,
- * 	   "flarm": ["<FlarmId>"],
- * 	   "status": null,
- * 	   // following left away as it is optional
- * 	   "launch": "",
- * 	   "start": "",
- * 	   "finish": "",
- * 	   "landout": {
- * 	     "time": "",
- * 	     "pos": [lat, lng],
- * 	     "w3w": ""
- *     }
- *   },
- *   ...
+ * {
+ * "comp": "<class id>",
+ * "name": "<vorname> <name>",
+ * "cn": "<wk>",
+ * "glider": "<flugzeug>",
+ * "hc": true,
+ * "flarm": ["<FlarmId>"],
+ * "status": null,
+ * // following left away as it is optional
+ * "launch": "",
+ * "start": "",
+ * "finish": "",
+ * "landout": {
+ * "time": "",
+ * "pos": [lat, lng],
+ * "w3w": ""
+ * }
+ * },
+ * ...
  * ]
  */
 function gsTrackingWriteAircraftFileForClass(array $gliders, int $class, bool $overwrite) {
@@ -115,20 +115,20 @@ EOT;
  * generate the competition data file, according to the spec:
  *
  * {
- *   "comps": [
- *     {
- *       "id": "<class id>",
- *       "name": "<class name> - <rm name lang>",
- *       "short": "<clas name>",
- *       "task": "<SoaringSpot Day's competition URL>",
- *       "colour": "#ff0000" // optional
- *     }
- *   ],
- *   "gliders": "Url to an endpoint following the aircraft-data-interface with optional additional attributes defined below"
+ * "comps": [
+ * {
+ * "id": "<class id>",
+ * "name": "<class name> - <rm name lang>",
+ * "short": "<clas name>",
+ * "task": "<SoaringSpot Day's competition URL>",
+ * "colour": "#ff0000" // optional
+ * }
+ * ],
+ * "gliders": "Url to an endpoint following the aircraft-data-interface with optional additional attributes defined below"
  * }
  * where asoaringspot url to a task is structured as follows:
  * https://www.soaringspot.com/de/rm-birrfeld-2017/tasks/offene/task-1-on-2017-05-13
- * <site & language>/<comp name>/tasks/<class>/task-<tasknr.>-on-<compdate>
+ * < site & language ><comp name > <class ><tasknr. ><compdate>
  * - site & language: fixed
  * - comp name: defined in soaringspot admin settings, edit competition, Competition, edit, permalink
  * - class: defined in soaringspot admin settings, edit competition, Classes, edit, class permalink. Use the $class_tracking_name names from inc.php in Soaringspot.

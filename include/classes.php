@@ -1,6 +1,7 @@
 <?php
 require_once ('inc.php');
 require_once ('dblib.inc.php');
+require_once ('tracking_glide_and_seek.php');
 
 class rm
 {
@@ -196,7 +197,7 @@ class Teilnehmer
         }
         // after update, if the Flarm ID has changed, write the aircraft file for tracking.
         if (strtolower($key) == 'flarmid') {
-            gsTrackingWriteAircraftFile();
+            gsTrackingWriteAircraftFiles(true);
         }
         
     }

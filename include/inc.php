@@ -10,10 +10,11 @@
 // Austragungsjahr
 // TODO: möglichst grosse Teile der Konfiguration in die DB verlegen
 $rm_year = date('Y');
+$rm_year = 2022;
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String
-$rm_datum = '21. - 24. Mai ' . $rm_year;
+$rm_datum = '21. & 22. & 26. - 29. Mai ' . $rm_year;
 
 // out of popular demand
 $today = date('Y-m-d');
@@ -23,30 +24,32 @@ $today = date('Y-m-d');
 $rm_dates = array(
     $rm_year . '-05-21',
     $rm_year . '-05-22',
-    $rm_year . '-05-23',
-    $rm_year . '-05-24'
+	$rm_year . '-05-26',
+    $rm_year . '-05-27',
+    $rm_year . '-05-28',
+    $rm_year . '-05-29'
 );
 
 // wird der Rückholservice angeboten?
-$rm_angebot_rueckholer = FALSE;
+$rm_angebot_rueckholer = true;
 
 // RM Preise
 $rm_nenngeld_senior = 120;
 $rm_nenngeld_junior = 80;
 $rm_rueckholen_senior = 200;
-$rm_rueckholen_junior = 200;
+$rm_rueckholen_junior = 100;
 $rm_camping_senior = 50;
 $rm_camping_junior = 50;
-$rm_barzuschlag = 20;
+$rm_barzuschlag = 10;
 
 // SM Preise
-$sm_nenngeld_senior = 250;
-$sm_nenngeld_junior = 130;
+$sm_nenngeld_senior = 120;
+$sm_nenngeld_junior = 80;
 $sm_rueckholen_senior = 200;
-$sm_rueckholen_junior = 200;
-$sm_camping_senior = 200;
-$sm_camping_junior = 200;
-$sm_barzuschlag = 20;
+$sm_rueckholen_junior = 100;
+$sm_camping_senior = 50;
+$sm_camping_junior = 50;
+$sm_barzuschlag = 10;
 //
 // Konfiguration der Modul-Nutzung
 //
@@ -64,19 +67,24 @@ $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
 $soaringspot_url = 'https://www.soaringspot.com/de';
-$soaringspot_competition_url = 'vrm-birrfeld-2021';
+$rm_soaringspot_competition_url = 'rm-jsm-birrfeld-2022';
+$jsm_soaringspot_competition_url = 'jsm-birrfeld-2022';
 
-$rm_soaringspot_url = $soaringspot_url . '/' . $soaringspot_competition_url;
+$rm_soaringspot_url = $soaringspot_url . '/' . $rm_soaringspot_competition_url;
+$jsm_soaringspot_url = $soaringspot_url . '/' . $jsm_soaringspot_competition_url;
 
 // Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
+$rm_whatsapp_url = 'https://chat.whatsapp.com/HECEHvEWIFI5AVpoBeQapf'; // 2022
+$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/HMbtF5CK9PTEc6LbNgNzZ0'; // 2022
+
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
 
 $rm_ausrichter = "AFG";
-// $rm_ausrichter = "SFB";
-// $rm_ausrichter = "SGL";
+$rm_ausrichter = "SFB";
+$rm_ausrichter = "SGL";
 
 $msgSelect = "Bitte w&auml;hle aus...";
 // Klassen name und keys -- Hier bestimmst Du die Klassennamen, und nirgends sonst -- in der DB wird nur eine Zahl abgelegt.
@@ -84,16 +92,16 @@ $msgSelect = "Bitte w&auml;hle aus...";
 // nicht verwendete Klassen bitte nur auskommentieren!
 $class_name = array(
     "0" => $msgSelect,
-    // , "1" => "Offene"
+    // , "1" => "Offene",
     "2" => "mixed Offene",
-    // , "3" => "20m 2-Sitzer"
-    // , "4" => "18m"
-    // , "5" => "15m"
-    "6" => "mixed 15m"
-    // , "7" => "Standard"
-    // , "8" => "Team"
-    // , "9" => "Club"
-    // ,"10" => "JSM"
+    // , "3" => "20m 2-Sitzer",
+    // , "4" => "18m",
+    // , "5" => "15m",
+    "6" => "mixed 15m",
+    // , "7" => "Standard",
+    // , "8" => "Team",
+    // , "9" => "Club",
+    "10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
 $rm_TeamClass = FALSE;
@@ -114,21 +122,21 @@ $class_indexed = array(
     "7" => "0",
     "8" => "0",
     "9" => "0",
-    "10" => "0"
+    "10" => "1"
 );
 
 $class_bgcolor = array(
     "0" => "0",
     "1" => "LightSalmon",
-    "2" => "LightSalmon",
+    "2" => "ff6666",
     "3" => "Plum",
     "4" => "PaleTurquoise",
     "5" => "lightblue",
-    "6" => "lightblue",
+    "6" => "66ff66",
     "7" => "PaleGreen",
     "8" => "blue",
     "9" => "red",
-    "10" => "yellow"
+    "10" => "6666ff"
 );
 
 $class_tracking_color = array(
@@ -327,7 +335,7 @@ switch ($rm_web_url) { // test domain
             $rm_password = 'fly4ls4';
 
             $mailto_list = 'peter@hochstrasser.net'; // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-            $rm_webadmin_url = "https://rmbirrfeld.ch:8443";
+            $rm_webadmin_url = "Https://jovinus.metanet.ch:8443";
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
 

@@ -21,7 +21,9 @@ foreach ($class_key as $class) {
 
 EOT;
 }
-
+$renderedHTML .= <<<EOT
+            <div class="hnav_item"><a href="https://www.glideandseek.com/?compDataUrl=https://www.rmbirrfeld.ch:443/www/trk/competition-test.json" target="_blank">Test</a></div>
+EOT;
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------

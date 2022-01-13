@@ -219,14 +219,12 @@ EOT;
     // Kopf der Pilotentabelle mit den Photos.
     $renderedHTML .= <<<EOT
     	<div class=rm_text>
+			Bitte sicherstellen, dass alle Angaben vollständig sind. Insbesondere Notfallkontakte, FSB-Nummer, IGC-Rank ID, ID des primären Logger und Flarm-ID nicht vergessen. Fehlenden Angaben führen zu unnötigen Rückfragen. 
     		<table class="rm_no_borders">
     			<colgroup>
     				<col width="20%">
     				<col width="20%">
-    				<col width="20%">
-    				<col width="20%">
-    				<col width="20%">
-    				<col width="20%">
+    				<col width="50%">
             </colgroup>
     			<tr>
     				<td class="td_1_r"><strong>&Auml;ndern</strong></td>
@@ -234,9 +232,14 @@ EOT;
     				<td class="td_1_l">Hier kannst Du Deine Daten erfassen oder anpassen.</td>
     			</tr>
     			<tr>
-    				<td class="td_1_r"><strong>KL Meldungen</strong></td>
-    				<td class="td_1_l"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp beitreten</a></td>
-    				<td class="td_1_l">Die Konkurrenzleitung versendet Meldungen per WhatsApp oder e-Mail</td>
+    				<td class="td_1_r"><strong>WhatsApp Konkurenzleitung</strong></td>
+    				<td class="td_1_l"><a href="{$rm_whatsapp_url}" target="_blank">beitreten</a></td>
+    				<td class="td_1_l">Infos der Konkurrenzleitung an die Teilnemenden</td>
+    			</tr>
+    			<tr>
+    				<td class="td_1_r"><strong>WhatsApp Teilnehmende</strong></td>
+    				<td class="td_1_l"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">beitreten</a></td>
+    				<td class="td_1_l">Infos der Teilnemenden</td>
     			</tr>
     			<tr>
     				<td class="td_1_r"><strong>Ausloggen</strong></td>
@@ -334,30 +337,31 @@ EOT;
     $renderedHTML .= <<<EOT
         <div class=rm_h1>Registrierung / Anmeldung / Anpassen</div>
         <div class=big_col_block>
-    	<div class=rm_text>
-    		<table class="rm_no_borders">
-    			<colgroup>
-    				<col width="20%">
-    				<col width="20%">
-    				<col width="60%">
-    			</colgroup>
-    			<tr>
-    				<td class="td_1_r"><strong>Noch nicht registriert?</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Registrieren" onClick="self.location.href='join.php'"></td>
-    				<td class="td_1_l">Um dich anmelden zu k&ouml;nnen, musst Du Dich <b>einmalig</b> registrieren.</td>
-    			</tr>
-    			<tr>
-    				<td class="td_1_r"><strong>Einloggen</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Einloggen" onClick="self.location.href='login.php'"></td>
-    				<td class="td_1_l">Danach kannst Du jederzeit einloggen und Deine Daten anpassen!</td>
-    			</tr>
-    			<tr>
-    				<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
-    				<td class="td_1_l"><input type="button" name="Verweis" value="Passwort ändern" onClick="self.location.href='pwchangemail.php'"></td>
-    				<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
-    			</tr>
-    		</table>
-    	</div>
+			<div class=rm_text>
+				<table class="rm_no_borders">
+					<colgroup>
+						<col width="20%">
+						<col width="20%">
+						<col width="60%">
+					</colgroup>
+					<tr>
+						<td class="td_1_r"><strong>Noch nicht registriert?</strong></td>
+						<td class="td_1_l"><input type="button" name="Verweis" value="Registrieren" onClick="self.location.href='join.php'"></td>
+						<td class="td_1_l">Um dich anmelden zu k&ouml;nnen, musst Du Dich <b>einmalig</b> registrieren.</td>
+					</tr>
+					<tr>
+						<td class="td_1_r"><strong>Einloggen</strong></td>
+						<td class="td_1_l"><input type="button" name="Verweis" value="Einloggen" onClick="self.location.href='login.php'"></td>
+						<td class="td_1_l">Danach kannst Du jederzeit einloggen und Deine Daten anpassen!</td>
+					</tr>
+					<tr>
+						<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
+						<td class="td_1_l"><input type="button" name="Verweis" value="Passwort ändern" onClick="self.location.href='pwchangemail.php'"></td>
+						<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
+					</tr>
+				</table>
+			</div>
+		</div>
 EOT;
 }
 

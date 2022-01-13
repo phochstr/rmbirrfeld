@@ -9,6 +9,7 @@ $renderedHTML = <<<EOT
 				Solche Anl&auml;sse sind undenkbar ohne eine entsprechende Unterst&uuml;tzung.
 			</div>
 		</div>
+	</div>
 EOT;
 
 if ($classkey["JSM"]) {

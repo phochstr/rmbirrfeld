@@ -124,8 +124,9 @@ foreach ($class_key as $class) {
     $teilnehmerList->load_class_by_wk($class);
     foreach ($teilnehmerList->list as $teilnehmer) {
         // next line to be replaced by database field for sm or rm participant.
-        $sm_participant = $rm_RMSM ? (preg_match('/nur rm/', strtolower($teilnehmer['angaben'])) ? false : true) : false;
         $junior = ($teilnehmer['junior'] == 'ja');
+//      $sm_participant = $rm_RMSM ? (preg_match('/nur rm/', strtolower($teilnehmer['angaben'])) ? false : true) : false;
+		if ($junior || $class_name[$class] == 'JSM') $sm_participant = true;
         $camping = ($teilnehmer['camping'] == 'ja');
         $rueckholen = ($teilnehmer['rueckholen'] == 'ja');
         $bezahlt = ($teilnehmer['bezahlt'] != '' && $teilnehmer['bezahlt'] != '0000-00-00');
@@ -145,7 +146,7 @@ foreach ($class_key as $class) {
         if ($junior) {
             $nenngeld = ($sm_participant) ? $sm_nenngeld_junior : $rm_nenngeld_junior;
             $camping = ($camping) ? ($sm_participant ? $sm_camping_junior : $rm_camping_junior) : 0;
-            $rückholen = ($rueckholen) ? ($sm_participant ? $sm_rueckholen_junior : $rm_rueckholen_junior) : 0;
+            $rueckholen = ($rueckholen) ? ($sm_participant ? $sm_rueckholen_junior : $rm_rueckholen_junior) : 0;
         } else {
             $nenngeld = ($sm_participant) ? $sm_nenngeld_senior : $rm_nenngeld_senior;
             $camping = ($camping) ? ($sm_participant ? $sm_camping_senior : $rm_camping_senior) : 0;

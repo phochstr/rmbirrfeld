@@ -121,6 +121,8 @@ a.highslide {
 	border-right-width: 0px;
 	border-right-style: solid;
 	border-right-color: #000077;
+	display: flex;
+	flex-direction: column;
 }
 
 .einsatzplan {
@@ -147,12 +149,12 @@ a.highslide {
 
 .main_block {
 	width: 1036px;
-	display: flex;
-	flex-direction: column;
 }
 
 .main_block	div {
 	float: left;
+	display: flex;
+	flex-direction: column;
 }
 
 .rm_logo {

@@ -104,7 +104,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_h2>Landungen w&auml;hrend der Startphase</div>
 			<div class=rm_text>
 				Rastet die Schlepp-Frequenz. Fr&uuml;hzeitig &uuml;ber Funk melden.
-				Ohne andere Anweisungen: Landet ist auf dem n&ouml;rdlichen Teil des Segelflugbereichs lang.
+				Ohne andere Anweisungen: Lange Landung auf dem n&ouml;rdlichen Teil des Segelflugbereichs (ausrollen bis ans Ende!).
 				Der R&uuml;cktransport zum Startplatz muss mit dem Flugdienstleiter koordiniert werden.
 			</div>
 			
@@ -134,6 +134,7 @@ $renderedHTML = <<<EOT
 				Die Abflugfreigabe erfolgt auf der Platz-Frequenz.
 			</div>
 			
+		</div>
 		</div>
 EOT;
 

@@ -11,23 +11,27 @@ $renderedHTML = <<<EOT
 						<td class=td_1 colspan=2><b>Am Er&ouml;ffnungsbriefing</b></td>
 					</tr>
 					<tr>
-						<th class=th_1>Er&ouml;ffnungsbriefing (virtuell)</th>
-						<td class=td_1>Freitag, 21. Mai {$rm_year}</td>
+						<th class=th_1>Anmeldeschluss JSM</th>
+						<td class=td_1 colspan=2><b>21. März {$rm_year}</b></td>
+					</tr>
+					<tr>
+						<th class=th_1>Er&ouml;ffnungsbriefing</th>
+						<td class=td_1>Samstag, 21. Mai {$rm_year}</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
-						<th class=th_1>T&auml;gliches Briefing (virtuell)</th>
+						<th class=th_1>T&auml;gliches Briefing</th>
 						<td class=td_1>ab 22. Mai {$rm_year}</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
 					<tr>
-						<th class=th_1>Wettbewerbstage RM</th>
+						<th class=th_1>Wettbewerbstage</th>
 						<td class=td_1>{$rm_datum}</td>
 						<td class=td_1_r></td>
 					</tr>
 					<tr>
-						<th class=th_1>Siegerehrung (virtuell)</th>
-						<td class=td_1>24. Mai {$rm_year}</td>
+						<th class=th_1>Siegerehrung</th>
+						<td class=td_1>29. Mai {$rm_year}</td>
 						<td class=td_1_r>ca. 20:00</td>
 					</tr>
 				</table>
@@ -40,7 +44,7 @@ $renderedHTML = <<<EOT
 						<td class=td_1_r>Senior</td>
 						<td class=td_1_r>Junior</td>
 					<tr>
-						<th class=th_1>Nenngeld RM</th>
+						<th class=th_1>Nenngeld</th>
 						<td class=td_1_r>CHF {$rm_nenngeld_senior}.-</td>
 						<td class=td_1_r>CHF {$rm_nenngeld_junior}.-</td>
 					</tr>
@@ -62,7 +66,7 @@ if ($rm_angebot_rueckholer) {
 						<td class=td_1_r>CHF {$rm_rueckholen_junior}.-</td>
 					</tr>
 EOT;
-    $preiskategorien .= ', R&uuml;holservice';
+    $preiskategorien .= ', R&uuml;ckholservice';
 }
 
 $renderedHTML .= <<<EOT
@@ -99,7 +103,7 @@ EOT;
 			<table>
 				<tr>
 					<th class=th_1>Einzahlung f&uuml;r</th>
-					<td class=td_1>Schweizermeisterschaft {$rm_year}<br />Segelfluggruppe Lenzburg<br />5600 Lenzburg</td>
+					<td class=td_1>Segelfluggruppe Lenzburg<br />5600 Lenzburg</td>
 				</tr>
 				<tr>
 					<th class=th_1>Bank</th>
@@ -119,7 +123,7 @@ EOT;
 				</tr>
 				<tr>
 					<th class=th_1>Vermerk</th>
-					<td class=td_1>SM/RM {$rm_year} + WKZ</td>
+					<td class=td_1>JSM/RM {$rm_year} + WKZ</td>
 				</tr>
 			</table>
 EOT;
@@ -151,16 +155,12 @@ $renderedHTML .= <<<EOT
 		<div class=lst_col_block>
 			<div class=rm_h2>Dokumentenkontrolle</div>
 			<div class=rm_text>
-				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, und &uuml;ber das vorgeschriebene Training verf&uuml;gt. Auch nehmen wir an,
-				dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmern. Wir werden
-				das nicht kontrollieren.
-				<br/>
-				Das Reglement verlangt, dass Ihr f&uuml;r die Teilnahme eine g&uuml;ltige Sportlizenz besitzt. Folgende Dokumente sind vor dem ersten Briefing beim Infocorner vorzuweisen (ab 08:00):
+				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, &uuml;ber ein angemessenes Training verf&uuml;gt und dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmenden.
+				Wir werden im Vorfeld nach Möglichkeit mit dem Sekretariat SFVS die Gültigkeit eurer Sportlizenz überprüfen.
 			</div>
-			<li class=rm_text>Sportlizenz</li>
 			<div class=rm_h2>Reglemente</div>
-			<div class=rm_text>Die RM wird nach den g&uuml;ltigen SM/RM Reglemente des SFVS durchgef&uuml;hrt.
-			Bitte beachten, dass die Reglemente auf 2019 leicht angepasst wurden:
+			<div class=rm_text>Der Wettbewerb wird nach dem aktuellsten Reglement für MEISTERSCHAFTEN IM STRECKENSEGELFLUG des SFVS und dessen Anhänge 1,2 und 3 durchgef&uuml;hrt.
+			Bitte beachten, dass die Reglemente gelegentlich leicht angepasst werden. Auf wichtige Anpassungen werden wir am Briefing hinweisen.
 			</div>
 			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>
 			<div class=rm_h2>Aussenlandem&ouml;glichkeiten</div>
@@ -169,23 +169,22 @@ $renderedHTML .= <<<EOT
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>
 
-<!--
 		<div class=rm_h2>Die Jury</div>
 		<div class=rm_text>
 		<table width=100%>
 			<tr>
 				<th class=td_1_c><b>Pr&auml;sident<br />Thomas Frey</th>
-				<th class=td_1_c><b>Mitglied<br />Urs Isler</th>
-				<th class=td_1_c><b>Mitglied<br />Dirk Reich</th>
+				<th class=td_1_c><b>Mitglied<br />offen</th>
+				<th class=td_1_c><b>Mitglied<br />offen</th>
 			</tr>
 			<tr>
 				<td class=td_1_c><img src="../../resources/photos/organisation/Thomas_Frey_middle.jpg" height="150"></td>
-				<td class=td_1_c><img src="../../resources/photos/organisation/Urs_Isler_middle.jpg" height="150"></td>
-				<td class=td_1_c><img src="../../resources/photos/organisation/Dirk_Reich_middle.jpg" height="150"></td>
+				<td class=td_1_c><img src="../../resources/photos/organisation/nopic.jpg" height="150"></td>
+				<td class=td_1_c><img src="../../resources/photos/organisation/nopic.jpg" height="150"></td>
 			</tr>
 		</table>
 		</div>
--->
+
 
 <!--
 		<div class=rm_h2>Die Klassensprecher</div>
@@ -202,6 +201,23 @@ $renderedHTML .= <<<EOT
 		</table>
 		</div>
 -->
+
+		<div class=rm_h2>Kontakte</div>
+		<div class=rm_text>
+		<table width=100%>
+			<tr>
+				<td class=td_1_c><b>Organisation</b></td>
+				<td class=td_1_c><b>Konkurrenzleitung</b></td>
+				<td class=td_1_c><b>Auswertung</b><br/></td>
+			</tr>
+			<tr>
+				<td class=td_1_c>ok@rmbirrfeld.ch</td>
+				<td class=td_1_c>kl@rmbirrfeld.ch</td>
+				<td class=td_1_c>auswertung@rmbirrfeld.ch</td>
+			</tr>
+		</table>
+		</div>
+
 	</div>
 EOT;
 

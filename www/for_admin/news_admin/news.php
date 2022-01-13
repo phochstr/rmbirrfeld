@@ -70,7 +70,7 @@ foreach ($newsDates->list as $newsDate) {
     if ($newsDate['released'] == 'on') {
         $renderedHTML .= <<<EOT
         <br />
-        <div class="rm_h1">{$newsHeader} (publiziert) verwalten</div>
+         <div class="rm_h1">{$newsHeader} (publiziert) verwalten</div>
         <div class=rm_h2>
             <a href=news.php?action=lock&datum={$datum}>nicht publizieren</<a>
         </div>

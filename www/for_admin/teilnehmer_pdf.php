@@ -214,6 +214,9 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $pdf->CellNormalOrRed(!$bar, '', 'Total', 20, $lh, 1, 0, 'L', 1);
     $pdf->CellNormalOrRed(!$bar, '', $total, 10, $lh, 1, 1, 'R', 1);
 
+    // Zeile 5
+    $pdf->CellNormal(170, $lh, "Notfall-Kontakt: ".$teilnehmer['notfallkontakt1'] , 1, 1, 'L', 1);
+
     if ($count >= 10)
     {
         $count = 0;

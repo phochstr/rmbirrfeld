@@ -126,6 +126,7 @@ $renderedHTML = <<<EOT
 					<input type="hidden" name="submitted" value="true">
 				</form>
 			</div>
+		</div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------

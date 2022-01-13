@@ -2468,7 +2468,7 @@ class Upload {
                         } else {
                             $this->log .= '&nbsp;&nbsp;&nbsp;&nbsp;Fileinfo PECL extension failed (finfo_open)<br />';
                         }
-/*                     } elseif (@class_exists('finfo', false)) {
+                    } elseif (@class_exists('finfo', false)) {
                         $f = new finfo( FILEINFO_MIME );
                         if ($f) {
                             $this->file_src_mime = $f->file(realpath($this->file_src_pathname));
@@ -2482,7 +2482,7 @@ class Upload {
                         } else {
                             $this->log .= '&nbsp;&nbsp;&nbsp;&nbsp;Fileinfo PECL extension failed (finfo)<br />';
                         }
- */                    } else {
+                    } else {
                         $this->log .= '&nbsp;&nbsp;&nbsp;&nbsp;Fileinfo PECL extension not available<br />';
                     }
                 } else {
@@ -2650,8 +2650,8 @@ class Upload {
 
     }
 
-
-
+    
+    
     /**
      * Returns the version of GD
      *
