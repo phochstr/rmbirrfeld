@@ -119,7 +119,7 @@ EOT;
 				</tr>
 				<tr>
 					<th class=th_1>IBAN</th>
-					<td class=td_1>CH57 0830 7000 0512 2736 3</td>
+					<td class=td_1>CH82 0830 7000 0512 2739 8</td>
 				</tr>
 				<tr>
 					<th class=th_1>Vermerk</th>
