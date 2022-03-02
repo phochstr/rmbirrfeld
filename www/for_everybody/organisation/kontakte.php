@@ -77,21 +77,21 @@ switch ($rm_ausrichter) {
         break;
 
     case "SGL" :
-    	$renderedHTML .= okEntry( 'OK Präsidium',     	'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg', 'Thomas_Schiesser_small.jpg');
-		$renderedHTML .= okEntry( 'Konkurrenzleitung',  'Richi', 'Richi Hächler', 'Richard_Haechler_Form_small.jpg', 'Richard_Haechler_Form_middle.jpg');
+    	$renderedHTML .= okEntry( 'OK Pr&auml;sidium',     	'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg', 'Thomas_Schiesser_small.jpg');
+		$renderedHTML .= okEntry( 'Konkurrenzleitung',  'Richi', 'Richi H&auml;chler', 'Richard_Haechler_Form_small.jpg', 'Richard_Haechler_Form_middle.jpg');
 		$renderedHTML .= okEntry( 'Auswertung',         'Michi', 'Michi Wegmann', 'Michael_Wegmann_middle.jpg', 'Michael_Wegmann_small.jpg');
     	$renderedHTML .= nextRow();
  
      	$renderedHTML .= okEntry( 'Luftraum',       	'Kurt', 'Kurt Oswald', 'k_oswald.jpg', 'k_oswald_small.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Liechti', 'Olivier_Liechti_middle.jpg', 'Olivier_Liechti_small.jpg');
     	$renderedHTML .= okEntry( 'Meteo-Pilot',        'Offen', 'offen', 'nopic.jpg', 'nopic.jpg');
-		$renderedHTML .= okEntry( 'Startliste',         'Jörg', 'Jörg Muff', 'Joerg_Muff_middle.jpg', 'Joerg_Muff_small.jpg');
+		$renderedHTML .= okEntry( 'Startliste',         'J&ouml;rg', 'J&ouml;rg Muff', 'Joerg_Muff_middle.jpg', 'Joerg_Muff_small.jpg');
     	$renderedHTML .= nextRow();
 
-    	$renderedHTML .= okEntry( 'Flugbetrieb',        'Offen', 'offen', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Flugbetrieb',        'Aurelio', 'Aurelio Vasalli', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg', 'Bruno_Guidi_small.jpg');
-    	$renderedHTML .= okEntry( 'Infrastruktur',    	'Mark', 'Mark Käppeli', 'Mark_Kaeppeli_middle.jpg', 'Mark_Kaeppeli_small.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         'offen', 'offen', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Infrastruktur',    	'Mark', 'Mark K&auml;ppeli', 'Mark_Kaeppeli_middle.jpg', 'Mark_Kaeppeli_small.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Regula', 'Regula Zingg-Weber', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
 
