@@ -88,10 +88,10 @@ switch ($rm_ausrichter) {
 		$renderedHTML .= okEntry( 'Startliste',         'J&ouml;rg', 'J&ouml;rg Muff', 'Joerg_Muff_middle.jpg', 'Joerg_Muff_small.jpg');
     	$renderedHTML .= nextRow();
 
-    	$renderedHTML .= okEntry( 'Flugbetrieb',        'Aurelio', 'Aurelio Vasalli', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Flugbetrieb',        'Aurelio', 'Aurelio Vasalli', 'VasalliAurelio_2017_middle.jpg', 'VasalliAurelio_2017_small.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg', 'Bruno_Guidi_small.jpg');
     	$renderedHTML .= okEntry( 'Infrastruktur',    	'Mark', 'Mark K&auml;ppeli', 'Mark_Kaeppeli_middle.jpg', 'Mark_Kaeppeli_small.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         'Regula', 'Regula Zingg-Weber', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Regula', 'Regula Zingg-Weber', 'regula_zingg.jpg', 'regula_zingg.jpg');
     	$renderedHTML .= nextRow();
 
 
