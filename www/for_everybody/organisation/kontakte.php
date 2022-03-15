@@ -84,7 +84,7 @@ switch ($rm_ausrichter) {
  
      	$renderedHTML .= okEntry( 'Luftraum',       	'Kurt', 'Kurt Oswald', 'k_oswald.jpg', 'k_oswald_small.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Liechti', 'Olivier_Liechti_middle.jpg', 'Olivier_Liechti_small.jpg');
-    	$renderedHTML .= okEntry( 'Meteo-Pilot',        'Offen', 'offen', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Meteo-Pilot',        'Olivier', 'Olivier Liechti', 'Olivier_Liechti_middle.jpg', 'Olivier_Liechti_small.jpg');
 		$renderedHTML .= okEntry( 'Startliste',         'J&ouml;rg', 'J&ouml;rg Muff', 'Joerg_Muff_middle.jpg', 'Joerg_Muff_small.jpg');
     	$renderedHTML .= nextRow();
 
