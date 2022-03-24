@@ -23,12 +23,12 @@ EOT;
 			if ($rm_RMSM) {
 				$renderedHTML .= <<<EOT
 								<tr><th colspan=7>$class_name[$class]</th></tr>
-								<tr><th class=td_1_c>SM/RM</th><th class=td_1>WKZ</th><th class=td_1>Name</th><th class=td_1>Immatr.</th><th class=td_1>Flugzeug</th><th class=td_1>Index</th></tr>
+								<tr><th class=td_1_c>SM/RM</th><th class=td_1>WK</th><th class=td_1>Name</th><th class=td_1>Immatr.</th><th class=td_1>Flugzeug</th><th class=td_1>Index</th></tr>
 EOT;
 			} else {
 				$renderedHTML .= <<<EOT
 								<tr><th colspan=6>$class_name[$class]</th></tr>
-								<tr><th class=td_1>WKZ</th><th class=td_1>Name</th><th class=td_1>Immatr.</th><th class=td_1>Flugzeug</th><th class=td_1>Index</th></tr>
+								<tr><th class=td_1>WK</th><th class=td_1>Name</th><th class=td_1>Immatr.</th><th class=td_1>Flugzeug</th><th class=td_1>Index</th></tr>
 EOT;
 			}
 			$cnt = 0;
