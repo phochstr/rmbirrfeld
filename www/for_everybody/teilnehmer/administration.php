@@ -169,6 +169,7 @@ $renderedHTML .= <<<EOT
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>
 
+<!--
 		<div class=rm_h2>Die Jury</div>
 		<div class=rm_text>
 		<table width=100%>
@@ -186,7 +187,7 @@ $renderedHTML .= <<<EOT
 		</div>
 
 
-<!--
+
 		<div class=rm_h2>Die Klassensprecher</div>
 		<div class=rm_text>
 		<table width=100%>
