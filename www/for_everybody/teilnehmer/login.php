@@ -11,7 +11,7 @@ $passwort = '';
 $debugmsg = '';
 
 if (isset($_POST['logged_in']) && $_SESSION['logged_in']) {
-    $$msgHTML = 'Du bist bereits eingeloggt!';
+    $msgHTML = 'Du bist bereits eingeloggt!';
 }
 
 $action = getPostOrInit('aktion');
@@ -20,15 +20,15 @@ if ($action == 'login') {
     $passwort = trim($_POST['passwort']);
     
     if (empty($login) || empty($passwort)) {
-        $$msgHTML = 'Du musst alle Felder ausf&uuml;llen.<br />';
+        $msgHTML = 'Du musst alle Felder ausf&uuml;llen.<br />';
     } else {
         $teilnehmer = checkPassword($login, $passwort);
         
         if (! $teilnehmer) {
-            $$msgHTML = 'Falsches Login/Passwort. Versuche es nochmals!<br />';
+            $msgHTML = 'Falsches Login/Passwort. Versuche es nochmals!<br />';
         }
         
-        if ($$msgHTML == '') { // keine Fehler
+        if ($msgHTML == '') { // keine Fehler
             initSession($teilnehmer['id'], $login, $passwort);
             header("Location: anmeld-start.php");
             exit();
