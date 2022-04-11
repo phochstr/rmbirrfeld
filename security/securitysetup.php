@@ -47,7 +47,7 @@ function createHtaccess($relpath, $websiteroot, $contents)
     if ((is_file($filename) && is_writable($filename)) or (! is_file($filename))) {
         $file = fopen($filename, 'w+');
         if (! $file) {
-            message("Datei nicht zu &ouml;ffnen: </b> " . getFilenameAndPermsString($filename) . "<b>)", false);
+            message("Konnte Datei nicht &ouml;ffnen: </b> " . getFilenameAndPermsString($filename) . "<b>)", false);
             return false;
         }
     }
@@ -104,37 +104,12 @@ Authname "RM Birrfeld Admin"
 AuthUserFile {$mypath}.htpasswd
 AuthGroupFile {$mypath}.htgroup
 AuthType Basic
-<Limit GET POST>
-	require valid-user
-#	require group admin
-</Limit>
+require valid-user
 EOT;
-createHtaccess('for_admin', $rm_root, $authfilecontents);
 createHtaccess('../ok', $rm_root, $authfilecontents);
-
-$authfilecontents = <<<EOT
-Authname "RM Birrfeld Admin"
-AuthUserFile {$mypath}.htpasswd
-AuthGroupFile {$mypath}.htgroup
-AuthType Basic
-<Limit GET POST>
-	require valid-user
-#	require group medien
-</Limit>
-EOT;
+createHtaccess('for_admin', $rm_root, $authfilecontents);
 createHtaccess('for_admin/foto_upload', $rm_root, $authfilecontents);
 createHtaccess('for_admin/news_admin', $rm_root, $authfilecontents);
-
-$authfilecontents = <<<EOT
-Authname "RM Birrfeld Admin Auswertung"
-AuthUserFile {$mypath}.htpasswd
-AuthGroupFile {$mypath}.htgroup
-AuthType Basic
-<Limit GET POST>
-	require valid-user
-#	require group auswertung
-</Limit>
-EOT;
 createHtaccess('for_admin/auswertung', $rm_root, $authfilecontents);
 
 echo <<<EOT
