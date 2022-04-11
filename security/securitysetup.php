@@ -65,7 +65,7 @@ function createHtaccess($relpath, $websiteroot, $contents)
         message("Habe erstellt: " . $filename);
         return true;
     } else {
-        message("Datei konnte nicht geschlossen werden: </b> " . getFilenameAndPermsString($filename) . "<b>)", false);
+        message("Konnte Datei nicht schliessen: </b> " . getFilenameAndPermsString($filename) . "<b>)", false);
         return false;
     }
 }
@@ -93,6 +93,7 @@ EOT;
 $authfilecontents = <<<EOT
 Options -Indexes
 
+
 EOT;
 
 createHtaccess('../security', $rm_root, $authfilecontents);
@@ -100,41 +101,17 @@ createHtaccess('../include', $rm_root, $authfilecontents);
 createHtaccess('..', $rm_root, $authfilecontents);
 
 $authfilecontents = <<<EOT
+Options -Indexes
 Authname "RM Birrfeld Admin"
 AuthUserFile {$mypath}.htpasswd
 AuthGroupFile {$mypath}.htgroup
 AuthType Basic
-<Limit GET POST>
-	require valid-user
-#	require group admin
-</Limit>
+require valid-user
 EOT;
-createHtaccess('for_admin', $rm_root, $authfilecontents);
 createHtaccess('../ok', $rm_root, $authfilecontents);
-
-$authfilecontents = <<<EOT
-Authname "RM Birrfeld Admin"
-AuthUserFile {$mypath}.htpasswd
-AuthGroupFile {$mypath}.htgroup
-AuthType Basic
-<Limit GET POST>
-	require valid-user
-#	require group medien
-</Limit>
-EOT;
+createHtaccess('for_admin', $rm_root, $authfilecontents);
 createHtaccess('for_admin/foto_upload', $rm_root, $authfilecontents);
 createHtaccess('for_admin/news_admin', $rm_root, $authfilecontents);
-
-$authfilecontents = <<<EOT
-Authname "RM Birrfeld Admin Auswertung"
-AuthUserFile {$mypath}.htpasswd
-AuthGroupFile {$mypath}.htgroup
-AuthType Basic
-<Limit GET POST>
-	require valid-user
-#	require group auswertung
-</Limit>
-EOT;
 createHtaccess('for_admin/auswertung', $rm_root, $authfilecontents);
 
 echo <<<EOT
