@@ -108,10 +108,6 @@ AuthType Basic
 	require valid-user
 #	require group admin
 </Limit>
-<Files adminaccess.php>
-	require valid-user
-#	require group webadmin
-</Files>
 EOT;
 createHtaccess('for_admin', $rm_root, $authfilecontents);
 createHtaccess('../ok', $rm_root, $authfilecontents);
