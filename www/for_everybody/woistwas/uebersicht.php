@@ -5,6 +5,7 @@ $renderedHTML = <<<EOT
 			<tr>
 					<td class=rm_h1>Zufahrt Birrfeld</td>
 					<td class=rm_h1>Lageplan</td>
+					<td class=rm_h1>RM City</td>
 			</tr>
 			<tr>
 				<td>&nbsp;
