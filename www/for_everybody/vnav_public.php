@@ -44,7 +44,7 @@ $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a href="igc/igc_upload.php" target="_blank">IGC Upload</a></div>
 EOT;
 
-$renderedHTML = <<<EOT
+$renderedHTML .= <<<EOT
 	<div class="sidebar">WhatsApp beitreten</div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">OK</a></div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">Teilnehmer</a></div>
