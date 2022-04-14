@@ -60,7 +60,8 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=../for_everybody/empty_hnav.php&page=teilnehmer_email.php">Mail --&gt; Piloten</a></div>
 
 	<div class="sidebar">Social Media</div>
-	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp beitreten</a></div>
+	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">WhatsApp OK</a></div>
+	<div class="sidebarlink"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">WhatsApp Teilnehmer</a></div>
 
 	<div class="sidebar">Verwaltung</div>
 	<div class="sidebarlink"><a	href="frame_ok.php?hnav=checks_hnav.php&page=foto_upload/picture_list.php">Foto Check</a></div>
