@@ -47,7 +47,7 @@ EOT;
 $renderedHTML .= <<<EOT
 	<div class="sidebar">WhatsApp beitreten</div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">OK Infos </a></div>
-	<div class="sidebarlink"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">Teilnehmer Chat</a></div>
+	<div class="sidebarlink"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">Teilnehmende</a></div>
 EOT;
 
 
