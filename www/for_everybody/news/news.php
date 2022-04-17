@@ -92,7 +92,7 @@ if ($newsDatePublished) {
     $newsItems = new NewsItems($datum);
     foreach ($newsItems->list as $newsItem)
 	{
-		if ($isVorbereitung && $count++ > 3 && !$more) break;
+//		if ($isVorbereitung && $count++ > 3 && !$more) break;
 		if ($newsItem['released'] == 'off')		continue;
         $tmp = (($isVorbereitung) ? "" : substr($newsItem['zeit'], 0, 5)." | ");
         $renderedHTML .= <<<EOT
