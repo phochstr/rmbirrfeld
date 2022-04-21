@@ -8,6 +8,7 @@ $index = getRequestOrInit('index');
 $fsb = getRequestOrInit('fsb');
 $id = getRequestOrInit('id');
 $flarmid = getRequestOrInit('flarmid');
+$sportlizenz = getRequestOrInit('sportlizenz');
 
 $teilnehmerListe = new Teilnehmer();
 
