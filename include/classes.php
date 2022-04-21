@@ -212,6 +212,11 @@ class Teilnehmer
         $this->update_db($login, 'foto' . $number, $fotoname);
     }
 
+    function set_sportlizenz_by_login($login, $index)
+    {
+        $this->update_db($login, 'sportlizenz', $index);
+    }
+
     function set_index_by_login($login, $index)
     {
         $this->update_db($login, 'indexwert', $index);
