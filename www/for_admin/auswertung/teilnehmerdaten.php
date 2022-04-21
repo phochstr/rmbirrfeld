@@ -24,6 +24,9 @@ if ($login != '') {
 	if ($flarmid != '') {
 		$teilnehmerListe->set_flarmid_by_login($login, $flarmid);
 	}
+	if ($sportlizenz != '') {
+		$teilnehmerListe->set_sportlizenz_by_login($login, $sportlizenz);
+	}
 }
 
 $renderedHTML = <<<EOT
@@ -36,14 +39,15 @@ foreach ($class_key as $class) {
 		$renderedHTML .= <<<EOT
 			<table bgcolor={$class_bgcolor[$class]} border=0>
 				<colgroup>
-					<col width="80px">
-					<col width="180px">
+					<col width="40px">
+					<col width="100px">
 					<col width="70px">
 					<col width="80px">
 					<col width="40px">
 					<col width="80px">
 					<col width="80px">
 					<col width="80px">
+					<col width="60px">                    
 					<col width="60px">                    
 				</colgroup>
                 <thead>
@@ -57,6 +61,7 @@ foreach ($class_key as $class) {
     					<th class=th_1_c>Logger</td>
     					<th class=th_1_c>Flarm</td>
     					<th class=th_1_c>Index</td>
+    					<th class=th_1_c>Sportlizenz</td>
     					<th class=th_1_c>&nbsp;</td>
     				</tr>
                 </thead>
@@ -88,6 +93,7 @@ EOT;
 							<td class="{$loggerDisplayClass}_c"><input type="text" name="id" size="8" value="{$loggerId}"/></td>
 							<td class="{$flarmDisplayClass}_c"><input type="text" name="flarmid" size="8" value="{$flarmId}"/></td>
 							<td class=td_1_c><input type="text" name="index" size="8" value="{$teilnehmer['indexwert']}"/></td>
+							<td class=td_1_c><input type="text" name="sportlizenz" size="8" value="{$teilnehmer['sportlizenz']}"/></td>
 							<td class=td_1_c><input type="submit" name="speichern" value="Update"/></td>
 							<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
 						</form>
