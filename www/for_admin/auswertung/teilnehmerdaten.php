@@ -54,6 +54,7 @@ foreach ($class_key as $class) {
 					<col width="80px">
 					<col width="60px">                    
 					<col width="60px">                    
+					<col width="60px">                    
 				</colgroup>
                 <thead>
     				<tr><th colspan=9 text-align="left">$class_name[$class]</th></tr>
