@@ -9,6 +9,7 @@ $fsb = getRequestOrInit('fsb');
 $id = getRequestOrInit('id');
 $flarmid = getRequestOrInit('flarmid');
 $sportlizenz = getRequestOrInit('sportlizenz');
+$igc_id = getRequestOrInit('igc_rank_id');
 
 $teilnehmerListe = new Teilnehmer();
 
@@ -27,6 +28,9 @@ if ($login != '') {
 	}
 	if ($sportlizenz != '') {
 		$teilnehmerListe->set_sportlizenz_by_login($login, $sportlizenz);
+	}
+	if ($igc_id != '') {
+		$teilnehmerListe->set_igc_id_by_login($login, $igc_id);
 	}
 }
 
@@ -63,6 +67,7 @@ foreach ($class_key as $class) {
     					<th class=th_1_c>Flarm</td>
     					<th class=th_1_c>Index</td>
     					<th class=th_1_c>Sportlizenz</td>
+    					<th class=th_1_c>IGC Rank ID</td>
     					<th class=th_1_c>&nbsp;</td>
     				</tr>
                 </thead>
@@ -95,6 +100,7 @@ EOT;
 							<td class="{$flarmDisplayClass}_c"><input type="text" name="flarmid" size="8" value="{$flarmId}"/></td>
 							<td class=td_1_c><input type="text" name="index" size="8" value="{$teilnehmer['indexwert']}"/></td>
 							<td class=td_1_c><input type="text" name="sportlizenz" size="8" value="{$teilnehmer['sportlizenz']}"/></td>
+							<td class=td_1_c><input type="text" name="igc_id" size="8" value="{$teilnehmer['igc_rank_id']}"/></td>
 							<td class=td_1_c><input type="submit" name="speichern" value="Update"/></td>
 							<input type="hidden" name="login" value="{$teilnehmer['login']}"/>
 						</form>
