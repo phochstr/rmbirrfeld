@@ -216,6 +216,11 @@ class Teilnehmer
     {
         $this->update_db($login, 'sportlizenz', $index);
     }
+    
+    function set_igc_id_by_login($login, $index)
+    {
+        $this->update_db($login, 'igc_rank_id', $index);
+    }
 
     function set_index_by_login($login, $index)
     {
