@@ -9,7 +9,7 @@ $fsb = getRequestOrInit('fsb');
 $id = getRequestOrInit('id');
 $flarmid = getRequestOrInit('flarmid');
 $sportlizenz = getRequestOrInit('sportlizenz');
-$igc_id = getRequestOrInit('igc_rank_id');
+$igc_id = getRequestOrInit('igc_id');
 
 $teilnehmerListe = new Teilnehmer();
 
