@@ -7,6 +7,6 @@ require_once ('tracking_glide_and_seek.php');
 // ------------------------------------------------------
 
 $overwrite = TRUE;
-$result = gsTrackingWirteCompetitionFiles( $overwrite);
+$result = gsTrackingWriteCompetitionFiles( $overwrite);
 
 ?>
