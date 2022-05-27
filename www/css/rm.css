@@ -96,14 +96,11 @@ a:hover {
 	background-color: #dcdcdc;
 }
 
-a:link {
-	color: #000077;
-}
-
 a:active {
 	color: #3366CC;
 	background-color: #dcdcdc;
 }
+
 a.highslide {
 	background-color: white;
 	outline: none;
@@ -333,41 +330,11 @@ a {
 	border-bottom-color: #000077;
 }
 
-a:hover {
-	color: #000077;
-}
-
-a:link {
-	color: #000077;
-}
-
-a:link {
-	color: #000077;
-}
-
 .sidebarlink a {
-	color: #000077;
-	background-color: #c7c7c7;
 	display: block;
 }
 
-.sidebarlink a:hover {
-	color: #3366CC;
-	background-color: #dcdcdc;
-}
-
-.sidebarlink a:link {
-	color: #000077;
-}
-
-.sidebarlink a:active {
-	color: #3366CC;
-	background-color: #dcdcdc;
-}
-
 .navlink a {
-	color: #000077;
-	background-color: #c7c7c7;
 	display: block;
 	border-top-width: 1px;
 	border-top-style: solid;
@@ -377,39 +344,9 @@ a:link {
 	border-bottom-color: #000077;
 }
 
-.navlink a:hover {
-	color: #3366CC;
-	background-color: #dcdcdc;
-}
-
-.navlink a:link {
-	color: #000077;
-}
-
-.navlink a:active {
-	color: #3366CC;
-	background-color: #dcdcdc;
-}
-
 .tdlink a {
-	color: #000077;
-	background-color: #c7c7c7;
 	display: block;
 	border-width: 0px;
-}
-
-.tdlink a:hover {
-	color: #3366CC;
-	background-color: #dcdcdc;
-}
-
-.tdlink a:link {
-	color: #000077;
-}
-
-.tdlink a:active {
-	color: #3366CC;
-	background-color: #dcdcdc;
 }
 
 .rm_end {
