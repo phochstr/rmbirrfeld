@@ -139,6 +139,12 @@ $class_bgcolor = array(
     "10" => "6666ff"
 );
 
+// Colors for track and aircraft flags.
+// DO NOT CHANGE THESE COLORS without consulting
+// https://glideandseek.com/about/interfaces/comp-data-interface
+//
+// Failure to comply with the spec above will lead to non-displaying aircraft flags in tracking.
+//
 $class_tracking_color = array(
     "0" => "0",
     "1" => "#BF211E",  // venetian red
