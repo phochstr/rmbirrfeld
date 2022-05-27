@@ -79,6 +79,7 @@ th {
 a {
 	color: #000077;
 	background-color: #c7c7c7;
+	text-decoration: none;
 	border-top-width: 1px;
 	border-top-style: solid;
 	border-top-color: #000077;
@@ -320,16 +321,6 @@ a.highslide {
 	text-indent: 5px;
 }
 
-a {
-	text-decoration: none;
-	border-top-width: 1px;
-	border-top-style: solid;
-	border-top-color: #000077;
-	border-bottom-width: 1px;
-	border-bottom-style: solid;
-	border-bottom-color: #000077;
-}
-
 .sidebarlink a {
 	display: block;
 }
@@ -463,9 +454,7 @@ rm_entry_check {
 
 .navlink a span {
 	display: none;
-	padding-left: 2px;
-	padding-right: 2px;
-
+	padding: 0px 2px;
 }
 
 .navlink a:hover span {
@@ -677,8 +666,11 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 .hnav_item {
 	flex: none;
-	padding: 10px 20px;
 	font-weight: bold;
 	line-height: 20px;
 	font-size: 14px;
+}
+
+.hnav_item a {
+	padding: 10px 20px;
 }
