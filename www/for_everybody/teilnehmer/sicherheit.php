@@ -34,7 +34,7 @@ $renderedHTML = <<<EOT
                 Wir empfehlen auch, Eure FLARM ID <ul>
                   <li>auf Eure ICAO Aircraft ID zu setzen</li>
                   <li>in der <a href="https://www.flarmnet.org/flarmnet/" target="_blank">Flarmnet Datenbank</a> zu registrieren</li>
-                  <li>Euren Rechner mit der tagesaktuellen Flarmnet Datenbank auszurüsten</li>
+                  <li>Euren Rechner mit der tagesaktuellen Flarmnet Datenbank auszur&uuml;sten</li>
 			</ul></div>		</div>
 		<div class=lst_col_block>
 		

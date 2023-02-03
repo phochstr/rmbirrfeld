@@ -22,7 +22,7 @@ if ($token != '') {
         $debug_msg .= "<br />email = '$email'";
     }
 } else {
-    array_push($message, 'Diese Seite kann nur per Mail Link geöffnet werden!');
+    array_push($message, 'Diese Seite kann nur per Mail Link ge&ouml;ffnet werden!');
     $redirect = true;
 }
 if (isset($email)) {
@@ -38,7 +38,7 @@ if (isset($email)) {
             array_push($message, 'Passwort leer!');
         }
         if ($new_pass != $new_pass_c) {
-            array_push($message, 'Passworte stimmen nicht überein!');
+            array_push($message, 'Passworte stimmen nicht &uuml;berein!');
         }
         if (count($message) < 2) {
             $new_pass = hashPassword($new_pass);

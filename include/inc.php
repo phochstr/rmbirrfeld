@@ -8,7 +8,7 @@
 // some more or less static texts:
 
 // Austragungsjahr
-// TODO: möglichst grosse Teile der Konfiguration in die DB verlegen
+// TODO: moeglichst grosse Teile der Konfiguration in die DB verlegen
 $rm_year = date('Y');
 $rm_year = 2023;
 // für Vorbereitungs-News

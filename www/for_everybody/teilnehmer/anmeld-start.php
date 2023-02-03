@@ -219,7 +219,9 @@ EOT;
     // Kopf der Pilotentabelle mit den Photos.
     $renderedHTML .= <<<EOT
     	<div class=rm_text>
-			Bitte sicherstellen, dass alle Angaben vollst&auml;ndig sind. Insbesondere Notfallkontakte, FSB-Nummer, IGC-Rank ID, ID des prim&auml;ren Logger und Flarm-ID nicht vergessen. Fehlenden Angaben führen zu unnötigen Rückfragen. 
+			Bitte sicherstellen, dass alle Angaben vollst&auml;ndig sind. Insbesondere Notfallkontakte, 
+            FSB-Nummer, IGC-Rank ID, ID des prim&auml;ren Logger und Flarm-ID nicht vergessen. Fehlenden Angaben 
+            f&uuml;hren zu unn&ouml;tigen R&uuml;ckfragen. 
     		<table class="rm_no_borders">
     			<colgroup>
     				<col width="20%">

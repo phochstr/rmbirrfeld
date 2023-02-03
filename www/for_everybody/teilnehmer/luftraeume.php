@@ -7,7 +7,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_h2>Wettbewerbsgebiet</div>
 			<div class=rm_text align="justify">
 				Das Wettbewerbsgebiet umfasst die Schweiz, sowie Teile im
-				osten von Frankreich, im westen von &Ouml;sterreich und im Süden von
+				osten von Frankreich, im westen von &Ouml;sterreich und im S&uuml;den von
 				Deutschland. Es wird vorausgesetzt, dass alle Teilnehmenden
 				&uuml;ber eine aktuelle Version der folgenden Karten verf&uuml;gen:
 				<ul>
@@ -45,7 +45,7 @@ $renderedHTML = <<<EOT
 				nicht zur Verf&uuml;gung! <br>
 				Maximale Flugh&ouml;he: T1:1750m AMSL, T2: 2600m STD, T3: 1750m AMSL<br>
 				Die Segelflugr&auml;ume Dittingen Ost und West stehen nicht, bzw. nur zum Zwecke der Landung zur Verf&uuml;gung.<br>
-				Für Rückschlepps und jene Teile eines Fluges nach einer virtuellen Aussenlandung dürfen T1,T2 und T3 benutzt werden. 
+				F&uuml;r R&uuml;ckschlepps und jene Teile eines Fluges nach einer virtuellen Aussenlandung d&uuml;rfen T1,T2 und T3 benutzt werden. 
 				Es wird ausdr&uuml;cklich darauf hingewiesen, dass die publizierten Verfahren einzuhalten sind.</div>
 			
 			<div class=rm_h2>Luftraumdaten</div>
@@ -70,8 +70,8 @@ $renderedHTML = <<<EOT
 				
 			<div class=rm_h2>TMA Z&uuml;rich</div>
 			<div class=rm_text align="justify">
-                Die TMA Zürich ist ein komplexer Luftraum. Je nach Tageszeit und Wochentag gelten andere Regeln, vor allem im Süden und Osten.
-				Wir werden die westlichen Gebiete anl&auml;sslich des ersten Briefing eingehend behandeln. Sollten Aufgaben in den Süden oder Osten der TMA Zürich führen, werden wir an den t&auml;glichen Briefing auf die aktuelle Situation eingehen.  
+                Die TMA Z&uuml;rich ist ein komplexer Luftraum. Je nach Tageszeit und Wochentag gelten andere Regeln, vor allem im S&uuml;den und Osten.
+				Wir werden die westlichen Gebiete anl&auml;sslich des ersten Briefing eingehend behandeln. Sollten Aufgaben in den S&uuml;den oder Osten der TMA Z&uuml;rich f&uuml;hren, werden wir an den t&auml;glichen Briefing auf die aktuelle Situation eingehen.  
             </div>
 			<div class=rm_h2>Milit&auml;rische TMA und CTR</div>
 			<div class=rm_text align="justify">Die Wettbewerbsleitung wird
@@ -105,7 +105,7 @@ $renderedHTML = <<<EOT
 			
 			<div class=rm_h2>Mittagspause der Luftwaffe / Sektor Alpen</div>
 			<div class=rm_text align="justify">
-				An Tagen mit MIL ON steht der Luftraum zwischen FL130 und FL150 in den Alpen w&auml;hrend der Mittagspause der Luftwaffe (12:05 - 13:15) nicht zur Verfügung.
+				An Tagen mit MIL ON steht der Luftraum zwischen FL130 und FL150 in den Alpen w&auml;hrend der Mittagspause der Luftwaffe (12:05 - 13:15) nicht zur Verf&uuml;gung.
 			</div>
 			<br>
 			<div class=rm_h2>

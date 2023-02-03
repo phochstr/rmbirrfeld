@@ -158,10 +158,10 @@ $renderedHTML .= <<<EOT
 			<div class=rm_text>
 				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, &uuml;ber ein angemessenes Training verf&uuml;gt und dass alle notwendigen Papiere 
 				f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmenden.
-				Wir werden im Vorfeld nach Möglichkeit mit dem Sekretariat SFVS die Gültigkeit eurer Sportlizenz überprüfen.
+				Wir werden im Vorfeld nach M&ouml;glichkeit mit dem Sekretariat SFVS die G&uuml;ltigkeit eurer Sportlizenz &uuml;berpr&uuml;fen.
 			</div>
 			<div class=rm_h2>Reglemente</div>
-			<div class=rm_text>Der Wettbewerb wird nach dem aktuellsten Reglement für MEISTERSCHAFTEN IM STRECKENSEGELFLUG des SFVS und dessen Anh&auml;nge 1,2 und 3 
+			<div class=rm_text>Der Wettbewerb wird nach dem aktuellsten Reglement f&uuml;r MEISTERSCHAFTEN IM STRECKENSEGELFLUG des SFVS und dessen Anh&auml;nge 1,2 und 3 
 			durchgef&uuml;hrt.
 			Bitte beachtet, dass die Reglemente gelegentlich leicht angepasst werden. Auf wichtige Anpassungen werden wir am Briefing hinweisen.
 			</div>

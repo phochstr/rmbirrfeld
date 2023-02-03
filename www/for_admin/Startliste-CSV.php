@@ -7,7 +7,7 @@ require_once ('dblib.inc.php');
  *
  * Script zum erstellen einer Liste lediglich zum Erfassen der Landezeiten
  * der Flugzeuge in den verschiedenen Kassen. Es entsteht eine CSV-Datei,
- * welche mit EXCEL geöffnet und verändert (optisch verbessert, umsortiert)
+ * welche mit EXCEL geoeffnet und veraendert (optisch verbessert, umsortiert)
  * werden kann.
  */
 

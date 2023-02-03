@@ -199,7 +199,7 @@ foreach ($class_key as $class) {
             EOT;
         }
 
-        // Shirt: 1. Spalte Grösse, 2. Spalte bezogen ja/nein.
+        // Shirt: 1. Spalte Groesse, 2. Spalte bezogen ja/nein.
         $renderedHTML .= <<<EOT
                 <td class=td_1_c>{$teilnehmer['gift']}</td>                                    
         EOT;
