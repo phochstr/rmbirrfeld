@@ -11,17 +11,13 @@ $renderedHTML = <<<EOT
 						<td class=td_1 colspan=2><b>Am Er&ouml;ffnungsbriefing</b></td>
 					</tr>
 					<tr>
-						<th class=th_1>Anmeldeschluss JSM</th>
-						<td class=td_1 colspan=2><b>21. März {$rm_year}</b></td>
-					</tr>
-					<tr>
 						<th class=th_1>Er&ouml;ffnungsbriefing</th>
-						<td class=td_1>Samstag, 21. Mai {$rm_year}</td>
+						<td class=td_1>Samstag, 06. Mai {$rm_year}</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
 						<th class=th_1>T&auml;gliches Briefing</th>
-						<td class=td_1>ab 22. Mai {$rm_year}</td>
+						<td class=td_1>ab 07. Mai {$rm_year}</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
 					<tr>
@@ -31,7 +27,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>29. Mai {$rm_year}</td>
+						<td class=td_1>14. Mai {$rm_year}</td>
 						<td class=td_1_r>ca. 20:00</td>
 					</tr>
 				</table>
@@ -132,15 +128,20 @@ EOT;
         $renderedHTML .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<div class=rm_text>
-				Einzahlung f&uuml;r: <br /> <b>Segelfluggruppe Birrfeld<br /> Flugplatz
-					Birrfeld<br /> 5242 Lupfig
+				Einzahlung f&uuml;r: <br /> 
+				<b>Segelfluggruppe Birrfeld<br /> 
+				Flugplatz Birrfeld<br /> 
+				5242 Lupfig
 				</b>
 			</div>
 			<div class=rm_text>
-				PC-Konto: <b>80-56214-3, Vermerk RM {$rm_year}</b>
+				Bank: <b>Postfinance</b>
 			</div>
 			<div class=rm_text>
 				IBAN: <b>CH46 0900 0000 8005 6214 3</b>
+			</div>
+			<div class=rm_text>
+				Vermerk: RM 2023 + WKZ
 			</div>
 EOT;
         break;
@@ -155,16 +156,19 @@ $renderedHTML .= <<<EOT
 		<div class=lst_col_block>
 			<div class=rm_h2>Dokumentenkontrolle</div>
 			<div class=rm_text>
-				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, &uuml;ber ein angemessenes Training verf&uuml;gt und dass alle notwendigen Papiere f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmenden.
+				Wir setzen voraus, dass ihr g&uuml;ltige Ausweise besitzt, &uuml;ber ein angemessenes Training verf&uuml;gt und dass alle notwendigen Papiere 
+				f&uuml;r das Flugzeug vorhanden sind. Die Verantwortung liegt bei den Teilnehmenden.
 				Wir werden im Vorfeld nach Möglichkeit mit dem Sekretariat SFVS die Gültigkeit eurer Sportlizenz überprüfen.
 			</div>
 			<div class=rm_h2>Reglemente</div>
-			<div class=rm_text>Der Wettbewerb wird nach dem aktuellsten Reglement für MEISTERSCHAFTEN IM STRECKENSEGELFLUG des SFVS und dessen Anhänge 1,2 und 3 durchgef&uuml;hrt.
-			Bitte beachten, dass die Reglemente gelegentlich leicht angepasst werden. Auf wichtige Anpassungen werden wir am Briefing hinweisen.
+			<div class=rm_text>Der Wettbewerb wird nach dem aktuellsten Reglement für MEISTERSCHAFTEN IM STRECKENSEGELFLUG des SFVS und dessen Anhänge 1,2 und 3 
+			durchgef&uuml;hrt.
+			Bitte beachtet, dass die Reglemente gelegentlich leicht angepasst werden. Auf wichtige Anpassungen werden wir am Briefing hinweisen.
 			</div>
 			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>
 			<div class=rm_h2>Aussenlandem&ouml;glichkeiten</div>
-			<div class=rm_text>Die Teilnehmenden sind gebeten, sich mit den Aussenlandem&ouml;glichkeiten im Wettbewerbsgebiet vertraut zu machen.
+			<div class=rm_text>
+			    Wir bitten Euch, Euch mit den Aussenlandem&ouml;glichkeiten im Wettbewerbsgebiet vertraut zu machen.
 				Wir empfehlen die bekannten Dokumentationen des s&uuml;dlichen und n&ouml;rdlichen Schwarzwaldes sowie der Alpen und Voralpen.
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>

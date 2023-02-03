@@ -11,6 +11,20 @@ $renderedHTML = <<<EOT
 			Sicherheit ist unser h&ouml;chstes Gebot.</br>
 			Bitte unterstützt uns in diesem Bestreben!
 		</div>
+		<div class=rm_h2>Team-Klasse</div>
+		<div class=rm_text>
+			An der RM-Birrfeld wird dieses Jahr eine Team-Klasse geführt. Diese soll den Einstieg in die Wettbewerbsfliegerei erleichtern. 
+			Sinn ist es, den gemeinsamen Streckenflug zu fördern und interessierte Piloten an Wettbewerbe heranzuführen. 
+			<p/>
+			<ul>
+				<li>Es steht ein Betreuer für Beratung und Tipps zur Verfügung</li>
+				<li>Separate Wertung als gemischte Klasse mit Indexpunkten nach RM-Reglement</li>
+				<li>Angepasste Aufgaben</li>
+				<li>Mehrere Piloten können tageweise abwechseln</li>
+				<li>Einsitzer oder Doppelsitzer</li>
+				<li>Kein Wasserballast</li>
+			</ul>
+		</div>
 		<div class=rm_h2>Campieren an der RM</div>
 		<div class=rm_text>
 			W&auml;hrend des Wettbewerbes besteht die M&ouml;glichkeit auf dem Flugplatz zu campieren.<br />

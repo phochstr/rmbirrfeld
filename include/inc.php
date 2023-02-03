@@ -10,7 +10,7 @@
 // Austragungsjahr
 // TODO: möglichst grosse Teile der Konfiguration in die DB verlegen
 $rm_year = date('Y');
-$rm_year = 2022;
+$rm_year = 2023;
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 // Daten als Text-String
@@ -21,13 +21,12 @@ $today = date('Y-m-d');
 
 // Wettbewerbstage als einzelne Daten der Form "JJJJ-mm-dd", wobei das Jahr aus der Konfig oben genommen wird.
 // ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
+// Zusaetzlich noch ein Vorfeld-Record, vom 1.1. bis zum Start des Wettbewerbes.
 $rm_dates = array(
-    $rm_year . '-05-21',
-    $rm_year . '-05-22',
-	$rm_year . '-05-26',
-    $rm_year . '-05-27',
-    $rm_year . '-05-28',
-    $rm_year . '-05-29'
+    $rm_year . '-05-06',
+    $rm_year . '-05-07',
+	$rm_year . '-05-13',
+    $rm_year . '-05-14'
 );
 
 // wird der Rückholservice angeboten?
@@ -62,7 +61,7 @@ $rm_use_startliste = FALSE;
 $rm_use_helfer = FALSE;
 
 $rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jpg
-$rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may not be svg
+$rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may be png only
 
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
@@ -82,9 +81,9 @@ $rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/HMbtF5CK9PTEc6LbNgNzZ0'
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
 
-$rm_ausrichter = "AFG";
+// $rm_ausrichter = "AFG";
+// $rm_ausrichter = "SGL";
 $rm_ausrichter = "SFB";
-$rm_ausrichter = "SGL";
 
 $msgSelect = "Bitte w&auml;hle aus...";
 // Klassen name und keys -- Hier bestimmst Du die Klassennamen, und nirgends sonst -- in der DB wird nur eine Zahl abgelegt.
@@ -93,18 +92,18 @@ $msgSelect = "Bitte w&auml;hle aus...";
 $class_name = array(
     "0" => $msgSelect,
     // , "1" => "Offene",
-    "2" => "RM mixed",
+    "2" => "mixed offen",
     // , "3" => "20m 2-Sitzer",
     // , "4" => "18m",
     // , "5" => "15m",
-//    "6" => "mixed 15m",
+    "6" => "mixed 15m",
     // , "7" => "Standard",
-    // , "8" => "Team",
+    "8" => "Team",
     // , "9" => "Club",
-    "10" => "JSM"
+    // "10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
-$rm_TeamClass = FALSE;
+$rm_TeamClass = TRUE;
 $rm_TeamClassIndex = 8;
 
 // Doppelwettbewerb (RM/SM) oder nur ein Wettbewerb (RM oder SM)?
@@ -223,22 +222,22 @@ switch ($rm_ausrichter) {
         $mailto_list = '';
 
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-        $mailto_list_ok = 'marcelsigner@hotmail.com';
-        $mailto_list_ok .= ', andreas.hofer@psi.ch';
-        $mailto_list_ok .= ', markus.berner@mht.ch';
-        $mailto_list_ok .= ', hunzikerrene@bluewin.ch';
-        $mailto_list_ok .= ', waspa@bluewin.ch';
-        $mailto_list_ok .= ', rudolf_hanni.bieri@bluewin.ch';
-        $mailto_list_ok .= ', pascalwenker@gmail.com';
+        $mailto_list_ok = ', andreas.hofer@psi.ch';
+        // $mailto_list_ok .= 'marcelsigner@hotmail.com';
+        // $mailto_list_ok .= ', markus.berner@mht.ch';
+        // $mailto_list_ok .= ', hunzikerrene@bluewin.ch';
+        // $mailto_list_ok .= ', waspa@bluewin.ch';
+        // $mailto_list_ok .= ', rudolf_hanni.bieri@bluewin.ch';
+        // $mailto_list_ok .= ', pascalwenker@gmail.com';
         // $mailto_list_ok .= ', luca.scheuchzer@hispeed.ch';
-        $mailto_list_ok .= ', koswald@bluewin.ch';
-        $mailto_list_ok .= ', schoetti@gmx.ch';
-        $mailto_list_ok .= ', rmarley@hispeed.ch';
+        // $mailto_list_ok .= ', koswald@bluewin.ch';
+        // $mailto_list_ok .= ', schoetti@gmx.ch';
+        // $mailto_list_ok .= ', rmarley@hispeed.ch';
         // $mailto_list_ok .= ', peter.keller.sgl@gmx.ch';
-        $mailto_list_ok .= ', kneuss.e@bluewin.ch';
-        $mailto_list_ok .= ', sfschlepp@swissonline.ch';
+        // $mailto_list_ok .= ', kneuss.e@bluewin.ch';
+        // $mailto_list_ok .= ', sfschlepp@swissonline.ch';
 
-        $mailto_list_test = 'marcelsigner@hotmail.com';
+        $mailto_list_test = 'andreas.hofer@psi.ch';
         $mailto_list_test .= ', peter@hochstrasser.net';
 
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
