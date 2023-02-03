@@ -48,13 +48,10 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Sponsoring / PR',    'David', 'David Humair', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= nextRow();
 
-        $renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al.jpg', 'al.jpg');
-        $renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', 'schild1.jpg', 'schild1.jpg');
-
         break;
 
     case "SFB" :
-    	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'ah3.jpg', 'ah3.jpg');
     	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Markus', 'Markus Berner', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Pascal Wenker', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Auswertung',         'Ren&eacute;', 'Ren&eacute; Hunziker', 'nopic.jpg', 'nopic.jpg');
@@ -70,9 +67,6 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Medien',      		  'Markus', 'Markus Dietiker', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Sponsoring',   		 'David', 'David Humair', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
-
-    	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al.jpg', 'al.jpg');
-    	$renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', 'schild1.jpg', 'schild1.jpg');
 
         break;
 
@@ -101,7 +95,6 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Kasse',    			'Matthias', 'Matthias Kramer', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Web',      			'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');
 		$renderedHTML .= nextRow();
-
 
         break;
 }
