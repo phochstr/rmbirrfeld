@@ -161,7 +161,7 @@ $renderedHTML .= <<<EOT
 				Wir werden im Vorfeld nach Möglichkeit mit dem Sekretariat SFVS die Gültigkeit eurer Sportlizenz überprüfen.
 			</div>
 			<div class=rm_h2>Reglemente</div>
-			<div class=rm_text>Der Wettbewerb wird nach dem aktuellsten Reglement für MEISTERSCHAFTEN IM STRECKENSEGELFLUG des SFVS und dessen Anhänge 1,2 und 3 
+			<div class=rm_text>Der Wettbewerb wird nach dem aktuellsten Reglement für MEISTERSCHAFTEN IM STRECKENSEGELFLUG des SFVS und dessen Anh&auml;nge 1,2 und 3 
 			durchgef&uuml;hrt.
 			Bitte beachtet, dass die Reglemente gelegentlich leicht angepasst werden. Auf wichtige Anpassungen werden wir am Briefing hinweisen.
 			</div>

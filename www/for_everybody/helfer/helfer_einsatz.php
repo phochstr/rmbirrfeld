@@ -203,7 +203,7 @@ function isConflict($date1, $area1, $shift1, $date2, $area2, $shift2)
     // keine Überschneidung über verschiedene Tage...
     if ($date1 != $date2) {
         $retval = false;
-    } // ein Gebiet kann für eine Schicht von derselben Person nicht mehrfach gewählt werden.
+    } // ein Gebiet kann für eine Schicht von derselben Person nicht mehrfach gew&auml;hlt werden.
 elseif ($area1 == $area2) {
         $retval = false;
     } // genauere Abklaerung notwendig.

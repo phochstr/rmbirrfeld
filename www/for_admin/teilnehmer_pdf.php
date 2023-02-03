@@ -134,7 +134,7 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     }
     $count++;
     
-    // alternierend dunkle und helle Einträge
+    // alternierend dunkle und helle Eintr&auml;ge
     if ($count % 2 == 0) {
         $pdf->SetFillColor(220, 220, 220);
     } else {

@@ -71,7 +71,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_h2>TMA Z&uuml;rich</div>
 			<div class=rm_text align="justify">
                 Die TMA Zürich ist ein komplexer Luftraum. Je nach Tageszeit und Wochentag gelten andere Regeln, vor allem im Süden und Osten.
-				Wir werden die westlichen Gebiete anlässlich des ersten Briefing eingehend behandeln. Sollten Aufgaben in den Süden oder Osten der TMA Zürich führen, werden wir an den täglichen Briefing auf die aktuelle Situation eingehen.  
+				Wir werden die westlichen Gebiete anl&auml;sslich des ersten Briefing eingehend behandeln. Sollten Aufgaben in den Süden oder Osten der TMA Zürich führen, werden wir an den t&auml;glichen Briefing auf die aktuelle Situation eingehen.  
             </div>
 			<div class=rm_h2>Milit&auml;rische TMA und CTR</div>
 			<div class=rm_text align="justify">Die Wettbewerbsleitung wird
@@ -105,7 +105,7 @@ $renderedHTML = <<<EOT
 			
 			<div class=rm_h2>Mittagspause der Luftwaffe / Sektor Alpen</div>
 			<div class=rm_text align="justify">
-				An Tagen mit MIL ON steht der Luftraum zwischen FL130 und FL150 in den Alpen während der Mittagspause der Luftwaffe (12:05 - 13:15) nicht zur Verfügung.
+				An Tagen mit MIL ON steht der Luftraum zwischen FL130 und FL150 in den Alpen w&auml;hrend der Mittagspause der Luftwaffe (12:05 - 13:15) nicht zur Verfügung.
 			</div>
 			<br>
 			<div class=rm_h2>

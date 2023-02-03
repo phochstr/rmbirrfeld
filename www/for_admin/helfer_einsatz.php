@@ -478,7 +478,7 @@ switch ($action) {
             $complete = false;
         }
         if ($gruppe == "") {
-            $errMsg .= "Bitte Gruppe auswählen.<br />";
+            $errMsg .= "Bitte Gruppe ausw&auml;hlen.<br />";
             $complete = false;
         }
         

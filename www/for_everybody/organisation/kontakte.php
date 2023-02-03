@@ -60,18 +60,18 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Restaurant',         'Walter &amp; Ruedi', 'Walter Spatny<br />Ruedi Bieri', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Luftraum',       	'Kurt', 'Kurt Oswald', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Flugbetrieb',          'Philipp', 'Philipp Haueter', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Flugbetrieb',        'Philipp', 'Philipp Haueter', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
     	$renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');
-    	$renderedHTML .= okEntry( 'Medien',      		  'Markus', 'Markus Dietiker', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Sponsoring',   		 'David', 'David Humair', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Medien',      		'Markus', 'Markus Dietiker', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Sponsoring',   		'David', 'David Humair', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
         break;
 
     case "SGL" :
-    	$renderedHTML .= okEntry( 'OK Pr&auml;sidium',     	'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg', 'Thomas_Schiesser_small.jpg');
+    	$renderedHTML .= okEntry( 'OK Pr&auml;sidium', 	'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg', 'Thomas_Schiesser_small.jpg');
 		$renderedHTML .= okEntry( 'Konkurrenzleitung',  'Richi', 'Richi H&auml;chler', 'Richard_Haechler_Form_small.jpg', 'Richard_Haechler_Form_middle.jpg');
 		$renderedHTML .= okEntry( 'Auswertung',         'Michi', 'Michi Wegmann', 'Michael_Wegmann_middle.jpg', 'Michael_Wegmann_small.jpg');
     	$renderedHTML .= okEntry( 'Luftraum',           'Aurelio', 'Aurelio Vasalli', 'VasalliAurelio_2017_middle.jpg', 'VasalliAurelio_2017_small.jpg');

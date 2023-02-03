@@ -219,7 +219,7 @@ EOT;
     // Kopf der Pilotentabelle mit den Photos.
     $renderedHTML .= <<<EOT
     	<div class=rm_text>
-			Bitte sicherstellen, dass alle Angaben vollständig sind. Insbesondere Notfallkontakte, FSB-Nummer, IGC-Rank ID, ID des primären Logger und Flarm-ID nicht vergessen. Fehlenden Angaben führen zu unnötigen Rückfragen. 
+			Bitte sicherstellen, dass alle Angaben vollst&auml;ndig sind. Insbesondere Notfallkontakte, FSB-Nummer, IGC-Rank ID, ID des prim&auml;ren Logger und Flarm-ID nicht vergessen. Fehlenden Angaben führen zu unnötigen Rückfragen. 
     		<table class="rm_no_borders">
     			<colgroup>
     				<col width="20%">
@@ -356,7 +356,7 @@ EOT;
 					</tr>
 					<tr>
 						<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
-						<td class="td_1_l"><input type="button" name="Verweis" value="Passwort ändern" onClick="self.location.href='pwchangemail.php'"></td>
+						<td class="td_1_l"><input type="button" name="Verweis" value="Passwort &auml;ndern" onClick="self.location.href='pwchangemail.php'"></td>
 						<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
 					</tr>
 				</table>

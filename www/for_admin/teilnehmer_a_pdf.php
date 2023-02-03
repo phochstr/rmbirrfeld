@@ -132,7 +132,7 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     }
 	$count++;
     
-    // alternierend dunkle und helle Einträge
+    // alternierend dunkle und helle Eintraege
     if ($index % 2 == 0)
         $pdf->SetFillColor(220, 220, 220);
     else
@@ -171,7 +171,7 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     $pdf->CellNormalOrRed(($teilnehmer['logger1id'] != '' 	&& $teilnehmer['logger1id'] != '?'), 	$teilnehmer['logger1'].":".strtoupper($teilnehmer['logger1id']), $teilnehmer['logger1'].":".'????', 50, $lh, 1, 0, 'L', 1);
     $pdf->CellNormalOrRed(($teilnehmer['FlarmId'] != '' 	&& $teilnehmer['FlarmId'] != '?'), 		'Flarm:'.strtoupper($teilnehmer['FlarmId']), 	'Flarm:??????', 33, $lh, 1, 0, 'L', 1);
 	$teilnehmer['gruppe'] = str_replace('&uuml;', 'ü',$teilnehmer['gruppe']);
-	$teilnehmer['gruppe'] = str_replace('&auml;', 'ä',$teilnehmer['gruppe']);
+	$teilnehmer['gruppe'] = str_replace('&auml;', '&auml;',$teilnehmer['gruppe']);
 	$teilnehmer['gruppe'] = str_replace('&ouml;', 'ö',$teilnehmer['gruppe']);
     $pdf->CellNormal(30, $lh, $teilnehmer['gruppe'], 1, 1, 'L', 1);
     

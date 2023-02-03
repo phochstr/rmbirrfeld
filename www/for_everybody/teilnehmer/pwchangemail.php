@@ -89,7 +89,7 @@ $renderedHTML = <<<EOT
 					<br />
 					<div class=rm_text>Gib hier <b>Deine Email-Adresse</b> ein, welche
 					Du damals bei Deiner Anmeldung eingegeben hast.<br />
-					Wir senden Dir dann per Mail einen Link um Dein Passwort zu ändern!<br />
+					Wir senden Dir dann per Mail einen Link um Dein Passwort zu &auml;ndern!<br />
 					<br />
 					Falls diese Adresse nicht mehr stimmt, musst Du dem Webmaster eine <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a>
 					schicken.</div>

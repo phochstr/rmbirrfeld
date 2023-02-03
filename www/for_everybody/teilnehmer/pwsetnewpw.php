@@ -15,7 +15,7 @@ $token = getRequestOrInit('token');
 if ($token != '') {
     $result = DBQuery("SELECT email FROM {$rm_tbl_pwreset} WHERE token='$token'");
     if (!$result) {
-        array_push($message, 'Keinen passenden Passwort-Änderungsantrag gefunden!');        
+        array_push($message, 'Keinen passenden Passwort-&auml;nderungsantrag gefunden!');        
         $redirect = true;
     } else {
         $email = DBFetchAssoc($result)['email'];

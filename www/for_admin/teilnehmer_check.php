@@ -130,7 +130,7 @@ foreach ($class_key as $class) {
         $camping = ($teilnehmer['camping'] == 'ja');
         $rueckholen = ($teilnehmer['rueckholen'] == 'ja');
         $bezahlt = ($teilnehmer['bezahlt'] != '' && $teilnehmer['bezahlt'] != '0000-00-00');
-        // Barzuschlag aufzeigen fuer Barzahler - wenn am 1. Wettbewerbstag oder später bezahlt, dann Barzuschlag
+        // Barzuschlag aufzeigen fuer Barzahler - wenn am 1. Wettbewerbstag oder sp&auml;ter bezahlt, dann Barzuschlag
         $bezahlt_bar = ($bezahlt) ? ($teilnehmer['bezahlt'] >= $rm_dates[1]) : true;
 
         if ($camping)
