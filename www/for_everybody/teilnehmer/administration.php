@@ -52,15 +52,6 @@ $renderedHTML = <<<EOT
 					</tr>
 EOT;
 
-if ($rm_TeamClass) {
-	$renderedHTML .= <<<EOT
-					<tr>
-						<th class=th1>Team-Klasse</th>
-						<td	class=td_1_l>Nenngeld</td>
-						<td class=td_1_r>CHF {$rm_nenngeld_team}.-</td>
-EOT;
-}
-
 $preiskategorien = 'Nenngeld, Camping';
 
 if ($rm_angebot_rueckholer) {
@@ -73,6 +64,15 @@ if ($rm_angebot_rueckholer) {
 					</tr>
 EOT;
     $preiskategorien .= ', R&uuml;ckholservice';
+}
+if ($rm_TeamClass) {
+	$renderedHTML .= <<<EOT
+					<tr>
+						<th class=th1>Team-Klasse</th>
+						<td	class=td_1_l>Nenngeld</td>
+						<td class=td_1_r>CHF {$rm_nenngeld_team}.-</td>
+					</tr>
+EOT;
 }
 
 $renderedHTML .= <<<EOT
