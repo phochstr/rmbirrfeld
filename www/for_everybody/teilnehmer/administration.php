@@ -34,6 +34,32 @@ $renderedHTML = <<<EOT
 			</div>
 			
 			<div class=rm_h2>Preise</div>
+EOT;
+
+if ($rm_TeamClass) {
+	$renderedHTML = <<<EOT
+			<div class=rm_text>
+				<table>
+						<th class=th_1>&nbsp;</th>
+						<td class=td_1_r>Senior</td>
+						<td class=td_1_r>Junior</td>
+						<td class=td_1_r>Team</td>
+					<tr>
+						<th class=th_1>Nenngeld</th>
+						<td class=td_1_r>CHF {$rm_nenngeld_senior}.-</td>
+						<td class=td_1_r>CHF {$rm_nenngeld_junior}.-</td>
+						<td class=td_1_r>CHF {$rm_nenngeld_team}.-</td>
+					</tr>
+					<tr>
+						<th class=th_1>Camping</th>
+						<td class=td_1_r>CHF {$rm_camping_senior}.-</td>
+						<td class=td_1_r>CHF {$rm_camping_junior}.-</td>
+						<td class=td_1_r>jeweils pro TN und Nacht</td>
+					</tr>
+EOT;
+
+} else {
+	$renderedHTML = <<<EOT
 			<div class=rm_text>
 				<table>
 						<th class=th_1>&nbsp;</th>
@@ -50,6 +76,7 @@ $renderedHTML = <<<EOT
 						<td class=td_1_r>CHF {$rm_camping_junior}.-</td>
 					</tr>
 EOT;
+}
 
 $preiskategorien = 'Nenngeld, Camping';
 

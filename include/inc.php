@@ -35,6 +35,7 @@ $rm_angebot_rueckholer = true;
 // RM Preise
 $rm_nenngeld_senior = 120;
 $rm_nenngeld_junior = 80;
+$rm_nenngeld_team = 160;
 $rm_rueckholen_senior = 200;
 $rm_rueckholen_junior = 100;
 $rm_camping_senior = 50;
@@ -73,9 +74,8 @@ $rm_soaringspot_url = $soaringspot_url . '/' . $rm_soaringspot_competition_url;
 $jsm_soaringspot_url = $soaringspot_url . '/' . $jsm_soaringspot_competition_url;
 
 // Die WhatsApp Gruppe für Piloten
-$rm_whatsapp_url = 'https://chat.whatsapp.com/LyaB0F4SBMXB3zgetyoRz9';
-$rm_whatsapp_url = 'https://chat.whatsapp.com/HECEHvEWIFI5AVpoBeQapf'; // 2022
-$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/HMbtF5CK9PTEc6LbNgNzZ0'; // 2022
+$rm_whatsapp_url = 'https://chat.whatsapp.com/H6Ebf1XJdg57OVUHkWjEgJ';
+$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/FKq0eYoKGKrGgSMrXTj3LT'; 
 
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
