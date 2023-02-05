@@ -65,26 +65,31 @@ if ($rm_angebot_rueckholer) {
 EOT;
     $preiskategorien .= ', R&uuml;ckholservice';
 }
-if ($rm_TeamClass) {
-	$renderedHTML .= <<<EOT
-					<tr>
-						<th class=th1>Team-Klasse</th>
-						<td	class=td_1_l>Nenngeld</td>
-						<td class=td_1_r>CHF {$rm_nenngeld_team}.-</td>
-					</tr>
-EOT;
-}
 
 $renderedHTML .= <<<EOT
                 </table>
 			</div>
-			<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
-			<div class=rm_text>
-				Bitte die Betr&auml;ge f&uuml;r {$preiskategorien} im Vorfeld &uuml;berweisen.<br />
-                F&uuml;r Barzahlung erheben wir eine Umtriebsentsch&auml;digung von CHF {$rm_barzuschlag}.-<br />
-				Die Kosten f&uuml;r Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.<br />
-				Teilnehmer aus dem Ausland sollen die Betr&auml;ge in Bar mitbringen, da sonst unn&ouml;tige Kosten f&uuml;r die &Uuml;berweisung anfallen.
-			</div>			
+EOT;
+
+if ($rm_TeamClass) {
+	$renderedHTML .= <<<EOT
+	<div class=rm_h2>Teamklasse</div>
+	<div class=rm_text>
+		Teams bezahlen ein Nenngeld von CHF {$rm_nenngeld_team}.-.
+		Der Rückholservice ist für auch Teams verfügbar.
+		Campingkosten werden pro Teilnehmer erhoben; es zählt die maximale Anzahl gleichzeitiger Übernachtungen. 
+	</div>
+EOT;
+}
+
+$renderedHTML .= <<<EOT
+		<div class=rm_h2>&Uuml;berweisen statt Barzahlung</div>
+		<div class=rm_text>
+			Bitte die Betr&auml;ge f&uuml;r {$preiskategorien} im Vorfeld &uuml;berweisen.<br />
+			F&uuml;r Barzahlung erheben wir eine Umtriebsentsch&auml;digung von CHF {$rm_barzuschlag}.-<br />
+			Die Kosten f&uuml;r Schlepps werden den Teilnehmenden von der Flugschule Birrfeld AG in Rechnung gestellt.<br />
+			Teilnehmer aus dem Ausland sollen die Betr&auml;ge in Bar mitbringen, da sonst unn&ouml;tige Kosten f&uuml;r die &Uuml;berweisung anfallen.
+		</div>			
 EOT;
 switch ($rm_ausrichter) {
     
