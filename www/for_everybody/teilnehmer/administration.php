@@ -76,8 +76,7 @@ if ($rm_TeamClass) {
 	<div class=rm_h2>Teamklasse</div>
 	<div class=rm_text>
 		Teams bezahlen ein Nenngeld von CHF {$rm_nenngeld_team}.-.
-		Der Rückholservice ist für auch Teams verfügbar.
-		Campingkosten werden pro Teilnehmer erhoben; es zählt die maximale Anzahl gleichzeitiger Übernachtungen. 
+		Der Rückholservice unfd Camping sind für auch Teams verfügbar.
 	</div>
 EOT;
 }
