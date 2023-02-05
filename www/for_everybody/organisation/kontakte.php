@@ -57,7 +57,7 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Auswertung',         '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
-    	$renderedHTML .= okEntry( 'Restaurant',         '-', '-', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
