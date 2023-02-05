@@ -52,20 +52,19 @@ switch ($rm_ausrichter) {
 
     case "SFB" :
     	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'ah3.jpg', 'ah3.jpg');
-    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Markus', 'Markus Berner', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Pascal Wenker', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Auswertung',         'Ren&eacute;', 'Ren&eacute; Hunziker', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   '-', '-', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Meteo',              '-', '-', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Auswertung',         '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
-    	$renderedHTML .= okEntry( 'Restaurant',         'Walter &amp; Ruedi', 'Walter Spatny<br />Ruedi Bieri', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Luftraum',       	'Kurt', 'Kurt Oswald', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Flugbetrieb',        'Philipp', 'Philipp Haueter', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         '-', '-', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Schlepp',            '-', '-', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Flugbetrieb',        '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
     	$renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');
-    	$renderedHTML .= okEntry( 'Medien',      		'Markus', 'Markus Dietiker', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Sponsoring',   		'David', 'David Humair', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Medien',      		'-', '-', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Sponsoring',   		'-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
         break;
