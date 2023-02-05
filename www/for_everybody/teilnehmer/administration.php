@@ -76,7 +76,7 @@ if ($rm_TeamClass) {
 	<div class=rm_h2>Teamklasse</div>
 	<div class=rm_text>
 		Teams bezahlen ein Nenngeld von CHF {$rm_nenngeld_team}.-.
-		Der Rückholservice unfd Camping sind für auch Teams verfügbar.
+		Der Rückholservice und Camping sind für auch Teams verfügbar.
 	</div>
 EOT;
 }
