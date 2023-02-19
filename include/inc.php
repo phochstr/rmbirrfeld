@@ -13,8 +13,6 @@ $rm_year = date('Y');
 $rm_year = 2023;
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
-// Daten als Text-String
-$rm_datum = '21. & 22. & 26. - 29. Mai ' . $rm_year;
 
 // out of popular demand
 $today = date('Y-m-d');
@@ -28,6 +26,10 @@ $rm_dates = array(
 	$rm_year . '-05-13',
     $rm_year . '-05-14'
 );
+
+// Daten als Text-String
+$rm_datum = '06. - 07. & 13. - 14. Mai ' . $rm_year;
+
 
 // wird der Rückholservice angeboten?
 $rm_angebot_rueckholer = true;
