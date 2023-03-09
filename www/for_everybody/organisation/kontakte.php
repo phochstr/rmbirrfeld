@@ -54,11 +54,11 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'ah3.jpg', 'ah3.jpg');
     	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Andi', 'Andi Hofer', 'ah.jpg', 'ah.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Wenker', 'p_wenker.jpg', 'p_wenker.jpg');
-    	$renderedHTML .= okEntry( 'Auswertung',         'Marcel<br>Signer', 'Ren&eacute<br>Hunziker', 'Marcel_Signer_middle.jpg', 'rhunziker.jpg');
+    	$renderedHTML .= okEntry( 'Auswertung',         'Marcel Signer', 'Ren&eacute Hunziker', 'Marcel_Signer_middle.jpg', 'rhunziker.jpg');
     	$renderedHTML .= nextRow();
 
-    	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi<br>Bieri', 'Walter<br>Spatny', 'RRklein.jpg', 'RR.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         'Wolf<br>Lobato', 'Peter<br>Stutz', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi Bieri', 'Walter Spatny', 'RRklein.jpg', 'RR.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Wolf Lobato', 'Peter Stutz', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg', 'Bruno_Guidi_small.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
