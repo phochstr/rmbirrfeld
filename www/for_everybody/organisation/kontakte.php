@@ -35,7 +35,7 @@ switch ($rm_ausrichter) {
         $renderedHTML .= nextRow();
 		
         $renderedHTML .= okEntry( 'Meteo',              '--', 'Vakant', 'nopic.jpg', 'nopic.jpg');
-        $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'nopic.jpg', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg', 'Bruno_Guidi_small.jpg');
         $renderedHTML .= okEntry( 'Flugbetrieb',          'Alex', 'Alex Zwahlen', 'nopic.jpg', 'nopic.jpg');
         $renderedHTML .= nextRow();
 
@@ -52,20 +52,20 @@ switch ($rm_ausrichter) {
 
     case "SFB" :
     	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'ah3.jpg', 'ah3.jpg');
-    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   '-', '-', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Meteo',              '-', '-', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Auswertung',         '-', '-', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Andi', 'Andi Hofer', 'ah.jpg', 'ah.jpg');
+    	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Wenker', 'p_wenker.jpg', 'p_wenker.jpg');
+    	$renderedHTML .= okEntry( 'Auswertung',         'Marcel<br>Signer', 'Ren&eacute<br>Hunziker', 'Marcel_Signer_middle.jpg', 'rhunziker.jpg');
     	$renderedHTML .= nextRow();
 
-    	$renderedHTML .= okEntry( 'Restaurant',         '-', '-', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Schlepp',            '-', '-', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi<br>Bieri', 'Walter<br>Spatny', 'RRklein.jpg', 'RR.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Wolf<br>Lobato', 'Peter<br>Stutz', 'nopic.jpg', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg', 'Bruno_Guidi_small.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        '-', '-', 'nopic.jpg', 'nopic.jpg');
     	$renderedHTML .= nextRow();
 
     	$renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg', 'Peter_Hochstrasser.jpg');
-    	$renderedHTML .= okEntry( 'Medien',      		'-', '-', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Sponsoring',   		'-', '-', 'nopic.jpg', 'nopic.jpg');
-    	$renderedHTML .= nextRow();
+    	$renderedHTML .= okEntry( 'Medien',      		'Andi', 'Andi Hofer', 'ah2.jpg', 'ah2.jpg');
+    	$renderedHTML .= okEntry( 'Sponsoring',   		'Andi', 'Andi Hofer', 'ah4.jpg', 'ah4.jpg');
 
         break;
 
