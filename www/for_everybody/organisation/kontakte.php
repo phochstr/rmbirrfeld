@@ -58,7 +58,7 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= nextRow();
 
     	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi &amp; Walter', 'Ruedi Bieri<br>Walter Spatny', 'RR.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         'Wolf &amp; Peter', 'Wolf Lobato<br>Peter Stutz', ''nopic.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Wolf &amp; Peter', 'Wolf Lobato<br>Peter Stutz', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        '-', '-', 'nopic.jpg');
     	$renderedHTML .= nextRow();
