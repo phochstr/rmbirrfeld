@@ -54,7 +54,7 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'ah3.jpg', 'ah3.jpg');
     	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Andi', 'Andi Hofer', 'ah2.jpg', 'ah2.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Pascal Wenker', 'p_wenker.jpg', 'p_wenker.jpg');
-    	$renderedHTML .= okEntry( 'Auswertung',         'Marcel Signer', 'Ren&eacute; Hunziker', 'Marcel_Signer_middle.jpg', 'rhunziker.jpg');
+    	$renderedHTML .= okEntry( 'Auswertung',         'Marcel &amp; Ren&eacute;', 'Marcel Signer<br>Ren&eacute; Hunziker', 'Marcel_Signer_middle.jpg', 'rhunziker.jpg');
     	$renderedHTML .= nextRow();
 
     	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi &amp; Walter', 'Ruedi Bieri<br>Walter Spatny', 'RRklein.jpg', 'RR.jpg');
