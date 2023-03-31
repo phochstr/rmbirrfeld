@@ -51,8 +51,8 @@ switch ($rm_ausrichter) {
         break;
 
     case "SFB" :
-    	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'ah3.jpg');
-    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Andi', 'Andi Hofer', 'ah2.jpg');
+    	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'andi-02.jpg');
+    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Andi', 'Andi Hofer', 'andi-03.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Pascal Wenker', 'p_wenker.jpg');
     	$renderedHTML .= okEntry( 'Auswertung',         'Marcel &amp; Ren&eacute;', 'Marcel Signer<br>Ren&eacute; Hunziker', 'Marcel_Signer_middle.jpg');
     	$renderedHTML .= nextRow();
@@ -64,8 +64,8 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= nextRow();
 
     	$renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
-    	$renderedHTML .= okEntry( 'Medien',      		'Andi', 'Andi Hofer', 'ah.jpg');
-    	$renderedHTML .= okEntry( 'Sponsoring',   		'Andi', 'Andi Hofer', 'ah4.jpg');
+    	$renderedHTML .= okEntry( 'Medien',      		'Andi', 'Andi Hofer', 'andi-04.jpg');
+    	$renderedHTML .= okEntry( 'Sponsoring',   		'Andi', 'Andi Hofer', 'andi-05.jpg');
 
         break;
 
