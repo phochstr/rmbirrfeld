@@ -13,7 +13,7 @@ $renderedHTML = <<<EOT
 			<tr valign="middle" align="center">
 				<td><a href="../../resources/graphics/organisation/ZufahrtBirrfeld.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/ZufahrtBirrfeld.png" height="240px;" border="0" /></a></td>
 				<td><a href="../../resources/graphics/organisation/Lageplan_2019.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/Lageplan_2019.png" height="240px;" border="0" /></a></td>
-				<td><a href="../../resources/graphics/organisation/RM_City.PNG" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/RM_City.PNG" height="240px;" border="0" /></a></td>
+				<td><a href="../../resources/graphics/organisation/RM_City-2023.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/RM_City.PNG" height="240px;" border="0" /></a></td>
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br />A3 Ausfahrt Lupfig!</td>
