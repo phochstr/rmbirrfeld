@@ -69,7 +69,7 @@ $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may be png only
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
 $soaringspot_url = 'https://www.soaringspot.com/de';
-$rm_soaringspot_competition_url = 'rm-birrfeld-2023-birrfeld-2023';
+$rm_soaringspot_competition_url = 'birrfeld-rm-2023-birrfeld-2023';
 $jsm_soaringspot_competition_url = 'jsm-birrfeld-2022';
 
 $rm_soaringspot_url = $soaringspot_url . '/' . $rm_soaringspot_competition_url;
