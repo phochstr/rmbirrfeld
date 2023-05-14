@@ -43,20 +43,16 @@ if (isset($_REQUEST['submitted'])) {
         if (!$handle->error) {
             $startBody = <<<EOT
 <body>
-    <div id="rm_status"></div>
-    <script type="text/javascript">
-        document.body.onload='setMessage("Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen", "td_o");'
-    </script>
+    <div id="rm_status" class="td_o">
+        Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen
+    </div>
 EOT;
         }
     }
     if ($handle->error) {
         $startBody = <<<EOT
 <body>
-    <div id="rm_status"></div>
-    <script type="text/javascript">
-        document.body.onload='setMessage("Es trat folgender Fehler auf:<br />{$handle->error}", "td_e");'
-    </script>
+    <div id="rm_status" class="td_e">Es trat folgender Fehler auf:<br />{$handle->error}</div>
 EOT;
     }
     // remove the uploaded source file.
