@@ -44,7 +44,7 @@ if (isset($_REQUEST['submitted'])) {
             $startBody = <<<EOT
 <body onload="setTimeout("location.reload(true);", 5000)">
     <div width="100%" class="td_o">
-        Alles OK - Datei {$myFile} hochgeladen
+        Alles OK - Datei {$myfile} hochgeladen
     </div>
 EOT;
         }
@@ -138,5 +138,7 @@ EOT;
 // ------------------------------------------------------------------------------------------------
 
 rm_displayPageAndSponsors('IGC Uploads', 'page', $renderedHTML, $startBody);
+
+$startBody = false;
 
 ?>
