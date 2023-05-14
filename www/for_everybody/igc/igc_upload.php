@@ -27,9 +27,9 @@ $startBody = false;
 
 // all set - user pressed "Datei uebertragen".
 if (isset($_REQUEST['submitted'])) {
-    $myfile = $_FILES['userfile'];
 
-    // print_r($myfile);
+    $myfile = $_FILES['userfile'];
+    print_r($myfile);
 
     // upload of the file specified in field "userfile" using german messages
     $handle = new rm_upload($myfile, 'de_DE');
