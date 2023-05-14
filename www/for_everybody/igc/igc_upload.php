@@ -23,7 +23,7 @@ if (!is_dir($folder)) {
 }
 
 $renderedHTML = '';
-$startBody = '';
+$startBody = false;
 
 // all set - user pressed "Datei uebertragen".
 if (isset($_REQUEST['submitted'])) {
@@ -43,7 +43,8 @@ if (isset($_REQUEST['submitted'])) {
     if ($handle->error) {
         $startBody = <<<EOT
 <body onLoad="redirect('igc_upload.php', 15000)">
-    <div width="100%" class="td_e">Es trat folgender Fehler auf:<br />
+    <div width="100%" class="td_e">
+        Es trat folgender Fehler auf:<br />
         $handle->error
     </div>
 EOT;
