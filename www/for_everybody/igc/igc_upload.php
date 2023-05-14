@@ -44,7 +44,7 @@ if (isset($_REQUEST['submitted'])) {
             $startBody = <<<EOT
 <body>
     <script type="text/javascript">
-        document.body.onload='setMessage("Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen", "td_o");'>
+        document.body.onload='setMessage("Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen", "td_o");'
     </script>
 EOT;
         }
@@ -53,7 +53,7 @@ EOT;
         $startBody = <<<EOT
 <body>
     <script type="text/javascript">
-        document.body.onload="setMessage('Es trat folgender Fehler auf:<br />{$handle->error}', 'td_e');">
+        document.body.onload='setMessage("Es trat folgender Fehler auf:<br />{$handle->error}", "td_e");'
     </script>
 EOT;
     }
