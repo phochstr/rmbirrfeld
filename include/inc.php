@@ -618,11 +618,11 @@ EOT;
 
 		$pageStart .= <<<EOT
 </head>
-<body>
 
 EOT;
 		if (empty($bodyStart)) {
 			$pageStart .= <<<EOT
+<body>
     <div class={$divName}>
 
 EOT;
