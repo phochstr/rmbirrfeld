@@ -44,7 +44,7 @@ if (isset($_REQUEST['submitted'])) {
             $startBody = <<<EOT
 <body onload="setTimeout("location.reload(true);", 5000)">
     <div width="100%" class="td_o">
-        Alles OK - Datei {$myfile} hochgeladen
+        Alles OK - Datei {$myfile[name]} ({$myfile[size]} byes) hochgeladen
     </div>
 EOT;
         }
