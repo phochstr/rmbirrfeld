@@ -595,7 +595,6 @@ EOT;
         function setMessage(msgStr, msgStyle) {
             document.getElementById("rm_status").setAttribute("innerHTML", msgStr);
             document.getElementById("rm_status").setAttribute("class", msgStyle);
-            clearMessageAfter($rm_msg_delay);
         }
         function clearMessage() {
             document.getElementById("rm_status").innerHTML = "";
@@ -694,7 +693,12 @@ EOT;
      {$bodyEnd}
 EOT;
 		}
+
+        // include the hide status message code here
 		$renderedHTML .= <<<EOT
+    <script type="text/javascript">
+        clearMessageAfter($rm_msg_delay);
+    </script>
 </body>
 </html>
 
