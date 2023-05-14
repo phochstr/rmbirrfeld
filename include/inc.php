@@ -594,7 +594,7 @@ EOT;
         }
         function setMessage(msgStr, msgStyle) {
             msg = document.getElementById("rm_status");
-            msg.innerHTML = msgStr;
+            msg.setAttribute("innerHTML", msgStr);
             msg.setAttribute("class", msgStyle);
             clearMessageAfter($rm_msg_delay);
         }
