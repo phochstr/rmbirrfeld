@@ -591,7 +591,7 @@ EOT;
             document.getElementById("msg_error").innerHTML = "";
         }
         function clearMessagesAfter(seconds) {
-            setTimeOut("clearMessages();", 1000 * seconds);
+            setTimeout("clearMessages();", 1000 * seconds);
         }
     </script>
 
