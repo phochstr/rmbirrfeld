@@ -42,29 +42,23 @@ if (isset($_REQUEST['submitted'])) {
     
         if (!$handle->error) {
             $startBody = <<<EOT
-<body onload="document.getElementById('msg_ok').innerHTML = 'Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen';setTimeout(clearMessages(),3);">
-    <script type="text/javascript">
-    function clearMessages() {
-        document.getElementById("msg_ok").innerHTML = "";
-        document.getElementById("msg_error").innerHTML = "";
-    }
-    </script>
+ <body onload="clearMessagesAfter(3);">
+    <div id="msg_ok" width="100%" class="td_o">
+        Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen
+    </div>
+    <div id="msg_error" width="100%" class="td_e"></div>
+
 EOT;
         }
     }
     if ($handle->error) {
         $startBody = <<<EOT
-<body onload="setTimeout(clearMessages(),3);">
-        <script type="text/javascript">
-            function clearMessages() {
-                document.getElementById("msg_ok").innerHTML = "";
-                document.getElementById("msg_error").innerHTML = "";
-            }
-        </script>
-<div id="msg" width="100%" class="td_e">
-    Es trat folgender Fehler auf:<br />
-    {$handle->error}
-</div>
+<body onload="clearMessagesAfter(3);">
+    <div id="msg_ok"  width="100%" class="td_o"></div>
+    <div id="msg_error" width="100%" class="td_e">
+        Es trat folgender Fehler auf:<br />
+        {$handle->error}
+    </div>
 EOT;
     }
     // remove the uploaded source file.
@@ -87,8 +81,6 @@ if (count($files) != 0) {
 }
 
 $renderedHTML = <<<EOT
-        <div id="msg_ok" width="100%" class="td_o"></div>
-        <div id="msg_error" width="100%" class="td_e"></div>
 		<div class=rm_h1>IGC Dateien hochladen f&uuml;r Fl&uuml;ge an der {$rm_name_lang}</div>
 		<div class=big_col_block>
 			<div class=rm_h3>Datei ausw&auml;hlen</div>

@@ -578,8 +578,21 @@ EOT;
 		if ($pageType == 'page') {
 		$pageStart .= <<<EOT
     <script type="text/javascript">
-        function closeWindowAfter(seconds) {window.setTimeout("window.close()", 1000 * seconds);}
-        function redirect(url, seconds) {window.setTimeout(function(url){window.location.href = url}, 1000 * seconds);}
+        function closeWindowAfter(seconds) {
+            window.setTimeout("window.close()", 1000 * seconds);
+        }
+        function redirect(url, seconds) {
+            window.setTimeout(function(url){
+                window.location.href = url
+            }, 1000 * seconds);
+        }
+        function clearMessages() {
+            document.getElementById("msg_ok").innerHTML = "";
+            document.getElementById("msg_error").innerHTML = "";
+        }
+        function clearMessagesAfter(seconds) {
+            setTimeOut("clearMessages();", 1000 * seconds);
+        }
     </script>
 
 EOT;
