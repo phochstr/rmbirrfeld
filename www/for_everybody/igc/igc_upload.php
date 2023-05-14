@@ -23,6 +23,7 @@ if (!is_dir($folder)) {
 }
 
 $renderedHTML = '';
+$startBody = '';
 
 // all set - user pressed "Datei uebertragen".
 if (isset($_REQUEST['submitted'])) {
@@ -133,6 +134,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('IGC Uploads', 'page', $renderedHTML);
+rm_displayPageAndSponsors('IGC Uploads', 'page', $renderedHTML, $startBody);
 
 ?>
