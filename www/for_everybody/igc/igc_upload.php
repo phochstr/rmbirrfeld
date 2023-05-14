@@ -42,7 +42,7 @@ if (isset($_REQUEST['submitted'])) {
     
         if (!$handle->error) {
             $startBody = <<<EOT
-<body onload="clearDivIdAfter('msg',3);">
+<body onload="clearDivAfter('msg',3);">
     <div id="msg" width="100%" class="td_o">
         Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen<br />
     </div>
@@ -51,7 +51,7 @@ EOT;
     }
     if ($handle->error) {
         $startBody = <<<EOT
-<body onload="clearDivIdAfter('msg',3);">
+<body onload="clearDivAfter('msg',3);">
 <div id="msg" width="100%" class="td_e">
     Es trat folgender Fehler auf:<br />
     {$handle->error}
