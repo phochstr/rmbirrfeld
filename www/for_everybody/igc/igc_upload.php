@@ -42,7 +42,7 @@ if (isset($_REQUEST['submitted'])) {
     
         if (!$handle->error) {
             $startBody = <<<EOT
-<body onload="setTimeout("location.reload(true);", 5000)">
+<body onload="window.setTimeout("location.reload(true);", 5000)">
     <div width="100%" class="td_o">
         Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen
     </div>
@@ -51,7 +51,7 @@ EOT;
     }
     if ($handle->error) {
         $startBody = <<<EOT
-<body onload="setTimeout("location.reload(true);", 5000)">
+<body onload="window.setTimeout("location.reload(true);", 5000)">
 <div width="100%" class="td_e">
     Es trat folgender Fehler auf:<br />
     {$handle->error}
