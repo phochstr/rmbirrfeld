@@ -42,23 +42,13 @@ if (isset($_REQUEST['submitted'])) {
     
         if (!$handle->error) {
             $startBody = <<<EOT
- <body onload="clearMessagesAfter(3);">
-    <div id="msg_ok" width="100%" class="td_o">
-        Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen
-    </div>
-    <div id="msg_error" width="100%" class="td_e"></div>
-
+<body onload='setMessage("Alles OK - Datei {$myfile['name']} ({$myfile['size']} bytes) hochgeladen", "td_o");'>
 EOT;
         }
     }
     if ($handle->error) {
         $startBody = <<<EOT
-<body onload="clearMessagesAfter(3);">
-    <div id="msg_ok"  width="100%" class="td_o"></div>
-    <div id="msg_error" width="100%" class="td_e">
-        Es trat folgender Fehler auf:<br />
-        {$handle->error}
-    </div>
+<body onload="setMessage("Es trat folgender Fehler auf:<br />{$handle->error}", "td_e");">
 EOT;
     }
     // remove the uploaded source file.

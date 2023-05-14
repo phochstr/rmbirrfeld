@@ -159,6 +159,8 @@ $class_tracking_color = array(
     "9" => "#0B13F2",  // blue
     "10" => "#770BF2"  // electric indigo
 );
+// names of classes in Soaringspot Competition definition.
+// need to match, or tracking will not work.
 $class_tracking_name = array(
     "0" => $msgSelect,
     "1" => "offene",
@@ -482,6 +484,8 @@ $monate = array(
 );
 
 $rm_msg = '';
+// how many seconds do you want to show error- or success messages (like on IGC upload)
+$rm_msg_delay = 3;
 
 /**
  * allow for autoload of classes so we can reduce the number of require_once statements in the source files.
@@ -543,7 +547,7 @@ spl_autoload_register(function ($class_name) {
 	 *            - usually reserved for the sponsors block.
 	 */
 	function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
-		global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_web_offset, $rm_root;
+		global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $rm_web_offset, $rm_root;
 		$divName = '';
 		$pageStart = <<<EOT
 <!DOCTYPE html">
@@ -575,6 +579,8 @@ spl_autoload_register(function ($class_name) {
 
 EOT;
 		// load javascript helper functions only for pages, not for navigation
+        // setMessage is used in onload event to display a success- or error message for $rm_msg_delay seconds
+        //
 		if ($pageType == 'page') {
 		$pageStart .= <<<EOT
     <script type="text/javascript">
@@ -586,12 +592,19 @@ EOT;
                 window.location.href = url
             }, 1000 * seconds);
         }
-        function clearMessages() {
-            document.getElementById("msg_ok").innerHTML = "";
-            document.getElementById("msg_error").innerHTML = "";
+        function setMessage(msgStr, msgStyle) {
+            msg = document.getElementById("rm_status");
+            msg.innerHTML = msgStr;
+            msg.setAttribute("class", msgStyle);
+            clearMessageAfter($rm_msg_delay);
         }
-        function clearMessagesAfter(seconds) {
-            setTimeout("clearMessages();", 1000 * seconds);
+        function clearMessage() {
+            msg = document.getElementById("rm_status");
+            msg.innerHTML = "";
+            msg.setAttribute("class", "");
+        }
+        function clearMessageAfter(seconds) {
+            setTimeout("clearMessage();", 1000 * seconds);
         }
     </script>
 
@@ -655,6 +668,7 @@ EOT;
 		if (empty($bodyStart)) {
 			$pageStart .= <<<EOT
 <body>
+    <div id="rm_status"></div>
     <div class={$divName}>
 
 EOT;
