@@ -39,21 +39,23 @@ if (isset($_REQUEST['submitted'])) {
     $handle->mime_magic = false;
     if ($handle->uploaded) {
         $handle->check_and_save_igc_file($folder);
-    }
-    if ($handle->error) {
-        $startBody = <<<EOT
-<body onload="setTimeout("location.reload(true);", 5000)">
-    <div width="100%" class="td_e">
-        Es trat folgender Fehler auf:<br />
-        $handle->error
-    </div>
-EOT;
-    } else {
-        $startBody = <<<EOT
+    
+        if (!$handle->error) {
+            $startBody = <<<EOT
 <body onload="setTimeout("location.reload(true);", 5000)">
     <div width="100%" class="td_o">
         Alles OK - Datei hochgeladen
     </div>
+EOT;
+        }
+    }
+    if ($handle->error) {
+        $startBody = <<<EOT
+<body onload="setTimeout("location.reload(true);", 5000)">
+<div width="100%" class="td_e">
+    Es trat folgender Fehler auf:<br />
+    {$handle->error}
+</div>
 EOT;
     }
     // remove the uploaded source file.
