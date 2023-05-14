@@ -593,15 +593,13 @@ EOT;
             }, 1000 * seconds);
         }
         function setMessage(msgStr, msgStyle) {
-            let msg = document.getElementById("rm_status");
-            msg.setAttribute("innerHTML", msgStr);
-            msg.setAttribute("class", msgStyle);
+            document.getElementById("rm_status").setAttribute("innerHTML", msgStr);
+            document.getElementById("rm_status").setAttribute("class", msgStyle);
             clearMessageAfter($rm_msg_delay);
         }
         function clearMessage() {
-            let msg = document.getElementById("rm_status");
-            msg.innerHTML = "";
-            msg.setAttribute("class", "");
+            document.getElementById("rm_status").innerHTML = "";
+            document.getElementById("rm_status").setAttribute("class", "");
         }
         function clearMessageAfter(seconds) {
             setTimeout("clearMessage();", 1000 * seconds);
