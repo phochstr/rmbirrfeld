@@ -50,7 +50,7 @@ if (isset($_REQUEST['submitted'])) {
 EOT;
     } else {
         $startBody = <<<EOT
-<body onLoad="redirect('igc_upload.php', 15000)">
+<body onload="setTimeout("location.reload(true);", 15000)">
     <div width="100%" class="td_o">
         Alles OK - Datei hochgeladen
     </div>
