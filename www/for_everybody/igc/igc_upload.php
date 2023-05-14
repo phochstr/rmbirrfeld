@@ -3,7 +3,7 @@ require_once ('inc.php');
 
 require_once ('functions.php');
 
-error_reporting(E_ALL);
+// error_reporting(E_ALL);
 
 /*
  * Hochladen der IGC Dateien fuer die RM Birrfeld.
@@ -44,7 +44,7 @@ if (isset($_REQUEST['submitted'])) {
             $startBody = <<<EOT
 <body onload="setTimeout("location.reload(true);", 5000)">
     <div width="100%" class="td_o">
-        Alles OK - Datei hochgeladen
+        Alles OK - Datei {$myFile} hochgeladen
     </div>
 EOT;
         }
