@@ -559,8 +559,10 @@ EOT;
 		if ($pageType == 'page') {
 		$pageStart .= <<<EOT
     <script type="text/javascript">
-        function closeWindowAfter(seconds) {window.setTimeout("window.close()", seconds);}
-        function redirect(url, milliseconds) {window.setTimeout(function(url){window.location.href = url}, milliseconds);}
+        function closeWindowAfter(seconds) {window.setTimeout("window.close()", 1000 * seconds);}
+        function redirect(url, seconds) {window.setTimeout(function(url){window.location.href = url}, 1000 * seconds);}
+        function clearDiv(divId) {msgDiv = document.getElementById(divId); msgDiv = "";}
+        function clearDivAfter(divId, seconds) {window.setTimeout("clearDiv(" + divId + ")", 1000 * seconds);}
     </script>
 
 EOT;
