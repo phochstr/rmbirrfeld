@@ -29,7 +29,7 @@ $startBody = false;
 if (isset($_REQUEST['submitted'])) {
 
     $myfile = $_FILES['userfile'];
-    print_r($myfile);
+    // print_r($myfile);
 
     // upload of the file specified in field "userfile" using german messages
     $handle = new rm_upload($myfile, 'de_DE');
@@ -44,7 +44,7 @@ if (isset($_REQUEST['submitted'])) {
             $startBody = <<<EOT
 <body onload="setTimeout("location.reload(true);", 5000)">
     <div width="100%" class="td_o">
-        Alles OK - Datei {$myfile[name]} ({$myfile[size]} byes) hochgeladen
+        Alles OK - Datei {$myfile['name']} ({$myfile['size']} byes) hochgeladen
     </div>
 EOT;
         }
