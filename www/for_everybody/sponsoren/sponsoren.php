@@ -12,7 +12,7 @@ $renderedHTML = <<<EOT
 	</div>
 EOT;
 
-if ($classkey["JSM"]) {
+if ($class_key["JSM"]) {
     $renderedHTML .= <<<EOT
 		<div class=rm_end></div>
 		<div class=big_col_block>
