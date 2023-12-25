@@ -10,7 +10,7 @@
 // Austragungsjahr
 // TODO: moeglichst grosse Teile der Konfiguration in die DB verlegen
 $rm_year = date('Y');
-$rm_year = 2023;
+$rm_year = 2024;
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 
@@ -21,10 +21,13 @@ $today = date('Y-m-d');
 // ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
 // Zusaetzlich noch ein Vorfeld-Record, vom 1.1. bis zum Start des Wettbewerbes.
 $rm_dates = array(
-    $rm_year . '-05-06',
-    $rm_year . '-05-07',
-	$rm_year . '-05-13',
-    $rm_year . '-05-14'
+    $rm_year . '-05-14',
+    $rm_year . '-05-15',
+	$rm_year . '-05-16',
+    $rm_year . '-05-17',
+    $rm_year . '-05-18',
+    $rm_year . '-05-19',
+    $rm_year . '-05-20',
 );
 
 // Daten als Text-String
@@ -83,9 +86,9 @@ $rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/FKq0eYoKGKrGgSMrXTj3LT'
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
 
-// $rm_ausrichter = "AFG";
+$rm_ausrichter = "AFG";
 // $rm_ausrichter = "SGL";
-$rm_ausrichter = "SFB";
+// $rm_ausrichter = "SFB";
 
 $msgSelect = "Bitte w&auml;hle aus...";
 // Klassen name und keys -- Hier bestimmst Du die Klassennamen, und nirgends sonst -- in der DB wird nur eine Zahl abgelegt.
@@ -93,19 +96,18 @@ $msgSelect = "Bitte w&auml;hle aus...";
 // nicht verwendete Klassen bitte nur auskommentieren!
 $class_name = array(
     "0" => $msgSelect,
-    // , "1" => "Offene",
-    "2" => "mixed offen",
+    "1" => "Offene",
     // , "3" => "20m 2-Sitzer",
-    // , "4" => "18m",
-    // , "5" => "15m",
-    // , "6" => "mixed 15m",
-    // , "7" => "Standard",
-    "8" => "Team",
+    // "4" => "18m",
+    // "5" => "15m",
+    "6" => "mixed 15m",
+    "7" => "Standard"
+    // "8" => "Team",
     // , "9" => "Club",
     // "10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
-$rm_TeamClass = TRUE;
+$rm_TeamClass = FALSE;
 $rm_TeamClassIndex = 8;
 
 // Doppelwettbewerb (RM/SM) oder nur ein Wettbewerb (RM oder SM)?
