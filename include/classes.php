@@ -380,7 +380,7 @@ class NewsDates
             if ($datum < $rm_dates[0]) {
                 $whereClause = "WHERE datum >= '{$rm_new_year}' AND datum < '{$rm_dates[0]}'";
             } else {
-                $whereClause = "WHERE datum = '${datum}'";
+                $whereClause = "WHERE datum = '{$datum}'";
             }
         }
         $this->list = $rm->load_table($rm_tbl_newsDates, $whereClause, "");
@@ -443,7 +443,7 @@ class NewsItems
             if ($datum < $rm_dates[0]) {
                 $whereClause = "WHERE datum >= '{$rm_new_year}' AND datum < '{$rm_dates[0]}'";
             } else {
-                $whereClause = "WHERE datum = '${datum}'";
+                $whereClause = "WHERE datum = '{$datum}'";
             }
         }
         $this->list = $rm->load_table($rm_tbl_newsItem, $whereClause, "ORDER BY datum DESC, zeit DESC");
