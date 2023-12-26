@@ -95,16 +95,16 @@ $msgSelect = "Bitte w&auml;hle aus...";
 // Achtung: Alle Klassen aus $class_name, die mit Index gewertet werden, müssen in $class_indexed eine 1 gesetzt haben!
 // nicht verwendete Klassen bitte nur auskommentieren!
 $class_name = array(
-    "0" => $msgSelect,
-    "1" => "Offene",
-    // , "3" => "20m 2-Sitzer",
-    // "4" => "18m",
-    // "5" => "15m",
-    "6" => "mixed 15m",
-    "7" => "Standard"
-    // "8" => "Team",
-    // , "9" => "Club",
-    // "10" => "JSM"
+    "0" => $msgSelect
+    , "1" => "Offene"
+    // ,"3" => "20m 2-Sitzer"
+    // , "4" => "18m"
+    // , "5" => "15m"
+    , "6" => "mixed 15m"
+    // , "7" => "Standard"
+    // , "8" => "Team"
+    // , "9" => "Club"
+    // , "10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
 $rm_TeamClass = FALSE;
