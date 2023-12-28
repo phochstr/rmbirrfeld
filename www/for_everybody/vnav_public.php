@@ -28,7 +28,7 @@ $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a	class="external_link" href="http://notaminfo.com/switzerlandmap" target="_blank">Notam CH</a></div>
 	<div class="sidebarlink"><a	class="external_link" href="http://notaminfo.com/germanymap" target="_blank">Notam D</a></div>
 	<div class="sidebarlink"><a	class="external_link" href="http://notaminfo.com/francemap" target="_blank">Notam F</a></div>
-	<div class="sidebarlink"><a	class="external_link" href="https://www.sia.aviation-civile.gouv.fr/schedules" target="_blank">Tieflugstrecken F</a></div>
+	<div class="sidebarlink"><a	class="external_link" href="https://www.sia.aviation-civile.gouv.fr/schedules" target="_blank">Tiefflugstrecken F</a></div>
 
 	<div class="sidebar">Informationen</div>
 	<div class="sidebarlink"><a	href="frame.php?hnav=teilnehmer/teilnehmer_hnav.php&page=teilnehmer/einleitung.php">f&uuml;r Teilnehmer</a></div>
