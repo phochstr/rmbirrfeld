@@ -69,17 +69,21 @@ $rm_use_helfer = FALSE;
 $rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jpg
 $rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may be png only
 
+
+$soaringspot_url = 'https://www.soaringspot.com/de';
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
-$soaringspot_url = 'https://www.soaringspot.com/de';
 $rm_soaringspot_competition_url = 'birrfeld-rm-2023-birrfeld-2023';
 $jsm_soaringspot_competition_url = 'jsm-birrfeld-2022';
 
 $rm_soaringspot_url = $soaringspot_url . '/' . $rm_soaringspot_competition_url;
 $jsm_soaringspot_url = $soaringspot_url . '/' . $jsm_soaringspot_competition_url;
 
-// Die WhatsApp Gruppe für Piloten
+
+//WhatsApp Gruppe für OK --> Piloten
 $rm_whatsapp_url = 'https://chat.whatsapp.com/H6Ebf1XJdg57OVUHkWjEgJ';
+
+// Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/FKq0eYoKGKrGgSMrXTj3LT'; 
 
 
@@ -192,7 +196,7 @@ switch ($rm_ausrichter) {
     case "AFG":
         // AFG - Mailers
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-        $mailto_list = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com,';
+        $mailto_list = 'peter.hochstrasser@gmx.net, pascal_schneider@hotmail.com';
 
         // members of organisation comittee.
         $mailto_list_ok = 'peter.hochstrasser@gmx.net'; // Peter Hochstrasser
@@ -208,7 +212,7 @@ switch ($rm_ausrichter) {
         // $$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
         // $mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
         // $mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
-        // $mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
+        $mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
         // $mailto_list_ok .= ', ' . 'max.humbel@hispeed.ch'; // Max Humbel
         // $mailto_list_ok .= ', ' . 'sfschlepp@swissonline.ch'; // Guido Pellicioli / Schleppchef
         // $mailto_list_ok .= ', ' . 'u_pzi@bluewin.ch'; // Urs Pestalozzi
@@ -533,6 +537,63 @@ spl_autoload_register(function ($class_name) {
 	// HTML Output for most pages - variants with and without Sponsor entries.
 	// ------------------------------------------------------------------------------------------------
 
+
+
+	function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+		global $rm_web_offset, $rm_root, $rm_msg;
+
+		$sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
+		$sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
+
+		return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
+	}
+
+
+	function rm_displayFrameset(string $pageTitle, string $frameset) {
+		global $rm_web_offset, $rm_favicon_url;
+		$frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+
+		$renderedPage = <<<EOT
+<!DOCTYPE HTML>
+<html>
+	<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>{$pageTitle}</title>
+<!--
+	<style type="text/css">
+    	@import url({$rm_web_offset}/css/rm.css);
+	</style>
+-->
+    <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
+    <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
+    <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+
+	</head>
+    {$frameset}
+</html>
+EOT;
+
+        header('Content-Type: text/html; charset=UTF-8');
+        echo $renderedPage;
+        return;
+	}
+
 	/**
 	 *
 	 * @param string $pageTitle
@@ -712,64 +773,6 @@ EOT;
 		echo $pageStart;
 		echo $renderedHTML;
 		return;
-	}
-
-
-
-	function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-		global $rm_web_offset, $rm_root, $rm_msg;
-
-		$sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
-		$sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
-
-		return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
-	}
-
-
-
-	function rm_displayFrameset(string $pageTitle, string $frameset) {
-		global $rm_web_offset, $rm_favicon_url;
-		$frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
-
-		$renderedPage = <<<EOT
-<!DOCTYPE HTML>
-<html>
-	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>{$pageTitle}</title>
-<!--
-	<style type="text/css">
-    	@import url({$rm_web_offset}/css/rm.css);
-	</style>
--->
-    <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
-    <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
-    <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-
-
-	</head>
-    {$frameset}
-</html>
-EOT;
-
-    header('Content-Type: text/html; charset=UTF-8');
-    echo $renderedPage;
-    return;
 	}
 
 
