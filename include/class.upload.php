@@ -484,6 +484,17 @@ class Upload {
      */
     var $file_max_size;
 
+
+    /**
+     * 
+     * Value in bytes (integer) or shorthand byte values (string) is allowed.
+     * The available options are K (for Kilobytes), M (for Megabytes) and G (for Gigabytes)
+     *
+     * @access public
+     * @var double
+     */
+    var $file_max_size_raw;
+
     /**
      * Set this variable to true to resize the file if it is an image
      *
