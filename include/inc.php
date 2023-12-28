@@ -33,6 +33,10 @@ $rm_dates = array(
 // Daten als Text-String
 $rm_datum = '06. - 07. & 13. - 14. Mai ' . $rm_year;
 
+// RM oder SM?
+// $rm_comp_type = 'RM';
+$rm_comp_type = 'SM';
+
 
 // wird der Rückholservice angeboten?
 $rm_angebot_rueckholer = true;
