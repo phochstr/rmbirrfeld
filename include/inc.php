@@ -31,7 +31,7 @@ $rm_dates = array(
 );
 
 // Daten als Text-String
-$rm_datum = '06. - 07. & 13. - 14. Mai ' . $rm_year;
+$rm_datum = '14. -- 20. Mai ' . $rm_year;
 
 // RM oder SM?
 // $rm_comp_type = 'RM';
@@ -64,9 +64,6 @@ $sm_barzuschlag = 10;
 //
 // Statt die Module an verschiedensten Stellen ein- und ausblenden zu müssen, wird hier definiert, ob sie verwendet werden oder nicht.
 //
-// Verwendung von Startliste Programm - wenn ja wird das entsprechende File generiert, sonst eine normale CSV-Liste, die in Excel eingelesen und ausgedruckt werden kann.
-$rm_use_startliste = FALSE;
-
 // Verwendung der Helfer-Verwaltung - wenn nein, so werden alle entsprechenden Links und Seiten eingebaut, sonst fehlen sie.
 $rm_use_helfer = FALSE;
 

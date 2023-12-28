@@ -79,14 +79,6 @@ $renderedHTML = <<<EOT
 
 EOT;
 
-if ($rm_use_startliste) {
-    // 	VIP-Uebernahme ist eine CSV-Datei welche fuer das Startlistenprogramm startlist.de von Christian Thomann/SFB benoetigt wird.
-    //  Das DB-transfer.php darf nicht veraendert werden.
-    $renderedHTML .= <<<EOT
-	<div class="sidebarlink"><a href="DB-transfer.php" title="nur f&uuml;r Daten&uuml;bernahme&#10;ins Startistenprogramm&#10;von Chregel">VIP-&Uuml;bernahme</a></div>
-
-EOT;
-}
 if ($rm_use_helfer) {
     $renderedHTML .= <<<EOT
 	<div class="sidebarlink"><a href="helfer_liste.php">Helferliste</a></div>
