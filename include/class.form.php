@@ -109,6 +109,8 @@ class form extends pfbc
 
     protected $decimalErrorMsgFormat;
 
+    protected $floatErrorMsgFormat;
+
     protected $integerErrorMsgFormat;
 
     protected $jqueryDateFormat;
