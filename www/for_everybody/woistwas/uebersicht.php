@@ -5,7 +5,7 @@ $renderedHTML = <<<EOT
 			<tr>
 					<td class=rm_h1>Zufahrt Birrfeld</td>
 					<td class=rm_h1>Lageplan</td>
-					<td class=rm_h1>RM City</td>
+					<td class=rm_h1>{$rm_comp_type} City</td>
 			</tr>
 			<tr>
 				<td>&nbsp;
@@ -13,7 +13,7 @@ $renderedHTML = <<<EOT
 			<tr valign="middle" align="center">
 				<td><a href="../../resources/graphics/organisation/ZufahrtBirrfeld.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/ZufahrtBirrfeld.png" height="240px;" border="0" /></a></td>
 				<td><a href="../../resources/graphics/organisation/lageplan.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
-				<td><a href="../../resources/graphics/organisation/sm-city.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm-city.png" height="240px;" border="0" /></a></td>
+				<td><a href="../../resources/graphics/organisation/rm-city.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/rm-city.png" height="240px;" border="0" /></a></td>
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br />A3 Ausfahrt Lupfig!</td>
