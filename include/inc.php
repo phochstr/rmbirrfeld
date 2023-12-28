@@ -102,13 +102,13 @@ $msgSelect = "Bitte w&auml;hle aus...";
 $class_name = array(
     "0" => $msgSelect
     , "1" => "Offene"
-    // ,"3" => "20m 2-Sitzer"
+    ,"3" => "20m 2-Sitzer"
     // , "4" => "18m"
-    // , "5" => "15m"
-    , "6" => "mixed 15m"
-    // , "7" => "Standard"
+    , "5" => "15m"
+    //, "6" => "mixed 15m"
+    , "7" => "Standard"
     // , "8" => "Team"
-    // , "9" => "Club"
+    , "9" => "Club"
     // , "10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
