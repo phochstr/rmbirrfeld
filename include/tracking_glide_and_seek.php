@@ -47,6 +47,9 @@ function gsTrackingWriteAircraftFileForClass(array $gliders, int $class, bool $o
 	$singleClass = ($class > 0);
 	$rows = count ( $gliders );
 
+	// initialize empty array in case there are no gliders yet. 
+	$aircraftdata = array();
+
 	// generate aircraft file for all classes
 	for($i = 0; $i < $rows; $i ++) {
 		if ($singleClass && $gliders [$i] ['comp'] != $class) {
