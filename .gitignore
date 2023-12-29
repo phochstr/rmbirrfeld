@@ -3,3 +3,4 @@
 **/.htpasswd
 **/.htgroup
 **/.DS_Store
+./www/resources/**
