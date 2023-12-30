@@ -29,23 +29,29 @@ EOT;
 
 switch ($rm_ausrichter) {
     case "AFG" :
-        $renderedHTML .= okEntry( 'Pr&auml;sident',     'Pascal', 'Pascal Schneider', 'nopic.jpg');
-        $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael', 'Raphael Zimmermann', 'nopic.jpg');
-        $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Pr&auml;sident',     'Pascal', 'Pascal Schneider', 'p_schneider_2_small.jpg');
+        $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael', 'Raphael Zimmermann', 'Raphael_Zimmermann.jpg');
+        $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Daniel', 'Daniel M&uuml;ller 1', 'nopic.jpg');
         $renderedHTML .= nextRow();
 		
-        $renderedHTML .= okEntry( 'Meteo',              '--', 'Vakant', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Liechti', 'Olivier_Liechti_small.jpg');
         $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
-        $renderedHTML .= okEntry( 'Flugbetrieb',          'Alex', 'Alex Zwahlen', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Flugbetrieb',        'Alex', 'Alex Zwahlen', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Flugbetrieb',        'Emmanuel', 'Emmanuel Heer', 'Emmanuel_Heer.jpg');
+        $renderedHTML .= nextRow();
+
+        $renderedHTML .= okEntry( 'Luftraumchef',       'David', 'David Humair', 'David_Humair.jpg');
+        $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Auswertung',         'Loïc', 'Loïc Germeau', 'nopic.jpg');
         $renderedHTML .= nextRow();
 
         $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'nopic.jpg');
-        $renderedHTML .= okEntry( 'Luftraumchef',       '--', 'vakant', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
+        $renderedHTML .= okEntry( 'Web Portal',         'Philip', 'Philip Lüthi', 'nopic.jpg');
         $renderedHTML .= nextRow();
 
-        $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
-        $renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg');
-        $renderedHTML .= okEntry( 'Sponsoring / PR',    'David', 'David Humair', 'nopic.jpg');
+		$renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Sponsoring / PR',    'Du?', 'Vakant', 'nopic.jpg');
         $renderedHTML .= nextRow();
 
         break;
