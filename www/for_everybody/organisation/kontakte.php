@@ -46,10 +46,10 @@ switch ($rm_ausrichter) {
         $renderedHTML .= nextRow();
 
         $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'p_schneider_2_small.jpg');
-        $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
-        $renderedHTML .= okEntry( 'Web Portal',         'Philipp', 'Philipp Lüthi', 'nopic.jpg');
         $renderedHTML .= nextRow();
 
+        $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
+        $renderedHTML .= okEntry( 'Web Portal',         'Philipp', 'Philipp Lüthi', 'nopic.jpg');
 		$renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Sponsoring / PR',    'Du?', 'Vakant', 'nopic.jpg');
         $renderedHTML .= nextRow();
@@ -106,7 +106,7 @@ switch ($rm_ausrichter) {
 
     	$renderedHTML .= nextRow();
     	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al.jpg');
-    	$renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', '../../graphics/sponsoren/logo_red.png');
 
         $renderedHTML .= <<<EOT
 					</tr>
