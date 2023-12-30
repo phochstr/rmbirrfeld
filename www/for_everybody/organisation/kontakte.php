@@ -6,7 +6,7 @@ function okEntry(string $title, string $firstname, string $fullname, string $pic
     $l_okEntry = <<<EOT
 						<th class=td_1>{$title}<br />{$fullname}</th>
 						<th>
-                            <img src="../../resources/photos/organisation/{$pic_small}" title= "{$firstname}" height="80px;" border="0" />
+                            <img src="../../resources/photos/organisation/{$pic_small}" title= "{$firstname}" style="max-width: 100px; height:80px; border:0" />
                         </th>
 EOT;
     return $l_okEntry;
