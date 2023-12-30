@@ -11,8 +11,8 @@ $renderedHTML = <<<EOT
 				<td>&nbsp;
 			</tr>
 			<tr valign="middle" align="center">
-				<td><a href="../../resources/graphics/organisation/ZufahrtBirrfeld.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/ZufahrtBirrfeld.png" height="240px;" border="0" /></a></td>
-				<td><a href="../../resources/graphics/organisation/lageplan.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+				<td><a href="../../resources/graphics/organisation/zufahrt.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/ZufahrtBirrfeld.png" height="240px;" border="0" /></a></td>
+				<td><a href="../../resources/graphics/organisation/lageplan.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
 				<td><a href="../../resources/graphics/organisation/rm-city.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/rm-city.png" height="240px;" border="0" /></a></td>
 			</tr>
 			<tr>
