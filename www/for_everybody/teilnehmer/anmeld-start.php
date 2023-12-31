@@ -1,7 +1,7 @@
 <?php
 $loginOK = session_start();
 
-require_once ('inc.php');
+require_once ('/home/httpd/vhosts/hochstrasser.net/sm.hochstrasser.net/include/inc.php');
 
 require_once ('dblib.inc.php');
 
