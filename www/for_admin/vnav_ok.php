@@ -9,12 +9,16 @@ require_once ('functions.php');
 $compDateStr = getRequestOrInit('date', '');
 $competitionDate = '';
 
+$pageStart .= <<<EOT
+    <base target="hnav">
+EOT;
+
 // if we're still in morning (before 11:00), set yesterday as tentative competition day.
 if ($compDateStr == '') {
     if (date('G') <= 11) {
-        $compDateStr = strftime("%Y-%m-%d", strtotime("-1 days"));
+        $compDateStr = date("%Y-%m-%d", strtotime("-1 days"));
     } else {
-        $compDateStr = strftime("%Y-%m-%d", strtotime("today"));
+        $compDateStr = date("%Y-%m-%d", strtotime("today"));
     }
 }
 
@@ -32,10 +36,6 @@ else {
     }
 }
 
-$pageStart .= <<<EOT
-    <base target="hnav">
-
-EOT;
 
 // --- prepare for news ---
 
