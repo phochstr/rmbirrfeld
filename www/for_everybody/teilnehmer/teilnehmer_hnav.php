@@ -3,7 +3,9 @@ header('Content-Type: text/html; charset=UTF-8');
 require_once ('inc.php');
 
 $renderedHTML = <<<EOT
-			<div class="hnav_item"><h2>Infos f&uuml;r Teilnehmer</h2></br></div>
+			<!--
+			<div class="hnav_item"><h2>Infos f&uuml;r Teilnehmer</h2></div>
+			-->
 			<div class="hnav_item"><a href="einleitung.php">Willkommen</a></div>
 			<div class="hnav_item"><a href="../woistwas/uebersicht.php">Was Ist Wo&nbsp;</a></div>
 			<div class="hnav_item"><a href="administration.php">Admin.</a></div>
