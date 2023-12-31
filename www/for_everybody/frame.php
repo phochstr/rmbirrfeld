@@ -15,8 +15,8 @@ $hnav = getRequestOrInit('hnav', 'news/news_hnav.php');
 $page = getRequestOrInit('page', "news/news.php?datum={$datum}");
 
 $frameset = <<<EOT
-<frameset rows="60,*" framespacing="2" frameborder="0">
-	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
+<frameset rows="90,*" framespacing="2" frameborder="0">
+	<frame name="hnav" marginwidth="5" marginheight="2" scrolling="auto" src="{$hnav}" noresize>
 	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
 </frameset>
 EOT;
