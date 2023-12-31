@@ -534,27 +534,27 @@ spl_autoload_register(function ($class_name) {
 	require_once ($class_filename . '.php');
 });
 
-	// ------------------------------------------------------------------------------------------------
-	// HTML Output for most pages - variants with and without Sponsor entries.
-	// ------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------
+// HTML Output for most pages - variants with and without Sponsor entries.
+// ------------------------------------------------------------------------------------------------
 
 
 
-	function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-		global $rm_web_offset, $rm_root, $rm_msg;
+function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+    global $rm_web_offset, $rm_root, $rm_msg;
 
-		$sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
-		$sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
+    $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
+    $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
-		return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
-	}
+    return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
+}
 
 
-	function rm_displayFrameset(string $pageTitle, string $frameset) {
-		global $rm_web_offset, $rm_favicon_url;
-		$frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+function rm_displayFrameset(string $pageTitle, string $frameset) {
+    global $rm_web_offset, $rm_favicon_url;
+    $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
-		$renderedPage = <<<EOT
+    $renderedPage = <<<EOT
 <!DOCTYPE HTML>
 <html>
 	<head>
@@ -590,30 +590,30 @@ spl_autoload_register(function ($class_name) {
 </html>
 EOT;
 
-        header('Content-Type: text/html; charset=UTF-8');
-        echo $renderedPage;
-        return;
-	}
+    header('Content-Type: text/html; charset=UTF-8');
+    echo $renderedPage;
+    return;
+}
 
-	/**
-	 *
-	 * @param string $pageTitle
-	 *            - the title in the head section
-	 * @param string $pageType
-	 *            - vnav, hnav or page
-	 *            vnav: vertical navigation - menu to the left, targets the right-hand frame
-	 *            hnav: horizontal navigation - menu at the top, targets the bottom frame
-	 *            page: a "normal" web page, targets itself ("_self")
-	 * @param string $renderedHTML
-	 * @param string $bodyStart
-	 * @param bool   $with_highslide
-	 * @param string $bodyEnd
-	 *            - usually reserved for the sponsors block.
-	 */
-	function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
-		global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $rm_web_offset, $rm_root;
-		$divName = '';
-		$pageStart = <<<EOT
+/**
+ *
+ * @param string $pageTitle
+ *            - the title in the head section
+ * @param string $pageType
+ *            - vnav, hnav or page
+ *            vnav: vertical navigation - menu to the left, targets the right-hand frame
+ *            hnav: horizontal navigation - menu at the top, targets the bottom frame
+ *            page: a "normal" web page, targets itself ("_self")
+ * @param string $renderedHTML
+ * @param string $bodyStart
+ * @param bool   $with_highslide
+ * @param string $bodyEnd
+ *            - usually reserved for the sponsors block.
+ */
+function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
+    global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $rm_web_offset, $rm_root;
+    $divName = '';
+    $pageStart = <<<EOT
 <!DOCTYPE html">
 <html>
 <head>
@@ -642,11 +642,11 @@ EOT;
     <meta name="theme-color" content="#ffffff">
 
 EOT;
-		// load javascript helper functions only for pages, not for navigation
-        // setMessage is used in onload event to display a success- or error message for $rm_msg_delay seconds
-        //
-		if ($pageType == 'page') {
-		$pageStart .= <<<EOT
+    // load javascript helper functions only for pages, not for navigation
+    // setMessage is used in onload event to display a success- or error message for $rm_msg_delay seconds
+    //
+    if ($pageType == 'page') {
+    $pageStart .= <<<EOT
     <script type="text/javascript">
         function closeWindowAfter(seconds) {
             window.setTimeout("window.close()", 1000 * seconds);
@@ -670,10 +670,10 @@ EOT;
     </script>
 
 EOT;
-		}
-		// add highslide scripts if required
-		if ($with_highslide) {
-			$pageStart .= <<<EOT
+    }
+    // add highslide scripts if required
+    if ($with_highslide) {
+        $pageStart .= <<<EOT
     <script type="text/javascript"
     	src="/include/highslide/highslide.js"></script>
     <link rel="stylesheet" type="text/css"
@@ -684,82 +684,82 @@ EOT;
     </script>
 
 EOT;
-		}
+    }
 
-		switch ($pageType) {
-			case 'hnav':
-				$divName ='hnav';
-				$pageStart .= <<<EOT
+    switch ($pageType) {
+        case 'hnav':
+            $divName ='hnav';
+            $pageStart .= <<<EOT
     <base target="page">
 
 EOT;
-				$bodyStart .= <<<EOT
+            $bodyStart .= <<<EOT
     <div class={$divName}>
     	<div class="hnav_container">
 
 EOT;
-				$bodyEnd .= <<<EOT
+            $bodyEnd .= <<<EOT
     	</div> <!-- hnav_container -->
 
 EOT;
-				break;
-			case 'page':
-				$divName ='main_block';
-				$pageStart .= <<<EOT
+            break;
+        case 'page':
+            $divName ='main_block';
+            $pageStart .= <<<EOT
     <base target="_self">
 
 EOT;
-				break;
-			case 'vnav':
-				$divName ='vnav';
-				$pageStart .= <<<EOT
+            break;
+        case 'vnav':
+            $divName ='vnav';
+            $pageStart .= <<<EOT
     <base target="frameset">
 
 EOT;
-				break;
-			default:
-				echo 'unknown page type in rm_displayPage';
-				break;
-		}
+            break;
+        default:
+            echo 'unknown page type in rm_displayPage';
+            break;
+    }
 
-		$pageStart .= <<<EOT
+    $pageStart .= <<<EOT
 </head>
 
 EOT;
-		if (empty($bodyStart)) {
-			$pageStart .= <<<EOT
+    if (empty($bodyStart)) {
+        $pageStart .= <<<EOT
 <body>
     <div id="rm_status"></div>
     <div class={$divName}>
 
 EOT;
-		} else {
-			$pageStart .= $bodyStart;
-		}
+    } else {
+        $pageStart .= $bodyStart;
+    }
 
-		if ($pageType == 'page') {
-			// add general messaging blocks to page content
+    if ($pageType == 'page') {
+        // add general messaging blocks to page content
 
-			$renderedHTML .= <<<EOT
+        $renderedHTML .= <<<EOT
 
         <div class="rm_msg">{$rm_msg}</div>
 		<div class="rm_debug">{$debug_msg}</div>
 
 EOT;
-		}
+    }
 
-		$renderedHTML .=<<<EOT
+    $renderedHTML .=<<<EOT
     </div> <!-- {$divName} -->
 
 EOT;
-		if (! empty($bodyEnd)) {
-			$renderedHTML .= <<<EOT
-     {$bodyEnd}
+    if (! empty($bodyEnd)) {
+        $renderedHTML .= <<<EOT
+    {$bodyEnd}
 EOT;
-		}
+    }
 
-        // include the hide status message code here
-		$renderedHTML .= <<<EOT
+    // include the hide status message code here
+    $renderedHTML .= <<<EOT
     <script type="text/javascript">
         clearMessageAfter($rm_msg_delay);
     </script>
@@ -768,13 +768,12 @@ EOT;
 
 EOT;
 
-		$renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+    $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
-		header('Content-Type: text/html; charset=UTF-8');
-		echo $pageStart;
-		echo $renderedHTML;
-		return;
-	}
-
+    header('Content-Type: text/html; charset=UTF-8');
+    echo $pageStart;
+    echo $renderedHTML;
+    return;
+}
 
 ?>
