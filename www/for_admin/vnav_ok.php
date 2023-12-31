@@ -9,7 +9,7 @@ require_once ('functions.php');
 $compDateStr = getRequestOrInit('date', '');
 $competitionDate = '';
 
-$pageStart .= <<<EOT
+$pageStart = <<<EOT
     <base target="hnav">
 EOT;
 
