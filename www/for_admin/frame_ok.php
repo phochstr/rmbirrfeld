@@ -7,6 +7,7 @@ require_once ('functions.php');
 
 
 $hnav_news = 'news_admin/news_admin_hnav.php';
+$datum = NULL;
 $hnav = getRequestOrInit('hnav', $hnav_news);
 $datum = getRequestOrInit('datum', $datum);
 $page = getRequestOrInit('page', "news_admin/news.php?datum={$datum}");

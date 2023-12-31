@@ -368,11 +368,10 @@ function getPostOrInit($var, $initialValue = '') {
 function getRequestOrInit($var, $initialValue = '') {
     global $debug, $debug_msg;
     if (isset($_REQUEST[$var])) {
-        $val = $_REQUEST[$var];
+        $val = encodeToUtf8(html_entity_decode($_REQUEST[$var]));
     } else {
         $val = $initialValue;
     }
-    $val = encodeToUtf8(html_entity_decode($val));
     if ($debug) {
         $debug_msg .= '<br />$_REQUEST[' . "'{$var}'] = '{$val}'";
     }
