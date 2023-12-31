@@ -43,3 +43,4 @@ EOT;
 
 rm_displayFrameset("ADMIN - {$rm_name_lang}", $frameset);
 ?>
+
