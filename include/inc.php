@@ -610,8 +610,10 @@ EOT;
  * @param string $bodyEnd
  *            - usually reserved for the sponsors block.
  */
-function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_highslide = false, string $bodyEnd = NULL) {
-    global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $rm_web_offset, $rm_root;
+function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, bool $with_highslide = false, string $bodyEnd = NULL) {
+    global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay
+    //, $rm_web_offset, $rm_root // check if needed
+    ;
     $divName = '';
     $pageStart = <<<EOT
 <!DOCTYPE html">
