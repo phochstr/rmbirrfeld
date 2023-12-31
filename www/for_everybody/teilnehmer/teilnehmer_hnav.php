@@ -13,7 +13,7 @@ $renderedHTML = <<<EOT
 			<div class="hnav_item"><a href="luftraeume.php">Luftraum</a></div>
 			<div class="hnav_item"><a href="wendeorte.php">Wendepunkte</a></div>
 			<div class="hnav_item"><a href="auswertung.php">Auswertung</a></div>
-			<div class="hnav_item"><a href="al_deutschland.php">AL in D</a></div>
+			<div class="hnav_item"><a href="al_deutschland.php">Aussenlandung in D</a></div>
 
 EOT;
 
