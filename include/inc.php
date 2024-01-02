@@ -67,8 +67,8 @@ $sm_barzuschlag = 10;
 // Verwendung der Helfer-Verwaltung - wenn nein, so werden alle entsprechenden Links und Seiten eingebaut, sonst fehlen sie.
 $rm_use_helfer = FALSE;
 
-$rm_logo_file = '{$rm_comp_type}_' . $rm_year . '_logo.svg'; // this may be svg, png, gif, jpg
-$rm_logo_file_png = '{$rm_comp_type}_' . $rm_year . '_logo.png'; // this may be png only
+$rm_logo_file = "{$rm_comp_type}_" . $rm_year . '_logo.svg'; // this may be svg, png, gif, jpg
+$rm_logo_file_png = "{$rm_comp_type}_" . $rm_year . '_logo.png'; // this may be png only
 
 
 $soaringspot_url = 'https://www.soaringspot.com/de';
