@@ -15,7 +15,7 @@ $renderedHTML = <<<EOT
     	<div class=rm_h2>Montieren / Aufstellen / Komprimieren</div>
     		<div class=rm_text>
     			In der Regel wird montiert. Ausnahmen davon werden per WhatsApp und im Internet publiziert.
-    			Aufgestellt wird, sobald die Pistenrichtung klar ist (Haflinger mit Fahne am Pistenkopf).
+    			Aufgestellt wird, sobald die Pistenrichtung klar ist.
     			Dreissig Minuten vor dem Start wird komprimiert.
     		</div>
     

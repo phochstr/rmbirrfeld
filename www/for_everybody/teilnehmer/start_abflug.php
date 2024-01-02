@@ -3,7 +3,7 @@ require_once ('inc.php');
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Start und Abflug</div>
 		<div class=col_block>
-			<div class=rm_h2>Funkfrequenzen SM/RM</div>
+			<div class=rm_h2>Funkfrequenzen {$rm_name_kurz}</div>
 			<div class=rm_text>
 				<table width="100%">
 					<tr>

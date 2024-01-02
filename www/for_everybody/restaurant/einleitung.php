@@ -5,7 +5,7 @@ $renderedHTML = <<<EOT
 	<div class=big_block>
 		<div class=rm_h2>Herzlich willkommen</div>
 		<div class=rm_text>
-			Das Team der Festwirtschaft an der RM Birrfeld freut sich auf deinen Besuch. Es wird an nichts mangeln.
+			Das Team der Festwirtschaft an der {$rm_comp_type} Birrfeld freut sich auf deinen Besuch. Es wird an nichts mangeln.
 		</div>
 		
 		<div class=rm_text>
@@ -49,7 +49,7 @@ switch ($rm_ausrichter) {
 <!-- 		
 		<div class=rm_h2>Fr&uuml;hst&uuml;ck</div>
 		<div class=rm_text>
-			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kaffi und Gipfeli.
+			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kafi und Gipfeli.
 		</div>
 
 		<div class=rm_h2>S&uuml;ssigkeiten</div>
@@ -123,7 +123,7 @@ EOT;
 <!-- 		
 		<div class=rm_h2>Fr&uuml;hst&uuml;ck</div>
 		<div class=rm_text>
-			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kaffi und Gipfeli.
+			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kafi und Gipfeli.
 		</div>
 
 		<div class=rm_h2>S&uuml;ssigkeiten</div>
@@ -197,7 +197,7 @@ EOT;
 <!-- 		
 		<div class=rm_h2>Fr&uuml;hst&uuml;ck</div>
 		<div class=rm_text>
-			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kaffi und Gipfeli.
+			Ab 08:00 Uhr offerieren wir ein Fr&uuml;hst&uuml;ck oder auch nur Kafi und Gipfeli.
 		</div>
 
 		<div class=rm_h2>S&uuml;ssigkeiten</div>

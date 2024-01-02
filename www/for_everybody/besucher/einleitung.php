@@ -6,7 +6,7 @@ $renderedHTML = <<<EOT
 
 			<div class=rm_h2>Willkommen!</div>
 			<div class=rm_text>
-				Vom {$rm_datum} findet die Regionale Segelflugmeisterschaft im Birrfeld statt. 
+				Vom {$rm_datum} finden die Schweizer Meisterschaften im Segelfliegen im Birrfeld statt. 
 				Wir heissen Sie als Besucher herzlich willkommen. <br />
 				Besuchen Sie uns im Birrfeld, lernen Sie den Segelflugsport etwas n&auml;her kennen!<br /> 
 				Lassen Sie sich von der eleganten Erscheinung der Segelflugzeuge beeindrucken, erleben Sie die spezielle Atmosph&auml;re die nur an Wettbewerben entsteht!</div>

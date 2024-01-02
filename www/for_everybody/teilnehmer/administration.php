@@ -7,7 +7,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_text>
 				<table>
 					<tr>
-						<th class=th_1>Anmeldeschluss RM</th>
+						<th class=th_1>Anmeldeschluss</th>
 						<td class=td_1 colspan=2><b>Am Er&ouml;ffnungsbriefing</b></td>
 					</tr>
 					<tr>
@@ -27,8 +27,8 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>14. Mai {$rm_year}</td>
-						<td class=td_1_r>ca. 20:00</td>
+						<td class=td_1>21. Mai {$rm_year}</td>
+						<td class=td_1_r>ca. 18:00</td>
 					</tr>
 				</table>
 			</div>
@@ -96,14 +96,10 @@ switch ($rm_ausrichter) {
         $renderedHTML .= <<<EOT
 			<div class=rm_h2>&Uuml;berweisung</div>
 			<div class=rm_text>
-				Einzahlung f&uuml;r: <br /> <b>Akademische Fluggruppe<br />8000 Z&uuml;rich
-				</b>
-			</div>
-			<div class=rm_text>
-				PC-Konto: <b>80-25071-6, Vermerk RM {$rm_year} sowie Name &amp; WKZ</b>
-			</div>
-			<div class=rm_text>
-				IBAN: <b>CH33 0900 0000 8002 5071 6</b>
+				Einzahlung f&uuml;r: <br /> <b>Akademische Fluggruppe<br />8000 Z&uuml;rich</b>
+				Vermerk: <b>{$rm_name_kurz} sowie Name &amp; WKZ</b>
+				IBAN: <b>CH23 0900 0000 1626 6766 5</b>
+				BIC: <b>POFICHBEXXX</b>
 			</div>
 EOT;
         break;
@@ -155,7 +151,7 @@ EOT;
 				IBAN: <b>CH46 0900 0000 8005 6214 3</b>
 			</div>
 			<div class=rm_text>
-				Vermerk: RM 2023 + WKZ
+				Vermerk: {$rm_comp_type} {$rm_year} + WKZ
 			</div>
 EOT;
         break;

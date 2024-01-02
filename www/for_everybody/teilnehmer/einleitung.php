@@ -5,7 +5,7 @@ $renderedHTML = <<<EOT
 	<div class=rm_h1>Willkommen</div>
 	<div class=big_col_block>
 
- 		<div class=rm_h2>Willkommen auf dem Birrfeld zur {$rm_comp_type} {$rm_year}</div>
+ 		<div class=rm_h2>Willkommen auf dem Birrfeld zur {$rm_name_kurz}</div>
 		<div class=rm_text>
 			Die {$rm_ausrichter_lang} heisst die Piloten und ihre Helfer herzlich willkommen.<br />
 			Wir w&uuml;nschen uns einen spannenden Wettbewerb auf hohem sportlichen Niveau mit interessanten und lehrreichen Fl&uuml;gen.</br>

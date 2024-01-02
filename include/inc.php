@@ -27,7 +27,7 @@ $rm_dates = array(
     $rm_year . '-05-17',
     $rm_year . '-05-18',
     $rm_year . '-05-19',
-    $rm_year . '-05-20',
+    $rm_year . '-05-20'
 );
 
 // Daten als Text-String
@@ -52,8 +52,8 @@ $rm_camping_junior = 50;
 $rm_barzuschlag = 10;
 
 // SM Preise
-$sm_nenngeld_senior = 120;
-$sm_nenngeld_junior = 80;
+$sm_nenngeld_senior = 250;
+$sm_nenngeld_junior = 150;
 $sm_rueckholen_senior = 200;
 $sm_rueckholen_junior = 100;
 $sm_camping_senior = 50;
@@ -67,8 +67,8 @@ $sm_barzuschlag = 10;
 // Verwendung der Helfer-Verwaltung - wenn nein, so werden alle entsprechenden Links und Seiten eingebaut, sonst fehlen sie.
 $rm_use_helfer = FALSE;
 
-$rm_logo_file = 'RM_' . $rm_year . '_Logo.svg'; // this may be svg, png, gif, jpg
-$rm_logo_file_png = 'RM_' . $rm_year . '_Logo.png'; // this may be png only
+$rm_logo_file = '{$rm_comp_type}_' . $rm_year . '_logo.svg'; // this may be svg, png, gif, jpg
+$rm_logo_file_png = '{$rm_comp_type}_' . $rm_year . '_logo.png'; // this may be png only
 
 
 $soaringspot_url = 'https://www.soaringspot.com/de';
@@ -433,8 +433,8 @@ switch ($rm_web_url) { // test domain
             echo 'please define site and database parameters for host "' . $rm_web_url . '" in {__FILE__}';
         }
 }
-$rm_name_kurz = "RM " . $rm_year;
-$rm_name_lang = "RM Birrfeld " . $rm_year;
+$rm_name_kurz = "{$rm_comp_type} " . $rm_year;
+$rm_name_lang = "{$rm_comp_type} Birrfeld " . $rm_year;
 
 $rm_root = $base . $rm_web_offset;
 $rm_url = $rm_protocol . $rm_web_url;

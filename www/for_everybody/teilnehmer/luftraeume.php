@@ -114,13 +114,7 @@ $renderedHTML = <<<EOT
 		</div>
 
 EOT;
-/* Karte mit Highslide Detaildarstellung
- * 			<a href="../../resources/graphics/luftraum/TMA_ZRH4.jpg"
- class="highslide" onclick="return hs.expand(this)"> <img border="0"
- src="../../resources/graphics/luftraum/TMA_ZRH4.jpg" width="1015"
- title="Klicke zum vergr&ouml;ssern" /></a>
- 
- */
+
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
