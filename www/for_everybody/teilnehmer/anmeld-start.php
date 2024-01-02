@@ -1,5 +1,5 @@
 <?php
-$loginOK = session_start();
+session_start();
 
 require_once ('inc.php');
 require_once ('dblib.inc.php');
