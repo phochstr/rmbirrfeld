@@ -40,6 +40,9 @@ $renderedHTML = <<<EOT
 						<th class=th_1>&nbsp;</th>
 						<td class=td_1_r>Senior</td>
 						<td class=td_1_r>Junior</td>
+EOT;
+if ($rm_comp_type = 'RM') {
+    $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1>Nenngeld</th>
 						<td class=td_1_r>CHF {$rm_nenngeld_senior}.-</td>
@@ -51,6 +54,21 @@ $renderedHTML = <<<EOT
 						<td class=td_1_r>CHF {$rm_camping_junior}.-</td>
 					</tr>
 EOT;
+} else {
+    $renderedHTML .= <<<EOT
+					<tr>
+						<th class=th_1>Nenngeld</th>
+						<td class=td_1_r>CHF {$sm_nenngeld_senior}.-</td>
+						<td class=td_1_r>CHF {$sm_nenngeld_junior}.-</td>
+					</tr>
+					<tr>
+						<th class=th_1>Camping</th>
+						<td class=td_1_r>CHF {$sm_camping_senior}.-</td>
+						<td class=td_1_r>CHF {$sm_camping_junior}.-</td>
+					</tr>
+EOT;
+
+}
 
 $preiskategorien = 'Nenngeld, Camping';
 

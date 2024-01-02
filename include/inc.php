@@ -59,6 +59,7 @@ $sm_rueckholen_junior = 100;
 $sm_camping_senior = 50;
 $sm_camping_junior = 50;
 $sm_barzuschlag = 10;
+
 //
 // Konfiguration der Modul-Nutzung
 //
