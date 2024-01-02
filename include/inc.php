@@ -503,11 +503,7 @@ spl_autoload_register(function ($class_name) {
 	global $debug, $rm_msg;
 	switch ($class_name) {
 		case 'rm_upload':
-			if ($debug) {
-				$rm_msg = $rm_msg . "<br />autoloading upload from class.upload.php";
-			}
-			require_once('class.upload.php');
-			$class_filename = $class_name;
+			$class_filename = 'class.upload';
 			break;
 		case 'upload':
 			$class_filename = 'class.' . $class_name;
