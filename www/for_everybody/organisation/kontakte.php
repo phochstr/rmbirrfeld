@@ -29,7 +29,7 @@ EOT;
 
 switch ($rm_ausrichter) {
     case "AFG" :
-        $renderedHTML .= okEntry( 'Pr&auml;sident',     'Pascal', 'Pascal Schneider', 'p_schneider_2_small.jpg');
+        $renderedHTML .= okEntry( 'Pr&auml;sident',     'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
         $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael', 'Raphael Zimmermann', 'Raphael_Zimmermann.jpg');
         $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Daniel', 'Daniel M&uuml;ller 1', 'Daniel_Mueller_1.jpg');
         $renderedHTML .= nextRow();
@@ -45,7 +45,7 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Auswertung',         'Loïc', 'Loïc Germeau', 'nopic.jpg');
         $renderedHTML .= nextRow();
 
-        $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'p_schneider_2_small.jpg');
+        $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
         $renderedHTML .= nextRow();
 
         $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
