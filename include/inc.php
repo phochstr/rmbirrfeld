@@ -406,6 +406,8 @@ switch ($rm_web_url) { // test domain
             $rm_webadmin_url = "https://hochstrasser.net:8443";
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
+            $debug = true;
+            $dblib_debug = true;
 
             break;
         }
