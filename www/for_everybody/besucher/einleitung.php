@@ -4,7 +4,7 @@ $renderedHTML = <<<EOT
 		<div class=rm_h1>Einleitung</div>
 		<div class=big_col_block>
 
-			<div class=rm_h2>Willkommen!</div>
+			<div class=rm_h2>Willkommen bei der {$rm_name}!</div>
 			<div class=rm_text>
 				Vom {$rm_datum} finden die Schweizer Meisterschaften im Segelfliegen im Birrfeld statt. 
 				Wir heissen Sie als Besucher herzlich willkommen. <br />
@@ -24,9 +24,9 @@ $renderedHTML = <<<EOT
 
 			<div class=rm_h2>Festwirtschaft</div>
 			<div class=rm_text>
-				W&auml;hrend der Meisterschaft betreibt die {$rm_ausrichter_lang} eine Festwirtschaft, t&auml;glich ge&ouml;ffnet ab 8.00 Uhr.<br />
-                Das Angebot geht von Fr&uuml;hst&uuml;ck &uuml;ber K&ouml;stlichkeiten vom Grill bis zum Tagesmen&uuml;.<br />
-                Besuchen Sie uns!
+				In der Festwirtschaft gibt es von Morgens bis Abends viele K&ouml;stlichkeiten f&uuml;r Piloten und Besucher. <br />
+				Vom Fr&uuml;hst&uuml;ck &uuml;ber Grillspezialit&auml;ten und t&auml;glich wechselnden Tagesmen&uuml;s bis zum Kuchenbuffet 
+				ist gesorgt.
             </div>
 
 <!-- 

@@ -13,6 +13,13 @@ $renderedHTML = <<<EOT
 			Bitte unterst&uuml;tzt uns in diesem Bestreben!
 		</div>
 		
+		<div class=rm_h2>Festwirtschaft</div>
+		<div class=rm_text>
+			In der Festwirtschaft gibt es von Morgens bis Abends viele K&ouml;stlichkeiten f&uuml;r Piloten und Besucher. <br />
+			Vom Fr&uuml;hst&uuml;ck &uuml;ber Grillspezialit&auml;ten und t&auml;glich wechselnden Tagesmen&uuml;s bis zum Kuchenbuffet 
+			ist gesorgt.
+		</div>
+
 		<div class=rm_h2>Campieren an der RM</div>
 		<div class=rm_text>
 			W&auml;hrend des Wettbewerbes besteht die M&ouml;glichkeit auf dem Flugplatz zu campieren.<br />
