@@ -533,6 +533,13 @@ spl_autoload_register(function ($class_name) {
 	require_once ($class_filename . '.php');
 });
 
+function varDumpToString($var) {
+    ob_start();
+    var_dump($var);
+    $result = ob_get_clean();
+    return $result;
+ }
+
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
@@ -609,10 +616,15 @@ EOT;
  *            - usually reserved for the sponsors block.
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, bool $with_highslide = false, string $bodyEnd = NULL) {
-    global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay
+    global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $_SESSION
     //, $rm_web_offset, $rm_root // check if needed
     ;
     $divName = '';
+
+    if ($debug) {
+        $debug_msg .= varDumpToString($_SESSION);
+    }
+
     $pageStart = <<<EOT
 <!DOCTYPE html">
 <html>
