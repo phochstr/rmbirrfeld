@@ -4,3 +4,4 @@
 **/.htgroup
 **/.DS_Store
 ./www/resources/**/*
+**/favicon.ico

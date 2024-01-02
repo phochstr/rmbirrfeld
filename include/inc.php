@@ -74,7 +74,7 @@ $rm_logo_file_png = "{$rm_comp_type}_" . $rm_year . '_logo.png'; // this may be 
 $soaringspot_url = 'https://www.soaringspot.com/de';
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
 // $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
-$rm_soaringspot_competition_url = 'birrfeld-rm-2023-birrfeld-2023';
+$rm_soaringspot_competition_url = 'sm-birrfeld-2024';
 $jsm_soaringspot_competition_url = 'jsm-birrfeld-2022';
 
 $rm_soaringspot_url = $soaringspot_url . '/' . $rm_soaringspot_competition_url;
@@ -82,10 +82,10 @@ $jsm_soaringspot_url = $soaringspot_url . '/' . $jsm_soaringspot_competition_url
 
 
 //WhatsApp Gruppe für OK --> Piloten
-$rm_whatsapp_url = 'https://chat.whatsapp.com/H6Ebf1XJdg57OVUHkWjEgJ';
+$rm_whatsapp_url = 'https://chat.whatsapp.com/KuRDFgA35K6IW0SjU6U0ZI';
 
 // Die WhatsApp Gruppe für Piloten
-$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/FKq0eYoKGKrGgSMrXTj3LT'; 
+$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/DqQBwNSZpFhKFsFyqC7ALi'; 
 
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
