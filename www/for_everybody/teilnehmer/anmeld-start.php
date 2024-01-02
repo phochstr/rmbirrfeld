@@ -73,7 +73,6 @@ function getPilotnameInput($userDaten)
 // it also generates calls to change the photo.
 function photoLabel($pilotNr, $filename, $setfile, $userDaten)
 {
-    
     $filename = strtolower($filename);
     
     if ($pilotNr == 1) {
