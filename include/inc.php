@@ -630,7 +630,9 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!--
     <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' 'https://backend.roundshot.com/js/roundshot_animated_thumbnail.js'">
+    -->
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
     <link rel="stylesheet" href="/www/css/rm.css">
@@ -742,14 +744,13 @@ EOT;
 
 EOT;
     }
-
-    $renderedHTML .=<<<EOT
-    </div> <!-- {$divName} -->
-
-EOT;
     if (! empty($bodyEnd)) {
         $renderedHTML .= <<<EOT
     {$bodyEnd}
+EOT;
+    $renderedHTML .=<<<EOT
+    </div> <!-- {$divName} -->
+
 EOT;
     }
 
