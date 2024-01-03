@@ -630,7 +630,8 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline'">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline''">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline' 'https://backend.roundshot.com/js/roundshot_animated_thumbnail.js'">
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
     <link rel="stylesheet" href="/www/css/rm.css">
