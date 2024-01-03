@@ -561,7 +561,7 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
     $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     $renderedPage = <<<EOT
-<!DOCTYPE HTML>
+<!doctype html>
 <html>
 	<head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -626,10 +626,11 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     }
 
     $pageStart = <<<EOT
-<!DOCTYPE html">
+<!doctype html">
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'unsafe-inline'">
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
     <link rel="stylesheet" href="/www/css/rm.css">
