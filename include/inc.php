@@ -547,7 +547,7 @@ function varDumpToString($var) {
 
 
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_root, $rm_msg;
+    global $rm_web_offset, $rm_root;
 
     $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
     $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
@@ -626,7 +626,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     }
 
     $pageStart = <<<EOT
-<!doctype html">
+<!doctype html>
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
