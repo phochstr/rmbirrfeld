@@ -764,7 +764,7 @@ EOT;
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     header('Content-Type: text/html; charset=UTF-8');
-    header("Content-Security-Policy: default-src https: https://backend.roundshot.com:* 'unsafe-inline' 'unsafe-eval' ");
+    header("Content-Security-Policy: script-src https: https://backend.roundshot.com/js/roundshot_animated_thumbnail.js 'unsafe-inline' 'unsafe-eval' ");
     echo $pageStart;
     echo $renderedHTML;
     return;
