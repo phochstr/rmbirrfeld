@@ -110,7 +110,7 @@ a.highslide {
 
 .big_col_block {
 	margin: 5px;
-	width: 1036px;
+	width: 100%;
 }
 
 .col_block {
@@ -146,7 +146,7 @@ a.highslide {
 }
 
 .main_block {
-	width: 1036px;
+	width: 1280px;
 }
 
 .main_block	div {
@@ -633,7 +633,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  max-width: 1036px;
+  max-width: 100%;
 }
 .sponsor {
   flex: none;
@@ -660,7 +660,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	flex-direction: row;
 	justify-content: flex-start;
 	align-items: center;
-	max-width: 1036px;
+	max-width: 1280px;
 }
 
 .hnav_item {
