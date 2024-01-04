@@ -538,7 +538,7 @@ function varDumpToString($var) {
     var_dump($var);
     $result = ob_get_clean();
     return $result;
- }
+}
 
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
@@ -764,7 +764,7 @@ EOT;
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     header('Content-Type: text/html; charset=UTF-8');
-    header("Content-Security-Policy: default-src {$rm_web_url} 'unsafe-inline' 'unsafe-eval' data: https://backend.roundshot.com/* ");
+    header("Content-Security-Policy: default-src https: 'unsafe-inline' 'unsafe-eval' data: https://backend.roundshot.com/* ");
     echo $pageStart;
     echo $renderedHTML;
     return;
