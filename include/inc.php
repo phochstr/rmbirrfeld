@@ -630,9 +630,6 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 <html>
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <!--
-    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://backend.roundshot.com/js/roundshot_animated_thumbnail.js">
-    -->
     <meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
     <link rel="stylesheet" href="/www/css/rm.css">
@@ -767,6 +764,7 @@ EOT;
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     header('Content-Type: text/html; charset=UTF-8');
+    header("script-src 'unsafe-inline' 'unsafe-eval' 'self' data: https://backend.roundshot.com")
     // header("Content-Security-Policy: script-src-elem 'self' 'unsafe-inline'");
     // header("Content-Security-Policy: script-src 'self' 'unsafe-inline' ");
     // header("Content-Security-Policy: script-src 'self' 'unsafe-inline' https://backend.roundshot.com/js/roundshot_animated_thumbnail.js");
