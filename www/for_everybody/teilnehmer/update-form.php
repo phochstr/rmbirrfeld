@@ -1,7 +1,5 @@
 <?php
 
-// TODO - convert to new page display scheme - capture output of $form->render();
-
 session_start();
 error_reporting(E_ALL);
 require_once ('inc.php');

@@ -6,7 +6,7 @@ require_once ('tracking_glide_and_seek.php');
 global $db_link;
 
 function initSession($id, $login, $pass) {
-    global $debug, $debug_msg;
+    global $debug, $debug_msg, $dblib_debug;
     $_SESSION ['id'] = $id;
     $_SESSION ['login'] = $login;
     $_SESSION ['passwort'] = $pass;
@@ -17,7 +17,7 @@ function initSession($id, $login, $pass) {
     }
 }
 function connectToDB() {
-    global $rm_server, $rm_user, $rm_password, $rm_db, $db_link, $debug, $debug_msg, $dblib_debug;
+    global $rm_server, $rm_user, $rm_password, $rm_db, $db_link;
 
     if (! isset ( $db_link )) {
         $db_link = mysqli_connect ( $rm_server, $rm_user, $rm_password, $rm_db );
@@ -94,7 +94,7 @@ function hashPassword($password) {
 }
 
 function checkPassword($login, $password) {
-    global $db_link, $rm_tbl_teilnehmer, $debug, $debug_msg, $dblib_debug;
+    global $rm_tbl_teilnehmer, $debug, $debug_msg, $dblib_debug;
     if ($debug && $dblib_debug) {
         $debug_msg .= "<br /><h3>checkPassword('{$login}', '{$password}')</h3>" ;
     }
@@ -113,7 +113,7 @@ function checkPassword($login, $password) {
 }
 
 function setPasswordReset($email, $token) {
-    global $db_link, $rm_tbl_pwreset, $debug, $debug_msg, $dblib_debug;
+    global $rm_tbl_pwreset, $debug, $debug_msg;
     if ($debug) {
         $debug_msg .= "<br /><h3>setPasswordReset('{$email}', '{$token}')</h3>" ;
     }
