@@ -764,7 +764,7 @@ EOT;
 
     // write all headers in one place.
     header('Content-Type: text/html; charset=UTF-8');
-    header("Content-Security-Policy: default-src https: ; script-src https: 'unsafe-inline' 'unsafe-eval'; frame-ancestors https: ");
+    header("Content-Security-Policy: default-src https: ; script-src https: 'unsafe-inline' 'unsafe-eval'; ");
     header("Strict-Transport-Security: max-age=31536000");
     header("X-XSS-Protection:1;mode=block");
     header("X-Content-Type-Options: nosniff");
