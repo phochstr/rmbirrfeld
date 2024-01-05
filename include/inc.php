@@ -564,7 +564,6 @@ function rm_displayFrameset(string $pageTitle, string $frameset) {
 <!doctype html>
 <html>
 	<head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>{$pageTitle}</title>
 <!--
 	<style type="text/css">
@@ -629,8 +628,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 <!doctype html>
 <html>
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="page-type" content="{$pageType}">
+	<meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
     <link rel="stylesheet" href="/www/css/rm.css">
 
@@ -764,7 +762,8 @@ EOT;
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     header('Content-Type: text/html; charset=UTF-8');
-    header("Content-Security-Policy: script-src https: https://backend.roundshot.com/js/roundshot_animated_thumbnail.js 'unsafe-inline' 'unsafe-eval' ");
+//    header("Content-Security-Policy: script-src https: https://backend.roundshot.com/js/roundshot_animated_thumbnail.js 'unsafe-inline' 'unsafe-eval' ");
+    header("Content-Security-Policy: default-src 'self'; script-src https: 'unsafe-inline' 'unsafe-eval'; ");
     echo $pageStart;
     echo $renderedHTML;
     return;

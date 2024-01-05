@@ -77,7 +77,6 @@ header('Content-Type: text/html; charset=UTF-8');
 echo <<<EOT
 <html>
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 	<style type="text/css">
 	<!--
 	@import url(../www/css/rm.css);
