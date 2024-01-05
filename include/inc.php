@@ -739,13 +739,14 @@ EOT;
 
 EOT;
     }
+        $renderedHTML .=<<<EOT
+    </div> <!-- {$divName} -->
+
+EOT;
+    // now add Sponsorenblock outside of main div.
     if (! empty($bodyEnd)) {
         $renderedHTML .= <<<EOT
     {$bodyEnd}
-EOT;
-    $renderedHTML .=<<<EOT
-    </div> <!-- {$divName} -->
-
 EOT;
     }
 
