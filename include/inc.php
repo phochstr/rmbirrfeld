@@ -761,9 +761,14 @@ EOT;
 
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
+    // write all headers in one place.
     header('Content-Type: text/html; charset=UTF-8');
-//    header("Content-Security-Policy: script-src https: https://backend.roundshot.com/js/roundshot_animated_thumbnail.js 'unsafe-inline' 'unsafe-eval' ");
-    header("Content-Security-Policy: default-src https: ; script-src https: 'unsafe-inline' 'unsafe-eval'; ");
+    header("Content-Security-Policy: default-src https: ; script-src https: 'unsafe-inline' 'unsafe-eval'; frame-ancestors https: ");
+    header("Strict-Transport-Security: max-age=31536000");
+    header("X-XSS-Protection:1;mode=block");
+    header("X-Content-Type-Options: nosniff");
+    header("Referrer-Policy: strict-origin");
+
     echo $pageStart;
     echo $renderedHTML;
     return;
