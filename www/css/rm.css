@@ -628,16 +628,16 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 /* sponsor styles */
 .sponsor_container {
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 100%;
+  	max-width: 100%;
+  	display: flex;
+  	flex-wrap: wrap;
+  	flex-direction: row;
+  	justify-content: space-between;
+  	align-items: center;
 }
 .sponsor {
-  flex: none;
-  padding: 10px;
+	flex: none;
+	padding: 10px;
 }
 .sponsor a {
 	color: #ffffff;
@@ -646,7 +646,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	border-bottom-style: none;
 }
 .sponsor a img {
-  	max-height: 60px;
+  	max-height: 125px;
 	max-width: 250px;
 }
 
