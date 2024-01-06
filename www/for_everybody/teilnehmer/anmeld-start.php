@@ -233,12 +233,12 @@ EOT;
     				<td class="td_1_l">Hier kannst Du Deine Daten erfassen oder anpassen.</td>
     			</tr>
     			<tr>
-    				<td class="td_1_r"><strong>WhatsApp Konkurenzleitung</strong></td>
+    				<td class="td_1_r"><strong>WhatsApp Konkurrenzleitung -> Teilnehmer</strong></td>
     				<td class="td_1_l"><a href="{$rm_whatsapp_url}" target="_blank">beitreten</a></td>
     				<td class="td_1_l">Infos der Konkurrenzleitung an die Teilnehmenden</td>
     			</tr>
     			<tr>
-    				<td class="td_1_r"><strong>WhatsApp Teilnehmende</strong></td>
+    				<td class="td_1_r"><strong>WhatsApp Teilnehmende unter sich</strong></td>
     				<td class="td_1_l"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">beitreten</a></td>
     				<td class="td_1_l">Infos der Teilnehmenden</td>
     			</tr>
