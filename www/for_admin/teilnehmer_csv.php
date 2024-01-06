@@ -21,7 +21,7 @@ for ($i = 0; $i < mysqli_num_rows($ResultPointer); $i ++) {
     }
     $renderedHTML = substr($renderedHTML, 0, strlen($renderedHTML) - 1) . "\r\n";
 }
-$renderedHTML = utf8_decode($renderedHTML);
+$renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
 
 
 // ------------------------------------------------------------------------------------------------
