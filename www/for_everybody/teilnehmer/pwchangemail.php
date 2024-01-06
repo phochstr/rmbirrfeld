@@ -72,7 +72,7 @@ EOT;
 EOT;
     		    $debug_msg .= '<pre>' . print_r($result, true) . '</pre>';  
     		}
-    		$message .= "<p><span style=""color:red"">Wir haben Dir einen Password-Reset-Link zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>";
+    		$message .= '<p><span style="color:red">Wir haben Dir einen Password-Reset-Link zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>';
     		$email = '';
     	}
 	}
