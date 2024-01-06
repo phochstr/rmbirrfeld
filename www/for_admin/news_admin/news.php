@@ -130,7 +130,7 @@ EOT;
                 <td class=th_1>Diesen Eintrag an einem anderen Tag nochmals verwenden</td>
 EOT;
 
-$newsDates = new NewsDates();
+// $newsDates = new NewsDates();
 foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] == $datum) {
         $renderedHTML .= <<<EOT
@@ -150,7 +150,7 @@ $renderedHTML .= <<<EOT
                 <td class=th_1>Diesen Eintrag an gleichen Tag nochmals verwenden (um $zeit)</td>
 EOT;
 
-$newsDates = new NewsDates();
+// $newsDates = new NewsDates();
 foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] == $datum) {
         $renderedHTML .= <<<EOT
@@ -176,13 +176,13 @@ $renderedHTML .= <<<EOT
         <div class=rm_h2>
             {$result}
         </div>
-EOT;
+EOT; 
             
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('OK - Newseditor', 'page', $renderedHTML);
+rm_displayPage('OK - Newseditor', 'page', $renderedHTML);
                        
 ?>
         
