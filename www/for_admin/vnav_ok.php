@@ -62,7 +62,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebar">WhatsApp beitreten</div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">OK --> TN</a></div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">Teilnehmer</a></div>
-    <div class="sidebarlink"><a href="{$rm_whatsapp_OK_url}" target="_blank">OK intern</a></div>
+    <div class="sidebarlink"><a href="{$rm_whatsapp_ok_url}" target="_blank">OK intern</a></div>
 
 	<div class="sidebar">Verwaltung</div>
 	<div class="sidebarlink"><a	href="frame_ok.php?hnav=checks_hnav.php&page=foto_upload/picture_list.php">Foto Check</a></div>
