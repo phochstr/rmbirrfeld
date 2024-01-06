@@ -42,8 +42,10 @@ function displayErrorMessage($emsg) {
 
 function emailTable() {
 	$emails = new emails ();
+	$table = '';
+
 	if (count ( $emails->list ) > 0) {
-		$table = <<<EOT
+		$table .= <<<EOT
 			<div class=rm_h2>Gespeicherte E-Mails</div>
 				<table>
 EOT;
@@ -98,6 +100,8 @@ $tmp_message = "{$welcome}\n\n{$messageHTML}\n";
 
 $emails = new emails ();
 
+$tmp_list_ok = '';
+
 switch ($action) {
 
 	case 'loeschen' :
@@ -125,8 +129,7 @@ switch ($action) {
 		$newEmail->Body = $tmp_message;
 
 		// add OK if selected
-		$tmp_list_ok = '';
-		if ($ok == 'on') {
+		if ($ok == 'ok') {
 			// display OK on output screen
 			$tmp_list_ok = $mailto_list_ok;
 			

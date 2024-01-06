@@ -621,9 +621,7 @@ EOT;
  *            - usually reserved for the sponsors block.
  */
 function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, bool $with_highslide = false, string $bodyEnd = NULL) {
-    global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $_SESSION
-    //, $rm_web_offset, $rm_root // check if needed
-    ;
+    global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $_SESSION;
     $divName = '';
 
     if ($debug) {
