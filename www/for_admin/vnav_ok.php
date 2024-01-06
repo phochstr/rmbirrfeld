@@ -53,15 +53,16 @@ $newsadmpath = 'news_admin';
 $fotoadmpath = 'foto_upload';
 
 $renderedHTML = <<<EOT
-     <div class="rm_logo"><a class="non" href="/index.php" target="_top"><img border="0" src="{$rm_logo_url}" width="120"></a></div>
+    <div class="rm_logo"><a class="non" href="/index.php" target="_top"><img border="0" src="{$rm_logo_ok_url}" width="120"></a></div>
 
 	<div class="sidebar">Kommunikation</div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=news_admin/news_admin_hnav.php&page=news_admin/{$newspage}">News</a></div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=../for_everybody/empty_hnav.php&page=teilnehmer_email.php">Mail --&gt; Piloten</a></div>
 
 	<div class="sidebar">WhatsApp beitreten</div>
-	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">OK</a></div>
+	<div class="sidebarlink"><a href="{$rm_whatsapp_url}" target="_blank">OK --> TN</a></div>
 	<div class="sidebarlink"><a href="{$rm_whatsapp_teilnehmer_url}" target="_blank">Teilnehmer</a></div>
+    <div class="sidebarlink"><a href="{$rm_whatsapp_OK_url}" target="_blank">OK intern</a></div>
 
 	<div class="sidebar">Verwaltung</div>
 	<div class="sidebarlink"><a	href="frame_ok.php?hnav=checks_hnav.php&page=foto_upload/picture_list.php">Foto Check</a></div>
@@ -69,8 +70,8 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=auswertung/teilnehmerdaten.php">ID Check</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_pdf.php" target=_blank>Teilnehmer-PDF</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_csv.php" target=_blank>Teilnehmer-CSV</a></div>
-  <div class="sidebarlink"><a href="nichtteilnehmerdaten.php" target=_blank>Ehemalige</a></div>
-  <div class="sidebarlink"><a href="tracking_reset.php" target=_blank>Update Tracking</a></div>
+    <div class="sidebarlink"><a href="nichtteilnehmerdaten.php" target=_blank>Ehemalige</a></div>
+    <div class="sidebarlink"><a href="tracking_reset.php" target=_blank>Update Tracking</a></div>
 
 
 	<div class="sidebar">Auswertung</div>

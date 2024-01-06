@@ -69,7 +69,9 @@ $sm_barzuschlag = 10;
 $rm_use_helfer = FALSE;
 
 $rm_logo_file = "{$rm_comp_type}_" . $rm_year . '_logo.svg'; // this may be svg, png, gif, jpg
+$rm_logo_ok_file = "{$rm_comp_type}_" . $rm_year . '_logo_red.svg'; // this may be svg, png, gif, jpg
 $rm_logo_file_png = "{$rm_comp_type}_" . $rm_year . '_logo.png'; // this may be png only
+
 
 
 $soaringspot_url = 'https://www.soaringspot.com/de';
@@ -88,6 +90,8 @@ $rm_whatsapp_url = 'https://chat.whatsapp.com/KuRDFgA35K6IW0SjU6U0ZI';
 // Die WhatsApp Gruppe für Piloten
 $rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/DqQBwNSZpFhKFsFyqC7ALi'; 
 
+// Die WhatsApp Gruppe für OK unter sich
+$rm_whatsapp_ok_url = 'https://chat.whatsapp.com/FhEb7S0vjSuGVpk7rUqbgY';
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
@@ -462,6 +466,8 @@ $rm_graphics_url = $rm_resources_url . "/graphics";
 $rm_icon_url = $rm_graphics_url . "/icons";
 $rm_logo_png = $rm_graphics . "/organisation/" . $rm_logo_file_png;
 $rm_logo_url = $rm_graphics_url . "/organisation/" . $rm_logo_file;
+$rm_logo_ok_url = $rm_graphics_url . "/organisation/" . $rm_logo_ok_file;
+
 
 $rm_favicon_url = "{$rm_graphics_url}/organisation/favicons/{$rm_ausrichter}";
 
