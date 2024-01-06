@@ -15,7 +15,7 @@ if ($action == 'updatepw') {
 	    $message .= "Du musst Deine Email-Adresse eingeben.<br />\n";
 	}
 	elseif (! getRowByKeyValuePair($rm_tbl_teilnehmer, 'email', $email)) {
-	    $message .= "Unbekannte Email-Adresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!<br />\n";
+	    $message .= "<p /><span class='errormessage'>Unbekannte Email-Adresse. Bitte &uuml;berpr&uuml;fe Deine Eingabe!</span><p />";
 	}
 	else {
 		$result = DBQuery("SELECT vorname, login FROM $rm_tbl_teilnehmer WHERE email ='$email'");
@@ -72,7 +72,7 @@ EOT;
 EOT;
     		    $debug_msg .= '<pre>' . print_r($result, true) . '</pre>';  
     		}
-    		$message .= '<p><span class="errormessage">Wir haben Dir einen Password-Reset-Link zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p>';
+    		$message .= '<p /><span class="errormessage">Wir haben Dir einen Password-Reset-Link zugeschickt. &Uuml;berpr&uuml;fe jetzt den Eingang Deiner E-Mails!</span><p />';
     		$email = '';
     	}
 	}
