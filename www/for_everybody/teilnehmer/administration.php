@@ -73,14 +73,27 @@ EOT;
 $preiskategorien = 'Nenngeld, Camping';
 
 if ($rm_angebot_rueckholer) {
+
+	if ($rm_comp_type == 'RM') {
     
-    $renderedHTML .= <<<EOT
+		$renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1>R&uuml;ckholservice</th>
 						<td class=td_1_r>CHF {$rm_rueckholen_senior}.-</td>
 						<td class=td_1_r>CHF {$rm_rueckholen_junior}.-</td>
 					</tr>
 EOT;
+	} else {
+
+		$renderedHTML .= <<<EOT
+		<tr>
+			<th class=th_1>R&uuml;ckholservice</th>
+			<td class=td_1_r>CHF {$sm_rueckholen_senior}.-</td>
+			<td class=td_1_r>CHF {$sm_rueckholen_junior}.-</td>
+		</tr>
+EOT;
+
+	}
     $preiskategorien .= ', R&uuml;ckholservice';
 }
 
