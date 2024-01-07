@@ -324,7 +324,7 @@ function formattedDate($dateString) {
  * @return string
  */
 function getWeekdayDateString(string $curDateString) {
-    $wochentage_long = array(
+    $wochentage = array(
         "Sonntag",
         "Montag",
         "Dienstag",
@@ -358,7 +358,7 @@ function getWeekdayDateString(string $curDateString) {
     $this_year = date("Y", $curDate);
     $this_month = date("n", $curDate);
     $this_month_string = $monate[$this_month - 1];
-    $easter_int = easter_date($this_year);
+    $easter_int = date("z", easter_date($this_year));
 
     switch (($curDate - $easter_int) / (24 * 3600)) {
         case 49:
@@ -384,7 +384,7 @@ function getWeekdayDateString(string $curDateString) {
             break;
     }
     $today = date("j", $curDate) . ". {$this_month_string} {$this_year}";
-    return "{$wochentage_long[$compDay]}, {$today}";
+    return "{$wochentage[$compDay]}, {$today}";
 }
 
 // holen oder initialisieren einer $_REQUEST Variablen
