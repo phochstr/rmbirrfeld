@@ -355,12 +355,13 @@ function getWeekdayDateString(string $curDateString) {
     );
     
     $curDate = strtotime($curDateString);
+    $curDayInYear = date("z", $curDate);
     $this_year = date("Y", $curDate);
     $this_month = date("n", $curDate);
     $this_month_string = $monate[$this_month - 1];
     $easter_int = date("z", easter_date($this_year));
 
-    switch (($curDate - $easter_int) / (24 * 3600)) {
+    switch (($curDayInYear - $easter_int)) {
         case 49:
             $compDay = 12; // Pfingstmontag
             break;
