@@ -56,7 +56,7 @@ $this_month = date("n", $int_date);
 if ($isVorbereitung) {
     $newsHeader = 'Vorbereitungs-News';
 } else {
-    $newsHeader = 'News am ' . getWeekdayDateString($int_date);
+    $newsHeader = 'News am ' . getWeekdayDateString($datum);
 }
 
 $renderedHTML = '';
