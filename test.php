@@ -7,9 +7,7 @@
         $currentDate = new DateTime("$currentYear-01-01 +$day days");
         
         // Echo the formatted date
-        echo $currentDate->format('Y-m-d') . "\n" . PHP_EOL;
-
-        echo getWeekdayDateString($currentDate->format('Y-m-d')) . "\n" . PHP_EOL;
+        echo $currentDate->format('Y-m-d') . " " . getWeekdayDateString($currentDate->format('Y-m-d')) . "\n" . PHP_EOL;
     }
    
 ?>
