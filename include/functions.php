@@ -361,13 +361,13 @@ function getWeekdayDateString(string $curDateString) {
     $easter_int = easter_date($this_year);
 
     switch (($curDate - $easter_int) / (24 * 3600)) {
-        case 50:
+        case 49:
             $compDay = 12; // Pfingstmontag
             break;
-        case 49:
+        case 48:
             $compDay = 11; // Pfingsten
             break;
-        case 39:
+        case 38:
             $compDay = 10; // Auffahrt
             break;
         case 1:
