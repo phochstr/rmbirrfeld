@@ -329,6 +329,7 @@ function getWeekdayDateString(string $curDateString) {
     $curDate = strtotime($curDateString);
     $this_year = date("Y", $curDate);
     $this_month = date("n", $curDate);
+    $this_month_string = $monate[$this_month];
     $easter_int = easter_date($this_year);
 
     switch (($curDate - $easter_int) / (24 * 3600)) {
@@ -348,8 +349,8 @@ function getWeekdayDateString(string $curDateString) {
             $compDay = date("w", $curDate);
             break;
     }
-    $today = date("j", $curDate) . "." . $this_month . ".";
-    return "{$wochentage_long[$compDay]} {$today}";
+    $today = date("j", $curDate) . ". {$this_month_string} {$this_year}";
+    return "{$wochentage_long[$compDay]}, {$today}";
 }
 
 // holen oder initialisieren einer $_REQUEST Variablen
