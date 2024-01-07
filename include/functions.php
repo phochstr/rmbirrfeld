@@ -375,6 +375,7 @@ function getWeekdayDateString(string $curDateString) {
             break;
         case 0:
             $compDay = 8; // Ostern
+            break;
         case -2:
             $compDay = 7; // Karfreitag
             break;
