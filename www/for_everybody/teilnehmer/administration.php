@@ -1,9 +1,9 @@
 <?php
 require_once ('inc.php');
 
-$openingDay = getWeekday($rm_dates[0]) . ", " . date("d. m. Y", date($rm_dates[0]));
-$secondDay = date("d. m. Y", date($rm_dates[1]));
-$lastDay = date("d. m. Y", date(end($rm_dates)));
+$openingDay = getWeekdayDateString($rm_dates[0]);
+$secondDay  = getWeekdayDateString($rm_dates[1]);
+$lastDay    = getWeekdayDateString(end($rm_dates));
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Administration</div>
 		<div class=col_block>

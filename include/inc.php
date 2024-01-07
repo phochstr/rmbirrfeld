@@ -546,11 +546,11 @@ function varDumpToString($var) {
     return $result;
 }
 
-function getWeekday($dateString) {
+function getWeekdayDateString($dateString) {
     $dateObject = new DateTime($dateString);
     $weekday = $dateObject->format('N');
     $weekdays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
-    return $weekdays[$weekday - 1];
+    return $weekdays[$weekday - 1] . ", " . date("d. m. Y", strtotime($dateString));;
 }
 
 // ------------------------------------------------------------------------------------------------
