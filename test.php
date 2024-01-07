@@ -2,7 +2,7 @@
     require_once ('functions.php');
 
     $currentYear = date('Y');
-    for ($day = 1; $day <= 365; $day++) {
+    for ($day = 0; $day <= 365; $day++) {
         // Create a DateTime object for the current day
         $currentDate = new DateTime("$currentYear-01-01 +$day days");
         
