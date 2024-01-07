@@ -19,7 +19,6 @@ $int_date = strtotime($datum);
 $compDay = date("w", $int_date);
 $this_year = date("Y", $int_date);
 $this_month = date("n", $int_date);
-$today2 = getWeekdayDateString($datum);
 
 $start_date = strtotime($rm_dates[0]);
 $start_year = date("Y", $start_date);
@@ -76,7 +75,7 @@ if ($isVorbereitung) {
 	}
 	$newsMsg = "Noch $rest Tage | $msgTN $msgHLPR";
 } else {
-    $newsMsg = "News am {$newsDate['titel']}";
+    $newsMsg = "News am " . getWeekdayDateString($datum);
 }
 $renderedHTML .= <<<EOT
  		<div class="rm_h1">$newsMsg</div>
