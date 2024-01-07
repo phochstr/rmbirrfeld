@@ -15,7 +15,7 @@ if ($datum < $rm_dates[0])
 $isVorbereitung = ($datum == $rm_new_year);
 
 
-$int_date = strtotime(date("Y-m-d", $datum));
+$int_date = strtotime($datum);
 $compDay = date("w", $int_date);
 $this_year = date("Y", $int_date);
 $this_month = date("n", $int_date);
