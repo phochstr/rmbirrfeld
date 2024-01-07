@@ -546,12 +546,6 @@ function varDumpToString($var) {
     return $result;
 }
 
-function getWeekdayDateString($dateString) {
-    $dateObject = new DateTime($dateString);
-    $weekday = $dateObject->format('N');
-    $weekdays = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
-    return $weekdays[$weekday - 1] . ", " . date("d. m. Y", strtotime($dateString));;
-}
 
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.

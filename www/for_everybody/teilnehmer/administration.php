@@ -1,9 +1,10 @@
 <?php
 require_once ('inc.php');
+require_once ('functions.php');
 
 $openingDay = getWeekdayDateString($rm_dates[0]);
 $secondDay  = getWeekdayDateString($rm_dates[1]);
-$lastDay    = getWeekdayDateString(end($rm_dates));
+$finalDay    = getWeekdayDateString(end($rm_dates));
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Administration</div>
 		<div class=col_block>
@@ -31,7 +32,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>{$lastDay}</td>
+						<td class=td_1>{$finalDay}</td>
 						<td class=td_1_r>ca. 18:00</td>
 					</tr>
 				</table>

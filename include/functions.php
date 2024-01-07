@@ -340,7 +340,7 @@ function getWeekdayDateString($curDate) {
         case 1:
             $compDay = 8; // Ostermontag
             break;
-        case - 2:
+        case -2:
             $compDay = 7; // Karfreitag
             break;
         default: // just leave as is.
