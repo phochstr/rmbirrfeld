@@ -19,7 +19,7 @@ $int_date = strtotime(date("Y-m-d"));
 $compDay = date("w", $int_date);
 $this_year = date("Y", $int_date);
 $this_month = date("n", $int_date);
-$today2 = date("j", $int_date).". ".$monate[$this_month-1]." ".$this_year;
+$today2 = getWeekdayDateString($int_date);
 
 $start_date = strtotime($rm_dates[0]);
 $start_year = date("Y", $start_date);

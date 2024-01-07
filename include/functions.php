@@ -324,8 +324,36 @@ function formattedDate($dateString) {
  * @return string
  */
 function getWeekdayDateString(string $curDateString) {
-    global $wochentage_long, $monate;
-
+    $wochentage_long = array(
+        "Sonntag",
+        "Montag",
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag",
+        "Freitag",
+        "Samstag",
+        "Karfreitag",
+        "Ostern",
+        "Ostermontag",
+        "Auffahrt",
+        "Pfingsten",
+        "Pfingstmontag"
+    );
+    $monate = array(
+        "Januar",
+        "Februar",
+        "M&auml;rz",
+        "April",
+        "Mai",
+        "Juni",
+        "Juli",
+        "August",
+        "September",
+        "Oktober",
+        "November",
+        "Dezember"
+    );
+    
     $curDate = strtotime($curDateString);
     $this_year = date("Y", $curDate);
     $this_month = date("n", $curDate);
@@ -334,14 +362,19 @@ function getWeekdayDateString(string $curDateString) {
 
     switch (($curDate - $easter_int) / (24 * 3600)) {
         case 50:
-            $compDay = 9; // Pfingstmontag
+            $compDay = 12; // Pfingstmontag
+            break;
+        case 49:
+            $compDay = 11; // Pfingsten
             break;
         case 39:
             $compDay = 10; // Auffahrt
             break;
         case 1:
-            $compDay = 8; // Ostermontag
+            $compDay = 9; // Ostermontag
             break;
+        case 0:
+            $compDay = 8; // Ostern
         case -2:
             $compDay = 7; // Karfreitag
             break;

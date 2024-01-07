@@ -471,34 +471,6 @@ $rm_logo_ok_url = $rm_graphics_url . "/organisation/" . $rm_logo_ok_file;
 
 $rm_favicon_url = "{$rm_graphics_url}/organisation/favicons/{$rm_ausrichter}";
 
-$wochentage_long = array(
-    "Sonntag",
-    "Montag",
-    "Dienstag",
-    "Mittwoch",
-    "Donnerstag",
-    "Freitag",
-    "Samstag",
-    "Karfreitag",
-    "Ostermontag",
-    "Pfingstmontag",
-    "Auffahrt"
-);
-$monate = array(
-    "Januar",
-    "Februar",
-    "M&auml;rz",
-    "April",
-    "Mai",
-    "Juni",
-    "Juli",
-    "August",
-    "September",
-    "Oktober",
-    "November",
-    "Dezember"
-);
-
 $rm_msg = '';
 // how many seconds do you want to show error- or success messages (like on IGC upload)
 $rm_msg_delay = 3;
