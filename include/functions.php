@@ -324,7 +324,7 @@ function formattedDate($dateString) {
  * @return string
  */
 function getWeekdayDateString(string $curDateString) {
-    global $wochentage_long;
+    global $wochentage_long, $monate;
 
     $curDate = strtotime($curDateString);
     $this_year = date("Y", $curDate);
