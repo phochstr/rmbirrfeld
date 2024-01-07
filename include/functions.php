@@ -329,7 +329,7 @@ function getWeekdayDateString(string $curDateString) {
     $curDate = strtotime($curDateString);
     $this_year = date("Y", $curDate);
     $this_month = date("n", $curDate);
-    $this_month_string = $monate[$this_month];
+    $this_month_string = $monate[$this_month - 1];
     $easter_int = easter_date($this_year);
 
     switch (($curDate - $easter_int) / (24 * 3600)) {
