@@ -323,9 +323,10 @@ function formattedDate($dateString) {
  *            int datetime $new_int_date
  * @return string
  */
-function getWeekdayDateString($curDate) {
+function getWeekdayDateString(string $curDateString) {
     global $wochentage_long;
 
+    $curDate = strtotime($curDateString);
     $this_year = date("Y", $curDate);
     $this_month = date("n", $curDate);
     $easter_int = easter_date($this_year);
