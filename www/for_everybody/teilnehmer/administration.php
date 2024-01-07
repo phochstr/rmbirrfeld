@@ -1,5 +1,9 @@
 <?php
 require_once ('inc.php');
+
+$openingDay = getWeekday($rm_dates[0]) + ", " + date("d. m. Y", date($rm_dates[0]));
+$secondDay = date("d. m. Y", date($rm_dates[1]));
+$lastDay = date("d. m. Y", date(end($rm_dates));
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Administration</div>
 		<div class=col_block>
@@ -12,12 +16,12 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Er&ouml;ffnungsbriefing</th>
-						<td class=td_1>Samstag, 06. Mai {$rm_year}</td>
+						<td class=td_1>{$openingDay}</td>
 						<td class=td_1_r>09:30</td>
 					</tr>
                     <tr>
 						<th class=th_1>T&auml;gliches Briefing</th>
-						<td class=td_1>ab 07. Mai {$rm_year}</td>
+						<td class=td_1>ab {$secondDay}</td>
 						<td class=td_1_r>10:00</td>
 					</tr>
 					<tr>
@@ -27,7 +31,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<th class=th_1>Siegerehrung</th>
-						<td class=td_1>21. Mai {$rm_year}</td>
+						<td class=td_1>{$lastDay}</td>
 						<td class=td_1_r>ca. 18:00</td>
 					</tr>
 				</table>
@@ -41,7 +45,7 @@ $renderedHTML = <<<EOT
 						<td class=td_1_r>Senior</td>
 						<td class=td_1_r>Junior</td>
 EOT;
-if ($rm_comp_type = 'RM') {
+if ($rm_comp_type == 'RM') {
     $renderedHTML .= <<<EOT
 					<tr>
 						<th class=th_1>Nenngeld</th>
