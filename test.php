@@ -10,7 +10,7 @@ EOT;
 //    echo "Neujahr (epoch): " . $newYear  . "<br />";
 //    echo "Ostern  (epoch): " . easter_date($currentYear) . "<br />";
     echo "Neujahr: " . $newYear->format("z") . "<br />";
-    echo "Ostern:  " . easter_date($currentYear) . "<br />";
+    echo "Ostern:  " . date("z",easter_date($currentYear)) . "<br />";
     for ($day = 0; $day <= 365; $day++) {
         // Create a DateTime object for the current day
         $currentDate = new DateTime("$currentYear-01-01 +$day days");
