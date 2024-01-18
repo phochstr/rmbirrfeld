@@ -634,9 +634,7 @@ EOT;
     //
     if ($pageType == 'page') {
     $pageStart .= <<<EOT
-    <script type="text/javascript">
-        src="/include/pagehelpers.js">
-    </script>
+    <script type="text/javascript" src="/include/pagehelpers.js"></script>
 
 EOT;
     }
