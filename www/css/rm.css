@@ -125,7 +125,8 @@ a.highslide {
 
 .ok_block {
 	display: flex;
-	flex-direction: row;
+	flex-flow: row wrap;
+	gap: 10px 20px;
 }
 
 .ok_entry {
