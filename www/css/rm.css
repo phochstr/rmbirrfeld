@@ -136,6 +136,8 @@ a.highslide {
 	flex-flow: row nowrap;
 	justify-content: flex-start;	
 	padding: 5px;
+	height: 160px;
+	width: 320px;
 }
 
 /*
