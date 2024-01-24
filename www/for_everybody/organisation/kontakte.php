@@ -14,7 +14,6 @@ EOT;
 
 $renderedHTML = <<<EOT
 		<div class="rm_h1">Das OK</div>
-		<div class="ok_block">
 EOT;
 
 switch ($rm_ausrichter) {
@@ -72,18 +71,13 @@ switch ($rm_ausrichter) {
 
         break;
 }
-
     	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al-small.jpg');
     	$renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', '../../graphics/sponsoren/logo_red.png');
-
-        $renderedHTML .= <<<EOT
-		</div>
-EOT;
 
 // ------------------------------------------------------------------------------------------------
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('OK - Kontakte', 'page', $renderedHTML, NULL, TRUE);
+rm_displayPageAndSponsors('OK - Kontakte', 'ok', $renderedHTML, NULL, TRUE);
 
 ?>
