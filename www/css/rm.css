@@ -140,12 +140,12 @@ a.highslide {
 
 .ok_image {
 	margin: 5px;
-	display: flex;
+	display: block;
 }
 
 .ok_image img {
 	max-height: 80px;
-	max-width: 100px;
+	max-width: 120px;
 }
 
 .einsatzplan {
