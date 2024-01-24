@@ -129,22 +129,23 @@ a.highslide {
 	gap: 10px 20px;
 }
 
-.ok_entry {
-	display: block;
-}
+.ok_entry {}
 
 .ok_text {
 	margin: 5px;
 	max-height: 80px;
 	max-width: 200px;
-	display: block;
+	display: flex;
+}
+
+.ok_image {
+	margin: 5px;
+	display: flex;
 }
 
 .ok_image img {
-	margin: 5px;
 	max-height: 80px;
-	max-width: 100 px;
-	display: block;
+	max-width: 100px;
 }
 
 .einsatzplan {
