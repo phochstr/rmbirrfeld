@@ -722,7 +722,7 @@ EOT;
 
 EOT;
     if (is_null($debug_msg)) {
-        $debug_msg = "";
+        $debug_msg = " ";
     }
     // now, add messages area
     $renderedHTML .= <<<EOT
