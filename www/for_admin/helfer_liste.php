@@ -114,6 +114,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Helder - Helferliste', 'page', $renderedHTML);
+rm_displayPageAndSponsors('Helfer - Helferliste', 'page', $renderedHTML);
 
 ?>

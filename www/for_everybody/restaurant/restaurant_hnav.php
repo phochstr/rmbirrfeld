@@ -12,7 +12,7 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPage('Newsverwaltung', 'hnav', $renderedHTML);
+rm_displayPage('Restaurant', 'hnav', $renderedHTML);
 
 ?>
 

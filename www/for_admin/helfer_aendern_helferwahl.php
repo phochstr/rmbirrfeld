@@ -33,6 +33,6 @@ EOT;
 // Common HTML Output
 // ------------------------------------------------------------------------------------------------
 
-rm_displayPageAndSponsors('Helefer - &Auml;nderung', 'page', $renderedHTML);
+rm_displayPageAndSponsors('Helfer - &Auml;nderung', 'page', $renderedHTML);
 
 ?>
