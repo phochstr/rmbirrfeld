@@ -142,12 +142,12 @@ a.highslide {
 .ok_text {
 	margin: 5px;
 	max-width: 200px;
-	display: inline;
+	flex: 1 auto;
 }
 
 .ok_image {
 	margin: 5px;
-	display: inline;
+	flex: 1 auto;
 }
 
 .ok_image img {
