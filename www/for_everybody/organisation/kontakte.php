@@ -8,13 +8,12 @@ function okEntry(string $title, string $firstname, string $fullname, string $pic
 				<div class="ok_text">{$title}<br />{$fullname}</div>
 				<div class="ok_image"><img src="../../resources/photos/organisation/{$pic_small}" title= "{$firstname}</div>
 			</div>
+			
 EOT;
     return $l_okEntry;
 }
 
-$renderedHTML = <<<EOT
-		<div class="rm_h1">Das OK</div>
-EOT;
+$renderedHTML = "";
 
 switch ($rm_ausrichter) {
     case "AFG" :

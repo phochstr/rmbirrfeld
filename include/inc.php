@@ -677,6 +677,12 @@ EOT;
     <base target="_self">
     
 EOT;
+            $bodyStart .= <<<EOT
+    <div class="rm_h1">Das OK</div>
+    <div class={$divName}>
+
+EOT;
+
             break;
         case 'page':
             $divName ='main_block';
