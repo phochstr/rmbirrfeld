@@ -134,7 +134,7 @@ a.highslide {
 .ok_entry {
 	display: inline-flex;
 	flex-flow: row nowrap;
-	justify-content: space-around;	
+	justify-content: flex-start;	
 	padding: 5px;
 }
 
@@ -143,6 +143,7 @@ a.highslide {
 	width: 125px;
 	flex: 1 auto;
 	align-items: center;
+
 }
 
 .ok_image {
