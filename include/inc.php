@@ -670,6 +670,14 @@ EOT;
 
 EOT;
             break;
+            
+        case 'ok':
+            $divName ='ok_block';
+            $pageStart .= <<<EOT
+    <base target="_self">
+    
+EOT;
+            break;
         case 'page':
             $divName ='main_block';
             $pageStart .= <<<EOT
@@ -704,20 +712,23 @@ EOT;
         $pageStart .= $bodyStart;
     }
 
+    // add general messaging blocks to page content
     if ($pageType == 'page') {
-        // add general messaging blocks to page content
 
-        $renderedHTML .= <<<EOT
-
-        <div class="rm_msg">{$rm_msg}</div>
-		<div class="rm_debug">{$debug_msg}</div>
-
-EOT;
     }
-        $renderedHTML .=<<<EOT
+    // now, finish main division on page
+    $renderedHTML .=<<<EOT
     </div> <!-- {$divName} -->
 
 EOT;
+    // now, add messages and debug messages
+    $renderedHTML .= <<<EOT
+
+    <div class="rm_msg">{$rm_msg}</div>
+    <div class="rm_debug">{$debug_msg}</div>
+
+EOT;
+
     // now add Sponsorenblock outside of main div.
     if (! empty($bodyEnd)) {
         $renderedHTML .= <<<EOT
