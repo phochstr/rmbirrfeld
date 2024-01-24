@@ -123,6 +123,29 @@ a.highslide {
 	flex-direction: column;
 }
 
+.ok_block {
+	display: flex;
+	flex-direction: row;
+}
+
+.ok_entry {
+	display: block;
+}
+
+.ok_text {
+	margin: 5px;
+	max-height: 80px;
+	max-width: 200px;
+	display: block;
+}
+
+.ok_image img {
+	margin: 5px;
+	max-height: 80px;
+	max-width: 100 px;
+	display: block;
+}
+
 .einsatzplan {
 	width: 80%;
 	border: 0px;
