@@ -721,9 +721,11 @@ EOT;
     </div> <!-- {$divName} -->
 
 EOT;
-    // now, add messages and debug messages
+    if (is_null($debug_msg)) {
+        $debug_msg = "";
+    }
+    // now, add messages area
     $renderedHTML .= <<<EOT
-
     <div class="rm_msg">{$rm_msg}</div>
     <div class="rm_debug">{$debug_msg}</div>
 
