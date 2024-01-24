@@ -4,10 +4,12 @@ require_once ('inc.php');
 function okEntry(string $title, string $firstname, string $fullname, string $pic_small) {
 
     $l_okEntry = <<<EOT
-						<th class=td_1>{$title}<br />{$fullname}</th>
-						<th>
+						<td class=td_1>
+							{$title}<br />{$fullname}
+						</td>
+						<td>
                             <img src="../../resources/photos/organisation/{$pic_small}" title= "{$firstname}" style="max-width: 100px; max-height:80px; border:0" />
-                        </th>
+                        </td>
 EOT;
     return $l_okEntry;
 }
@@ -105,7 +107,7 @@ switch ($rm_ausrichter) {
 }
 
     	$renderedHTML .= nextRow();
-    	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al.jpg');
+    	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al-small.jpg');
     	$renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', '../../graphics/sponsoren/logo_red.png');
 
         $renderedHTML .= <<<EOT
