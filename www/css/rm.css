@@ -127,16 +127,17 @@ a.highslide {
 .ok_block {
 	display: flex;
 	flex-flow: row wrap;
+	justify-content: flex-start;
 	gap: 10px 20px;
 }
-
+/*
 .ok_entry {
 	display: inline-flex;
 	float: inline-start;
 	flex-direction: row;
 	max-height: 90px;
 }
-
+*/
 .ok_text {
 	margin: 5px;
 	max-width: 200px;
@@ -149,8 +150,8 @@ a.highslide {
 }
 
 .ok_image img {
-	max-height: 80px;
-	max-width: 120px;
+	max-height: 150px;
+	max-width:  100px;
 }
 
 .einsatzplan {
