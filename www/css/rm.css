@@ -133,23 +133,23 @@ a.highslide {
 
 .ok_entry {
 	flex-flow: row nowrap;
+	justify-content: space-around;	
+	padding: 5px;
 }
 
 .ok_text {
-	margin: 5px;
 	flex-basis: 200px;
 	flex: 1 auto;
 }
 
 .ok_image {
-	margin: 5px;
 	flex-basis: 150px;
 	flex: 1 auto;
 }
 
 .ok_image img {
-	max-height: 150px;
-	max-width:  100px;
+	max-height: 160px;
+	max-width:  120px;
 }
 
 .einsatzplan {
