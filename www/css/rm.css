@@ -132,11 +132,11 @@ a.highslide {
 .ok_entry {
 	display: block;
 	flex-direction: row;
+	max-height: 90px;
 }
 
 .ok_text {
 	margin: 5px;
-	max-height: 80px;
 	max-width: 200px;
 	flex: none;
 	display: inline;
