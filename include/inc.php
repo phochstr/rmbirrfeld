@@ -661,6 +661,7 @@ EOT;
 
 EOT;
             $bodyStart .= <<<EOT
+<body>
     <div class={$divName}>
     	<div class="hnav_container">
 
@@ -678,6 +679,7 @@ EOT;
     
 EOT;
             $bodyStart .= <<<EOT
+<body>
     <div class="rm_h1">Das OK</div>
     <div class={$divName}>
 

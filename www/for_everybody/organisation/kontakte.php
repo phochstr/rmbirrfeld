@@ -3,14 +3,13 @@ require_once ('inc.php');
 
 function okEntry(string $title, string $firstname, string $fullname, string $pic_small) {
 
-    $l_okEntry = <<<EOT
+    return <<<EOT
 			<div class="ok_entry">	
 				<div class="ok_text">{$title}<br />{$fullname}</div>
-				<div class="ok_image"><img src="../../resources/photos/organisation/{$pic_small}" title= "{$firstname}></div>
+				<div class="ok_image"><img src="../../resources/photos/organisation/{$pic_small}" alt= "{$firstname}></div>
 			</div>
 
 EOT;
-    return $l_okEntry;
 }
 
 $renderedHTML = "";
