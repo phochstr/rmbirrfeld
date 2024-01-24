@@ -135,12 +135,12 @@ a.highslide {
 	margin: 5px;
 	max-height: 80px;
 	max-width: 200px;
-	display: flex;
+	flex: none;
 }
 
 .ok_image {
 	margin: 5px;
-	display: block;
+	flex: none;
 }
 
 .ok_image img {
