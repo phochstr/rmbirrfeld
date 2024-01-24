@@ -130,14 +130,14 @@ a.highslide {
 	justify-content: flex-start;
 	gap: 10px 20px;
 }
-/*
+
 .ok_entry {
 	display: inline-flex;
 	float: inline-start;
 	flex-direction: row;
-	max-height: 90px;
+	max-height: 160px;
 }
-*/
+
 .ok_text {
 	margin: 5px;
 	max-width: 200px;
