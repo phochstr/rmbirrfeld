@@ -139,11 +139,13 @@ a.highslide {
 }
 
 .ok_text {
+	display: inline-flex;
 	flex-basis: 200px;
 	flex: 1 auto;
 }
 
 .ok_image {
+	display: inline-flex;
 	flex-basis: 150px;
 	flex: 1 auto;
 }
