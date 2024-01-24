@@ -138,10 +138,11 @@ a.highslide {
 	padding: 5px;
 }
 
+/*
 .ok_entry > * {
 	min-width: 0;
 }
-
+*/
 .ok_text {
 	display: inline-flex;
 	width: 125px;
