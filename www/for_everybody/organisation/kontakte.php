@@ -26,6 +26,10 @@ $renderedHTML = <<<EOT
 		<div class=big_col_block>
 			<div class="rm_text">
 				<table>
+					<colgroup>
+						<col width="150px" />
+						<col width="100px" />
+					</colgroup>
 					<tr>
 EOT;
 
