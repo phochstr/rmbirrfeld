@@ -134,19 +134,20 @@ a.highslide {
 .ok_entry {
 	display: inline-flex;
 	float: inline-start;
-	flex-direction: row;
+	flex-flow: row nowrap;
 	max-height: 160px;
+	max-width: 320px;
 }
 
 .ok_text {
 	margin: 5px;
 	max-width: 200px;
-	display: inline-flex;
+	display: inline;
 }
 
 .ok_image {
 	margin: 5px;
-	display: inline-flex;
+	display: inline;
 }
 
 .ok_image img {
