@@ -142,6 +142,7 @@ a.highslide {
 	display: inline-flex;
 	width: 200px;
 	flex: 1 auto;
+	align-content: center;
 }
 
 .ok_image {
