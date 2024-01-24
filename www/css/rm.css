@@ -133,18 +133,17 @@ a.highslide {
 
 .ok_entry {
 	flex-flow: row nowrap;
-	max-height: 160px;
-	max-width: 320px;
 }
 
 .ok_text {
 	margin: 5px;
-	max-width: 200px;
+	flex-basis: 200px;
 	flex: 1 auto;
 }
 
 .ok_image {
 	margin: 5px;
+	flex-basis: 150px;
 	flex: 1 auto;
 }
 
