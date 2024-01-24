@@ -123,6 +123,7 @@ a.highslide {
 	flex-direction: column;
 }
 
+/* OK Page display rules */
 .ok_block {
 	display: flex;
 	flex-flow: row wrap;
@@ -130,7 +131,8 @@ a.highslide {
 }
 
 .ok_entry {
-	display: block;
+	display: inline-flex;
+	float: inline-start;
 	flex-direction: row;
 	max-height: 90px;
 }
@@ -389,34 +391,6 @@ select.rm_entry {
 	font-size: 12px;
 }
 
-rm_entry_check {
-	text-align: right;
-	vertical-align: top;
-}
-
-.rm_entry_label {
-	text-align: right;
-	vertical-align: top;
-	font-size: 12pt;
-}
-
-.rm_entry_info {
-	text-align: left;
-	font-size: 12pt;
-}
-
-.rm_entry_ta {
-	background-color: #eeeeee;
-	font-size: 12px;
-}
-
-.rm_entry_table {
-	table-layout: fixed;
-	border-width: 0;
-	padding: 5px;
-	margin: 0;
-}
-
 .rm_h1 {
 	width: 98%;
 	font-size: 18px;
@@ -427,14 +401,6 @@ rm_entry_check {
 	border-bottom-color: #000077;
 	color: #000077;
 	padding-bottom: 6px;
-}
-
-.rm_sponsor {
-	width: 98%;
-	height: 90px;
-	background-image: url(/www/resources/graphics/sponsoren/logo_red.png);
-	background-repeat: no-repeat;
-	background-position: center;
 }
 
 .rm_h2 {
