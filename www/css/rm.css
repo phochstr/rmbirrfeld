@@ -125,7 +125,7 @@ a.highslide {
 
 /* OK Page display rules */
 .ok_block {
-	display: flex;
+	display: inline-flex;
 	flex-flow: row wrap;
 	justify-content: flex-start;
 	gap: 10px 20px;
@@ -147,8 +147,8 @@ a.highslide {
 */
 .ok_text {
 	display: inline-flex;
-	width: 125px;
-	flex: 1 auto;
+	width: 200px;
+	flex: 0;
 	align-items: center;
 
 }
@@ -156,7 +156,7 @@ a.highslide {
 .ok_image {
 	display: inline-flex;
 	width: 150px;
-	flex: 1 auto;
+	flex: 0;
 }
 
 .ok_image img {
