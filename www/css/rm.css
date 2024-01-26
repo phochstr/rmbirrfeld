@@ -132,14 +132,14 @@ a.highslide {
 }
 
 .ok_entry {
-	display: inline-flex;
+	display: flex;
 	flex-flow: row nowrap;
-	justify-content: flex-start;	
+	justify-content: flex-start;
+	align-items: center;	
 	padding: 5px;
-	height: 160px;
-	width: 320px;
+	height: 150px;
+	width: 350px;
 }
-
 
 .ok_entry > * {
 	min-width: 0;
