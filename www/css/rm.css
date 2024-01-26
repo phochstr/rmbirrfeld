@@ -123,43 +123,6 @@ a.highslide {
 	flex-direction: column;
 }
 
-/* OK Page display rules */
-.ok_block {
-	display: inline-flex;
-	flex-flow: row wrap;
-	justify-content: flex-start;
-	gap: 10px 20px;
-}
-
-.ok_entry {
-	display: flex;
-	flex-flow: row wrap;
-	justify-content: flex-start;
-	align-items: center;	
-	padding: 5px;
-	height: 150px;
-	width: 280px;
-}
-
-.ok_entry > * {
-	min-width: 0;
-}
-
-.ok_text {
-	display: inline-block;
-	width: 130px;
-	align-content: center;
-}
-
-.ok_image {
-	display: inline-block;
-	width: 150px;
-}
-
-.ok_image img {
-	max-height: 150px;
-	max-width:  120px;
-}
 
 .einsatzplan {
 	width: 80%;
@@ -243,7 +206,7 @@ a.highslide {
 .td_1_c a {
 	display: block;
 	border-width: 0px;
-	align:center;
+	align-content: center;
 }
 
 .td_1_r {
@@ -342,8 +305,8 @@ a.highslide {
 }
 
 .tn_tbl {
-	border: 2;
-	cellspacing: 1;
+	border: 2px;
+	cellspacing: 1px;
 }
 
 .sidebar {
@@ -469,7 +432,6 @@ select.rm_entry {
 	z-index: 100;
 	color: #AAA;
 	background: black;
-	font: 10px Verdana, sans-serif;
 	text-align: center;
 }
 
@@ -606,7 +568,6 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	text-align: left;
 	line-height: 22px;
 	font-size: 18px;
-	font: "Arial";
 }
 
 .wk_pd {
@@ -654,7 +615,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 .roundshot {
 	flex: none;
-	padding: 0 10 0 10;
+	padding: 0px 10px 0px 10px;
 }
 .hnav_container {
 	display:flex;
@@ -676,3 +637,42 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	padding: 1px 2px;
   margin: 0px 0px 0px 20px;
 }
+
+/* OK Page display rules */
+.ok_block {
+	display: inline-flex;
+	flex-flow: row wrap;
+	justify-content: flex-start;
+	gap: 10px 20px;
+}
+
+.ok_entry {
+	display: flex;
+	flex-flow: row wrap;
+	justify-content: flex-start;
+	align-items: center;	
+	padding: 5px;
+	height: 150px;
+	width: 250px;
+}
+
+.ok_entry > * {
+	min-width: 0;
+}
+
+.ok_text {
+	display: inline-block;
+	width: 130px;
+	align-content: center;
+}
+
+.ok_image {
+	display: inline-block;
+	width: 120px;
+}
+
+.ok_image img {
+	max-height: 150px;
+	max-width:  120px;
+}
+
