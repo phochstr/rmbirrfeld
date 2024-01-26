@@ -9,7 +9,7 @@ function okEntry(string $title, string $firstname, string $fullname, string $pic
 					{$title}<br />{$fullname}
 				</div>
 				<div class="ok_image">
-					<img src="../../resources/photos/organisation/{$pic_small}" alt= "{$firstname}>
+					<img src="../../resources/photos/organisation/{$pic_small}" alt="{$firstname}">
 				</div>
 			</div>
 
