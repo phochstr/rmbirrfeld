@@ -23,7 +23,7 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Pr&auml;sident',     'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
         $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Raphael', 'Raphael Zimmermann', 'Raphael_Zimmermann.jpg');
         $renderedHTML .= okEntry( 'Konkurrenzleiter',   'Daniel', 'Daniel M&uuml;ller 1', 'Daniel_Mueller_1.jpg');
-        $renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Liechti', 'Olivier_Liechti_small.jpg');
+        $renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Liechti', 'Olivier_Liechti_middle.jpg');
         $renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
         $renderedHTML .= okEntry( 'Flugbetrieb',        'Alex', 'Alex Zwahlen', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Flugbetrieb',        'Emmanuel', 'Emmanuel Heer', 'Emmanuel_Heer.jpg');
@@ -31,7 +31,7 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Auswertung',         'Loïc', 'Loïc Germeau', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
-        $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
+        $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_middle.jpg');
         $renderedHTML .= okEntry( 'Web Portal',         'Philipp', 'Philipp Lüthi', 'nopic.jpg');
 		$renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Sponsoring / PR',    'Du?', 'Vakant', 'nopic.jpg');
