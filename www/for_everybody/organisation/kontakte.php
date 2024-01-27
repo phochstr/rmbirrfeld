@@ -13,7 +13,7 @@ function okEntry(string $title, string $firstname, string $fullname, string $pic
 				</div>
 			</div>
 
-EOT;
+	EOT;
 }
 
 $renderedHTML = "";
