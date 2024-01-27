@@ -77,6 +77,6 @@ for ($i = 0, $renderedHTML = ""; $i < mysqli_num_rows($ResultPointer); $i ++) {
     $renderedHTML .= "\r\n";
     $Spalte = "";
 }
-$renderedHTML = utf8_decode($renderedHTML);
+$renderedHTML = mb_convert_encoding($renderedHTML, 'ISO-8859-1', 'UTF-8');
 echo $renderedHTML;
 ?>

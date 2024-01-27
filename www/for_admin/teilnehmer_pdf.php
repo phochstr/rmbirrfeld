@@ -40,7 +40,7 @@ class PDF extends FPDF
      */
     function CellNormal($a, $b, $c, $d, $e, $f, $g = 0)
     {
-        $this->Cell($a, $b, utf8_decode($c), $d, $e, $f, $g);
+        $this->Cell($a, $b, mb_convert_encoding($c, 'ISO-8859-1', 'UTF-8'), $d, $e, $f, $g);
     }
     
     /**
@@ -89,7 +89,7 @@ class PDF extends FPDF
     
     function MultiCell($w, $h, $txt, $border = 0, $align = 'J', $fill = false)
     {
-        parent::MultiCell($w, $h, utf8_decode($txt), $border, $align, $fill);
+        parent::MultiCell($w, $h, mb_convert_encoding($txt, 'ISO-8859-1', 'UTF-8'), $border, $align, $fill);
     }
 }
 
