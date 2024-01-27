@@ -1,6 +1,6 @@
 <?php
 
-$days = array(“Sun”, “Mon”, “Tue”, “Wed”, “Thu”, “Fri”, “Sat”); 
+$days = array("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"); 
 
 // Printing array size
 
