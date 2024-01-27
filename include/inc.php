@@ -725,12 +725,12 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     }
     // now, finish main division on page
     $renderedHTML .=<<<EOT
-    </div> <!-- {$divName} -->
+        </div> <!-- {$divName} -->
 
     EOT;
-    if (is_null($debug_msg)) {
-        $debug_msg = " ";
-    }
+    if (is_null($rm_msg)) $rm_msg = " ";
+    if (is_null($debug_msg)) $debug_msg = " ";
+
     // now, add messages area
     $renderedHTML .= <<<EOT
         <div class="rm_msg">{$rm_msg}</div>
@@ -741,8 +741,8 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     // now add Sponsorenblock outside of main div.
     if (! empty($bodyEnd)) {
         $renderedHTML .= <<<EOT
-    {$bodyEnd}
-    EOT;
+            {$bodyEnd}
+        EOT;
     }
 
     // include the hide status message code here
