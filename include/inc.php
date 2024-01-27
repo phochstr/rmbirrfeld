@@ -197,7 +197,8 @@ if ($rm_TeamClass) {
 
 $class_key = array_flip($class_name);
 
-$sm_participant = ($rm_comp_type == "SM")
+$sm_participant = ($rm_comp_type == "SM");
+
 
 switch ($rm_ausrichter) {
     case "AFG":
