@@ -111,7 +111,11 @@ $teilnehmerliste = new Teilnehmer();
 $teilnehmerliste->load_all_by_class();
 
 // prevent problems if there are no participants
-if (count($teilnehmerliste->list)== 0) return;
+if (count($teilnehmerliste->list)== 0) {
+    $renderedHTML = "<b>Keine Teilnehmer</b>"
+    rm_displayPageAndSponsors($renderedHTML);
+    return;
+}
 
 $last_class = '';
 
