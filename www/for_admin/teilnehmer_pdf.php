@@ -1,4 +1,5 @@
 ﻿<?php
+error_reporting(E_ERROR);
 require_once ('inc.php');
 require_once ('fpdf.php');
 
