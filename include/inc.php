@@ -608,9 +608,9 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     }
 
     $pageStart = <<<EOT
-<!doctype html>
-<html>
-<head>
+    <!doctype html>
+    <html>
+    <head>
 	<meta name="page-type" content="{$pageType}">
     <title>{$pageTitle}</title>
     <link rel="stylesheet" href="/www/css/rm.css">
