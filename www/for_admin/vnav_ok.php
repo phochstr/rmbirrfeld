@@ -68,7 +68,7 @@ $renderedHTML = <<<EOT
 	<div class="sidebarlink"><a	href="frame_ok.php?hnav=checks_hnav.php&page=foto_upload/picture_list.php">Foto Check</a></div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=teilnehmer_check.php">Admin Check</a></div>
 	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=auswertung/teilnehmerdaten.php">ID Check</a></div>
-	<div class="sidebarlink"><a href="teilnehmer_pdf.php" target=_blank>Teilnehmer-PDF</a></div>
+	<div class="sidebarlink"><a href="frame_ok.php?hnav=checks_hnav.php&page=auswertung/teilnehmer_pdf.php" target=_blank>Teilnehmer-PDF</a></div>
 	<div class="sidebarlink"><a href="teilnehmer_csv.php" target=_blank>Teilnehmer-CSV</a></div>
     <div class="sidebarlink"><a href="nichtteilnehmerdaten.php" target=_blank>Ehemalige</a></div>
     <div class="sidebarlink"><a href="tracking_reset.php" target=_blank>Update Tracking</a></div>
