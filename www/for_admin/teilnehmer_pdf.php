@@ -8,9 +8,7 @@ class PDF extends FPDF
     function Header()
     {
         global $rm_name_lang, $rm_logo_png, $klasse, $class_name;
-
-        if ($klasse == "") return;
-        
+ 
         $this->Rect(20, 6, 170, 28);
         $this->Image($rm_logo_png, 21, 7, 25);
         $this->SetFillColor(255, 255, 255);
@@ -112,9 +110,13 @@ $pdf->SetDrawColor(0, 0, 0);
 $teilnehmerliste = new Teilnehmer();
 $teilnehmerliste->load_all_by_class();
 
+// prevent problems if there are no participants
+if (count($teilnehmerliste->list)== 0) return;
+
 $last_class = '';
 
 $count = 0;
+
 foreach ($teilnehmerliste->list as $teilnehmer)
 {
     $teilnehmer['telp'] = formattedPhone($teilnehmer['telp']);
