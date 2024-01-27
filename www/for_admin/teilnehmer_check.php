@@ -73,6 +73,7 @@ $tot_rueckholen = 0;
 $summe_betrag = 0;
 $summe_rueckholen = 0;
 $summe_nenngeld = 0;
+$summe_camping = 0;
 $summe_barzuschlag = 0;
 
 $tableStart = <<<EOT
@@ -125,7 +126,7 @@ foreach ($class_key as $class) {
     foreach ($teilnehmerList->list as $teilnehmer) {
         // next line to be replaced by database field for sm or rm participant.
         $junior = ($teilnehmer['junior'] == 'ja');
-//      $sm_participant = $rm_RMSM ? (preg_match('/nur rm/', strtolower($teilnehmer['angaben'])) ? false : true) : false;
+        $sm_participant = $rm_RMSM ? (preg_match('/nur rm/', strtolower($teilnehmer['angaben'])) ? false : true) : ($rm_comp_type == "SM");
 		if ($junior || $class_name[$class] == 'JSM') $sm_participant = true;
         $camping = ($teilnehmer['camping'] == 'ja');
         $rueckholen = ($teilnehmer['rueckholen'] == 'ja');
