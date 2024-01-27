@@ -10,7 +10,6 @@
 // Austragungsjahr
 // TODO: moeglichst grosse Teile der Konfiguration in die DB verlegen
 $rm_year = date('Y');
-$rm_year = 2024;
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 
@@ -198,6 +197,8 @@ if ($rm_TeamClass) {
 
 $class_key = array_flip($class_name);
 
+$sm_participant = ($rm_comp_type == "SM")
+
 switch ($rm_ausrichter) {
     case "AFG":
         // AFG - Mailers
@@ -301,8 +302,12 @@ $rm_tbl_ok = 'ok';
 $rm_tbl_pwreset = 'passwordreset';
 $rm_tbl_teilnehmer = 'teilnehmer';
 
-// sender address for mails from rmbirrfeld.ch
-$rm_mail_sender = "noreply@rmbirrfeld.ch";
+// sender address for mails from (r|s)mbirrfeld.ch
+if ($rm_comp_type == "RM") {
+    $rm_mail_sender = "noreply@rmbirrfeld.ch";
+} else {
+    $rm_mail_sender = "noreply@smbirrfeld.ch";
+}
 
 // -----------------------
 // DO NOT CHANGE -- debug standard value
@@ -628,7 +633,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 
-EOT;
+    EOT;
     // load javascript helper functions only for pages, not for navigation
     // setMessage is used in onload event to display a success- or error message for $rm_msg_delay seconds
     //
@@ -636,7 +641,7 @@ EOT;
     $pageStart .= <<<EOT
     <script type="text/javascript" src="/include/pagehelpers.js"></script>
 
-EOT;
+    EOT;
     }
     // add highslide scripts if required
     if ($with_highslide) {
@@ -650,7 +655,7 @@ EOT;
     	hs.wrapperClassName = 'borderless';
     </script>
 
-EOT;
+    EOT;
     }
 
     switch ($pageType) {
@@ -659,17 +664,17 @@ EOT;
             $pageStart .= <<<EOT
     <base target="page">
 
-EOT;
+            EOT;
             $bodyStart .= <<<EOT
 <body>
     <div class={$divName}>
     	<div class="hnav_container">
 
-EOT;
+            EOT;
             $bodyEnd .= <<<EOT
     	</div> <!-- hnav_container -->
 
-EOT;
+            EOT;
             break;
             
         case 'ok':
@@ -677,13 +682,13 @@ EOT;
             $pageStart .= <<<EOT
     <base target="_self">
     
-EOT;
+            EOT;
             $bodyStart .= <<<EOT
 <body>
     <div class="rm_h1">Das OK</div>
     <div class={$divName}>
 
-EOT;
+            EOT;
 
             break;
         case 'page':
@@ -691,14 +696,14 @@ EOT;
             $pageStart .= <<<EOT
     <base target="_self">
 
-EOT;
+            EOT;
             break;
         case 'vnav':
             $divName ='vnav';
             $pageStart .= <<<EOT
     <base target="frameset">
 
-EOT;
+            EOT;
             break;
         default:
             echo 'unknown page type in rm_displayPage';
@@ -708,14 +713,14 @@ EOT;
     $pageStart .= <<<EOT
 </head>
 
-EOT;
+    EOT;
     if (empty($bodyStart)) {
         $pageStart .= <<<EOT
 <body>
     <div id="rm_status"></div>
     <div class={$divName}>
 
-EOT;
+        EOT;
     } else {
         $pageStart .= $bodyStart;
     }
@@ -728,7 +733,7 @@ EOT;
     $renderedHTML .=<<<EOT
     </div> <!-- {$divName} -->
 
-EOT;
+    EOT;
     if (is_null($debug_msg)) {
         $debug_msg = " ";
     }
@@ -737,13 +742,13 @@ EOT;
     <div class="rm_msg">{$rm_msg}</div>
     <div class="rm_debug">{$debug_msg}</div>
 
-EOT;
+    EOT;
 
     // now add Sponsorenblock outside of main div.
     if (! empty($bodyEnd)) {
         $renderedHTML .= <<<EOT
     {$bodyEnd}
-EOT;
+    EOT;
     }
 
     // include the hide status message code here
@@ -754,7 +759,7 @@ EOT;
 </body>
 </html>
 
-EOT;
+    EOT;
 
     $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 

@@ -135,7 +135,7 @@ foreach ($class_key as $class) {
 
         if ($camping)
             $tot_camping ++;
-        if ($ruckholen)
+        if ($rueckholen)
             $tot_rueckholen ++;
         if ($bezahlt && ! $bezahlt_bar) {
             $barzuschlag = 0;
