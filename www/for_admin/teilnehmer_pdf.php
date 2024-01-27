@@ -1,16 +1,11 @@
 ﻿<?php
-// prevent debug output
-$debug = false;
-$dblib_debug = false;
-
 require_once ('inc.php');
 require_once ('fpdf.php');
 
 class PDF extends FPDF
 {
     
-    function Header()
-    {
+    function Header() {
         global $rm_name_lang, $rm_logo_png, $klasse, $class_name;
  
         $this->Rect(20, 6, 170, 28);
@@ -32,17 +27,10 @@ class PDF extends FPDF
         $this->Ln(2);
     }
     
-    function Footer()
-    {
-        // Go to 1.5 cm from bottom
-        //        $this->SetY(- 15);
-    }
-    
     /*
      * convert text so UTF-8 Umlauts get rendered correctly on PDF
      */
-    function CellNormal($a, $b, $c, $d, $e, $f, $g = 0)
-    {
+    function CellNormal($a, $b, $c, $d, $e, $f, $g = 0) {
         $this->Cell($a, $b, mb_convert_encoding($c, 'ISO-8859-1', 'UTF-8'), $d, $e, $f, $g);
     }
     
@@ -61,27 +49,20 @@ class PDF extends FPDF
      * @param string $link
      */
     
-    function CellNormalOrBold($condition, $valueOK, $valueBad, $w, $h = 0, $border = 0, $ln = 0, $align = '', $fill = false, $link = '')
-    {
-        if ($condition)
-        {
+    function CellNormalOrBold($condition, $valueOK, $valueBad, $w, $h = 0, $border = 0, $ln = 0, $align = '', $fill = false, $link = '') {
+        if ($condition) {
             $this->CellNormal($w, $h, $valueOK, $border, $ln, $align, $fill, $link);
-        } else
-        {
+        } else {
             $this->SetFont('Helvetica', 'B', 0); // leave family and size same as before
             $this->CellNormal($w, $h, $valueBad, $border, $ln, $align, $fill, $link);
             $this->SetFont('Helvetica', '', 0); // just turn off bold
         }
     }
     
-    function CellNormalOrRed($condition, $valueOK, $valueBad, $w, $h = 0, $border = 0, $ln = 0, $align = '', $fill = false, $link = '')
-    {
-        if ($condition)
-        {
+    function CellNormalOrRed($condition, $valueOK, $valueBad, $w, $h = 0, $border = 0, $ln = 0, $align = '', $fill = false, $link = '') {
+        if ($condition) {
             $this->CellNormal($w, $h, $valueOK, $border, $ln, $align, $fill, $link);
-        }
-        else
-        {
+        } else {
             $this->SetTextColor(255, 0, 0);
             $this->SetFont('Helvetica', 'B', 0); // leave family and size same as before
             $this->CellNormal($w, $h, $valueBad, $border, $ln, $align, $fill, $link);
@@ -90,22 +71,26 @@ class PDF extends FPDF
         }
     }
     
-    function MultiCell($w, $h, $txt, $border = 0, $align = 'J', $fill = false)
-    {
+    function MultiCell($w, $h, $txt, $border = 0, $align = 'J', $fill = false) {
         parent::MultiCell($w, $h, mb_convert_encoding($txt, 'ISO-8859-1', 'UTF-8'), $border, $align, $fill);
     }
 }
 
-// prevent debug output
-$debug = false;
-$dblib_debug = false;
+// Main Code 
+//
+//
 
+// get teilnehmerliste and check if we have participants at all.
 $teilnehmerliste = new Teilnehmer();
 $teilnehmerliste->load_all_by_class();
 
-// prevent problems if there are no participants
-if (count($teilnehmerliste->list)== 0) {
-    rm_displayPageAndSponsors("Teilnehmer-PDF", "page", "<p /><p/><b>Keine Teilnehmer</b>");
+// if there are no participants ...
+if (count($teilnehmerliste->list) == 0) {
+    $renderedHTML = <<<EOT
+       <div class="rm_h1">Teilnehmerliste als PDF</div>
+        <div class="rm_text"><b>Keine Teilnehmer</b></div>
+    EOT;
+    rm_displayPageAndSponsors("Teilnehmer-PDF", "page", $renderedHTML);
     return;
 }
 
