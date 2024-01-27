@@ -92,6 +92,15 @@ class PDF extends FPDF
     }
 }
 
+$teilnehmerliste = new Teilnehmer();
+$teilnehmerliste->load_all_by_class();
+
+// prevent problems if there are no participants
+if (count($teilnehmerliste->list)== 0) {
+    rm_displayPageAndSponsors("Teilnehmer-PDF", "page", "<b>Keine Teilnehmer</b>");
+    return;
+}
+
 $lh = 4; // number of lines in a participant table entry.
 
 $pdf = new PDF('P');
@@ -106,15 +115,6 @@ $pdf->SetTextColor(0, 0, 0);
 $pdf->SetFont('Helvetica', '', 9);
 $pdf->SetTextColor(0, 0, 0);
 $pdf->SetDrawColor(0, 0, 0);
-
-$teilnehmerliste = new Teilnehmer();
-$teilnehmerliste->load_all_by_class();
-
-// prevent problems if there are no participants
-if (count($teilnehmerliste->list)== 0) {
-    rm_displayPageAndSponsors("Teilnehmer-PDF", "page", "<b>Keine Teilnehmer</b>");
-    return;
-}
 
 $last_class = '';
 
