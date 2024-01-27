@@ -611,50 +611,50 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     <!doctype html>
     <html>
     <head>
-	<meta name="page-type" content="{$pageType}">
-    <title>{$pageTitle}</title>
-    <link rel="stylesheet" href="/www/css/rm.css">
+        <meta name="page-type" content="{$pageType}">
+        <title>{$pageTitle}</title>
+        <link rel="stylesheet" href="/www/css/rm.css">
 
-    <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
-    <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
-    <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
+        <link rel="shortcut icon" type="image/x-icon" href="{$rm_favicon_url}/favicon.ico?v=1">
+        <link rel="apple-touch-icon" sizes="57x57" href="{$rm_favicon_url}/apple-icon-57x57.png">
+        <link rel="apple-touch-icon" sizes="60x60" href="{$rm_favicon_url}/apple-icon-60x60.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="{$rm_favicon_url}/apple-icon-72x72.png">
+        <link rel="apple-touch-icon" sizes="76x76" href="{$rm_favicon_url}/apple-icon-76x76.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="{$rm_favicon_url}/apple-icon-114x114.png">
+        <link rel="apple-touch-icon" sizes="120x120" href="{$rm_favicon_url}/apple-icon-120x120.png">
+        <link rel="apple-touch-icon" sizes="144x144" href="{$rm_favicon_url}/apple-icon-144x144.png">
+        <link rel="apple-touch-icon" sizes="152x152" href="{$rm_favicon_url}/apple-icon-152x152.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="{$rm_favicon_url}/apple-icon-180x180.png">
+        <link rel="icon" type="image/png" sizes="192x192"  href="{$rm_favicon_url}/android-icon-192x192.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="{$rm_favicon_url}/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="96x96" href="{$rm_favicon_url}/favicon-96x96.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="{$rm_favicon_url}/favicon-16x16.png">
+        <link rel="manifest" href="{$rm_favicon_url}/manifest.json">
+        <meta name="msapplication-TileColor" content="#ffffff">
+        <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
+        <meta name="theme-color" content="#ffffff">
 
-EOT;
+    EOT;
     // load javascript helper functions only for pages, not for navigation
     // setMessage is used in onload event to display a success- or error message for $rm_msg_delay seconds
     //
     if ($pageType == 'page') {
     $pageStart .= <<<EOT
-    <script type="text/javascript" src="/include/pagehelpers.js"></script>
+        <script type="text/javascript" src="/include/pagehelpers.js"></script>
 
     EOT;
     }
     // add highslide scripts if required
     if ($with_highslide) {
         $pageStart .= <<<EOT
-    <script type="text/javascript"
-    	src="/include/highslide/highslide.js"></script>
-    <link rel="stylesheet" type="text/css"
-    	href="/include/highslide/highslide.css" />
-    <script type="text/javascript">
-    	hs.graphicsDir = '/include/highslide/graphics/';
-    	hs.wrapperClassName = 'borderless';
-    </script>
+        <script type="text/javascript"
+            src="/include/highslide/highslide.js"></script>
+        <link rel="stylesheet" type="text/css"
+            href="/include/highslide/highslide.css" />
+        <script type="text/javascript">
+            hs.graphicsDir = '/include/highslide/graphics/';
+            hs.wrapperClassName = 'borderless';
+        </script>
 
     EOT;
     }
@@ -665,17 +665,17 @@ EOT;
             $pageStart .= <<<EOT
     <base target="page">
 
-            EOT;
+EOT;
             $bodyStart .= <<<EOT
 <body>
     <div class={$divName}>
     	<div class="hnav_container">
 
-            EOT;
+EOT;
             $bodyEnd .= <<<EOT
     	</div> <!-- hnav_container -->
 
-            EOT;
+EOT;
             break;
             
         case 'ok':
