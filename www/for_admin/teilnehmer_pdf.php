@@ -235,5 +235,6 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     else $pdf->Ln(3);
 }
 
-$pdf->Output();
+$filename = $rm_name_lang . " " . $today
+$pdf->Output("D",$filename, true);
 ?>
