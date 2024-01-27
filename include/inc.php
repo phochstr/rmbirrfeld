@@ -634,7 +634,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
     <meta name="msapplication-TileImage" content="{$rm_favicon_url}/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
 
-    EOT;
+EOT;
     // load javascript helper functions only for pages, not for navigation
     // setMessage is used in onload event to display a success- or error message for $rm_msg_delay seconds
     //
