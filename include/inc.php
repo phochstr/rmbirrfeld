@@ -663,46 +663,44 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
         case 'hnav':
             $divName ='hnav';
             $pageStart .= <<<EOT
-    <base target="page">
+                <base target="page">
+            EOT;
 
-EOT;
             $bodyStart .= <<<EOT
-<body>
-    <div class={$divName}>
-    	<div class="hnav_container">
+            <body>
+                <div class={$divName}>
+                    <div class="hnav_container">
+            EOT;
 
-EOT;
             $bodyEnd .= <<<EOT
-    	</div> <!-- hnav_container -->
-
-EOT;
+                    </div> <!-- hnav_container -->
+            EOT;
             break;
             
         case 'ok':
             $divName ='ok_block';
             $pageStart .= <<<EOT
-    <base target="_self">
-    
+                <base target="_self">                
             EOT;
-            $bodyStart .= <<<EOT
-<body>
-    <div class="rm_h1">Das OK</div>
-    <div class={$divName}>
 
+            $bodyStart .= <<<EOT
+            <body>
+                <div class="rm_h1">Das OK</div>
+                <div class={$divName}>
             EOT;
 
             break;
         case 'page':
             $divName ='main_block';
             $pageStart .= <<<EOT
-    <base target="_self">
+                <base target="_self">
 
             EOT;
             break;
         case 'vnav':
             $divName ='vnav';
             $pageStart .= <<<EOT
-    <base target="frameset">
+                <base target="frameset">
 
             EOT;
             break;
@@ -712,15 +710,13 @@ EOT;
     }
 
     $pageStart .= <<<EOT
-</head>
-
+    </head>
     EOT;
     if (empty($bodyStart)) {
         $pageStart .= <<<EOT
-<body>
-    <div id="rm_status"></div>
-    <div class={$divName}>
-
+        <body>
+            <div id="rm_status"></div>
+            <div class={$divName}>
         EOT;
     } else {
         $pageStart .= $bodyStart;
@@ -740,8 +736,8 @@ EOT;
     }
     // now, add messages area
     $renderedHTML .= <<<EOT
-    <div class="rm_msg">{$rm_msg}</div>
-    <div class="rm_debug">{$debug_msg}</div>
+        <div class="rm_msg">{$rm_msg}</div>
+        <div class="rm_debug">{$debug_msg}</div>
 
     EOT;
 
@@ -754,11 +750,11 @@ EOT;
 
     // include the hide status message code here
     $renderedHTML .= <<<EOT
-    <script type="text/javascript">
-        clearMessageAfter($rm_msg_delay);
-    </script>
-</body>
-</html>
+        <script type="text/javascript">
+            clearMessageAfter($rm_msg_delay);
+        </script>
+    </body>
+    </html>
 
     EOT;
 
