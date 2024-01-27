@@ -1,6 +1,5 @@
 ﻿<?php
 require_once ('inc.php');
-
 require_once ('fpdf.php');
 
 class PDF extends FPDF
@@ -9,6 +8,8 @@ class PDF extends FPDF
     function Header()
     {
         global $rm_name_lang, $rm_logo_png, $klasse, $class_name;
+
+        if ($klasse == "") return;
         
         $this->Rect(20, 6, 170, 28);
         $this->Image($rm_logo_png, 21, 7, 25);
@@ -93,7 +94,7 @@ class PDF extends FPDF
     }
 }
 
-$lh = 4; // line height of the participant table.
+$lh = 4; // number of lines in a participant table entry.
 
 $pdf = new PDF('P');
 $pdf->AliasNbPages();
