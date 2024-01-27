@@ -1,4 +1,8 @@
 ﻿<?php
+// prevent debug output
+$debug = false;
+$dblib_debug = false;
+
 require_once ('inc.php');
 require_once ('fpdf.php');
 
@@ -234,6 +238,23 @@ foreach ($teilnehmerliste->list as $teilnehmer)
     }
     else $pdf->Ln(3);
 }
+// define static filename
+$filename = "../resources/downloads/teilnehmerliste_{$rm_year}.pdf";
 
-$pdf->Output("F",$rm_name_lang . "_" . $today, true);
+// delete existing file
+if(file_exists($filename)) {
+    $status  = unlink($filename) ? 'The file '.$filename.' has been deleted' : 'Error deleting '.$filename;
+}
+
+// write new file
+$pdf->Output("F", $filename, true);
+
+// display link to download new file
+$renderedHTML = <<<EOT
+    <div class="rm_h1">Teilnehmerliste als PDF</div>
+    <div class="rm_text"><a href="{$filename}">hier herunterladen</a></div>
+EOT;
+
+rm_displayPageAndSponsors("Teilnehmer-PDF", "page", $renderedHTML);
+
 ?>
