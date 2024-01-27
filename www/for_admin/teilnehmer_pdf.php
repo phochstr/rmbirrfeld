@@ -92,6 +92,10 @@ class PDF extends FPDF
     }
 }
 
+// prevent debug output
+$debug = false;
+$dblib_debug = false;
+
 $teilnehmerliste = new Teilnehmer();
 $teilnehmerliste->load_all_by_class();
 
