@@ -33,7 +33,6 @@
 	<div class="sponsor"><a href="https://www.segelfliegen.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Logo SFVS.png"title="Segelflugverband der Schweiz"></a>
 	<div class="sponsor"><a href="https://www.naviter.com/de/" target="_blank"><img src="../../resources/graphics/sponsoren/naviter_200.png"title="Naviter d.o.o.&#10;Planina 3&#10;4000 Kranj&#10;Slowenien&#10;an der RM-Birrfeld im Einsatz!"></a>
 	<div class="sponsor"><a href="https://www.cellere.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/Cellere.jpg"title="Cellere Bau AG&#10;Herzogstrasse 41&#10;5001 Aarau"></a>
-	<div class="sponsor"><a href="https://startlist.de/home.htm" target="_blank"><img src="../../resources/graphics/sponsoren/SLlogo1.bmp"title="Flugdaten-Verwaltungs-&#10;und -Abrechnungsprogramm 'StartListe'&#10;an der RM-Birrfeld kostenlos im Einsatz!"></a>
 	<div class="sponsor"><a href="https://hans-meyer-ag.ch/" target="_blank"><img src="../../resources/graphics/sponsoren/HansMeyer.jpg"title="Hans Meyer AG&#10;Alte Lenzburgerstrasse 6&#10;5242 Birr"></a>
 	<div class="sponsor"><a href="https://www.hbl.ch" target="_blank"><img src="../../resources/graphics/sponsoren/HBL.jpg"title="Hypothkarbank Lenzburg"></a></div>
 	<div class="sponsor"><a href="https://www.jostwohlen.ch" target="_blank"><img src="../../resources/graphics/sponsoren/Jost.png"title="Jost Wohlen"></a></div>
