@@ -7,6 +7,16 @@ require_once ('tracking_glide_and_seek.php');
 // ------------------------------------------------------
 
 $overwrite = TRUE;
-$result = gsTrackingWriteCompetitionFiles( $overwrite);
+$result = gsTrackingWriteCompetitionFiles($overwrite);
+
+// display link to download new file
+$renderedHTML = <<<EOT
+    <div class="rm_h1">Tracking Reset</div>
+    <div class="rm_text">Die Trackingdaten wurden neu erzeugt.</div>
+EOT;
+
+rm_displayPageAndSponsors("Tracking-Reset", "page", $renderedHTML);
+
+
 
 ?>
