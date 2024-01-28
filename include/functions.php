@@ -1,12 +1,11 @@
 <?php
 require_once 'inc.php';
 
-// setlocale(LC_CTYPE, 'de_CH.utf8');
-function encodeToUtf8($string) {
+function encodeToUtf8(string $string) {
     return mb_convert_encoding($string, "UTF-8", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 }
 
-function encodeToIso($string) {
+function encodeToIso(string $string) {
     return mb_convert_encoding($string, "ISO-8859-1", mb_detect_encoding($string, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 }
 
@@ -160,6 +159,13 @@ function foldersInFolderContaining($haystack, $needle = NULL) {
         $debug_msg .= "<br />Exception " . $e->getCode() . ":" . $e->getMessage() . "<br >in " . $e->getFile() . " on line " . $e->getLine();
     }
     return $folders;
+}
+
+function deleteFilesLike(string $filename_scheme) {
+    // delete existing files - do not check if successful or not.
+    foreach( glob($filename_scheme) as $file ) {
+        $status = unlink($file) ? "The file {$file} has been deleted" : "Error deleting {$file}";
+    }
 }
 
 function qsort_multiarray($array, $num = 0, $order = "ASC", $left = 0, $right = - 1) {

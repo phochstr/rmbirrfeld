@@ -526,7 +526,21 @@ function varDumpToString($var) {
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
 
+function rm_DownloadListPage(string $ListName, string $fileName = "") {
 
+    if ($fileName != "") {
+        // display download link
+        $message =  "<a href=\"{$filename}\">hier herunterladen</a>";
+    } else { 
+        // no participants
+        $message = '<b>Keine Teilnehmer - keine Liste</b>'
+    }
+    $renderedHTML = <<<EOT
+        <div class="rm_h1">{$listName}</div>
+        <div class="rm_text">{$message}</div>
+    EOT;
+    return rm_displayPageAndSponsors($listName, 'page', $renderedHTML);
+}
 
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_web_offset, $rm_root;
@@ -540,7 +554,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
 
 function rm_displayFrameset(string $pageTitle, string $frameset) {
     global $rm_web_offset, $rm_favicon_url;
-    $frameset = mb_convert_encoding($frameset, "UTF-8", mb_detect_encoding($frameset, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+    $frameset = encodeToUTF8( $frameset);
 
     $renderedPage = <<<EOT
 <!doctype html>
@@ -755,7 +769,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 
     EOT;
 
-    $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
+    $renderedHTML = encodeToUtf8($renderedHTML);
 
     // write all headers in one place.
     header('Content-Type: text/html; charset=UTF-8');

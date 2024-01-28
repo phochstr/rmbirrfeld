@@ -1,37 +1,47 @@
 <?php
 require_once ('inc.php');
 require_once ('dblib.inc.php');
+require_once ('functions.php');
 
-$ResultPointer = DBQuery("SELECT 
-			fsb, vorname, name, adresse , plz , wohnort, telp, telg, mobp, mobg, 
-			immatrikulation, wk, klasse, teamname, 
-			gift, flugzeug, gruppe, email, 
-			notfallkontakt1, logger1, logger1id, foto, 
-			pilot2, pilot3, pilot4, pilot5, sportlizenz, camping, rueckholen, flarm, angaben   
-		FROM $rm_tbl_teilnehmer 
-		WHERE rmactiv='ja' order by name, vorname");
+$query = <<<EOT
+    SELECT 
+        fsb, vorname, name, adresse , plz , wohnort, telp, telg, mobp, mobg, 
+        immatrikulation, wk, klasse, teamname, 
+        gift, flugzeug, gruppe, email, 
+        notfallkontakt1, logger1, logger1id, foto, 
+        pilot2, pilot3, pilot4, pilot5, sportlizenz, camping, rueckholen, flarm, angaben   
+    FROM {$rm_tbl_teilnehmer}
+    WHERE rmactiv='ja' order by name, vorname
+EOT;
 
-$renderedHTML = "FSB-Nr;Vorname;Name;Strasse;PLZ;Ort;TelP;TelG;HandyP;HandyG;Immatrikulation;WK;Klasse;Teamname;T-Shirt;Flugzeug;Gruppe;e-Mail;Notfall-Kontakt;Logger;LoggerID;Foto;Pilot2;Pilot3;Pilot4;Pilot5;Sportliz;Camping;Rueckholen;Flarm;Angaben\r\n";
+$filename = "";
+$ResultPointer = DBQuery($query);
 
-for ($i = 0; $i < mysqli_num_rows($ResultPointer); $i ++) {
-    // do not use the DBFetchRow here since we want utf-8 characters, not html codes.
-    $Daten = mysqli_fetch_row($ResultPointer);
-    foreach ($Daten as $data) {
-        $renderedHTML .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
+if ($ResultPointer) {
+    $newLine = chr(13) . chr(10);
+    $renderedHTML = "FSB-Nr;Vorname;Name;Strasse;PLZ;Ort;TelP;TelG;HandyP;HandyG;Immatrikulation;WK;Klasse;Teamname;T-Shirt;Flugzeug;Gruppe;e-Mail;Notfall-Kontakt;Logger;LoggerID;Foto;Pilot2;Pilot3;Pilot4;Pilot5;Sportliz;Camping;Rueckholen;Flarm;Angaben";
+    $renderedHTML .= $newLine;
+    for ($i = 0; $i < mysqli_num_rows($ResultPointer); $i ++) {
+        // do not use the DBFetchRow here since we want utf-8 characters, not html codes.
+        $Daten = mysqli_fetch_row($ResultPointer);
+        foreach ($Daten as $data) {
+            $renderedHTML .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
+        }
+        $renderedHTML = substr($renderedHTML, 0, strlen($renderedHTML) - 1) . $newLine;
     }
-    $renderedHTML = substr($renderedHTML, 0, strlen($renderedHTML) - 1) . "\r\n";
+    $renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
+    
+    // delete existing old versions of list
+    deleteFilesLike("../resources/downloads/teilnehmerliste_*.csv");
+
+    // define static filename
+    $filename = "../resources/downloads/teilnehmerliste_" . date('d-M-Y') . ".csv";
+    
+    // write file contents 
+    file_put_contents($filename, $renderedHTML, LOCK_EX);    
 }
-$renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
 
+rm_DownloadListPage("Teilnehmer CSV", $filename);
 
-// ------------------------------------------------------------------------------------------------
-// Output starts here
-// ------------------------------------------------------------------------------------------------
-
-header('Content-Type: text/x-csv; charset=Windows-1252');
-header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
-header('Content-Disposition: attachment; filename=RM-Birrfeld-' . gmdate('d-M-Y') . '.csv');
-header('Pragma: no-cache');
-echo $renderedHTML;
 ?>
 
