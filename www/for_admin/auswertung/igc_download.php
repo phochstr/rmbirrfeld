@@ -31,8 +31,7 @@ EOT;
 
 // get url commands
 $action = getRequestOrInit('action');
-// $competitionDate = getRequestOrInit('date', $rm_dates[1]);
-$competitionDate = $today;
+$competitionDate = getRequestOrInit('date', $rm_dates[1]);
 
 $formattedCompetitionDate = getWeekdayDateString($competitionDate);
 

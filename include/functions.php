@@ -310,32 +310,6 @@ function formattedPhone($phone) {
     return $phone;
 }
 
-$wochentage = array(
-    "Sonntag",
-    "Montag",
-    "Dienstag",
-    "Mittwoch",
-    "Donnerstag",
-    "Freitag",
-    "Samstag",
-    "Karfreitag",
-    "Ostern",
-    "Ostermontag",
-    "Auffahrt",
-    "Pfingsten",
-    "Pfingstmontag"
-);
-/*
-function formattedDate($dateString) {
-    global $wochentage;
-
-    $dateobj = new DateTime($dateString);
-    $datestr = $wochentage[(int) $dateobj->format('w')] . ", " . $dateobj->format('d.m.y');
-
-    return $datestr;
-}
-*/
-
 /**
  * Date string including special weekdays like good friday, easter monday, ascension, pentecost monday.
  * All dates are datetimes with time as midnight of the day. Thus, daylight savings does make a difference since it
@@ -346,8 +320,22 @@ function formattedDate($dateString) {
  *            int datetime $new_int_date
  * @return string
  */
-function getWeekdayDateString(string $curDateString) {
-    global $wochentage;
+function getWeekdayDateString(string $curDateString, bool $short = false) {
+    $wochentage = array(
+        "Sonntag",
+        "Montag",
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag",
+        "Freitag",
+        "Samstag",
+        "Karfreitag",
+        "Ostern",
+        "Ostermontag",
+        "Auffahrt",
+        "Pfingsten",
+        "Pfingstmontag"
+    );
     $monate = array(
         "Januar",
         "Februar",
@@ -394,7 +382,14 @@ function getWeekdayDateString(string $curDateString) {
             break;
     }
     $today = date("j", $curDate) . ". {$this_month_string} {$this_year}";
-    return "{$wochentage[$compDay]}, {$today}";
+    $wd = $wochentage[$compDay];
+    // make short day name on normal weekdays
+    if ($short) {
+        if ($compDay > 7) {
+            $wd = substr($wd,0,2);
+        }
+    }
+    return "{$wd}, {$today}";
 }
 
 // holen oder initialisieren einer $_REQUEST Variablen
