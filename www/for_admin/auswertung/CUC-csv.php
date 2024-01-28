@@ -58,10 +58,10 @@ if ($ResultPointer) {
     }
     
     // delete existing old versions of list
-    deleteFilesLike("../resources/downloads/cuc_teilnehmer_*.txt");
+    deleteFilesLike("../../resources/downloads/cuc_teilnehmer_*.txt");
 
     // define static filename
-    $filename = "../resources/downloads/cuc_teilnehmer_" . date('d-M-Y') . ".txt";
+    $filename = "../../resources/downloads/cuc_teilnehmer_" . date('d-M-Y') . ".txt";
 
     // write file contents 
     file_put_contents($filename, $renderedHTML, LOCK_EX);
