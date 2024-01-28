@@ -385,7 +385,7 @@ function getWeekdayDateString(string $curDateString, bool $short = false) {
     $wd = $wochentage[$compDay];
     // make short day name on normal weekdays
     if ($short) {
-        if ($compDay > 7) {
+        if ($compDay < 7) {
             $wd = substr($wd,0,2);
         }
     }
