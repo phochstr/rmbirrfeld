@@ -11,7 +11,7 @@ EOT;
 
 foreach ($menuEntries as $menuEntry) {
 
-    $formattedDate = formattedDate($menuEntry);
+    $formattedDate = getWeekdayDateString($menuEntry);
     $renderedHTML .= <<<EOT
 			<div class="hnav_item"><a href="igc_download.php?date={$menuEntry}">{$formattedDate}</a></div>
 

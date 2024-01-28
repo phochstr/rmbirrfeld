@@ -34,7 +34,7 @@ $action = getRequestOrInit('action');
 // $competitionDate = getRequestOrInit('date', $rm_dates[1]);
 $competitionDate = $today;
 
-$formattedCompetitionDate = formattedDate($competitionDate);
+$formattedCompetitionDate = getWeekdayDateString($competitionDate);
 
 $folder = $rm_igc;
 if (!is_dir($folder)) {

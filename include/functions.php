@@ -310,14 +310,31 @@ function formattedPhone($phone) {
     return $phone;
 }
 
+$wochentage = array(
+    "Sonntag",
+    "Montag",
+    "Dienstag",
+    "Mittwoch",
+    "Donnerstag",
+    "Freitag",
+    "Samstag",
+    "Karfreitag",
+    "Ostern",
+    "Ostermontag",
+    "Auffahrt",
+    "Pfingsten",
+    "Pfingstmontag"
+);
+/*
 function formattedDate($dateString) {
-    global $wochentage_long;
+    global $wochentage;
 
     $dateobj = new DateTime($dateString);
-    $datestr = $wochentage_long[(int) $dateobj->format('w')] . ", " . $dateobj->format('d.m.y');
+    $datestr = $wochentage[(int) $dateobj->format('w')] . ", " . $dateobj->format('d.m.y');
 
     return $datestr;
 }
+*/
 
 /**
  * Date string including special weekdays like good friday, easter monday, ascension, pentecost monday.
@@ -330,21 +347,7 @@ function formattedDate($dateString) {
  * @return string
  */
 function getWeekdayDateString(string $curDateString) {
-    $wochentage = array(
-        "Sonntag",
-        "Montag",
-        "Dienstag",
-        "Mittwoch",
-        "Donnerstag",
-        "Freitag",
-        "Samstag",
-        "Karfreitag",
-        "Ostern",
-        "Ostermontag",
-        "Auffahrt",
-        "Pfingsten",
-        "Pfingstmontag"
-    );
+    global $wochentage;
     $monate = array(
         "Januar",
         "Februar",
