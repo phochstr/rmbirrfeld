@@ -769,7 +769,7 @@ function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTM
 
     EOT;
 
-    $renderedHTML = mb_convert_encoding(renderedHTML, "UTF-8", mb_detect_encoding(renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));$renderedHTML);
+    $renderedHTML = mb_convert_encoding($renderedHTML, "UTF-8", mb_detect_encoding($renderedHTML, "UTF-8, ISO-8859-1, ISO-8859-15", true));
 
     // write all headers in one place.
     header('Content-Type: text/html; charset=UTF-8');
