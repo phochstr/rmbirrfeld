@@ -526,14 +526,14 @@ function varDumpToString($var) {
 // HTML Output for most pages - variants with and without Sponsor entries.
 // ------------------------------------------------------------------------------------------------
 
-function rm_DownloadListPage(string $ListName, string $fileName = "") {
+function rm_DownloadListPage(string $listName, string $fileName = "") {
 
     if ($fileName != "") {
         // display download link
-        $message =  "<a href=\"{$filename}\">hier herunterladen</a>";
+        $message =  "<a href=\"{$fileName}\">hier herunterladen</a>";
     } else { 
         // no participants
-        $message = '<b>Keine Teilnehmer - keine Liste</b>'
+        $message = '<b>Keine Teilnehmer - keine Liste</b>';
     }
     $renderedHTML = <<<EOT
         <div class="rm_h1">{$listName}</div>
