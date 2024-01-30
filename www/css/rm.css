@@ -664,6 +664,8 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	display: inline-block;
 	width: 130px;
 	align-content: center;
+	text-align: right;
+	padding-right: 10px;
 }
 
 .ok_image {
