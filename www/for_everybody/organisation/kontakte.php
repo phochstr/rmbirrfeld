@@ -28,7 +28,7 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Flugbetrieb',        'Alex', 'Alex Zwahlen', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Flugbetrieb',        'Emmanuel', 'Emmanuel Heer', 'Emmanuel_Heer.jpg');
         $renderedHTML .= okEntry( 'Luftraumchef',       'David', 'David Humair', 'David_Humair.jpg');
-        $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'nopic.jpg');
+        $renderedHTML .= okEntry( 'Auswertung',         'Christian', 'Christian Dornes', 'christian_dornes_small.jpg');
         $renderedHTML .= okEntry( 'Auswertung',         'Loïc', 'Loïc Germeau', 'loic_germeau_small.jpg');
         $renderedHTML .= okEntry( 'Restaurant',         'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
         $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_middle.jpg');
