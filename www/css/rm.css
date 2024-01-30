@@ -665,12 +665,13 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	width: 130px;
 	align-content: center;
 	text-align: right;
-	padding-right: 10px;
+	;
 }
 
 .ok_image {
 	display: inline-block;
 	width: 120px;
+	padding-left: 10px;
 }
 
 .ok_image img {
