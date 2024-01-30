@@ -542,7 +542,6 @@ function sponsorEntry(string $url, string $img, string $title ) {
 
 function getSponsors() {
     global $rm_sponsors_file;
-    ini_set('auto_detect_line_endings', TRUE);
     $rows = array_map('str_getcsv', file($rm_sponsors_file));
     $header = array_shift($rows);
     $sponsors = array();
