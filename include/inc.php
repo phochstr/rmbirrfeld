@@ -307,6 +307,8 @@ if ($rm_comp_type == "RM") {
     $rm_mail_sender = "noreply@smbirrfeld.ch";
 }
 
+$rm_sponsors_file = "{$rm_root}/for_everybody/sponsoren/sponsorenblock.html";
+
 // -----------------------
 // DO NOT CHANGE -- debug standard value
 // add a $debug = true; to declaration of the server below where you want debug to be active.
@@ -520,7 +522,33 @@ function varDumpToString($var) {
     $result = ob_get_clean();
     return $result;
 }
+/* 
+    renders a single sponsor entry as a line for the sponsor table.
+    parameters:
+    $url - URL of the sponsor's website; https://www.xxx.tld
+    $img - the image file name in the <webroot>/resources/graphics/sponsors/ directory (case sensitive)
+    $title - name of the sponsors, used as alt (shown when hovering on image)
+ */
 
+function sponsorEntry(string $url, string $img, string $title ) {
+    $imgpath = "{$rm_web_offset}/resources/graphics/sponsoren/{$img}"
+    $renderedHTML = <<<EOT
+            <div class="sponsor"><a href="{$url}" target="_blank"><img src="{$imgpath}" title="{$title}"></a></div>
+    EOT;
+    return renderedHTML;
+}
+
+function getSponsors() {
+    global $rm_sponsors_file;
+    ini_set('auto_detect_line_endings', TRUE);
+    $rows = array_map('str_getcsv', file($rm_sponsors_file));
+    $header = array_shift($rows);
+    $sponsors = array();
+    foreach ($rows as $row) {
+        $sponsors[] = array_combine($header, $row);
+    }
+    return $sponsors;    
+}
 
 // ------------------------------------------------------------------------------------------------
 // HTML Output for most pages - variants with and without Sponsor entries.
@@ -545,9 +573,10 @@ function rm_DownloadListPage(string $listName, string $fileName = "") {
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
     global $rm_web_offset, $rm_root;
 
-    $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
-    $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
+    // $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
+    // $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
+    $sponsors = getSponsors();
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
 }
 
