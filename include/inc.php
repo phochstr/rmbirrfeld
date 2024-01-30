@@ -307,8 +307,6 @@ if ($rm_comp_type == "RM") {
     $rm_mail_sender = "noreply@smbirrfeld.ch";
 }
 
-$rm_sponsors_file = "{$rm_root}/for_everybody/sponsoren/sponsorenblock.html";
-
 // -----------------------
 // DO NOT CHANGE -- debug standard value
 // add a $debug = true; to declaration of the server below where you want debug to be active.
@@ -475,6 +473,9 @@ $rm_logo_ok_url = $rm_graphics_url . "/organisation/" . $rm_logo_ok_file;
 
 
 $rm_favicon_url = "{$rm_graphics_url}/organisation/favicons/{$rm_ausrichter}";
+
+$rm_sponsors_file = "{$rm_root}/for_everybody/sponsoren/sponsorenblock.html";
+
 
 $rm_msg = '';
 // how many seconds do you want to show error- or success messages (like on IGC upload)
