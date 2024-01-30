@@ -578,7 +578,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     // $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
     // $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
-    $sponsors = getSponsors();
+    $sponsors = varDumpToString(getSponsors());
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
 }
 
