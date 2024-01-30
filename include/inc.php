@@ -531,11 +531,12 @@ function varDumpToString($var) {
  */
 
 function sponsorEntry(string $url, string $img, string $title ) {
-    $imgpath = "{$rm_web_offset}/resources/graphics/sponsoren/{$img}"
+    global $rm_web_offset;
+    $imgpath = "{$rm_web_offset}/resources/graphics/sponsoren/{$img}";
     $renderedHTML = <<<EOT
             <div class="sponsor"><a href="{$url}" target="_blank"><img src="{$imgpath}" title="{$title}"></a></div>
     EOT;
-    return renderedHTML;
+    return $renderedHTML;
 }
 
 function getSponsors() {
