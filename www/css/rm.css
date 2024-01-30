@@ -662,7 +662,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 .ok_text {
 	display: inline-block;
-	width: 130px;
+	width: 125px;
 	align-content: center;
 	text-align: right;
 	;
@@ -671,7 +671,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 .ok_image {
 	display: inline-block;
 	width: 120px;
-	padding-left: 10px;
+	padding-left: 5px;
 }
 
 .ok_image img {
