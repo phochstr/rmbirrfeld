@@ -30,7 +30,7 @@ if ($hnav == $hnav_news) {
 $frameset = <<<EOT
 <frameset cols="125,*" framespacing="2" frameborder="0">
 	<frame name="vnav" noresize src="vnav_ok.php" marginwidth="2" marginheight="2" scrolling="auto" />
-    <frameset rows="60,*" framespacing="2" frameborder="0">
+    <frameset rows="90,*" framespacing="2" frameborder="0">
     	<frame name="hnav"  marginwidth="5" marginheight="2" scrolling="no"   src="{$hnav}" noresize>
     	<frame name="page" marginwidth="5" marginheight="2" scrolling="auto" src="{$page}" noresize>
     </frameset>
