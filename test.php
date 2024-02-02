@@ -46,15 +46,17 @@ if (($handle = fopen($csvFile, 'r')) !== false) {
 // Now $csvData contains the CSV data as an associative array
 echo varDumpToString($csvData);
 echo "\n --\n";
- */
+*/
 
- $sponsors = getSponsors($csvFile);
+$sponsors = [];
+$sponsors = getSponsors($csvFile);
 echo varDumpToString($sponsors);
 
 print "\r\n";
 echo chr(13) . chr(10);
 
-shuffle($sponsors);
+$x = shuffle($sponsors);
+
 echo varDumpToString( $sponsors);
 
 ?>
