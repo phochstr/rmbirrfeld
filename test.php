@@ -47,6 +47,13 @@ if (($handle = fopen($csvFile, 'r')) !== false) {
 echo varDumpToString($csvData);
 echo "\n --\n";
  */
-echo varDumpToString( getSponsors($csvFile));
+
+ $sponsors = getSponsors($csvFile);
+echo varDumpToString($sponsors);
+
+echo "";
+echo char(13) . char(10);
+
+echo varDumpToString( shuffle($sponsors));
 
 ?>
