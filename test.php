@@ -51,9 +51,10 @@ echo "\n --\n";
  $sponsors = getSponsors($csvFile);
 echo varDumpToString($sponsors);
 
-echo "";
+print "\r\n";
 echo chr(13) . chr(10);
 
-echo varDumpToString( shuffle($sponsors));
+shuffle($sponsors)
+echo varDumpToString( $sponsors);
 
 ?>
