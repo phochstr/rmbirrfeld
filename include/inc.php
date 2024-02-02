@@ -475,6 +475,7 @@ $rm_logo_ok_url = $rm_graphics_url . "/organisation/" . $rm_logo_ok_file;
 $rm_favicon_url = "{$rm_graphics_url}/organisation/favicons/{$rm_ausrichter}";
 
 $rm_sponsors_file = "{$rm_root}/for_everybody/sponsoren/sponsorenblock.html";
+$rm_sponsors_html = "{$rm_root}/for_everybody/sponsoren/sponsors.html";
 
 
 $rm_msg = '';
@@ -540,15 +541,29 @@ function sponsorEntry(string $url, string $img, string $title ) {
     return $renderedHTML;
 }
 
-function getSponsors() {
-    global $rm_sponsors_file;
-    $rows = array_map('str_getcsv', file($rm_sponsors_file));
+function getSponsors($sponsors_file) {
+    $rows = array_map('str_getcsv', file($sponsors_file));
     $header = array_shift($rows);
     $sponsors = array();
     foreach ($rows as $row) {
         $sponsors[] = array_combine($header, $row);
     }
+    // now, we've got the sponsors in an associative array. 
+    // we can "rearrange" this array so we have a different order each time.
+
     return $sponsors;    
+}
+
+function getSponsorHtml(string $sponsors_html) {
+    $sponsors = [];
+    $sponsors = file($sponsors_html, FILE_SKIP_EMPTY_LINES);
+    $x = shuffle($sponsors);
+    $renderedHTML = <<<EOT
+        <div class="sponsor_container">
+            {$sponsors}
+        </div>
+    EOT;
+    return $renderedHTML;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -577,7 +592,7 @@ function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $
     // $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
     // $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
 
-    $sponsors = varDumpToString(getSponsors());
+    $sponsors = getSponsorHTML($rm_sponsors_html);
     return rm_displayPage($pageTitle, $pageType, $renderedHTML, $bodyStart, $with_hs, $sponsors);
 }
 
