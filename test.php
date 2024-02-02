@@ -1,13 +1,29 @@
 <?php
 
-$days = array("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"); 
+$base = $_SERVER['DOCUMENT_ROOT'];
+$rm_web_offset = '/www';
+$rm_root = $base . $rm_web_offset;
 
-// Printing array size
+$csvFile = "{$rm_root}/for_everybody/sponsoren/sponsoren.csv";
 
-echo count($days);
+$csvData = [];
 
-echo "<br>";
+if (($handle = fopen($csvFile, 'r')) !== false) {
+    // Read the first row as headers
+    $headers = fgetcsv($handle);
 
-echo sizeof($days);
+    // Loop through the remaining rows
+    while (($row = fgetcsv($handle)) !== false) {
+        // Combine headers with row data to create an associative array
+        $rowData = array_combine($headers, $row);
 
+        // Add the associative array to the main data array
+        $csvData[] = $rowData;
+    }
+
+    fclose($handle);
+}
+
+// Now $csvData contains the CSV data as an associative array
+print_r($csvData);
 ?>
