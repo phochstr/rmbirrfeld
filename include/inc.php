@@ -558,9 +558,11 @@ function getSponsorDiv(string $sponsors_html) {
     $sponsors = [];
     $sponsors = file($sponsors_html, FILE_SKIP_EMPTY_LINES);
     $x = shuffle($sponsors);
+    $crlf = chr(13) . chr(10);
+    $sponsorsString = implode( $crlf, $sponsors);
     $renderedHTML = <<<EOT
         <div class="sponsor_container">
-            {$sponsors}
+            {$sponsorsString}
         </div>
     EOT;
     return $renderedHTML;
