@@ -398,7 +398,7 @@ switch ($rm_web_url) { // test domain
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
             $debug = true;
-            $dblib_debug = true;
+            $dblib_debug = false;
 
             break;
         }
@@ -415,7 +415,7 @@ switch ($rm_web_url) { // test domain
             $rm_web_offset = '/www';
             $rm_pfbc_jsIncludesPath = '/include/includes';
             $debug = true;
-            $dblib_debug = true;
+            $dblib_debug = false;
 
             break;
         }
