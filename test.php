@@ -52,7 +52,7 @@ echo "\n --\n";
 echo varDumpToString($sponsors);
 
 echo "";
-echo char(13) . char(10);
+echo chr(13) . chr(10);
 
 echo varDumpToString( shuffle($sponsors));
 
