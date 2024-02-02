@@ -1,5 +1,12 @@
 <?php
 
+function varDumpToString($var) {
+    ob_start();
+    var_dump($var);
+    $result = ob_get_clean();
+    return $result;
+}
+
 $base = $_SERVER['DOCUMENT_ROOT'];
 $rm_web_offset = '/www';
 $rm_root = $base . $rm_web_offset;
@@ -25,5 +32,8 @@ if (($handle = fopen($csvFile, 'r')) !== false) {
 }
 
 // Now $csvData contains the CSV data as an associative array
-print_r($csvData);
+//print_r($csvData);
+
+echo varDumpToString($csvData);
+
 ?>
