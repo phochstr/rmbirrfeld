@@ -54,7 +54,7 @@ echo varDumpToString($sponsors);
 print "\r\n";
 echo chr(13) . chr(10);
 
-shuffle($sponsors)
+shuffle($sponsors);
 echo varDumpToString( $sponsors);
 
 ?>
