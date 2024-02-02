@@ -44,7 +44,7 @@ if (($handle = fopen($csvFile, 'r')) !== false) {
 
 // Now $csvData contains the CSV data as an associative array
 echo varDumpToString($csvData);
-echo " --";
+echo "\n --\n";
 echo varDumpToString( getSponsors($csvFile));
 
 ?>
