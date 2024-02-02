@@ -52,7 +52,7 @@ $sponsors = [];
 $sponsors = getSponsors($csvFile);
 echo varDumpToString($sponsors);
 
-print "\r\n";
+print "\r\n---------------------------------------------\r\n";
 echo chr(13) . chr(10);
 
 $x = shuffle($sponsors);
