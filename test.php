@@ -1,10 +1,16 @@
 <?php
 
-function varDumpToString($var) {
-    ob_start();
-    var_dump($var);
-    $result = ob_get_clean();
-    return $result;
+function encodeHTML($myVar) {
+    // print ("<br />encodeHTML('$myVar') = ");
+    if (is_string($myVar)) {
+        $myVar = encodeToUtf8(htmlentities($myVar));
+        // print("'$myVar'");
+    } elseif (is_array($myVar)) {
+        foreach ($myVar as $key => $value) {
+            $myVar[$key] = encodeHTML($value);
+        }
+    }
+    return $myVar;
 }
 
 function getSponsors(string $sponsors_csv) {
@@ -26,7 +32,7 @@ function getSponsorHtmlDivs(string $sponsors_html) {
 
 function printArray(array $array) {
     foreach($array as $key => $value) {
-      echo $key." |". $value . "|";
+      echo $key." |". encodeHTML($value) . "|";
     }    
 }
 
