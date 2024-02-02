@@ -24,6 +24,7 @@ $rm_root = $base . $rm_web_offset;
 
 $csvFile = "{$rm_root}/for_everybody/sponsoren/sponsoren.csv";
 
+/* 
 $csvData = [];
 
 if (($handle = fopen($csvFile, 'r')) !== false) {
@@ -45,6 +46,7 @@ if (($handle = fopen($csvFile, 'r')) !== false) {
 // Now $csvData contains the CSV data as an associative array
 echo varDumpToString($csvData);
 echo "\n --\n";
+ */
 echo varDumpToString( getSponsors($csvFile));
 
 ?>
