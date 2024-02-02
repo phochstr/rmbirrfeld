@@ -17,46 +17,35 @@ function getSponsors(string $sponsors_csv) {
     return $sponsors;    
 }
 
+function getSponsorHtmlDivs(string $sponsors_html) {
+    $sponsors = [];
+    $sponsors = file($sponsors_html, FILE_SKIP_EMPTY_LINES);
+    $x = shuffle($sponsors);
+    return $sponsors;
+}
+
+function printArray(array $array) {
+    foreach($array as $key => $value) {
+      echo $key." |". $value . "|";
+    }    
+}
+
 
 $base = $_SERVER['DOCUMENT_ROOT'];
 $rm_web_offset = '/www';
 $rm_root = $base . $rm_web_offset;
+$crlf = chr(13) . chr(10);
 
-$csvFile = "{$rm_root}/for_everybody/sponsoren/sponsoren.csv";
+// $csvFile = "{$rm_root}/for_everybody/sponsoren/sponsoren.csv";
+$htmlFile = "{$rm_root}/for_everybody/sponsoren/sponsors.html";
 
-/* 
-$csvData = [];
-
-if (($handle = fopen($csvFile, 'r')) !== false) {
-    // Read the first row as headers
-    $headers = fgetcsv($handle);
-
-    // Loop through the remaining rows
-    while (($row = fgetcsv($handle)) !== false) {
-        // Combine headers with row data to create an associative array
-        $rowData = array_combine($headers, $row);
-
-        // Add the associative array to the main data array
-        $csvData[] = $rowData;
-    }
-
-    fclose($handle);
-}
-
-// Now $csvData contains the CSV data as an associative array
-echo varDumpToString($csvData);
-echo "\n --\n";
-*/
 
 $sponsors = [];
-$sponsors = getSponsors($csvFile);
-echo varDumpToString($sponsors);
 
-print "\r\n---------------------------------------------\r\n";
-echo chr(13) . chr(10);
-
-$x = shuffle($sponsors);
-
-echo varDumpToString( $sponsors);
+for ( $i = 0; $i < 10; $i+=1 ) {
+    $sponsors = getSponsorHtmlDivs($htmlFile);
+    printArray($sponsors);
+    echo "$crlf";
+}
 
 ?>
