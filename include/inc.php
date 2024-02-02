@@ -587,7 +587,7 @@ function rm_DownloadListPage(string $listName, string $fileName = "") {
 }
 
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
-    global $rm_web_offset, $rm_root;
+    global $rm_web_offset, $rm_root, $rm_sponsors_html;
 
     // $sponsors = file_get_contents("{$rm_root}/for_everybody/sponsoren/sponsorenblock.html");
     // $sponsors = preg_replace("/\.\.\/\.\./", $rm_web_offset, $sponsors);
