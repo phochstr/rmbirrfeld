@@ -7,6 +7,17 @@ function varDumpToString($var) {
     return $result;
 }
 
+function getSponsors(string $sponsors_csv) {
+    $rows = array_map('str_getcsv', file($sponsors_csv));
+    $header = array_shift($rows);
+    $sponsors = array();
+    foreach ($rows as $row) {
+        $sponsors[] = array_combine($header, $row);
+    }
+    return $sponsors;    
+}
+
+
 $base = $_SERVER['DOCUMENT_ROOT'];
 $rm_web_offset = '/www';
 $rm_root = $base . $rm_web_offset;
@@ -32,8 +43,8 @@ if (($handle = fopen($csvFile, 'r')) !== false) {
 }
 
 // Now $csvData contains the CSV data as an associative array
-//print_r($csvData);
-
 echo varDumpToString($csvData);
+echo " --";
+echo varDumpToString( getSponsors($csvFile));
 
 ?>
