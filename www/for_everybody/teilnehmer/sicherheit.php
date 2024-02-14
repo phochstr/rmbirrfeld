@@ -2,8 +2,7 @@
 require_once ('inc.php');
 $renderedHTML = <<<EOT
 		<div class=rm_h1>Sicherheit</div>
-		<div class=col_block>
-		
+		<div class=col_block>		
 			<div class=rm_h2>Wenige und einfache Standardverfahren</div>
 			<div class=rm_text>
 				In Platzn&auml;he gelten einfache und bew&auml;hrte Standardverfahren.
@@ -35,7 +34,8 @@ $renderedHTML = <<<EOT
                   <li>auf Eure ICAO Aircraft ID zu setzen</li>
                   <li>in der <a href="https://www.flarmnet.org/flarmnet/" target="_blank">Flarmnet Datenbank</a> zu registrieren</li>
                   <li>Euren Rechner mit der tagesaktuellen Flarmnet Datenbank auszur&uuml;sten</li>
-			</ul></div>		</div>
+			</ul></div>
+		</div>
 		<div class=lst_col_block>
 		
 			<div class=rm_h2>Vermeidung von Kollisionen</div>
@@ -71,11 +71,18 @@ $renderedHTML = <<<EOT
 			
 		</div>
 		<div class=big_col_block>
+			<div class=rm_h1>besondere Gefahren in Platznähe</div>
+			
+			<div class=rm_text>
+				<img border="0" src="../../resources/graphics/organisation/Folie4.PNG">
+			</div>
+			
 			<div class=rm_h2>Hochspannungsleitung</div>
 			<div class=rm_text>
 				Entlang des nord-&ouml;stlichen Fusses des Chestenbergs verl&auml;uft eine Hochspannungsleitung,
 				welche sowohl s&uuml;d-&ouml;stlich als auch n&ouml;rdlich weiterf&uuml;hrt. Die Masth&ouml;hen betragen bis zu hundert Meter.
 			</div>
+			
 			<div class=rm_h2>Pr&uuml;fanlage f&uuml;r Gasturbinen</div>
 			<div class=rm_text>
 				1.5 km SW der Flugplatzmitte befindet sich eine Pr&uuml;fanlage f&uuml;r Gasturbinen.
@@ -88,9 +95,7 @@ $renderedHTML = <<<EOT
 				Verkehrs wird &uuml;ber den Sektor West abgewickelt (Einflug > 4000 ft; Ausflug nach Leistung des Flugzeuges). Bitte auf diesen Verkehr achten.
 				Das Einfliegen in den Bereich der Motorflugvolten ist unter allen Umst&auml;nden zu unterlassen.
 			</div>
-			<div class=rm_text>
-				<img border="0" src="../../resources/graphics/organisation/Folie4.PNG">
-			</div>
+			
 		</div>
 EOT;
 
