@@ -69,8 +69,7 @@ $renderedHTML = <<<EOT
 		<div class=lst_col_block>
 
 			<div class=rm_h2>Loggereinstellung</div>
-			<div class=rm_text align="justify">Aufzeichnungsintervall auf maximal
-				10 Sekunden einstellen (optimal ist 2 bis 4 Sekunden).</div>
+			<div class=rm_text align="justify">Aufzeichnungsintervall auf 1 Sekunde einstellen.</div>
 			<div class=rm_text>
 				Im Logger sind folgende Angaben zu speichern:
 				<ul>
