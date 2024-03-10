@@ -8,16 +8,14 @@ $renderedHTML = <<<EOT
 			<div class=rm_h2>Abgabe der IGC-Dateien</div>
 			<div class=rm_text align="justify">
 				Das Auslesen des Loggers wird nicht vom Auswertungsteam, sondern von den Piloten ausgef&uuml;hrt.
-				Die IGC-Dateien k&ouml;nnen anschliessend auf der Webseite {$rm_web_url} unter IGC Upload hochgeladen werden.
-<!--				Wer keinen eigenen PC dabei hat, kann die daf&uuml;r vorgesehenen PC's im Briefingraum benutzen.
--->
+				Die IGC-Dateien k&ouml;nnen anschliessend auf <a href="{$rm_web_url}">dieser Webseite</a> unter IGC Upload hochgeladen werden.
 				<br /> <b><font color="#FF0000">Achtung: IGC-Datei nach dem Auslesen auf keinen Fall umbenennen!</font></b>
 			</div>
 
 			<div class=rm_h2>Identifikation der IGC-Datei</div>
 			<div class=rm_text align="justify">
 				Damit die IGC-Datei eindeutig dem Piloten zugeordnet werden kann, bitte die <b><font color="#FF0000">LoggerID</font></b>
-				(gem&auml;ss untenstehendem Beispiel) bei der Anmeldung vermerken oder	nachtr&auml;glich via Email an das OK senden.<br />
+				(gem&auml;ss untenstehendem Beispiel) bei der Anmeldung vermerken oder nachtr&auml;glich via Email an das OK senden.<br />
                 Wir brauchen diese Angabe (ebenso wie die FlarmId) vor dem ersten Start.
 			</div>
 
@@ -66,10 +64,7 @@ $renderedHTML = <<<EOT
 			</div>
 
 		</div>
-	</div>
-	<div class=col_block>
-		<div class=lst_col_block>
-
+		<div class=col_block>
 			<div class=rm_h2>Loggereinstellung</div>
 			<div class=rm_text align="justify">Aufzeichnungsintervall auf 1 Sekunde einstellen.</div>
 			<div class=rm_text>
@@ -92,12 +87,11 @@ $renderedHTML = <<<EOT
 				Ein Logger mit Motorlaufaufzeichnung ist vorgeschrieben. Siehe SM Reglement 5.1.3.4. f&uuml;r Details.
 			</div>
 
+			<div class=rm_h2>IGC Ranking</div>
+			<div class=rm_text align="justify">
+				Dieser Wettbewerb zählt für das <a href="https://rankingdata.fai.org/">IGC Ranking</a>.
+			</div>
 		</div>
-		<div class=lst_col_block>
-
-		<div class=rm_h2>IGC Ranking</div>
-		<div class=rm_text align="justify">Dieser Wettbewerb zählt für das <a href="https://rankingdata.fai.org/">IGC Ranking</a>.</div>
-
 	</div>
 
 

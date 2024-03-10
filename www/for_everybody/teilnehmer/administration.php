@@ -219,40 +219,6 @@ $renderedHTML .= <<<EOT
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>
 
-<!--
-		<div class=rm_h2>Die Jury</div>
-		<div class=rm_text>
-		<table width=100%>
-			<tr>
-				<th class=td_1_c><b>Pr&auml;sident<br />Thomas Frey</th>
-				<th class=td_1_c><b>Mitglied<br />offen</th>
-				<th class=td_1_c><b>Mitglied<br />offen</th>
-			</tr>
-			<tr>
-				<td class=td_1_c><img src="../../resources/photos/organisation/Thomas_Frey_middle.jpg" height="150"></td>
-				<td class=td_1_c><img src="../../resources/photos/organisation/nopic.jpg" height="150"></td>
-				<td class=td_1_c><img src="../../resources/photos/organisation/nopic.jpg" height="150"></td>
-			</tr>
-		</table>
-		</div>
-
-
-
-		<div class=rm_h2>Die Klassensprecher</div>
-		<div class=rm_text>
-		<table width=100%>
-			<tr>
-				<td class=td_1_c><b>gem. offene Klasse</b><br />Gabriel Rossier</td>
-				<td class=td_1_c><b>gem. 15m-Klasse</b><br />David Leemann</td>
-			</tr>
-			<tr>
-				<td class=td_1_c><img src="../../resources/photos/teilnehmer/Gabriel_Rossier_middle.jpg" height="150"></td>
-				<td class=td_1_c><img src="../../resources/photos/organisation/David_Leemann.jpg" height="150"></td>
-			</tr>
-		</table>
-		</div>
--->
-
 		<div class=rm_h2>Kontakte</div>
 		<div class=rm_text>
 		<table width=100%>
