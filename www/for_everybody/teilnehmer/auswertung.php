@@ -66,6 +66,8 @@ $renderedHTML = <<<EOT
 			</div>
 
 		</div>
+	</div>
+	<div class=col_block>
 		<div class=lst_col_block>
 
 			<div class=rm_h2>Loggereinstellung</div>
@@ -91,6 +93,14 @@ $renderedHTML = <<<EOT
 			</div>
 
 		</div>
+		<div class=lst_col_block>
+
+		<div class=rm_h2>IGC Ranking</div>
+		<div class=rm_text align="justify">Dieser Wettbewerb zählt für das <a href="https://rankingdata.fai.org/">IGC Ranking</a>.</div>
+
+	</div>
+
+
 EOT;
 
 // ------------------------------------------------------------------------------------------------
