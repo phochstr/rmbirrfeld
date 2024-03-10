@@ -87,7 +87,7 @@ a {
 	border-bottom-style: solid;
 	border-bottom-color: #000077;
 }
-a.normal {
+.normal a {
 	color: #0000bb;
 	background-color: #c7c7c7;
 	text-decoration: none;
