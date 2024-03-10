@@ -8,7 +8,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_h2>Abgabe der IGC-Dateien</div>
 			<div class=rm_text align="justify">
 				Das Auslesen des Loggers wird nicht vom Auswertungsteam, sondern von den Piloten ausgef&uuml;hrt.
-				Die IGC-Dateien k&ouml;nnen anschliessend auf <a href="{$rm_web_url}">dieser Webseite</a> unter IGC Upload hochgeladen werden.
+				Die IGC-Dateien k&ouml;nnen anschliessend auf <a class=normal href="../igc/igc_upload.php">dieser Webseite unter IGC Upload</a> hochgeladen werden.
 				<br /> <b><font color="#FF0000">Achtung: IGC-Datei nach dem Auslesen auf keinen Fall umbenennen!</font></b>
 			</div>
 
