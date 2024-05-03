@@ -49,7 +49,7 @@ if ($ResultPointer) {
     if ($result == false) {
         $rm_msg = "cannot write file $filename";
     } else {
-        $rm_msg = "$result bytes in $filename wait to be downloaded..."
+        $rm_msg = "$result bytes in $filename wait to be downloaded...";
     }
 }
 
