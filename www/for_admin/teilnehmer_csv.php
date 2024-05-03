@@ -45,7 +45,12 @@ if ($ResultPointer) {
     $filename = "../resources/downloads/teilnehmerliste_" . date('d-M-Y') . ".csv";
     
     // write file contents 
-    file_put_contents($filename, $renderedHTML, LOCK_EX);    
+    $result = file_put_contents($filename, $renderedHTML, LOCK_EX);    
+    if ($result == false) {
+        $rm_msg = "cannot write file $filename";
+    } else {
+        $rm_msg = "$result bytes in $filename wait to be downloaded..."
+    }
 }
 
 rm_DownloadListPage("Teilnehmer CSV", $filename);
