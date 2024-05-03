@@ -585,7 +585,7 @@ function rm_DownloadListPage(string $listName, string $fileName = "") {
         <div class="rm_h1">{$listName}</div>
         <div class="rm_text">{$message}</div>
     EOT;
-    return rm_displayPageAndSponsors($listName, 'page', $renderedHTML);
+    return rm_displayPage($listName, 'page', $renderedHTML);
 }
 
 function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
