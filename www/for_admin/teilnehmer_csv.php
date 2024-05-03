@@ -18,11 +18,11 @@ $filename = "";
 $ResultPointer = DBQuery($query);
 
 if ($ResultPointer) {
-    $rm_msg .= "<br/>--- Results found:";
+    $debug_msg .= "<br/>--- Results found:";
     $newLine = chr(13) . chr(10);
     $renderedHTML = "FSB-Nr;Vorname;Name;Strasse;PLZ;Ort;TelP;TelG;HandyP;HandyG;Immatrikulation;WK;Klasse;Teamname;T-Shirt;Flugzeug;Gruppe;e-Mail;Notfall-Kontakt;Logger;LoggerID;Foto;Pilot2;Pilot3;Pilot4;Pilot5;Sportliz;Camping;Rueckholen;Flarm;Angaben";
     $renderedHTML .= $newLine;
-    $rm_msg .= "<br/>" . $renderedHTML . "<p/>";
+    $debug_msg .= "<br/>" . $renderedHTML . "<p/>";
 
     for ($i = 0; $i < mysqli_num_rows($ResultPointer); $i ++) {
         // do not use the DBFetchRow here since we want utf-8 characters, not html codes.
@@ -33,7 +33,7 @@ if ($ResultPointer) {
         }
         $csvLine = substr($csvLine, 0, strlen($csvLine)-1); // remove ";" at end
         $renderedHTML .=  $csvLine . $newLine;
-        $rm_msg .= $csvLine . "<p/>";
+        $debug_msg .= $csvLine . "<p/>";
     }
     $renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
     
