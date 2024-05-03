@@ -29,7 +29,7 @@ if ($ResultPointer) {
         $Daten = mysqli_fetch_row($ResultPointer);
         $csvLine = "";
         foreach ($Daten as $data) {
-            $csv_line .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
+            $csvLine .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
         }
         $renderedHTML .= $csvLine . $newLine;
         $rm_msg .= $csvLine . "<p/>";
