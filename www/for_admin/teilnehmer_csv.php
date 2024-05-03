@@ -28,7 +28,7 @@ if ($ResultPointer) {
         // do not use the DBFetchRow here since we want utf-8 characters, not html codes.
         $Daten = mysqli_fetch_row($ResultPointer);
         foreach ($Daten as $data) {
-            $rm_msg .= "<br/>\"" . str_replace("\"", "\"\"", $data) . "\";";
+            $rm_msg .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
             $renderedHTML .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
         }
         $renderedHTML = substr($renderedHTML, 0, strlen($renderedHTML) - 1) . $newLine;
