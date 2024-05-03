@@ -18,11 +18,15 @@ $filename = "";
 $ResultPointer = DBQuery($query);
 
 if ($ResultPointer) {
-    $debug_msg .= "<br/>--- Results found:";
+    if ($debug) {
+        $debug_msg .= "<br/>--- Results found:";
+    }
     $newLine = chr(13) . chr(10);
     $renderedHTML = "FSB-Nr;Vorname;Name;Strasse;PLZ;Ort;TelP;TelG;HandyP;HandyG;Immatrikulation;WK;Klasse;Teamname;T-Shirt;Flugzeug;Gruppe;e-Mail;Notfall-Kontakt;Logger;LoggerID;Foto;Pilot2;Pilot3;Pilot4;Pilot5;Sportliz;Camping;Rueckholen;Flarm;Angaben";
     $renderedHTML .= $newLine;
-    $debug_msg .= "<br/>" . $renderedHTML . "<p/>";
+    if ($debug) {
+        $debug_msg .= "<br/>" . $renderedHTML . "<p/>";
+    }
 
     for ($i = 0; $i < mysqli_num_rows($ResultPointer); $i ++) {
         // do not use the DBFetchRow here since we want utf-8 characters, not html codes.
@@ -33,7 +37,9 @@ if ($ResultPointer) {
         }
         $csvLine = substr($csvLine, 0, strlen($csvLine)-1); // remove ";" at end
         $renderedHTML .=  $csvLine . $newLine; // add newline
-        $debug_msg .= $csvLine . "<br/>";
+        if ($debug) {
+            $debug_msg .= $csvLine . "<br/>";
+        }
     }
     // $renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML); // removed because it caused file write errors.
   
