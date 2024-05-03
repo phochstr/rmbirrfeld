@@ -32,10 +32,10 @@ if ($ResultPointer) {
             $csvLine .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
         }
         $csvLine = substr($csvLine, 0, strlen($csvLine)-1); // remove ";" at end
-        $renderedHTML .=  $csvLine . $newLine;
-        $debug_msg .= $csvLine . "<p/>";
+        $renderedHTML .=  $csvLine . $newLine; // add newline
+        $debug_msg .= $csvLine . "<br/>";
     }
-    // $renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
+    $renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
   
     // delete existing old versions of list
     deleteFilesLike("../resources/downloads/teilnehmerliste_*.csv");
