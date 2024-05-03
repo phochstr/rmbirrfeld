@@ -36,8 +36,7 @@ if ($ResultPointer) {
         $debug_msg .= $csvLine . "<p/>";
     }
     // $renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
-    // $rm_msg = iconv("UTF-8","ISO-8859-1",$debug_msg);
-    
+  
     // delete existing old versions of list
     deleteFilesLike("../resources/downloads/teilnehmerliste_*.csv");
 
