@@ -31,7 +31,8 @@ if ($ResultPointer) {
         foreach ($Daten as $data) {
             $csvLine .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
         }
-        $renderedHTML .= $csvLine . $newLine;
+        $csvLine = substr($csvLine, 0, length($csvLine)-1); // remove ";" at end
+        $renderedHTML .=  $csvLine . $newLine;
         $rm_msg .= $csvLine . "<p/>";
     }
     $renderedHTML = iconv("UTF-8","ISO-8859-1",$renderedHTML);
