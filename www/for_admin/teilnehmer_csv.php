@@ -31,7 +31,7 @@ if ($ResultPointer) {
         foreach ($Daten as $data) {
             $csvLine .= "\"" . str_replace("\"", "\"\"", $data) . "\";";
         }
-        $csvLine = substr($csvLine, 0, length($csvLine)-1); // remove ";" at end
+        $csvLine = substr($csvLine, 0, strlen($csvLine)-1); // remove ";" at end
         $renderedHTML .=  $csvLine . $newLine;
         $rm_msg .= $csvLine . "<p/>";
     }
