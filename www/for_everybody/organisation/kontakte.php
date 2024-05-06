@@ -35,7 +35,8 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Web Portal',         'Philipp', 'Philipp Lüthi', 'philipp_luethi_small.jpg');
 		$renderedHTML .= okEntry( 'Medien / PR',        'Du?', 'Vakant', 'nopic.jpg');
         $renderedHTML .= okEntry( 'Sponsoring / PR',    'Du?', 'Vakant', 'nopic.jpg');
-
+		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 825 8263', '+41 79 825 8263', 'al-small.jpg');
+    	
         break;
 
     case "SFB" :
@@ -50,7 +51,8 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
     	$renderedHTML .= okEntry( 'Medien',      		'Andi', 'Andi Hofer', 'andi-04.jpg');
     	$renderedHTML .= okEntry( 'Sponsoring',   		'Andi', 'Andi Hofer', 'andi-05.jpg');
-
+		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 xxx xxxx', '+41 79 xxx xxxx', 'al-small.jpg');
+    	
         break;
 
     case "SGL" :
@@ -70,10 +72,10 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Sponsoring',       	'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg');
     	$renderedHTML .= okEntry( 'Kasse',    			'Matthias', 'Matthias Kramer', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Web',      			'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
-
+		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 xxx xxxx', '+41 79 xxx xxxx', 'al-small.jpg');
+    	
         break;
 }
-    	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 825 8263', '+41 79 825 8263', 'al-small.jpg');
     	$renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', '../../graphics/sponsoren/logo_red.png');
 
 // ------------------------------------------------------------------------------------------------
