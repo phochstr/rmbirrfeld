@@ -73,7 +73,7 @@ switch ($rm_ausrichter) {
 
         break;
 }
-    	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 205 6474', '+41 79 205 6474', 'al-small.jpg');
+    	$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 825 8263', '+41 79 825 8263', 'al-small.jpg');
     	$renderedHTML .= okEntry( 'Flugplatz Birrfeld', '+41 56 464 4040', '+41 56 464 4040', '../../graphics/sponsoren/logo_red.png');
 
 // ------------------------------------------------------------------------------------------------
