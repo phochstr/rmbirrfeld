@@ -22,7 +22,8 @@ if ($ResultPointer) {
         $debug_msg .= "<br/>--- Results found:";
     }
     $newLine = chr(13) . chr(10);
-    $renderedHTML = "FSB-Nr;Vorname;Name;Strasse;PLZ;Ort;TelP;TelG;HandyP;HandyG;Immatrikulation;WK;Klasse;Teamname;T-Shirt;Flugzeug;Gruppe;e-Mail;Notfall-Kontakt;Logger;LoggerID;Foto;Pilot2;Pilot3;Pilot4;Pilot5;Sportliz;Camping;Rueckholen;Flarm;Angaben";
+    $renderedHTML = "\xEF\xBB\xBF"; // BOM for UTF-8
+    $renderedHTML .= "FSB-Nr;Vorname;Name;Strasse;PLZ;Ort;TelP;TelG;HandyP;HandyG;Immatrikulation;WK;Klasse;Teamname;T-Shirt;Flugzeug;Gruppe;e-Mail;Notfall-Kontakt;Logger;LoggerID;Foto;Pilot2;Pilot3;Pilot4;Pilot5;Sportliz;Camping;Rueckholen;Flarm;Angaben";
     $renderedHTML .= $newLine;
     if ($debug) {
         $debug_msg .= "<br/>" . $renderedHTML . "<p/>";
