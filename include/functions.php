@@ -222,7 +222,6 @@ function auswahlVereine() {
         "Bex les Martinets",
         "Biel",
         "Bleienbach",
-        "Chestenberg",
         "Courtelary",
         "Cumulus",
         "Dittingen",
