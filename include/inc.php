@@ -212,16 +212,13 @@ switch ($rm_ausrichter) {
         $mailto_list_ok .= ', ' . 'christian.dornes@gmail.com'; // Christian Dornes
         // $mailto_list_ok .= ', ' . 'roger.walt@gmail.com'; // Roger Walt
         $mailto_list_ok .= ', ' . 'alexander.zwahlen@hotmail.com'; // Alex Zwahlen
-        $mailto_list_ok .= ', ' . 'rtfm89@gmail.com'; //
-        // $mailto_list_ok .= ', ' . ''; //
-        // $$mailto_list_ok .= ', ' . 'tobias@graemer.net'; // Tobias Grämer
-        // $mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
+        $mailto_list_ok .= ', ' . 'rtfm89@gmail.com'; // David Humair
+        $mailto_list_ok .= ', ' . 'daniel.schoeneck@hb-536.ch'; // Daniel Schoeneck
         // $mailto_list_ok .= ', ' . 'clemente.dalmagro@acm.org'; // Clemente dal Magro
         $mailto_list_ok .= ', ' . 'OlivierLiechtiAuK@compuserve.com'; // Olivier Liechti
         // $mailto_list_ok .= ', ' . 'max.humbel@hispeed.ch'; // Max Humbel
-        // $mailto_list_ok .= ', ' . 'sfschlepp@swissonline.ch'; // Guido Pellicioli / Schleppchef
-        // $mailto_list_ok .= ', ' . 'u_pzi@bluewin.ch'; // Urs Pestalozzi
-
+        // $mailto_list_ok .= ', ' . ''; //
+       
         /*
          * Template, for extending the list above
          * $mailto_list_ok .= ', ' . ''; //
