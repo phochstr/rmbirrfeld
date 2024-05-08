@@ -115,7 +115,7 @@ class Teilnehmer
     {
         $rm = new rm();
         if ($class == '') {
-            $this->list = $rm->load_table($this->tn_table, "WHERE name != ''", "ORDER BY gruppe, name, vorname");
+            $this->list = $rm->load_table($this->tn_table, "WHERE name != ''", "ORDER BY name, vorname");
         } else {
             $this->list = $rm->load_table($this->tn_table, "WHERE rmactiv = 'ja' AND name != '' AND klasse = '$class'", "ORDER BY name, vorname");
         }

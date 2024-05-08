@@ -22,6 +22,7 @@ function addresseeString($participant, $nonparticipant) {
 			$text .= substr ( $teilnehmer ['vorname'], 0, 1 ) . ".&nbsp;{$teilnehmer['name']}, ";
 		}
 	}
+	
 	return ($text == '') ? '' : encodeToUtf8 ( "{$text}" );
 }
 
@@ -128,8 +129,8 @@ switch ($action) {
 		$newEmail->Subject = $subject;
 		$newEmail->Body = $tmp_message;
 
-		// add OK if selected
-		if ($ok == 'ok') {
+		// add OK
+		if ($ok == 'on') {
 			// display OK on output screen
 			$tmp_list_ok = $mailto_list_ok;
 			
@@ -140,19 +141,31 @@ switch ($action) {
 			}
 		}
 
-		// add participants and non-participants in one loop through Teilnehmer
+		// add participants
 		$teilnehmer_list = new Teilnehmer ();
-		foreach ( $teilnehmer_list->list as $teilnehmer ) {
-			if ($teilnehmer ['email'] == '')
+		if ($participant == 'on') {
+			foreach ( $teilnehmer_list->list as $teilnehmer ) {
+				if ($teilnehmer ['email'] == '')
 				continue;
-			if ($participant == 'on' && $teilnehmer ['rmactiv'] == 'ja')
-				$newEmail->AddBCC ( $teilnehmer ['email'] );
-			if ($nonparticipant == 'on' && $teilnehmer ['rmactiv'] == 'nein')
-				$newEmail->AddBCC ( $teilnehmer ['email'] );
+				if ($teilnehmer ['rmactiv'] == 'ja') {
+					$newEmail->AddAddress ( $teilnehmer ['email'] );
+				}			
+			}	
 		}
+		// ... and nonparticipants
+		if ($nonparticipant == 'on') {
+			foreach ( $teilnehmer_list->list as $teilnehmer ) {
+				if ($teilnehmer ['email'] == '')
+					continue;
+				if ($teilnehmer ['rmactiv'] == 'nein') {
+					$newEmail->AddAddress ( $teilnehmer ['email'] );
+				}
+			}
+		}
+		
 		// send if possible
 		if (! $newEmail->Send ()) {
-			$error_message = "E-Mails konnten nicht verschickt werden! " . $newEmail->ErrorInfo;
+			$error_message = "E-Mails konnten nicht verschickt werden! " . $newEmail->ErrorInfo .  implode( ', ', $newEmail->getAllRecipientAddresses());
 		}
 
 		// save mail in database.
@@ -218,7 +231,7 @@ $renderedHTML = <<<EOT
 			<tr>
 		</table>
 
-		<div class=rm_h3>E-Mails geht an folgende Teilnehmer:</div>
+		<div class=rm_h3>E-Mail geht an folgende Teilnehmer:</div>
 		<table>
 			<tr>
 				<td>
@@ -227,7 +240,7 @@ $renderedHTML = <<<EOT
 			</tr>
 		</table>
 
-		<div class=rm_h3>E-Mails geht an folgende OK-Teilnehmer:</div>
+		<div class=rm_h3>E-Mail geht an folgende OK-Teilnehmer:</div>
 		<table>
 			<tr>
 				<td>
