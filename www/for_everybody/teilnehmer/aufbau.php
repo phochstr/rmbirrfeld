@@ -16,8 +16,8 @@ $renderedHTML = <<<EOT
 
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr valign="middle" align="center">
-			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></a></td>
-			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" height="240px;" border="0" /></a></td>
+			<td><img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></td>
+			<td><img src="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" height="240px;" border="0" /></td>
 			</tr>
 			<tr>
 				<td>&nbsp;
@@ -41,7 +41,7 @@ $renderedHTML = <<<EOT
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr valign="middle" align="center">
 			<td><img src="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" height="240px;" border="0" /></td>
-			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" height="240px;" border="0" /></a></td>
+			<td><img src="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" height="240px;" border="0" /></td>
 			</tr>
 			<tr>
 				<td>&nbsp;
