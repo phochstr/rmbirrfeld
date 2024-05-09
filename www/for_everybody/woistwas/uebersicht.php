@@ -12,12 +12,12 @@ $renderedHTML = <<<EOT
 			</tr>
 			<tr valign="middle" align="center">
 				<td><a href="../../resources/graphics/organisation/zufahrt.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/zufahrt.jpg" height="240px;" border="0" /></a></td>
-				<td><a href="../../resources/graphics/organisation/lageplan.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+				<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></a></td>
 				<td><a href="../../resources/graphics/organisation/rm-city.png" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/rm-city.png" height="240px;" border="0" /></a></td>
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br />A3 Ausfahrt Lupfig!</td>
-				<td class=rm_h2 align="center">Lageplan Fluggel&auml;nde</td>
+				<td class=rm_h2 align="center">Anhänger-Parkordnung</td>
 				<td class=rm_h2 align="center">{$rm_comp_type} City</td>
 			</tr>
 		</table>

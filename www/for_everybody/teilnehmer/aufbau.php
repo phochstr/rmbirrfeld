@@ -21,8 +21,8 @@ $renderedHTML = <<<EOT
 				<td>&nbsp;
 			</tr>
 			<tr valign="middle" align="center">
-			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
-			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></a></td>
+			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" height="240px;" border="0" /></a></td>
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">Montageaufstellung</td>
@@ -47,8 +47,8 @@ $renderedHTML = <<<EOT
 				<td>&nbsp;
 			</tr>
 			<tr valign="middle" align="center">
-			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
-			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" height="240px;" border="0" /></a></td>
+			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" height="240px;" border="0" /></a></td>
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">Startaufstellung</td>
