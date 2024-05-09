@@ -19,13 +19,6 @@ $renderedHTML = <<<EOT
 			<td><img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></td>
 			<td><img src="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" height="240px;" border="0" /></td>
 			</tr>
-			<tr>
-				<td>&nbsp;
-			</tr>
-			<tr>
-				<td class=rm_h3 align="center">Montageaufstellung</td>
-				<td class=rm_h3 align="center">Montageaufstellung Detail</td>
-			</tr>
 		</table>
 
     
@@ -42,13 +35,6 @@ $renderedHTML = <<<EOT
 			<tr valign="middle" align="center">
 			<td><img src="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" height="240px;" border="0" /></td>
 			<td><img src="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" height="240px;" border="0" /></td>
-			</tr>
-			<tr>
-				<td>&nbsp;
-			</tr>
-			<tr>
-				<td class=rm_h3 align="center">Startaufstellung Piste 08</td>
-				<td class=rm_h3 align="center">Startaufstellung Piste 26</td>
 			</tr>
 		</table>
 		<p/>
