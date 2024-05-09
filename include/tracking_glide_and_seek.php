@@ -39,7 +39,7 @@ function gsTrackingWriteAircraftFileForClass(array $gliders, int $class, bool $o
 	$fileName = $rm_tracking_dir . '/' . getGsClassAircraftFileName ( $class );
 
 	if ($overwrite) {
-		if (file_exists ( $filenName )) {
+		if (file_exists ( $fileName )) {
 			unlink ( $fileName );
 		}
 	}
