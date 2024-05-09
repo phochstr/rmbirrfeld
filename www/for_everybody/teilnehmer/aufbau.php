@@ -4,21 +4,59 @@ require_once('inc.php');
 $renderedHTML = <<<EOT
         <div class=rm_h1>Aufbau</div>
         <div class=big_col_block>
+
+		<div class=rm_h2>Montagepl&auml;tze</div>
+		<div class=rm_text>
+			Die Montagepl&auml;tze befinden sich am s&uuml;dlichen Platzrand. Die Flugzeuge verf&uuml;gen, nach Klassen geordnet, &uuml;ber einen Standplatz f&uuml;r den Anh&auml;nger.
+			In diesem Bereich k&ouml;nnen die Flugzeuge auch montiert &uuml;bernachten. Es ist darauf zu achten, dass der Zugang zu den Anh&auml;ngern 
+			f&uuml;r die anderen Teilnehmenden immer gew&auml;hrt bleibt.
+		</div>
+
+		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
+			<tr>
+				<td class=rm_h1>Montageaufstellung</td>
+				<td class=rm_h1>Montageaufstellung Detail</td>
+			</tr>
+			<tr>
+				<td>&nbsp;
+			</tr>
+			<tr valign="middle" align="center">
+			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+			</tr>
+			<tr>
+				<td class=rm_h2 align="center">Montageaufstellung</td>
+				<td class=rm_h2 align="center">Montageaufstellung Detail</td>
+			</tr>
+		</table>
+
     
-    	<div class=rm_h2>Montagepl&auml;tze</div>
-    		<div class=rm_text>
-    			Die Montagepl&auml;tze befinden sich am s&uuml;dlichen Platzrand. Die Flugzeuge verf&uuml;gen, nach Klassen geordnet, &uuml;ber einen Standplatz f&uuml;r den Anh&auml;nger.
-    			In diesem Bereich k&ouml;nnen die Flugzeuge auch montiert &uuml;bernachten. Es ist darauf zu achten, dass der Zugang zu den Anh&auml;ngern 
-    			f&uuml;r die anderen Teilnehmenden immer gew&auml;hrt bleibt.
-    		</div>
     
     	<div class=rm_h2>Montieren / Aufstellen / Komprimieren</div>
-    		<div class=rm_text>
-    			In der Regel wird montiert. Ausnahmen davon werden per WhatsApp und im Internet publiziert.
-    			Aufgestellt wird, sobald die Pistenrichtung klar ist.
-    			Dreissig Minuten vor dem Start wird komprimiert.
-    		</div>
-    
+		<div class=rm_text>
+			In der Regel wird montiert. Ausnahmen davon werden per WhatsApp und im Internet publiziert.
+			Aufgestellt wird, sobald die Pistenrichtung klar ist.
+			Dreissig Minuten vor dem Start wird komprimiert.
+		</div>
+		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
+			<tr>
+				<td class=rm_h1>Startaufstellung Piste 08</td>
+				<td class=rm_h1>Startaufstellung Piste 26</td>
+			</tr>
+			<tr>
+				<td>&nbsp;
+			</tr>
+			<tr valign="middle" align="center">
+			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/lageplan.png" height="240px;" border="0" /></a></td>
+			</tr>
+			<tr>
+				<td class=rm_h2 align="center">Startaufstellung</td>
+				<td class=rm_h2 align="center">Startaufstellung Detail</td>
+			</tr>
+		</table>
+
+
     	<div class=rm_h2>Wasserballast</div>
     		<div class=rm_text>
     			Wasserballast ist bis zum zugelassenen Gesamtgewicht erlaubt. 
