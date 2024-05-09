@@ -566,7 +566,7 @@ class IGCFileNameHandler
     // structure containing all parts of the file name
     private $completeYear;
 
-    // the guessed real year of the file name. We assume that flights are not older than 10 years.
+    // the guessed 1-digit year of the file name. We assume that flights are not older than 10 years.
     private $year;
 
     // file name parts
@@ -590,12 +590,14 @@ class IGCFileNameHandler
     function setIgcFilename($igcFilename)
     {
         $this->igcFilename = $igcFilename;
-        if (preg_match('/^([0-9])([1-9abc])([1-9a-v])([0-9a-z])([0-9a-z]{3})([1-9a-z])\.igc$/', $igcFilename, $this->igcfn) == 1) {
+        // tricky thing here: manufacturer code ist most often 1 character, however, it may also be 3 characters - so, filename length is variable.
+        if (preg_match('/^([0-9])([1-9abc])([1-9a-v])([0-9a-z]|[0-9a-z]{3})([0-9a-z]{3})([1-9a-z])\.igc$/', $igcFilename, $this->igcfn) == 1) 
+        {
             // set components
             $this->setComponents();
             return true;
         } else {
-            $this->error .= "Dateiname {$igcFilename} entspricht nicht den IGC Konventionen - bitte nicht umbenennen!<br />";
+            $this->error .= "Dateiname $igcFilename entspricht nicht den IGC Konventionen - bitte nicht umbenennen!<br />";
             return false;
         }
     }
@@ -608,7 +610,8 @@ class IGCFileNameHandler
         $this->manufacturer = $this->igcfn[4];
         $this->serial = $this->igcfn[5];
         $this->sequenceNo = $this->igcfn[6];
-        $thisYear = strftime('Y', date());
+        // calculate a year up to 9 years back
+        $thisYear = date('Y');
         $digit = $thisYear % 10;
         $this->completeYear = ($digit < $this->year) ? (10 * (($thisYear / 10) - 1) + $this->year) : (10 * ($thisYear / 10) + $this->year);
     }
@@ -678,7 +681,7 @@ class IGCFileNameHandler
             $this->setDay($dateObj->format('d'));
             return true;
         } else {
-            $this->error .= "date $datestring} not understandable; use 'Y-m-d' convention.<br />";
+            $this->error .= "date $datestring not understandable; use 'Y-m-d' convention.<br />";
             return false;
         }
     }
