@@ -15,16 +15,12 @@ $renderedHTML = <<<EOT
 		<p/>
 
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
-			<tr>
-				<td class=rm_h3>Montageaufstellung</td>
-				<td class=rm_h3>Montageaufstellung Detail</td>
-			</tr>
-			<tr>
-				<td>&nbsp;
-			</tr>
 			<tr valign="middle" align="center">
 			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></a></td>
 			<td><a href="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" height="240px;" border="0" /></a></td>
+			</tr>
+			<tr>
+				<td>&nbsp;
 			</tr>
 			<tr>
 				<td class=rm_h3 align="center">Montageaufstellung</td>
@@ -40,21 +36,19 @@ $renderedHTML = <<<EOT
 			Aufgestellt wird, sobald die Pistenrichtung klar ist.
 			Dreissig Minuten vor dem Start wird komprimiert.
 		</div>
+		<p/>
+
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
-			<tr>
-				<td class=rm_h3>Startaufstellung Piste 08</td>
-				<td class=rm_h3>Startaufstellung Piste 26</td>
-			</tr>
-			<tr>
-				<td>&nbsp;
-			</tr>
 			<tr valign="middle" align="center">
 			<td><img src="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" height="240px;" border="0" /></td>
 			<td><a href="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" class="highslide" onclick="return hs.expand(this)"> <img src="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" height="240px;" border="0" /></a></td>
 			</tr>
 			<tr>
-				<td class=rm_h3 align="center">Startaufstellung</td>
-				<td class=rm_h3 align="center">Startaufstellung Detail</td>
+				<td>&nbsp;
+			</tr>
+			<tr>
+				<td class=rm_h3 align="center">Startaufstellung Piste 08</td>
+				<td class=rm_h3 align="center">Startaufstellung Piste 26</td>
 			</tr>
 		</table>
 		<p/>
