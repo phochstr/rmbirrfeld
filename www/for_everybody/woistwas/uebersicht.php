@@ -4,7 +4,7 @@ $renderedHTML = <<<EOT
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr>
 					<td class=rm_h1>Zufahrt Birrfeld</td>
-					<td class=rm_h1>Lageplan</td>
+					<td class=rm_h1>Montageaufstellung</td>
 					<td class=rm_h1>{$rm_comp_type} City</td>
 			</tr>
 			<tr>
@@ -17,7 +17,7 @@ $renderedHTML = <<<EOT
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br />A3 Ausfahrt Lupfig!</td>
-				<td class=rm_h2 align="center">Anhänger-Parkordnung</td>
+				<td class=rm_h2 align="center">Montageaufstellung</td>
 				<td class=rm_h2 align="center">{$rm_comp_type} City</td>
 			</tr>
 		</table>
