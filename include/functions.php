@@ -454,17 +454,19 @@ function isLoggerIdString($loggerIdString) {
     return true;
 }
 
-// see igc_fr_specification_2020-11-25_with_al6.pdf - or newer from
+// see 
 // https://www.fai.org/page/igc-approved-flight-recorders
+// last update: 05-2024
 $igc_manufacturercodes = 'ACDEFGHIKLMNPRSTVZ';
-$igc_3_letter_codes =    array('ACT', 'CAM', 'CNI', 'DSX', 'EWA', 'FIL', 'FLY', 'GCS', 'IMI', 'LGS',
-		                       'LXN', 'LXV', 'NAV', 'NTE', 'NKL', 'PES', 'PRT', 'SCH', 'SDI', 'TRI', 'ZAN');
+$igc_3_letter_codes =    array('ACT', 'CAM', 'CNI', 'DSX', 'EWA', 'FIL', 'FLA', 'GCS', 'IMI', 'LGS',
+		                       'LXN', 'LXV', 'NAV', 'NKL', 'NTE', 'PFE', 'RCE', 'SCH', 'SDI', 'TRI', 'ZAN');
 
 
 function isLoggerId($loggerId) {
     global $igc_manufacturerCodes;
-    if (strlen($loggerId) == 4)
+    if ((strlen($loggerId) == 4) || (strlen($loggerId) == 6)) {
         return true;
+    }
 }
 
 function isFlarmIdString($flarmIdString) {

@@ -148,8 +148,10 @@ class Teilnehmer
     function item_by_loggerid($loggerid)
     {
         foreach ($this->list as $line) {
-            if (strtoupper($line['logger1id']) == strtoupper($loggerid))
+            $loggerIdArray = explode(",", strtoupper($line['logger1id']));           
+            if (in_array(strtoupper($loggerid), $loggerIdArray)) {
                 return $line;
+            }
         }
     }
 
