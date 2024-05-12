@@ -486,10 +486,8 @@ spl_autoload_register(function ($class_name) {
 	global $debug, $rm_msg;
 	switch ($class_name) {
 		case 'rm_upload':
-			$class_filename = 'class.upload';
-			break;
-		case 'upload':
-			$class_filename = 'class.' . $class_name;
+        case 'upload':
+ 			$class_filename = 'class.' . $class_name;
 			break;
 		case 'form':
 		case 'pfbc':
