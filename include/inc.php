@@ -185,7 +185,7 @@ $class_tracking_color = array(
     "10" => "#770BF2"  // electric indigo
 );
 // names of classes in Soaringspot Competition definition.
-// need to match, or tracking will not work.
+// need to match, or tracking and competition scoring will not work.
 $class_tracking_name = array(
     "0" => $msgSelect,
     "1" => "offene",
