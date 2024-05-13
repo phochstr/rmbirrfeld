@@ -53,7 +53,7 @@ $renderedHTML = <<<EOT
 							</div> <br />
 							Um Dich f&uuml;r die <?php echo $rm_name_kurz ?> einschreiben zu k&ouml;nnen, musst Du dich zuerst einmalig <b>registrieren</b>.<br />
 							Das Feld <b>Login</b> kannst du frei w&auml;hlen, z.B. aus dem Vor- und Nachnamen.<p /> 
-							Diese Daten werden gespeichert und sind <b>f&uuml;r sp&auml;tere RM's</b> falls n&ouml;tig wieder abruf- und ver&auml;nderbar!<p /> 
+							Diese Daten werden gespeichert und sind <b>f&uuml;r sp&auml;tere RM's und SM's</b> falls n&ouml;tig wieder abruf- und ver&auml;nderbar!<p /> 
 							
 							W&auml;hle ein eigenes Passwort aus. Notiere Dir <b>Login + Passwort</b>. Es wird Dir <b>nicht</b> zugeschickt!<p />
 							

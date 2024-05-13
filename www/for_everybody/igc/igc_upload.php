@@ -6,7 +6,7 @@ require_once ('functions.php');
 // error_reporting(E_ALL);
 
 /*
- * Hochladen der IGC Dateien fuer die RM Birrfeld.
+ * Hochladen der IGC Dateien fuer RM/SM Birrfeld.
  * Der Pilot laedt die Datei hoch - einfach nur Datei auf lokalem System waehlen, dann wird sie hochgeladen.
  * Hochgeladen wird in 1 Verzeichnis pro Jahr: .... /resources/igc/<rm-jahr>
  * Es wird gecheckt, ob

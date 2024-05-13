@@ -311,13 +311,6 @@ $rm_tbl_ok = 'ok';
 $rm_tbl_pwreset = 'passwordreset';
 $rm_tbl_teilnehmer = 'teilnehmer';
 
-// sender address for mails from (r|s)mbirrfeld.ch
-if ($rm_comp_type == "RM") {
-    $rm_mail_sender = "noreply@rmbirrfeld.ch";
-} else {
-    $rm_mail_sender = "noreply@smbirrfeld.ch";
-}
-
 // -----------------------
 // DO NOT CHANGE -- debug standard value
 // add a $debug = true; to declaration of the server below where you want debug to be active.
@@ -352,7 +345,8 @@ $rm_protocol = 'https://';
 
 $base = $_SERVER['DOCUMENT_ROOT'];
 
-$rm_web_url = $_SERVER['SERVER_NAME'] . ":" . $_SERVER['SERVER_PORT'];
+$rm_domain = $_SERVER['SERVER_NAME'];
+$rm_web_url = $rm_domain . ":" . $_SERVER['SERVER_PORT'];
 
 $rm_web_offset = '';
 
@@ -454,6 +448,9 @@ switch ($rm_web_url) { // test domain
             echo 'please define site and database parameters for host "' . $rm_web_url . '" in {__FILE__}';
         }
 }
+$rm_mail_noreply = "noreply@$rm_domain";
+$rm_mail_webmaster = "webmaster@$rm_domain";
+
 $rm_name_kurz = "{$rm_comp_type} " . $rm_year;
 $rm_name_lang = "{$rm_comp_type} Birrfeld " . $rm_year;
 
@@ -485,7 +482,6 @@ $rm_logo_ok_url = $rm_graphics_url . "/organisation/" . $rm_logo_ok_file;
 
 $rm_favicon_url = "{$rm_graphics_url}/organisation/favicons/{$rm_ausrichter}";
 
-$rm_sponsors_file = "{$rm_root}/for_everybody/sponsoren/sponsorenblock.html";
 $rm_sponsors_html = "{$rm_root}/for_everybody/sponsoren/sponsors.html";
 
 

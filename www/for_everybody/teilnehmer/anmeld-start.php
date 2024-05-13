@@ -358,7 +358,7 @@ EOT;
 					<tr>
 						<td class="td_1_r"><strong>Passwort vergessen?</strong></td>
 						<td class="td_1_l"><input type="button" name="Verweis" value="Passwort &auml;ndern" onClick="self.location.href='pwchangemail.php'"></td>
-						<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
+						<td class="td_1_l">e-mail auch gewechselt? <a href="mailto:{$rm_mail_webmaster}?subject=$rm_comp_type Birrfeld:%20Account-Zugriff">Mitteilung</a> an den Webmaster!</td>
 					</tr>
 				</table>
 			</div>

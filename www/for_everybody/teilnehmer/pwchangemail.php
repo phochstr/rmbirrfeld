@@ -28,7 +28,7 @@ if ($action == 'updatepw') {
 <table>
     <tr style="vertical-align: top">
         <td width="100px">
-            <img src="https://rm.hochstrasser.net/www/resources/graphics/organisation/RM_2021_Logo.png" width="80px">
+            <img src="{$rm_resources_url}/graphics/organisation/$rm_logo_file" width="80px">
         </td>
         <td>
             Hallo {$userdata['vorname']}!<p />
@@ -38,7 +38,7 @@ if ($action == 'updatepw') {
             <p />
             <p />
             Freundliche Gr&uuml;sse<p />
-            www.rmbirrfeld.ch<p />
+            {$rm_domain}<p />
             Administrator<p />
             <p />
             <hr><p />
@@ -57,8 +57,8 @@ if ($action == 'updatepw') {
 </table>
 EOT;
     		
-    		$headers = 'From: info@rmbirrfeld.ch' . "\r\n" .
-    		  		'Reply-To: webmaster@rmbirrfeld.ch' . "\r\n" .
+    		$headers = "From: {$rm_mail_noreply}\r\n" .
+    		  		"Reply-To: {$rm_mail_webmaster}\r\n" .
     		  		'Content-Type: text/html; charset=UTF-8\r\n' .
     		  		'X-Mailer: PHP/' . phpversion();
     		$result = mail($email, $subject, $renderedHTML, $headers);
@@ -91,7 +91,7 @@ $renderedHTML = <<<EOT
 					Du damals bei Deiner Anmeldung eingegeben hast.<br />
 					Wir senden Dir dann per Mail einen Link um Dein Passwort zu &auml;ndern!<br />
 					<br />
-					Falls diese Adresse nicht mehr stimmt, musst Du dem Webmaster eine <a href="mailto:webmaster@rmbirrfeld.ch?subject=RM Birrfeld:%20Account-Zugriff">Mitteilung</a>
+					Falls diese Adresse nicht mehr stimmt, musst Du dem Webmaster eine <a href="mailto:webmaster@{$rm_domain}?subject={$rm_comp_type} Birrfeld:%20Account-Zugriff">Mitteilung</a>
 					schicken.</div>
 					<br />
 					<b class="nachricht">$message</b>

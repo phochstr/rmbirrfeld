@@ -34,7 +34,7 @@ switch ($rm_ausrichter) {
         $renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_middle.jpg');
         $renderedHTML .= okEntry( 'Web Portal',         'Philipp', 'Philipp Lüthi', 'philipp_luethi_small.jpg');
 		$renderedHTML .= okEntry( 'Medien / PR',        'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
-        $renderedHTML .= okEntry( 'Sponsoring / PR',    'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
+        $renderedHTML .= okEntry( 'Sponsoring',         'Pascal', 'Pascal Schneider', 'pascal_schneider_small.jpg');
 		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 825 8263', '+41 79 825 8263', 'al-small.jpg');
     	
         break;

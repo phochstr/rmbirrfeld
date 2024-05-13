@@ -1,6 +1,6 @@
 <?php
-require_once 'class.upload.php';
 require_once 'inc.php';
+require_once 'class.upload.php';
 
 class rm_upload extends Verot\Upload\Upload {
 
@@ -89,14 +89,14 @@ class rm_upload extends Verot\Upload\Upload {
 	}
 
 	function check_and_save_igc_file($location) {
-		global $rm_dates;
+		global $rm_dates, $rm_comp_type;
 
 		$filedate = $this->getDateString();
 
 		if ($filedate != "") {
 			// check if date is among competition dates.
 			if (! in_array($filedate, $rm_dates)) {
-				$this->error = 'Meines Erachtens ist der ' . $filedate . ' kein RM Wettbewerbstag!';
+				$this->error = 'Meines Erachtens ist der ' . $filedate . " kein $rm_comp_type Wettbewerbstag!";
 			} else {
 				if (is_dir($location)) {
 					if (is_writable($location)) {

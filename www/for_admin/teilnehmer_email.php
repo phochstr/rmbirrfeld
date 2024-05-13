@@ -88,7 +88,7 @@ $action = getRequestOrInit ( 'action', '' );
 $id = getRequestOrInit ( 'id', '' );
 $welcome = getRequestOrInit ( 'welcome', 'Liebe Teilnehmende' );
 $subject = getRequestOrInit ( 'subject', $rm_name_lang );
-$greeting = getRequestOrInit ( 'greeting', 'Liebe Gr&uuml;sse, das RM Birrfeld Team' );
+$greeting = getRequestOrInit ( 'greeting', "Liebe Gr&uuml;sse, das $rm_comp_type Birrfeld {$rm_year} Team" );
 $messageHTML = getRequestOrInit ( 'message', '' );
 $mode = getRequestOrInit ( 'mode', '' );
 $class = getRequestOrInit ( 'class', '' );
@@ -124,7 +124,7 @@ switch ($action) {
 	case 'senden' :
 		$newEmail = new PHPMailer ();
 
-		$newEmail->setFrom ( $rm_mail_sender, $rm_name_lang );
+		$newEmail->setFrom ( $rm_mail_noreply, $rm_name_lang );
 
 		$newEmail->Subject = $subject;
 		$newEmail->Body = $tmp_message;
@@ -175,7 +175,7 @@ switch ($action) {
 	case 'testen' :
 		$newEmail = new PHPMailer ();
 
-		$newEmail->setFrom ( $rm_mail_sender, $rm_name_lang );
+		$newEmail->setFrom ( $rm_mail_noreply, $rm_name_lang );
 
 		$newEmail->Subject = $subject;
 		$newEmail->Body = $tmp_message;

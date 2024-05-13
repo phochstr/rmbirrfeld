@@ -577,7 +577,7 @@ $renderedHTML .= renderBoxes($tmp_dates, array('eroeffnung'), array('eroeffnung'
 $renderedHTML .= <<<EOT
 					<tr><td>&nbsp;</td></tr>
 					<tr>
-						<th class=th_1>RM</th>
+						<th class=th_1>$rm_comp_type</th>
 						<th colspan=3 class=th_1>Beiz</th>
 						<th colspan=2 class=th_1>Betrieb</th>
 					</tr>

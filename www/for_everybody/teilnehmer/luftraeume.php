@@ -41,7 +41,7 @@ $renderedHTML = <<<EOT
 			<div class=rm_h2>Basel</div>
 			<div class=rm_text align="justify">Die Chancengleichheit aller
 				Teilnehmenden muss gewahrt bleiben. Aus diesem Grund gelten TMA
-				Basel T1, T2 und T3 als aktiv und stehen f&uuml;r JSM/RM-Fl&uuml;ge
+				Basel T1, T2 und T3 als aktiv und stehen f&uuml;r SM/RM/JSM-Fl&uuml;ge
 				nicht zur Verf&uuml;gung! <br>
 				Maximale Flugh&ouml;he: T1:1750m AMSL, T2: 2600m STD, T3: 1750m AMSL<br>
 				Die Segelflugr&auml;ume Dittingen Ost und West stehen nicht, bzw. nur zum Zwecke der Landung zur Verf&uuml;gung.<br>

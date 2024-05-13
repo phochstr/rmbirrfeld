@@ -6,7 +6,7 @@ if ($rm_use_helfer) {
     require_once ('helfer_2018_inc.php');
 }
 
-// Datumsrechnung - wieviele Tage dauert's noch, bis die RM losgeht
+// Datumsrechnung - wieviele Tage dauert's noch, bis die RM/SM losgeht
 $datum = getRequestOrInit('datum', $rm_new_year);
 if ($datum < $rm_dates[0])
 {

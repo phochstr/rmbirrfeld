@@ -138,12 +138,12 @@ EOT;
 }
 
 // --------------------------------------------------------------------------------
-// Tabelle RM (Beiz und Flugbetrieb Betrieb)
+// Tabelle RM/SM (Beiz und Flugbetrieb Betrieb)
 
 $renderedHTML .= <<<EOT
 
 					<tr>
-						<th class=th_1>SM</th>
+						<th class=th_1>$rm_comp_type</th>
 						<th class=th_1 valign=top>{$schichtzeiten_beiz[1]} (Beiz)</th>
 						<th class=th_1 valign=top>{$schichtzeiten_beiz[2]} (Beiz)</th>
 						<th class=th_1 valign=top>{$schichtzeiten_beiz[3]} (Beiz)</th>

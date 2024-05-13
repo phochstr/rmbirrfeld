@@ -20,7 +20,7 @@ $renderedHTML = <<<EOT
 			ist gesorgt.
 		</div>
 
-		<div class=rm_h2>Campieren an der RM</div>
+		<div class=rm_h2>Campieren an der $rm_comp_type</div>
 		<div class=rm_text>
 			W&auml;hrend des Wettbewerbes besteht die M&ouml;glichkeit auf dem Flugplatz zu campieren.<br />
 			Es ist nicht geplant, elektrische Energie bereitzustellen.<br />
