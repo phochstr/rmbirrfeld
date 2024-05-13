@@ -105,15 +105,29 @@ $msgSelect = "Bitte w&auml;hle aus...";
 // nicht verwendete Klassen bitte nur auskommentieren!
 $class_name = array(
     "0" => $msgSelect
-    , "1" => "Offene"
+
+/*     , "1" => "Offene" // ohne Index
+    // , "2" => "mixed Offene" // mit Index
     // ,"3" => "20m 2-Sitzer"
     , "4" => "18m"
-    //, "5" => "15m"
+    // , "5" => "15m"
     , "6" => "mixed 15m"
-    //, "7" => "Standard"
+    // , "7" => "Standard"
     // , "8" => "Team"
     //, "9" => "Club"
     // , "10" => "JSM"
+ */
+
+    , "1" => "Offene" // ohne Index
+    , "2" => "mixed Offene" // mit Index
+    ,"3" => "20m 2-Sitzer"
+    , "4" => "18m"
+    , "5" => "15m"
+    , "6" => "mixed 15m"
+    , "7" => "Standard"
+    , "8" => "Team"
+    , "9" => "Club"
+    , "10" => "JSM"
 );
 // mit den nächsten zwei Variablen wird die Teamklasse definiert.
 $rm_TeamClass = FALSE;
@@ -125,8 +139,8 @@ $rm_RMSM = FALSE;
 // ist eine Klasse indiziert oder nicht?
 $class_indexed = array(
     "0" => "0",
-    "1" => "1",
-    "2" => "1",
+    "1" => "1",  // offiziell NICHT indexiert
+    "2" => "1",  // drum braucht's die, wenn wir verschiedene Flz. in die Klasse legen.
     "3" => "0",
     "4" => "0",
     "5" => "0",
@@ -139,16 +153,26 @@ $class_indexed = array(
 
 $class_bgcolor = array(
     "0" => "0",
-    "1" => "LightSalmon",
-    "2" => "ff6666",
-    "3" => "Plum",
-    "4" => "PaleTurquoise",
-    "5" => "lightblue",
-    "6" => "66ff66",
-    "7" => "PaleGreen",
-    "8" => "blue",
-    "9" => "red",
-    "10" => "6666ff"
+    // "1" => "LightSalmon",
+    // "2" => "ff6666",
+    // "3" => "Plum",
+    // "4" => "PaleTurquoise",
+    // "5" => "lightblue",
+    // "6" => "66ff66",
+    // "7" => "PaleGreen",
+    // "8" => "blue",
+    // "9" => "red",
+    // "10" => "6666ff"
+    "1" => "#BF211E",  // venetian red
+    "2" => "#BF211E",  // venetian red
+    "3" => "#F2750B",  // safety orange
+    "4" => "#F20B87",  // flickr pink
+    "5" => "#89F20B",  // lawn green
+    "6" => "#89F20B",  // lawn green
+    "7" => "#0074D9",  // bright navy blue
+    "8" => "#0BF2EA",  // fluorescent blue
+    "9" => "#0B13F2",  // blue
+    "10" => "#770BF2"  // electric indigo
 );
 
 // Colors for track and aircraft flags.
