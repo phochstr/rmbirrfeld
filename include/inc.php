@@ -153,26 +153,16 @@ $class_indexed = array(
 
 $class_bgcolor = array(
     "0" => "0",
-    // "1" => "LightSalmon",
-    // "2" => "ff6666",
-    // "3" => "Plum",
-    // "4" => "PaleTurquoise",
-    // "5" => "lightblue",
-    // "6" => "66ff66",
-    // "7" => "PaleGreen",
-    // "8" => "blue",
-    // "9" => "red",
-    // "10" => "6666ff"
-    "1" => "#BF211E",  // venetian red
-    "2" => "#BF211E",  // venetian red
-    "3" => "#F2750B",  // safety orange
-    "4" => "#F20B87",  // flickr pink
-    "5" => "#89F20B",  // lawn green
-    "6" => "#89F20B",  // lawn green
-    "7" => "#0074D9",  // bright navy blue
-    "8" => "#0BF2EA",  // fluorescent blue
-    "9" => "#0B13F2",  // blue
-    "10" => "#770BF2"  // electric indigo
+    "1" => "LightSalmon",
+    "2" => "ff6666",
+    "3" => "Plum",
+    "4" => "PaleTurquoise",
+    "5" => "lightblue",
+    "6" => "66ff66",
+    "7" => "PaleGreen",
+    "8" => "blue",
+    "9" => "red",
+    "10" => "6666ff"
 );
 
 // Colors for track and aircraft flags.
