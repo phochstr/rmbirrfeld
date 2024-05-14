@@ -187,6 +187,22 @@ $class_tracking_name = array(
     "10" => "jsm"
 );
 
+if ($rm_year == 2024) {
+    $class_tracking_name = array(
+        "0" => $msgSelect,
+        "1" => "offene",
+        "2" => "mix-offen",
+        "3" => "20m-ds",
+        "4" => "18m",
+        "5" => "15m",
+        "6" => "15m",
+        "7" => "std",
+        "8" => "team",
+        "9" => "club",
+        "10" => "jsm"
+    );
+}
+
 if ($rm_TeamClass) {
     $rm_TeamClassname = $class_name[$rm_TeamClassIndex];
 } else {
