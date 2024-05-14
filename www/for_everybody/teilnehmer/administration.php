@@ -238,9 +238,9 @@ $renderedHTML .= <<<EOT
 			<div class=rm_text>
 				<table class="rm_no_borders">
 					<colgroup>
-						<col width="40%">
-						<col width="10%">
 						<col width="50%">
+						<col width="10%">
+						<col width="40%">
 					</colgroup>
 					<tr>
 						<td class="td_1_r"><strong>WhatsApp Konkurrenzleitung -> Teilnehmer</strong></td>
