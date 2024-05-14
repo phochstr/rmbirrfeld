@@ -238,8 +238,8 @@ $renderedHTML .= <<<EOT
 			<div class=rm_text>
 				<table class="rm_no_borders">
 					<colgroup>
-						<col width="20%">
-						<col width="20%">
+						<col width="40%">
+						<col width="10%">
 						<col width="50%">
 					</colgroup>
 					<tr>
