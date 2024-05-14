@@ -219,22 +219,43 @@ $renderedHTML .= <<<EOT
 				Wir weisen auf die Unverbindlichkeit dieser Dokumentationen hin.
 			</div>
 
-		<div class=rm_h2>Kontakte</div>
-		<div class=rm_text>
-		<table width=100%>
-			<tr>
-				<td class=td_1_c><b>Organisation</b></td>
-				<td class=td_1_c><b>Konkurrenzleitung</b></td>
-				<td class=td_1_c><b>Auswertung</b><br/></td>
-			</tr>
-			<tr>
-				<td class=td_1_c>ok@rmbirrfeld.ch</td>
-				<td class=td_1_c>kl@rmbirrfeld.ch</td>
-				<td class=td_1_c>auswertung@rmbirrfeld.ch</td>
-			</tr>
-		</table>
-		</div>
+			<div class=rm_h2>Kontakte</div>
+			<div class=rm_text>
+				<table width=100%>
+					<tr>
+						<td class=td_1_c><b>Organisation</b></td>
+						<td class=td_1_c><b>Konkurrenzleitung</b></td>
+						<td class=td_1_c><b>Auswertung</b><br/></td>
+					</tr>
+					<tr>
+						<td class=td_1_c>ok@rmbirrfeld.ch</td>
+						<td class=td_1_c>kl@rmbirrfeld.ch</td>
+						<td class=td_1_c>auswertung@rmbirrfeld.ch</td>
+					</tr>
+				</table>
+			</div>
+			<div class=rm_h2>Kommunikation - WhatsApp</div>
+			<div class=rm_text>
+				<table class="rm_no_borders">
+					<colgroup>
+						<col width="20%">
+						<col width="20%">
+						<col width="50%">
+					</colgroup>
+					<tr>
+						<td class="td_1_r"><strong>WhatsApp Konkurrenzleitung -> Teilnehmer</strong></td>
+						<td class="td_1_l"><a href="https://chat.whatsapp.com/KuRDFgA35K6IW0SjU6U0ZI" target="_blank">beitreten</a></td>
+						<td class="td_1_l">Infos der Konkurrenzleitung an die Teilnehmenden</td>
+					</tr>
+					<tr>
+						<td class="td_1_r"><strong>WhatsApp Teilnehmende unter sich</strong></td>
+						<td class="td_1_l"><a href="https://chat.whatsapp.com/DqQBwNSZpFhKFsFyqC7ALi" target="_blank">beitreten</a></td>
+						<td class="td_1_l">Infos der Teilnehmenden</td>
+					</tr>
+				</table>
+			</div>
 
+		</div>
 	</div>
 EOT;
 
