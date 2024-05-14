@@ -246,8 +246,8 @@ class Teilnehmer
 
     function set_paid_by_login($login)
     {
-        $date = date('Y-m-d');
-        $this->update_db($login, 'bezahlt', $date);
+        global $today;
+        $this->update_db($login, 'bezahlt', $today);
     }
 
     function reset_paid_by_login($login)
