@@ -8,8 +8,7 @@
 // some more or less static texts:
 
 // Austragungsjahr
-// TODO: moeglichst grosse Teile der Konfiguration in die DB verlegen
-$rm_year = date('Y');
+$rm_year = '2025';
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 
@@ -33,8 +32,8 @@ $rm_dates = array(
 $rm_datum = '14. -- 20. Mai ' . $rm_year;
 
 // RM oder SM?
-// $rm_comp_type = 'RM';
-$rm_comp_type = 'SM';
+$rm_comp_type = 'RM';
+// $rm_comp_type = 'SM';
 
 
 // wird der Rückholservice angeboten?
@@ -75,8 +74,7 @@ $rm_logo_file_png = "{$rm_comp_type}_" . $rm_year . '_logo.png'; // this may be 
 
 $soaringspot_url = 'https://www.soaringspot.com/de';
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
-// $rm_soaringspot_url = "https://www.soaringspot.com/de/regionale-meisterschaften-birrfeld-" . $rm_year;
-$rm_soaringspot_competition_url = 'sm-birrfeld-2024';
+$rm_soaringspot_competition_url = 'rm-birrfeld-2025';
 $jsm_soaringspot_competition_url = 'jsm-birrfeld-2022';
 
 $rm_soaringspot_url = $soaringspot_url . '/' . $rm_soaringspot_competition_url;
@@ -95,8 +93,8 @@ $rm_whatsapp_ok_url = 'https://chat.whatsapp.com/FhEb7S0vjSuGVpk7rUqbgY';
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
 
-$rm_ausrichter = "AFG";
-// $rm_ausrichter = "SGL";
+//$rm_ausrichter = "AFG";
+$rm_ausrichter = "SGL";
 // $rm_ausrichter = "SFB";
 
 $msgSelect = "Bitte w&auml;hle aus...";
@@ -106,12 +104,12 @@ $msgSelect = "Bitte w&auml;hle aus...";
 $class_name = array(
     "0" => $msgSelect
     , "1" => "Offene" // ohne Index
-    // , "2" => "mixed Offene" // mit Index
-    // ,"3" => "20m 2-Sitzer"
+    , "2" => "mixed Offene" // mit Index
+    , "3" => "20m 2-Sitzer"
     , "4" => "18m"
-    // , "5" => "15m"
+    , "5" => "15m"
     , "6" => "mixed 15m"
-    // , "7" => "Standard"
+    , "7" => "Standard"
     // , "8" => "Team"
     //, "9" => "Club"
     // , "10" => "JSM"
@@ -126,7 +124,7 @@ $rm_RMSM = FALSE;
 // ist eine Klasse indiziert oder nicht?
 $class_indexed = array(
     "0" => "0",
-    "1" => "1",  // offiziell NICHT indexiert
+    "1" => "0",  // offiziell NICHT indexiert
     "2" => "1",  // drum braucht's die, wenn wir verschiedene Flz. in die Klasse legen.
     "3" => "0",
     "4" => "0",
@@ -186,22 +184,6 @@ $class_tracking_name = array(
     "9" => "club",
     "10" => "jsm"
 );
-
-if ($rm_year == 2024) {
-    $class_tracking_name = array(
-        "0" => $msgSelect,
-        "1" => "offene",
-        "2" => "mix-offen",
-        "3" => "20m-ds",
-        "4" => "18m",
-        "5" => "15m",
-        "6" => "15m",
-        "7" => "std",
-        "8" => "team",
-        "9" => "club",
-        "10" => "jsm"
-    );
-}
 
 if ($rm_TeamClass) {
     $rm_TeamClassname = $class_name[$rm_TeamClassIndex];
