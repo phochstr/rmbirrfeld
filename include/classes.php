@@ -362,7 +362,6 @@ class emails
 
 class NewsDates
 {
-
     var $list;
 
     function __construct($datum = NULL)

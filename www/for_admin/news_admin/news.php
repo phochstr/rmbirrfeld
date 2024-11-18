@@ -5,7 +5,7 @@ require_once ('functions.php');
 
 
 $id =     getRequestOrInit('id', '');
-$datum =  getRequestOrInit('datum', "{$rm_new_year}"); // Init als Vorbereitungsnews
+$datum =  getRequestOrInit('datum', "{$rm_new_year}"); // Init als Vorfeldnews
 $zeit =   getRequestOrInit('zeit', date("H:i:s"));
 $action = getRequestOrInit('action', '');
 
@@ -23,11 +23,11 @@ switch ($action) {
         $newsItems->delete_item($id);
         break;
     case 'release':
-        $newsDates = new NewsDates();
+        $newsDates = new NewsDates($rm_new_year);
         $newsDates->release($datum);
         break;
     case 'lock':
-        $newsDates = new NewsDates();
+        $newsDates = new NewsDates($rm_new_year);
         $newsDates->lock($datum);
         break;
     case 'release_item':
@@ -62,7 +62,7 @@ if ($isVorbereitung) {
 $renderedHTML = '';
 
 // read all News Dates - prep period ($rm_new_year), competition days
-$newsDates = new NewsDates();
+$newsDates = new NewsDates($datum);
 foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] != $datum) continue;
     
@@ -130,7 +130,6 @@ EOT;
                 <td class=th_1>Diesen Eintrag an einem anderen Tag nochmals verwenden</td>
 EOT;
 
-// $newsDates = new NewsDates();
 foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] == $datum) {
         $renderedHTML .= <<<EOT
@@ -150,7 +149,6 @@ $renderedHTML .= <<<EOT
                 <td class=th_1>Diesen Eintrag an gleichen Tag nochmals verwenden (um $zeit)</td>
 EOT;
 
-// $newsDates = new NewsDates();
 foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] == $datum) {
         $renderedHTML .= <<<EOT

@@ -29,7 +29,7 @@ $rest = date("z", mktime(0, 0, 0, $start_month, $start_day, $start_year)) - date
 if ($rest < 0) $rest += 365;
 
 
-$newsDates = new NewsDates();
+$newsDates = new NewsDates($rm_new_year);
 $titel = '';
 $newsDatePublished = false;
 foreach ($newsDates->list as $newsDate) {
