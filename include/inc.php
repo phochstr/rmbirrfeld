@@ -19,13 +19,10 @@ $today = date('Y-m-d');
 // ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
 // Zusaetzlich noch ein Vorfeld-Record, vom 1.1. bis zum Start des Wettbewerbes.
 $rm_dates = array(
-    $rm_year . '-05-14',
-    $rm_year . '-05-15',
-	$rm_year . '-05-16',
-    $rm_year . '-05-17',
-    $rm_year . '-05-18',
-    $rm_year . '-05-19',
-    $rm_year . '-05-20'
+    $rm_year . '-05-01',
+    $rm_year . '-05-02',
+	$rm_year . '-05-03',
+    $rm_year . '-05-04'
 );
 
 // Daten als Text-String
