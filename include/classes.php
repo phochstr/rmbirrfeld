@@ -387,7 +387,8 @@ class NewsDates
             }
         } else {
             # only retrieve dates from current $rm_year
-            $whereClause = "WHERE datum >= '{$rm_new_year}' AND datum < '{end($rm_dates)}'";
+            $lastDay = end($rm_dates);
+            $whereClause = "WHERE datum >= '{$rm_new_year}' AND datum =< '{$lastDay}'";
         }
         if ($debug) {
             $rm_msg = $rm_msg . "<br />news retrieved with {$whereClause}";
