@@ -383,6 +383,9 @@ class NewsDates
             } else {
                 $whereClause = "WHERE datum = '{$datum}'";
             }
+        } else {
+            # only retrieve dates from current $rm_year
+            $whereClause = "WHERE datum >= '{$rm_new_year}' AND datum < '{end($rm_dates)}'";
         }
         $this->list = $rm->load_table($rm_tbl_newsDates, $whereClause, "");
     }

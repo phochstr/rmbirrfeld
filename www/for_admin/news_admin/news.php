@@ -23,11 +23,11 @@ switch ($action) {
         $newsItems->delete_item($id);
         break;
     case 'release':
-        $newsDates = new NewsDates($rm_new_year);
+        $newsDates = new NewsDates();
         $newsDates->release($datum);
         break;
     case 'lock':
-        $newsDates = new NewsDates($rm_new_year);
+        $newsDates = new NewsDates();
         $newsDates->lock($datum);
         break;
     case 'release_item':
@@ -62,7 +62,7 @@ if ($isVorbereitung) {
 $renderedHTML = '';
 
 // read all News Dates - prep period ($rm_new_year), competition days
-$newsDates = new NewsDates($datum);
+$newsDates = new NewsDates();
 foreach ($newsDates->list as $newsDate) {
     if ($newsDate['datum'] != $datum) continue;
     
