@@ -4,7 +4,7 @@ require_once ('inc.php');
 require_once ('functions.php');
 
 
-$newsDates = new NewsDates($rm_new_year);
+$newsDates = new NewsDates();
 $renderedHTML = <<<EOT
 			<div class="hnav_item"><h2>News</h2></div>
 
