@@ -375,6 +375,7 @@ class NewsDates
         global $rm_dates;
         global $rm_new_year;
         global $rm_msg;
+        global $debug;
         $rm = new rm();
 
         $whereClause = '';
