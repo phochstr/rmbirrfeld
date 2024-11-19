@@ -10,35 +10,27 @@ $titel = getRequestOrInit('titel', '');
 $text = getRequestOrInit('text', '');
 $action = getRequestOrInit('action', '');
 
-$currentDatesQuery = <<<EOT
-    SELECT COUNT(*) FROM `config` WHERE year = '$rm_year';
+/*
+INSERT INTO `news`(`datum`, `titel`, `released`) VALUES 
+    ('$rm_new_year','Vorfeld','on'),
+*/
+$newsInitQuery = <<<EOT
+    INSERT INTO `news`(`datum`, `titel`, `released`) VALUES 
+    ('$rm_new_year','Vorfeld','on'),
 EOT;
-
-$currentDates = DBQuery( $currentDatesQuery);
-if (0 < $currentDates) {
-    $rm_msg .= "There are already $currentDates entries for this year - please check manually!";
-} else {
-    /*
-    INSERT INTO `config` (`year`, `area`, `name`, `value`, `type`) VALUES
-    ('2022', 'compday', '2022-05-21', '0', 'int'),
-    ('2022', 'compday', '2022-05-22', '1', 'int'),
-    ('2022', 'compday', '2022-05-23', '2', 'int'),
-    ('2022', 'compday', '2022-05-24', '3', 'int');
-    */
-    $newsInitQuery = <<<EOT
-        INSERT INTO `config` (`year`, `area`, `name`, `value`, `type`) VALUES
-    EOT;
-    $i = 0;
-    foreach ($day in $rm_dates) {
-        $newsQuery .= <<<EOT
-            ('$rm_year', 'compday', '$day', '$i', 'int'),
-    EOT;
-        $i += 1;
-    }
-    $newsInitQuery = rtrim($newsInitQuery) . ";";
-
-    $retval = DBQuery($newsInitQuery);
+$i = 0;
+foreach ($day in $rm_dates) {
+    $newsDate = date(strtotime($date));
+    $newsDataEntry = date('d. M', $newsDate);
+    $newsQuery .= <<<EOT
+        ('$day', '$newsDate', 'on'),
+EOT;
+    $i += 1;
 }
+$newsInitQuery = rtrim($newsInitQuery, ',') . ";";
+
+$retval = DBQuery($newsInitQuery);
+
 $renderedHTML = <<<EOT
         <br />
         <div class=\"rm_h1\">News Daten setzen</div>
