@@ -56,14 +56,14 @@ switch ($rm_ausrichter) {
         break;
 
     case "SGL" :
-    	$renderedHTML .= okEntry( 'OK Pr&auml;sidium', 	'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg');
+    	$renderedHTML .= okEntry( 'OK Pr&auml;sidium', 	'René', 'René Dubs', 'al-small.jpg');
 		$renderedHTML .= okEntry( 'Konkurrenzleitung',  'Richi', 'Richi H&auml;chler', 'Richard_Haechler_Form_small.jpg');
 		$renderedHTML .= okEntry( 'Auswertung',         'Michi', 'Michi Wegmann', 'Michael_Wegmann_middle.jpg');
-    	$renderedHTML .= okEntry( 'Luftraum',           'Aurelio', 'Aurelio Vasalli', 'VasalliAurelio_2017_middle.jpg');
-    	$renderedHTML .= okEntry( 'Meteo',              'Olivier', 'Olivier Liechti', 'Olivier_Liechti_middle.jpg');
-    	$renderedHTML .= okEntry( 'Meteo-Pilot',        'Olivier', 'Olivier Liechti', 'Olivier_Liechti_middle.jpg');
+    	$renderedHTML .= okEntry( 'Luftraum',           '?', '?', 'al-small.jpg');
+    	$renderedHTML .= okEntry( 'Meteo',              'Erwin', 'ErwinV Villiger', 'al-small.jpg');
+    	$renderedHTML .= okEntry( 'Meteo-Pilot',        '?', '?', 'al-small.jpg');
 		$renderedHTML .= okEntry( 'Startliste',         'J&ouml;rg', 'J&ouml;rg Muff', 'Joerg_Muff_middle.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         'Regula', 'Regula Zingg-Weber', 'regula_zingg.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         '?', '? ?r', 'regula_zingg.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        'Marcel', 'Marcel Panholzer', 'PanholzerMarcel_middle.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        'Roland', 'Roland Rebmann', 'RebmannRoland_2015_middle.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
