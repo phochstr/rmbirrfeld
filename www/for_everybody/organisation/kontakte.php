@@ -68,8 +68,8 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Flugbetrieb',        'Roland', 'Roland Rebmann', 'RebmannRoland_2015_middle.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
     	$renderedHTML .= okEntry( 'Infrastruktur',    	'Mark', 'Mark K&auml;ppeli', 'Mark_Kaeppeli_middle.jpg');
-    	$renderedHTML .= okEntry( 'Medien',       		'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg');
-    	$renderedHTML .= okEntry( 'Sponsoring',       	'Thomas', 'Thomas Schiesser', 'Thomas_Schiesser_middle.jpg');
+    	$renderedHTML .= okEntry( 'Medien',       		'?', '?', 'al-small.jpg');
+    	$renderedHTML .= okEntry( 'Sponsoring',       	'?', '?', 'al-small.jpg');
     	$renderedHTML .= okEntry( 'Kasse',    			'Matthias', 'Matthias Kramer', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Web',      			'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
 		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 xxx xxxx', '+41 79 xxx xxxx', 'al-small.jpg');
