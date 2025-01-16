@@ -63,16 +63,16 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Meteo',              'Erwin', 'ErwinV Villiger', 'al-small.jpg');
     	$renderedHTML .= okEntry( 'Meteo-Pilot',        '?', '?', 'al-small.jpg');
 		$renderedHTML .= okEntry( 'Startliste',         'J&ouml;rg', 'J&ouml;rg Muff', 'Joerg_Muff_middle.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         '?', '? ?r', 'regula_zingg.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         '?', '?', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        'Marcel', 'Marcel Panholzer', 'PanholzerMarcel_middle.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        'Roland', 'Roland Rebmann', 'RebmannRoland_2015_middle.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
     	$renderedHTML .= okEntry( 'Infrastruktur',    	'Mark', 'Mark K&auml;ppeli', 'Mark_Kaeppeli_middle.jpg');
-    	$renderedHTML .= okEntry( 'Medien',       		'?', '?', 'al-small.jpg');
-    	$renderedHTML .= okEntry( 'Sponsoring',       	'?', '?', 'al-small.jpg');
+    	$renderedHTML .= okEntry( 'Medien',       		'?', '?', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Sponsoring',       	'?', '?', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Kasse',    			'Matthias', 'Matthias Kramer', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Web',      			'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
-		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 xxx xxxx', '+41 79 xxx xxxx', 'al-small.jpg');
+		$renderedHTML .= okEntry( 'Aussenlandungen',    'Siehe Aufgabenblatt', 'Siehe Aufgabenblatt', 'al-small.jpg');
     	
         break;
 }
