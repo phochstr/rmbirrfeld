@@ -56,12 +56,12 @@ switch ($rm_ausrichter) {
         break;
 
     case "SGL" :
-    	$renderedHTML .= okEntry( 'OK Pr&auml;sidium', 	'René', 'René Dubs', 'al-small.jpg');
+    	$renderedHTML .= okEntry( 'OK Pr&auml;sidium', 	'René', 'René Dubs', 'nopic.jpg');
 		$renderedHTML .= okEntry( 'Konkurrenzleitung',  'Richi', 'Richi H&auml;chler', 'Richard_Haechler_Form_small.jpg');
 		$renderedHTML .= okEntry( 'Auswertung',         'Michi', 'Michi Wegmann', 'Michael_Wegmann_middle.jpg');
-    	$renderedHTML .= okEntry( 'Luftraum',           '?', '?', 'al-small.jpg');
-    	$renderedHTML .= okEntry( 'Meteo',              'Erwin', 'ErwinV Villiger', 'al-small.jpg');
-    	$renderedHTML .= okEntry( 'Meteo-Pilot',        '?', '?', 'al-small.jpg');
+    	$renderedHTML .= okEntry( 'Luftraum',           '?', '?', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Meteo',              'Erwin', 'Erwin Villiger', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Meteo-Pilot',        '?', '?', 'nopic.jpg');
 		$renderedHTML .= okEntry( 'Startliste',         'J&ouml;rg', 'J&ouml;rg Muff', 'Joerg_Muff_middle.jpg');
     	$renderedHTML .= okEntry( 'Restaurant',         '?', '?', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        'Marcel', 'Marcel Panholzer', 'PanholzerMarcel_middle.jpg');
