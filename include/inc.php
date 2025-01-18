@@ -26,7 +26,7 @@ $rm_dates = array(
 );
 
 // Daten als Text-String
-$rm_datum = '14. -- 20. Mai ' . $rm_year;
+$rm_datum = '1. - 4. Mai ' . $rm_year;
 
 // RM oder SM?
 $rm_comp_type = 'RM';
