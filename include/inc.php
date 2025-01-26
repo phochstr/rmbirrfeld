@@ -79,13 +79,13 @@ $jsm_soaringspot_url = $soaringspot_url . '/' . $jsm_soaringspot_competition_url
 
 
 //WhatsApp Gruppe für OK --> Piloten
-$rm_whatsapp_url = 'https://chat.whatsapp.com/KuRDFgA35K6IW0SjU6U0ZI';
+$rm_whatsapp_url = 'https://chat.whatsapp.com/L996o7lrzd3Ew1zChR5T6r';
 
 // Die WhatsApp Gruppe für Piloten
-$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/DqQBwNSZpFhKFsFyqC7ALi'; 
+$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/JGONhPtROZaAtsh4qXn2dy'; 
 
 // Die WhatsApp Gruppe für OK unter sich
-$rm_whatsapp_ok_url = 'https://chat.whatsapp.com/FhEb7S0vjSuGVpk7rUqbgY';
+$rm_whatsapp_ok_url = 'https://chat.whatsapp.com/EXlC78IjKLl9MfIXpnpFJr';
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
