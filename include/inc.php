@@ -43,7 +43,7 @@ $rm_nenngeld_team = 160;
 $rm_rueckholen_senior = 200;
 $rm_rueckholen_junior = 100;
 $rm_camping_senior = 50;
-$rm_camping_junior = 50;
+$rm_camping_junior = 0;
 $rm_barzuschlag = 10;
 
 // SM Preise

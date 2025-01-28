@@ -165,7 +165,7 @@ EOT;
 				</tr>
 				<tr>
 					<th class=th_1>Vermerk</th>
-					<td class=td_1>JSM/RM {$rm_year} + WKZ</td>
+					<td class=td_1>{$rm_comp_type} {$rm_year} + WKZ</td>
 				</tr>
 			</table>
 EOT;
