@@ -57,7 +57,7 @@ switch ($rm_ausrichter) {
 
     case "SGL" :
     	$renderedHTML .= okEntry( 'OK Pr&auml;sidium', 	'René', 'René Dubs', 're_dubs_middle.jpg');
-		$renderedHTML .= okEntry( 'Konkurrenzleitung',  'Richi', 'Richi H&auml;chler', 'Richard_Haechler_Form_smiddle.jpg');
+		$renderedHTML .= okEntry( 'Konkurrenzleitung',  'Richi', 'Richi H&auml;chler', 'Richard_Haechler_Form_middle.jpg');
 		$renderedHTML .= okEntry( 'Auswertung',         'Michi', 'Michi Wegmann', 'Michael_Wegmann_middle.jpg');
 		$renderedHTML .= okEntry( 'Auswertung',         'J&uuml;rg', 'J&uuml;rg Keller', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Erwin', 'Erwin Villiger', 'nopic.jpg');
