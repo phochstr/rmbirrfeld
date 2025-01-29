@@ -64,7 +64,7 @@ $sm_barzuschlag = 10;
 $rm_use_helfer = FALSE;
 
 $rm_logo_file = "{$rm_comp_type}_" . $rm_year . '_Logo.png'; // this may be svg, png, gif, jpg
-$rm_logo_ok_file = "{$rm_comp_type}_" . $rm_year . '_logo_red.svg'; // this may be svg, png, gif, jpg
+$rm_logo_ok_file = "{$rm_comp_type}_" . $rm_year . '_Logo.png'; // this may be svg, png, gif, jpg
 $rm_logo_file_png = "{$rm_comp_type}_" . $rm_year . '_Logo.png'; // this may be png only
 
 
