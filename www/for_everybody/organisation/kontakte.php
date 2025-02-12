@@ -69,8 +69,8 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
     	$renderedHTML .= okEntry( 'Infrastruktur',    	'Mark', 'Mark K&auml;ppeli', 'Mark_Kaeppeli_middle.jpg');
     	$renderedHTML .= okEntry( 'Medien',       		'?', '?', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Sponsoring',       	'Chris', 'Chris Mayer', 'nopic.jpg');
-		$renderedHTML .= okEntry( 'Marketing',       	'Chris', 'Chris Mayer', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Sponsoring',       	'Chris', 'Chris Mayer', 'Chris_Mayer_middle.jpg');
+		$renderedHTML .= okEntry( 'Marketing',       	'Chris', 'Chris Mayer', 'Chris_Mayer_middle.jpg');
     	$renderedHTML .= okEntry( 'Kasse',    			'Daniel', 'Daniel Blaser', 'BlaserDaniel_2024_middle.jpg');
     	$renderedHTML .= okEntry( 'Web',      			'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
 		$renderedHTML .= okEntry( 'Web',  				'Richi', 'Richi H&auml;chler', 'Richard_Haechler_Form_middle.jpg');
