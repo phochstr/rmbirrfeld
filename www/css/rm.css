@@ -614,6 +614,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 .sponsor {
 	flex: none;
 	padding: 5px;
+	max-height: 40px;
 }
 .sponsor a {
 	color: #ffffff;
