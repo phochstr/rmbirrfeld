@@ -614,18 +614,16 @@ a.pfbc-link:hover, a.pfbc-link:active {
 .sponsor {
 	flex: none;
 	padding: 5px;
-	max-height: 40px;
+	max-height: 30px;
 }
 .sponsor a {
 	color: #ffffff;
 	background-color: #ffffff;
 	border-top-style: none;
 	border-bottom-style: none;
-	max-height: 40px;
+
 }
 .sponsor a img {
-  	max-height: 40px;
-	max-width: 250px;
 }
 
 .roundshot {
