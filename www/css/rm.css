@@ -620,6 +620,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 	background-color: #ffffff;
 	border-top-style: none;
 	border-bottom-style: none;
+	max-height: 40px;
 }
 .sponsor a img {
   	max-height: 40px;
