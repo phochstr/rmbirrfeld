@@ -613,7 +613,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 }
 .sponsor {
 	flex: none;
-	padding: 10px;
+	padding: 5px;
 }
 .sponsor a {
 	color: #ffffff;
