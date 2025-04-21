@@ -610,12 +610,11 @@ a.pfbc-link:hover, a.pfbc-link:active {
   	flex-direction: row;
   	justify-content: space-between;
   	align-items: center;
-	width: 1280px;
 }
 .sponsor {
 	flex: none;
 	padding: 5px;
-	max-height: 30px;
+
 }
 .sponsor a {
 	color: #ffffff;
