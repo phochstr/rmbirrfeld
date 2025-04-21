@@ -610,7 +610,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
   	flex-direction: row;
   	justify-content: space-between;
   	align-items: center;
-	width: 1200px;
+	width: 100%;
 }
 .sponsor {
 	flex: none;
