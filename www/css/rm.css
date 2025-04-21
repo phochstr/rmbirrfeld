@@ -610,7 +610,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
   	flex-direction: row;
   	justify-content: space-between;
   	align-items: center;
-	width: 1280px;
+	width: 1200px;
 }
 .sponsor {
 	flex: none;
@@ -625,7 +625,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 }
 .sponsor img {
-	height: 50px;
+	height: 60px;
 }
 
 .roundshot {
