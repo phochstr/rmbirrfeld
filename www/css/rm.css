@@ -625,8 +625,7 @@ a.pfbc-link:hover, a.pfbc-link:active {
 
 }
 .sponsor img {
-	min-height: 60px;
-	min-width: 120px;
+	width: 120px;
 }
 
 .roundshot {
