@@ -208,7 +208,7 @@ if (count($teilnehmerliste->list) != 0) {
         // Zeile 6
         $pdf->CellNormal(170, $lh, "Notfall-Kontakt: ".$teilnehmer['notfallkontakt1'] , 1, 1, 'L', 1);
 
-        if ($count >= 10) {
+        if ($count >= 8) {
             $count = 0;
             $pdf->AddPage();
         } else {
