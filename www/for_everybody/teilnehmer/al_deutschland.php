@@ -22,6 +22,7 @@ $renderedHTML = <<<EOT
 		</table>
 		<br/><img border="0" src="../../resources/graphics/organisation/hza_map.png" width="500"><br/>
  		</div>
+	</div>
 EOT;
 
 // ------------------------------------------------------------------------------------------------
