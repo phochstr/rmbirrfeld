@@ -393,7 +393,8 @@ EOT;
 		<div class=rm_end></div>
 
 <?php
-include '../sponsoren/sponsorenblock.txt';
+rm_displayPageAndSponsors('Teilnehmer - Anmeldung', 'page', $renderedHTML, NULL, TRUE);
+//include '../sponsoren/sponsorenblock.txt';
 ?>
 
 </div>
