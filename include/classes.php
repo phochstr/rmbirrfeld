@@ -492,6 +492,7 @@ class NewsItems
     {
         global $rm_tbl_newsItem;
         global $rm_new_year;
+        global $db_link;
         $item = $this->item_by_id($id);
 
         // Spezialfall News Vorbereitung: Falls das gelieferte Datum Neujahr ist, so wird der NewsItem am heutigen Datum angelegt.
@@ -500,7 +501,7 @@ class NewsItems
         }
         $statement = "INSERT INTO {$rm_tbl_newsItem} (datum, zeit, titel, text, released) VALUES ('{$datum}', '{$item['zeit']}', '{$item['titel']}', '{$item['text']}', 'off')";
         $result = DBQuery($statement);
-        if (mysqli_error()) {
+        if (mysqli_error($db_link)) {
             return "Dieser Eintrag existiert schon. Bitte vor dem Kopieren l&ouml;schen!";
         }
         return $result;
