@@ -295,7 +295,7 @@ $rm_tbl_teilnehmer = 'teilnehmer';
 
 // -----------------------
 // DO NOT CHANGE -- debug standard value
-// add a $debug = true; to declaration of the server below where you want debug to be active.
+// add a $debug = true; to declaration of the web server below where you want debug to be active.
 // this way, debug is not running in PRD environment.
 // -----------------------
 $debug = false;
@@ -516,7 +516,7 @@ function varDumpToString($var) {
     parameters:
     $url - URL of the sponsor's website; https://www.xxx.tld
     $img - the image file name in the <webroot>/resources/graphics/sponsors/ directory (case sensitive)
-    $title - name of the sponsors, used as alt (shown when hovering on image)
+    $title - name of the sponsor, used as alt (shown when hovering on image)
  */
 
 function sponsorEntry(string $url, string $img, string $title ) {
@@ -545,7 +545,6 @@ function getSponsorDiv(string $sponsors_html) {
     $sponsors = [];
     $sponsors = file($sponsors_html, FILE_SKIP_EMPTY_LINES);
     $x = shuffle($sponsors);
-    $crlf = chr(13) . chr(10);
     $sponsorsString = implode( "", $sponsors);
     $renderedHTML = <<<EOT
         <div class="sponsor_container">
@@ -575,7 +574,7 @@ function rm_DownloadListPage(string $listName, string $fileName = "") {
     return rm_displayPage($listName, 'page', $renderedHTML);
 }
 
-function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, $with_hs = false) {
+function rm_displayPageAndSponsors(string $pageTitle, string $pageType, string $renderedHTML, ?string $bodyStart = NULL, $with_hs = false) {
     global $rm_sponsors_html;
 
     $sponsors = getSponsorDiv($rm_sponsors_html);
@@ -641,7 +640,7 @@ EOT;
  * @param string $bodyEnd
  *            - usually reserved for the sponsors block.
  */
-function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, string $bodyStart = NULL, bool $with_highslide = false, string $bodyEnd = NULL) {
+function rm_displayPage(string $pageTitle, string $pageType, string $renderedHTML, ?string $bodyStart = NULL, bool $with_highslide = false, ?string $bodyEnd = NULL) {
     global $debug, $debug_msg, $rm_favicon_url, $rm_msg, $rm_msg_delay, $_SESSION;
     $divName = '';
 
