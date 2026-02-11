@@ -8,7 +8,7 @@
 // some more or less static texts:
 
 // Austragungsjahr
-$rm_year = '2025';
+$rm_year = '2026';
 // für Vorbereitungs-News
 $rm_new_year = $rm_year . '-01-01';
 
@@ -19,14 +19,14 @@ $today = date('Y-m-d');
 // ACHTUNG: DIESE DATEN MUESSEN AUCH IN DER DATENBANKTABELLE news ERFASST WERDEN!
 // Zusaetzlich noch ein Vorfeld-Record, vom 1.1. bis zum Start des Wettbewerbes.
 $rm_dates = array(
+    $rm_year . '-04-30',
     $rm_year . '-05-01',
-    $rm_year . '-05-02',
-	$rm_year . '-05-03',
-    $rm_year . '-05-04'
+	$rm_year . '-05-02',
+    $rm_year . '-05-03'
 );
 
 // Daten als Text-String
-$rm_datum = '1. - 4. Mai ' . $rm_year;
+$rm_datum = '30. April - 3. Mai ' . $rm_year;
 
 // RM oder SM?
 $rm_comp_type = 'RM';
@@ -71,7 +71,7 @@ $rm_logo_file_png = "{$rm_comp_type}_" . $rm_year . '_Logo.png'; // this may be 
 
 $soaringspot_url = 'https://www.soaringspot.com/de';
 // diese URL liefert SoaringSpot als PermaLink. Bitte checken dass der Wettbewerb entsprechend benannt wird - oder URL unten eintragen.
-$rm_soaringspot_competition_url = 'rm-birrfeld-2025';
+$rm_soaringspot_competition_url = 'rm-birrfeld-2026';
 $jsm_soaringspot_competition_url = 'jsm-birrfeld-2022';
 
 $rm_soaringspot_url = $soaringspot_url . '/' . $rm_soaringspot_competition_url;
@@ -79,20 +79,20 @@ $jsm_soaringspot_url = $soaringspot_url . '/' . $jsm_soaringspot_competition_url
 
 
 //WhatsApp Gruppe für OK --> Piloten
-$rm_whatsapp_url = 'https://chat.whatsapp.com/L996o7lrzd3Ew1zChR5T6r';
+$rm_whatsapp_url = 'https://chat.whatsapp.com/B9GyIfdXNocL2IOR9ko9AH?mode=gi_t';
 
 // Die WhatsApp Gruppe für Piloten
-$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/JGONhPtROZaAtsh4qXn2dy'; 
+$rm_whatsapp_teilnehmer_url = 'https://chat.whatsapp.com/Cb40bNheRFZ5UlmuNUKWX8?mode=gi_t'; 
 
 // Die WhatsApp Gruppe für OK unter sich
-$rm_whatsapp_ok_url = 'https://chat.whatsapp.com/EXlC78IjKLl9MfIXpnpFJr';
+$rm_whatsapp_ok_url = 'https://chat.whatsapp.com/HZ9sNZM6gk23BQ2t3usGpt?mode=gi_t';
 
 // definieren des Ausrichters, damit die Listen unten richtig gesetzt werden.
 // TODO: Verlegen der OK-Ämter in die DB, und Konfiguration via Datenbank.
 
 //$rm_ausrichter = "AFG";
-$rm_ausrichter = "SGL";
-// $rm_ausrichter = "SFB";
+//$rm_ausrichter = "SGL";
+$rm_ausrichter = "SFB";
 
 $msgSelect = "Bitte w&auml;hle aus...";
 // Klassen name und keys -- Hier bestimmst Du die Klassennamen, und nirgends sonst -- in der DB wird nur eine Zahl abgelegt.
@@ -230,8 +230,8 @@ switch ($rm_ausrichter) {
         $mailto_list = '';
 
         // recipients of registration mails. Separate multiple recipients with ', ' (comma space)
-        $mailto_list_ok = ', andreas.hofer@psi.ch';
-        // $mailto_list_ok .= 'marcelsigner@hotmail.com';
+        $mailto_list_ok = 'andreas.hofer@psi.ch';
+        $mailto_list_ok = ', marcelsigner@hotmail.com';
         // $mailto_list_ok .= ', markus.berner@mht.ch';
         // $mailto_list_ok .= ', hunzikerrene@bluewin.ch';
         // $mailto_list_ok .= ', waspa@bluewin.ch';
@@ -246,6 +246,7 @@ switch ($rm_ausrichter) {
         // $mailto_list_ok .= ', sfschlepp@swissonline.ch';
 
         $mailto_list_test = 'andreas.hofer@psi.ch';
+		$mailto_list_test = ', marcelsigner@hotmail.com';
         $mailto_list_test .= ', peter@hochstrasser.net';
 
         $rm_ausrichter_lang = 'Segelfluggruppe Birrfeld';
