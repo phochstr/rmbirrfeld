@@ -16,7 +16,7 @@ $renderedHTML = <<<EOT
 
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr valign="middle" align="center">
-			<td><img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></td>
+			<td><img src="../../resources/graphics/organisation/rm_2026_montageaufstellung.jpg" height="240px;" border="0" /></td>
 			<td><img src="../../resources/graphics/organisation/sm_2024_montageaufstellung_detail.jpg" height="240px;" border="0" /></td>
 			</tr>
 		</table>
@@ -33,8 +33,8 @@ $renderedHTML = <<<EOT
 
 		<table  align="center" border="0" cellspacing="0" 	cellpadding="0">
 			<tr valign="middle" align="center">
-			<td><img src="../../resources/graphics/organisation/sm_2024_startaufstellung_08.jpg" height="240px;" border="0" /></td>
-			<td><img src="../../resources/graphics/organisation/sm_2024_startaufstellung_26.jpg" height="240px;" border="0" /></td>
+			<td><img src="../../resources/graphics/organisation/rm_2026_startaufstellung_08.png" height="240px;" border="0" /></td>
+			<td><img src="../../resources/graphics/organisation/rm_2026_startaufstellung_26.png" height="240px;" border="0" /></td>
 			</tr>
 		</table>
 		<p/>
