@@ -41,14 +41,14 @@ switch ($rm_ausrichter) {
 
     case "SFB" :
     	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'andi-02.jpg');
-    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Andi', 'Andi Hofer', 'andi-03.jpg');
+    	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Marcel', 'Marcel Signer', 'Marcel_Signer_middle.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Pascal Wenker', 'p_wenker.jpg');
-    	$renderedHTML .= okEntry( 'Auswertung',         'Marcel &amp; Ren&eacute;', 'Marcel Signer<br>Ren&eacute; Hunziker', 'Marcel_Signer_middle.jpg');
+    	$renderedHTML .= okEntry( 'Auswertung',         '-', '-', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi &amp; Walter', 'Ruedi Bieri<br>Walter Spatny', 'RR.jpg');
     	$renderedHTML .= okEntry( 'Restaurant',         'Wolf &amp; Peter', 'Wolf Lobato<br>Peter Stutz', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Schlepp',            'Bruno', 'Bruno Guidi', 'Bruno_Guidi_middle.jpg');
+    	$renderedHTML .= okEntry( 'Schlepp',            'J&uuml;rg', 'J&uuml;rg Umbricht', 'Juerg_Umbricht.jpg');
     	$renderedHTML .= okEntry( 'Flugbetrieb',        '-', '-', 'nopic.jpg');
-    	$renderedHTML .= okEntry( 'Web Portal',         'Peter', 'Peter Hochstrasser', 'Peter_Hochstrasser_small.jpg');
+    	$renderedHTML .= okEntry( 'Web Portal',         'Marcel', 'Marcel Signer', 'Marcel_Signer_3.jpg');
     	$renderedHTML .= okEntry( 'Medien',      		'Andi', 'Andi Hofer', 'andi-04.jpg');
     	$renderedHTML .= okEntry( 'Sponsoring',   		'Andi', 'Andi Hofer', 'andi-05.jpg');
 		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 xxx xxxx', '+41 79 xxx xxxx', 'al-small.jpg');

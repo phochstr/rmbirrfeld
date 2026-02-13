@@ -41,11 +41,11 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td class=td_1>ATIS</td>
-						<td class=td_1_c>120.880</td>
+						<td class=td_1_c>120.875</td>
 					</tr>
 					<tr>
 						<td class=td_1>H&ouml;rbereitschaft</td>
-						<td class=td_1_c>122.305</td>
+						<td class=td_1_c>122.300</td>
 					</tr>
 				</table>
 			</div>
@@ -58,7 +58,7 @@ $renderedHTML = <<<EOT
 					</tr>
 					<tr>
 						<td class=td_1>ATIS</td>
-						<td class=td_1_c>124.775</td>
+						<td class=td_1_c>124.755</td>
 					</tr>
 					<tr>
 						<td class=td_1>Aktivierung (Geneva Delta)</td>
