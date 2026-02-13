@@ -211,7 +211,7 @@ $renderedHTML .= <<<EOT
 			durchgef&uuml;hrt.
 			Bitte beachtet, dass die Reglemente gelegentlich leicht angepasst werden. Auf wichtige Anpassungen werden wir am Briefing hinweisen.
 			</div>
-			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">SM Reglemente</a></b></div>
+			<div class="sidebarlink"><b><a	href="https://www.segelflug.ch/sport/reglemente/" target="_blank">Segelflug Sportreglemente</a></b></div>
 			<div class=rm_h2>Aussenlandem&ouml;glichkeiten</div>
 			<div class=rm_text>
 			    Wir bitten Euch, Euch mit den Aussenlandem&ouml;glichkeiten im Wettbewerbsgebiet vertraut zu machen.

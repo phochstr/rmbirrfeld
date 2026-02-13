@@ -12,7 +12,7 @@ $renderedHTML = <<<EOT
 			</tr>
 			<tr valign="middle" align="center">
 				<td><img src="../../resources/graphics/organisation/zufahrt.jpg" height="240px;" border="0" /></td>
-				<td><img src="../../resources/graphics/organisation/sm_2024_montageaufstellung.jpg" height="240px;" border="0" /></td>
+				<td><img src="../../resources/graphics/organisation/rm_2026_montageaufstellung.jpg" height="240px;" border="0" /></td>
 				<td><img src="../../resources/graphics/organisation/rm-city.png" height="240px;" border="0" /></td>
 			</tr>
 			<tr>
