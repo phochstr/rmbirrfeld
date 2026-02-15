@@ -43,7 +43,7 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Pr&auml;sident',     'Andi', 'Andi Hofer', 'andi-02.jpg');
     	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Marcel', 'Marcel Signer', 'Marcel_Signer_middle.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Pascal Wenker', 'p_wenker.jpg');
-    	$renderedHTML .= okEntry( 'Auswertung',         '-', '-', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Auswertung',         'J&uuml;rg', 'J&uuml;rg Keller', 'j_keller_23.jpg');
     	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi &amp; Walter', 'Ruedi Bieri<br>Walter Spatny', 'RR.jpg');
     	$renderedHTML .= okEntry( 'Restaurant',         'Wolf &amp; Peter', 'Wolf Lobato<br>Peter Stutz', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'J&uuml;rg', 'J&uuml;rg Umbricht', 'Juerg_Umbricht.jpg');
