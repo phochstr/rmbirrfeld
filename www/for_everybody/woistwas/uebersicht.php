@@ -13,7 +13,7 @@ $renderedHTML = <<<EOT
 			<tr valign="middle" align="center">
 				<td><img src="../../resources/graphics/organisation/zufahrt.jpg" height="240px;" border="0" /></td>
 				<td><img src="../../resources/graphics/organisation/rm_2026_montageaufstellung.jpg" height="240px;" border="0" /></td>
-				<td><img src="../../resources/graphics/organisation/rm-city.png" height="240px;" border="0" /></td>
+				<td><img src="../../resources/graphics/organisation/rm-city_2026.png" height="240px;" border="0" /></td>
 			</tr>
 			<tr>
 				<td class=rm_h2 align="center">A1 Ausfahrt M&auml;genwil oder <br />A3 Ausfahrt Lupfig!</td>
