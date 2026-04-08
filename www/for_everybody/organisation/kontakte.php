@@ -44,10 +44,9 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Konkurrenzleiter',   'Marcel', 'Marcel Signer', 'Marcel_Signer_middle.jpg');
     	$renderedHTML .= okEntry( 'Meteo',              'Pascal', 'Pascal Wenker', 'p_wenker.jpg');
     	$renderedHTML .= okEntry( 'Auswertung',         'J&uuml;rg und Sanna', 'J&uuml;rg und Sanna Keller', 'Juerg_Sanna.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         'Ruedi &amp; Walter', 'Ruedi Bieri<br>Walter Spatny', 'RR.jpg');
-    	$renderedHTML .= okEntry( 'Restaurant',         'Wolf &amp; Peter', 'Wolf Lobato<br>Peter Stutz', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Restaurant',         'Andi', 'Andi Hofer', 'andi-05.jpg');
     	$renderedHTML .= okEntry( 'Schlepp',            'J&uuml;rg', 'J&uuml;rg Umbricht', 'Juerg_Umbricht.jpg');
-    	$renderedHTML .= okEntry( 'Flugbetrieb',        '-', '-', 'nopic.jpg');
+    	$renderedHTML .= okEntry( 'Flugbetrieb',        'Christoph', 'Heuberger', 'nopic.jpg');
     	$renderedHTML .= okEntry( 'Web Portal',         'Marcel', 'Marcel Signer', 'Marcel_Signer_3.jpg');
     	$renderedHTML .= okEntry( 'Medien',      		'Andi', 'Andi Hofer', 'andi-04.jpg');
     	$renderedHTML .= okEntry( 'Sponsoring',   		'Andi', 'Andi Hofer', 'andi-05.jpg');
