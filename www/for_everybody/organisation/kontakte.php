@@ -50,7 +50,7 @@ switch ($rm_ausrichter) {
     	$renderedHTML .= okEntry( 'Web Portal',         'Marcel', 'Marcel Signer', 'Marcel_Signer_3.jpg');
     	$renderedHTML .= okEntry( 'Medien',      		'Andi', 'Andi Hofer', 'andi-04.jpg');
     	$renderedHTML .= okEntry( 'Sponsoring',   		'Andi', 'Andi Hofer', 'andi-05.jpg');
-		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 79 xxx xxxx', '+41 79 xxx xxxx', 'al-small.jpg');
+		$renderedHTML .= okEntry( 'Aussenlandungen',    '+41 78 608 0911', '+41 78 608 0911', 'al-small.jpg');
     	
         break;
 
